@@ -1,0 +1,10 @@
+Running 6 baselines x 100 patients on AhnChemoEnv-continuous-setting1 ...
+        policy  n_episodes  return_mean  return_std  return_ci_lo  return_ci_hi  died_mean  survival_days_mean  cumulative_dose_mean  min_N_ratio_mean  final_T_ratio_median
+  no_treatment         100     -163.160       0.000      -163.160      -163.160      1.000              18.250                 0.000             0.699                 1.889
+ constant_0.25         100     -445.600       0.000      -445.600      -445.600      0.000             150.000                37.500             0.765                 0.842
+  constant_0.5         100       64.882       0.000        64.882        64.882      0.000             150.000                75.000             0.779                 0.000
+      max_dose         100     -135.061       0.000      -135.061      -135.061      0.000             150.000               150.000             0.787                 0.000
+random_uniform         100       63.306      13.133        60.862        65.798      0.000             150.000                75.154             0.777                 0.000
+tumor_feedback         100      353.268       0.000       353.268       353.268      0.000             150.000                33.326             0.787                 0.000
+
+Wrote results/ahn_setting1/baselines

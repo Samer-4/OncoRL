@@ -1,0 +1,77 @@
+name: ahn_setting4
+output_dir: results/ahn_setting4
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+env:
+  env_id: AhnChemoEnv-continuous-setting4
+  max_t: 600
+  env_kwargs: {}
+td3:
+  hidden_sizes:
+  - 256
+  - 256
+  actor_lr: 0.0003
+  critic_lr: 0.0003
+  gamma: 0.99
+  tau: 0.005
+  policy_noise: 0.2
+  noise_clip: 0.5
+  policy_delay: 2
+  exploration_noise: 0.1
+  batch_size: 256
+  buffer_size: 1000000
+train:
+  total_steps: 200000
+  start_steps: 10000
+  updates_per_step: 1
+  eval_interval: 5000
+  checkpoint_interval: 0
+  torch_threads: 1
+  device: cpu
+eval:
+  validation_episodes: 20
+  validation_seed_base: 10000
+  test_episodes: 100
+  test_seed_base: 20000
+  bootstrap_samples: 2000
+baselines:
+- type: constant
+  name: no_treatment
+  dose: 0.0
+  seed: 0
+  t_ref: 0.2
+  gain: 1.0
+- type: constant
+  name: constant_0.25
+  dose: 0.25
+  seed: 0
+  t_ref: 0.2
+  gain: 1.0
+- type: constant
+  name: constant_0.5
+  dose: 0.5
+  seed: 0
+  t_ref: 0.2
+  gain: 1.0
+- type: constant
+  name: max_dose
+  dose: 1.0
+  seed: 0
+  t_ref: 0.2
+  gain: 1.0
+- type: random
+  name: random_uniform
+  dose: null
+  seed: 0
+  t_ref: 0.2
+  gain: 1.0
+- type: tumor_feedback
+  name: tumor_feedback
+  dose: null
+  seed: 0
+  t_ref: 0.2
+  gain: 1.0

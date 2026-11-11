@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Generated outputs.
+# Summaries (CSV/JSON/Markdown) and figures under results/ are small and are kept so the reported numbers
+# are inspectable. Checkpoints (~3.3 MB each, regenerable with scripts/train_td3.py) and full trajectory
+# archives are ignored; use Git LFS or release assets if they need to be shared.
+results/**/checkpoints/
+results/**/trajectories*.npz
+results/smoke/
+results/_test*/
+results/_pilot*/

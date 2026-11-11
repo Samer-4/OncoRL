@@ -1,0 +1,85 @@
+{
+  "train_seed": 0,
+  "started_utc": "2026-11-02T10:20:17.428326+00:00",
+  "python": "3.10.20",
+  "platform": "macOS-14.3-arm64-arm-64bit",
+  "env_settings": {
+    "env_id": "AhnChemoEnv-continuous-setting4",
+    "max_t": 600,
+    "step_days": 0.25,
+    "horizon_days": 150.0,
+    "obs_noise": 0.5,
+    "state_noise": 0.2,
+    "pkpd_noise": 0.1,
+    "missing_rate": 0.0,
+    "delayed_steps": 0,
+    "observation_space": "Box(0.0, [2. 2. 1.], (3,), float32)",
+    "action_space": "Box(0.0, 1.0, (1,), float32)",
+    "obs_keys": [
+      "T",
+      "I",
+      "B"
+    ],
+    "state_keys": [
+      "N",
+      "T",
+      "I",
+      "B"
+    ]
+  },
+  "provenance": {
+    "upstream_repo": "https://github.com/GilesLuo/DTRGym",
+    "upstream_commit": "1f4fed49769b371c01d90959d2e012154068b3be",
+    "upstream_version": "0.1.0",
+    "upstream_source_check": {
+      "path": "/Users/samerahmed/OncoRL/.venv/lib/python3.10/site-packages/DTRGym/ahn_chemo_env.py",
+      "sha256": "0c0232520f67f0b7cdbddbed3400a4bcc3f6e124914457277205e9362e2b5a0e",
+      "expected_sha256": "0c0232520f67f0b7cdbddbed3400a4bcc3f6e124914457277205e9362e2b5a0e",
+      "match": true
+    },
+    "packages": {
+      "DTRGym": "0.1.0",
+      "gymnasium": "0.29.1",
+      "numpy": "1.25.2",
+      "scipy": "1.11.1",
+      "torch": "2.1.2",
+      "pandas": "2.0.3",
+      "matplotlib": "3.7.2",
+      "simglucose": "0.2.3",
+      "gym": "0.9.4",
+      "tianshou": "0.5.0",
+      "setuptools": "81.0.0"
+    }
+  },
+  "validation_seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019
+  ],
+  "train_episode_seed_rule": "1_000_000 * (train_seed + 1) + episode_index",
+  "finished_utc": "2026-11-02T10:47:54.327299+00:00",
+  "wall_time_s": 1656.7412981987,
+  "total_steps": 200000,
+  "episodes": 661,
+  "gradient_updates": 190000,
+  "best_val_return": 222.65209317058324,
+  "best_step": 125000,
+  "final_val_return": 131.9015707284212
+}

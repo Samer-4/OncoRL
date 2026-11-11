@@ -1,0 +1,42 @@
+Reference observations: test patient 20000, constant dose 0.5, steps [0, 8, 40, 120, 300, 599]
+Q1 grid columns: normalised action -1, -0.5, 0, 0.5, 1 (= dose 0, .25, .5, .75, 1)
+
+seed 0 (last.pt @ step 200000, validation return 144.9)
+  step   0: dose=0.000 pre-tanh=  -9.66 tanh'=1.6e-08 dQ1/da=  0.332 Q1=[-62.3, -62.7, -62.9, -63.1, -65.1]
+  step   8: dose=0.033 pre-tanh=  -1.69 tanh'=1.3e-01 dQ1/da= -3.584 Q1=[-57.9, -60.7, -61.3, -59.0, -61.3]
+  step  40: dose=0.064 pre-tanh=  -1.34 tanh'=2.4e-01 dQ1/da=  0.873 Q1=[-14.5, -14.3, -12.8, -10.1, -11.1]
+  step 120: dose=0.224 pre-tanh=  -0.62 tanh'=7.0e-01 dQ1/da=  3.631 Q1=[87.6, 87.6, 87.7, 87.2, 86.9]
+  step 300: dose=0.088 pre-tanh=  -1.17 tanh'=3.2e-01 dQ1/da= -1.655 Q1=[105.8, 105.5, 105.2, 104.8, 104.6]
+  step 599: dose=0.012 pre-tanh=  -2.19 tanh'=4.9e-02 dQ1/da=  1.028 Q1=[105.7, 105.1, 104.7, 104.7, 104.5]
+
+seed 1 (last.pt @ step 200000, validation return 145.8)
+  step   0: dose=0.000 pre-tanh=  -9.11 tanh'=4.8e-08 dQ1/da=  0.689 Q1=[-61.0, -60.7, -61.7, -61.8, -58.6]
+  step   8: dose=0.000 pre-tanh= -10.31 tanh'=4.5e-09 dQ1/da= -3.947 Q1=[-55.2, -55.7, -55.3, -52.1, -51.8]
+  step  40: dose=0.000 pre-tanh= -10.51 tanh'=3.0e-09 dQ1/da= -5.758 Q1=[-8.2, -6.5, -5.3, -3.3, -7.5]
+  step 120: dose=0.000 pre-tanh= -11.30 tanh'=6.1e-10 dQ1/da=  3.800 Q1=[89.4, 89.0, 89.2, 89.3, 87.8]
+  step 300: dose=0.000 pre-tanh= -11.17 tanh'=7.9e-10 dQ1/da=  3.799 Q1=[105.2, 104.6, 104.3, 104.1, 104.0]
+  step 599: dose=0.000 pre-tanh= -12.18 tanh'=1.1e-10 dQ1/da= -2.764 Q1=[104.0, 104.1, 104.5, 104.0, 103.4]
+
+seed 2 (last.pt @ step 200000, validation return 145.8)
+  step   0: dose=0.000 pre-tanh=  -9.15 tanh'=4.5e-08 dQ1/da= -1.321 Q1=[-61.0, -62.0, -63.6, -63.3, -66.7]
+  step   8: dose=0.000 pre-tanh= -10.17 tanh'=5.9e-09 dQ1/da= -3.123 Q1=[-57.1, -55.5, -54.3, -54.8, -56.9]
+  step  40: dose=0.000 pre-tanh= -10.38 tanh'=3.9e-09 dQ1/da= 20.300 Q1=[4.7, 4.3, 4.5, 4.3, 4.4]
+  step 120: dose=0.000 pre-tanh= -11.23 tanh'=7.0e-10 dQ1/da=  0.617 Q1=[91.8, 91.9, 91.6, 90.9, 88.9]
+  step 300: dose=0.000 pre-tanh= -11.15 tanh'=8.3e-10 dQ1/da=  0.750 Q1=[107.8, 107.3, 106.8, 107.0, 106.2]
+  step 599: dose=0.000 pre-tanh= -12.24 tanh'=9.4e-11 dQ1/da=  2.049 Q1=[107.2, 107.1, 107.0, 106.5, 106.8]
+
+seed 3 (last.pt @ step 200000, validation return 140.5)
+  step   0: dose=0.000 pre-tanh=-210.84 tanh'=0.0e+00 dQ1/da=  1.092 Q1=[-56.0, -57.1, -59.1, -58.0, -58.5]
+  step   8: dose=0.000 pre-tanh= -22.24 tanh'=0.0e+00 dQ1/da= -2.411 Q1=[-51.4, -53.0, -51.6, -51.5, -49.1]
+  step  40: dose=0.016 pre-tanh=  -2.06 tanh'=6.3e-02 dQ1/da=  8.201 Q1=[-3.8, -3.4, -3.4, -1.3, -7.0]
+  step 120: dose=0.067 pre-tanh=  -1.32 tanh'=2.5e-01 dQ1/da=  0.213 Q1=[90.1, 90.1, 90.0, 90.0, 88.7]
+  step 300: dose=0.025 pre-tanh=  -1.84 tanh'=9.6e-02 dQ1/da=  0.205 Q1=[108.0, 107.5, 107.4, 106.9, 106.9]
+  step 599: dose=0.000 pre-tanh= -11.42 tanh'=4.8e-10 dQ1/da= -1.194 Q1=[107.8, 107.3, 106.8, 107.0, 106.2]
+
+seed 4 (last.pt @ step 200000, validation return 145.8)
+  step   0: dose=0.000 pre-tanh=  -7.54 tanh'=1.1e-06 dQ1/da=  2.389 Q1=[-57.1, -57.1, -55.9, -55.6, -53.8]
+  step   8: dose=0.000 pre-tanh=  -8.70 tanh'=1.1e-07 dQ1/da=  2.266 Q1=[-44.7, -43.1, -44.0, -43.3, -39.4]
+  step  40: dose=0.000 pre-tanh=  -9.20 tanh'=4.1e-08 dQ1/da=  6.141 Q1=[12.6, 11.0, 9.3, 11.2, 5.5]
+  step 120: dose=0.000 pre-tanh= -10.18 tanh'=5.8e-09 dQ1/da= -4.438 Q1=[92.1, 92.0, 91.1, 90.5, 90.2]
+  step 300: dose=0.000 pre-tanh= -10.09 tanh'=6.9e-09 dQ1/da= -3.952 Q1=[106.1, 105.3, 105.0, 104.6, 104.2]
+  step 599: dose=0.000 pre-tanh= -10.99 tanh'=1.1e-09 dQ1/da= -1.809 Q1=[104.1, 104.2, 104.3, 103.6, 103.3]

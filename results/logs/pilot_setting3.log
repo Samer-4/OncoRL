@@ -1,0 +1,23 @@
+Training TD3 on AhnChemoEnv-continuous-setting3: seeds [0], 100000 steps each -> results/_pilot/ahn_setting3/td3
+[seed 0] step    5000/100000 | episodes   14 | val return     26.31 ±  203.19 | val died 0.40 | best     26.31 @ 5000 |    3.4s
+[seed 0] step   10000/100000 | episodes   25 | val return     26.31 ±  203.19 | val died 0.40 | best     26.31 @ 5000 |    5.7s
+[seed 0] step   15000/100000 | episodes   46 | val return     77.29 ±  339.77 | val died 0.70 | best     77.29 @ 15000 |   24.4s
+[seed 0] step   20000/100000 | episodes   60 | val return     82.83 ±  365.60 | val died 0.50 | best     82.83 @ 20000 |   41.3s
+[seed 0] step   25000/100000 | episodes   77 | val return     19.45 ±  392.67 | val died 0.60 | best     82.83 @ 20000 |   64.0s
+[seed 0] step   30000/100000 | episodes   90 | val return     46.32 ±  366.14 | val died 0.70 | best     82.83 @ 20000 |   85.8s
+[seed 0] step   35000/100000 | episodes  109 | val return     53.70 ±  359.64 | val died 0.70 | best     82.83 @ 20000 |  106.1s
+[seed 0] step   40000/100000 | episodes  122 | val return     56.38 ±  358.57 | val died 0.70 | best     82.83 @ 20000 |  122.8s
+[seed 0] step   45000/100000 | episodes  140 | val return     53.44 ±  361.75 | val died 0.70 | best     82.83 @ 20000 |  144.8s
+[seed 0] step   50000/100000 | episodes  151 | val return     48.04 ±  367.28 | val died 0.70 | best     82.83 @ 20000 |  164.5s
+[seed 0] step   55000/100000 | episodes  173 | val return     61.52 ±  392.41 | val died 0.50 | best     82.83 @ 20000 |  191.1s
+[seed 0] step   60000/100000 | episodes  189 | val return     73.28 ±  384.39 | val died 0.50 | best     82.83 @ 20000 |  216.0s
+[seed 0] step   65000/100000 | episodes  204 | val return     79.11 ±  393.35 | val died 0.50 | best     82.83 @ 20000 |  239.0s
+[seed 0] step   70000/100000 | episodes  221 | val return      8.72 ±  428.05 | val died 0.70 | best     82.83 @ 20000 |  264.1s
+[seed 0] step   75000/100000 | episodes  244 | val return     57.47 ±  357.50 | val died 0.70 | best     82.83 @ 20000 |  285.7s
+[seed 0] step   80000/100000 | episodes  264 | val return     46.41 ±  365.91 | val died 0.70 | best     82.83 @ 20000 |  315.2s
+[seed 0] step   85000/100000 | episodes  277 | val return     73.34 ±  343.97 | val died 0.70 | best     82.83 @ 20000 |  336.7s
+[seed 0] step   90000/100000 | episodes  303 | val return     73.12 ±  344.28 | val died 0.70 | best     82.83 @ 20000 |  357.0s
+[seed 0] step   95000/100000 | episodes  321 | val return     70.16 ±  347.54 | val died 0.70 | best     82.83 @ 20000 |  371.1s
+[seed 0] step  100000/100000 | episodes  337 | val return     51.61 ±  363.60 | val died 0.70 | best     82.83 @ 20000 |  383.2s
+ seed                                run_dir  best_val_return  best_step  final_val_return  episodes  wall_time_s
+    0 results/_pilot/ahn_setting3/td3/seed_0        82.833812      20000         51.605257       337   383.244663

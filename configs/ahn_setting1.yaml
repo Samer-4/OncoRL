@@ -1,0 +1,47 @@
+# OncoRL experiment: TD3 vs baselines on the upstream DTRGym AhnChemoEnv-continuous-setting1.
+# Upstream setting 1: no PK/PD variation, no state/observation noise, no missing data (deterministic; every patient identical).
+# Used by scripts/run_baselines.py, scripts/train_td3.py and scripts/evaluate.py (same env + same test patients).
+name: ahn_setting1
+output_dir: results/ahn_setting1
+seeds: [0, 1, 2, 3, 4]          # TD3 training seeds
+
+env:
+  env_id: AhnChemoEnv-continuous-setting1
+  max_t: 600                    # 6-hour steps -> 150 days (upstream default)
+
+td3:                            # Fujimoto et al. (2018) defaults; actions normalised to [-1, 1]
+  hidden_sizes: [256, 256]
+  actor_lr: 3.0e-4
+  critic_lr: 3.0e-4
+  gamma: 0.99
+  tau: 0.005
+  policy_noise: 0.2             # target policy smoothing std (normalised units)
+  noise_clip: 0.5
+  policy_delay: 2
+  exploration_noise: 0.1        # behaviour noise std (normalised units = 0.05 in dose units)
+  batch_size: 256
+  buffer_size: 1000000
+
+train:
+  total_steps: 200000
+  start_steps: 10000            # uniform-random warm-up before learning starts
+  updates_per_step: 1
+  eval_interval: 5000
+  checkpoint_interval: 0        # 0 = keep only best.pt and last.pt
+  torch_threads: 1
+  device: cpu
+
+eval:
+  validation_episodes: 20       # patients for checkpoint selection (seeds 10000..)
+  validation_seed_base: 10000
+  test_episodes: 100            # held-out patients for reporting (seeds 20000..), shared by all policies
+  test_seed_base: 20000
+  bootstrap_samples: 2000
+
+baselines:
+  - {type: constant, dose: 0.0, name: no_treatment}
+  - {type: constant, dose: 0.25, name: constant_0.25}
+  - {type: constant, dose: 0.5, name: constant_0.5}
+  - {type: constant, dose: 1.0, name: max_dose}
+  - {type: random, seed: 0, name: random_uniform}
+  - {type: tumor_feedback, t_ref: 0.2, gain: 1.0, name: tumor_feedback}

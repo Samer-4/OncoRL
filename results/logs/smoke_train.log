@@ -1,0 +1,5 @@
+Training TD3 on AhnChemoEnv-continuous-setting1: seeds [0], 1200 steps each -> results/smoke/ahn_setting1/td3
+[seed 0] step     600/1200 | episodes    1 | val return   -163.11 ±    0.00 | val died 1.00 | best   -163.11 @ 600 |    1.8s
+[seed 0] step    1200/1200 | episodes    8 | val return   -163.16 ±    0.00 | val died 1.00 | best   -163.11 @ 600 |    5.0s
+ seed                               run_dir  best_val_return  best_step  final_val_return  episodes  wall_time_s
+    0 results/smoke/ahn_setting1/td3/seed_0      -163.108661        600       -163.160285         8      5.05734

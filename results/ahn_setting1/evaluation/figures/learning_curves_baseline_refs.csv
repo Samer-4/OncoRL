@@ -1,0 +1,7 @@
+baseline,validation_return_mean
+no_treatment,-163.16038531064987
+constant_0.25,-445.6004837155342
+constant_0.5,64.88177937269211
+max_dose,-135.06053406000137
+random_uniform,58.92387696956284
+tumor_feedback,353.2680392563343
