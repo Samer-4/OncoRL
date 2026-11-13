@@ -1,0 +1,5 @@
+check,value,criterion,result
+"mass balance: abs(A1+A2+A3+ELIM - dose)/dose (200 d, 6-h grid)",1.0398186376977075e-15,<= 1e-10,PASS
+identity: abs(ELIM - CL*AUC)/ELIM,2.252940381678372e-15,<= 1e-10,PASS
+AUC(200 d) vs dose/CL,1.5467302235753402e-15,<= 1e-9,PASS
+implied terminal half-life (h) vs FDA label mean 116 h (range of means 92-135),16.92045686834017,scientific consistency,DISCREPANCY

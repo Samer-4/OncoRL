@@ -1,0 +1,38 @@
+group,parameter,status,source,note
+ANC hansson_2010,circ0,published-reprint,Hansson 2010 manuscript Table 2,RSE 2.6%
+ANC hansson_2010,mtt,published-reprint,Hansson 2010 manuscript Table 2,RSE 1.6%
+ANC hansson_2010,gamma,inferred,Hansson 2010 manuscript Table 2,"RSE 1.8%; gamma column header lost in text extraction, assignment by column position"
+ANC hansson_2010,slope,published-reprint,Hansson 2010 manuscript Table 2,RSE 3.4%; 'Slope 1'; mu sign lost in extraction
+ANC hansson_2010,circ_half_life,published-reprint,Hansson 2010 manuscript Methods,'fixed to the literature value of 7 hours'
+ANC hansson_2010,PK pairing,proposed,OncoRL v2,Driven here by Ozawa 2007 PK instead of Bruno 1996 PK
+ANC friberg_2002,circ0,published-reprint,Friberg 2003 thesis Table 8 (reprint of Friberg 2002),RSE 1.9%
+ANC friberg_2002,mtt,published-reprint,Friberg 2003 thesis Table 8,RSE 2.5%
+ANC friberg_2002,gamma,published-reprint,Friberg 2003 thesis Table 8,RSE 3.7%
+ANC friberg_2002,slope,published-reprint,Friberg 2003 thesis Table 8,RSE 5.2%; total concentrations in uM
+ANC friberg_2002,PK pairing,proposed,OncoRL v2,Driven here by Ozawa 2007 PK instead of Bruno 1996 PK
+ANC kloft_2006,circ0,published-reprint,Netterberg 2017 Table 1 (Kloft 2006 estimates),95% CI 4.93-5.51
+ANC kloft_2006,mtt,published-reprint,Netterberg 2017 Table 1,95% CI 82.7-85.7
+ANC kloft_2006,gamma,published-reprint,Netterberg 2017 Table 1,95% CI 0.141-0.149
+ANC kloft_2006,slope,published-reprint,Netterberg 2017 Table 1,"'L/umol', 95% CI 15.1-16.2"
+ANC kloft_2006,PK pairing,proposed,OncoRL v2,Driven here by Ozawa 2007 PK; Kloft's PK model not seen
+ANC ozawa_2007,slope,inferred,Ozawa 2007 Table 3,"SE 1.75; unit not printed, L/mg inferred from dose mg / V1 L"
+ANC ozawa_2007,dex_ip0,inferred,Ozawa 2007 Table 3,printed '(x10^9)'; per-litre inferred
+ANC hansson_2010,(set note),note,-,"Residual error on Box-Cox (lambda=0.2) scale (not used: ANC is simulated noise-free); manuscript, not the typeset journal version."
+ANC hansson_2010,(set note),note,-,HER2 status of the source trial was not seen.
+ANC friberg_2002,(set note),note,-,kcirc = ktr: thesis reports no improvement when circulating half-life was estimated separately.
+ANC friberg_2002,(set note),note,-,Slope_u = 429 /uM (likely unbound-concentration slope; undefined in the thesis) is not used.
+ANC friberg_2002,(set note),note,-,"Residual error (additive 1.2e9/L, proportional 27%) not used: ANC is simulated noise-free."
+ANC kloft_2006,(set note),note,-,"Covariates (AAG, sex, performance status, previous chemotherapy) are not implemented: typical values only."
+ANC kloft_2006,(set note),note,-,kcirc = ktr assumed (Netterberg describes the Friberg 2002 structure) -- INFERRED.
+ANC kloft_2006,(set note),note,-,Netterberg 2017 fixed IIV on gamma to 0; irrelevant here because only typical values are simulated.
+ANC ozawa_2007,(set note),note,-,"Slope covariate (AAG/94)^-1.38 not implemented: typical AAG assumed (factor 1). Discrepancy in the source: the code normalises AAG by 94 mg/dL, but Table 1 gives a median of 90 mg/dL."
+ANC ozawa_2007,(set note),note,-,Dexamethasone input: Ozawa initialised Input(0) = IP0 for the single modelled course. Re-adding IP0 at every dose is a PROPOSED multi-cycle extension (configurable).
+ANC ozawa_2007,(set note),note,-,Circ0 must be supplied by the scenario (no published typical value).
+PK (Ozawa 2007),(note),note,-,"Concentration unit is not printed in Ozawa 2007; with dose in mg and V1 in L, C is in mg/L (INFERRED)."
+PK (Ozawa 2007),(note),note,-,Use at 100 mg/m2 is an extrapolation from ~60 mg/m2 (PROPOSED). FDA label 01/2023 states AUC is dose proportional from 70 to 115 mg/m2.
+PK (Ozawa 2007),(note),note,-,Ozawa reports typical CL 35.7 L/h 'similar to (38.5) reported by Bruno et al.' (Bruno 1996 itself unread).
+TGI (Krishnan 2021),(note),note,-,"Fitted on a single dose level (100 mg/m2 q3w, AVADO docetaxel arm); linear dose-effect is an assumption outside that level."
+TGI (Krishnan 2021),(note),note,-,Authors: the model may not extrapolate beyond progression.
+TGI (Krishnan 2021),(note),note,-,IIV/ILV documented only; sampling not implemented (typical patient).
+TGI (Krishnan 2021),(note),note,-,"Discrepancy in the source: the text gives baseline-size IIV as 29% CV, while Table 2 gives 31% (code omega^2 0.102)."
+TGI (Krishnan 2021),(note),note,-,Time zero of the resistance term is the first dose (published code: dose at TIME 0).

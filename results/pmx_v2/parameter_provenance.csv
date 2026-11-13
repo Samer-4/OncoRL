@@ -1,0 +1,52 @@
+group,parameter,value,unit,status,source,note
+PK (Ozawa 2007),cl,35.7,L/h,published,Ozawa 2007 Table 2,SE 1.30
+PK (Ozawa 2007),v1,6.94,L,published,Ozawa 2007 Table 2,SE 0.303
+PK (Ozawa 2007),q2,5.58,L/h,published,Ozawa 2007 Table 2,SE 0.356
+PK (Ozawa 2007),v2,7.39,L,published,Ozawa 2007 Table 2,SE 1.08
+PK (Ozawa 2007),q3,12.5,L/h,published,Ozawa 2007 Table 2,SE 1.22
+PK (Ozawa 2007),v3,225.0,L,published,Ozawa 2007 Table 2,SE 46.2
+ANC hansson_2010,circ0,4.81,1e9/L,published-reprint,Hansson 2010 manuscript Table 2,RSE 2.6%
+ANC hansson_2010,mtt,94.0,h,published-reprint,Hansson 2010 manuscript Table 2,RSE 1.6%
+ANC hansson_2010,gamma,0.17,-,inferred,Hansson 2010 manuscript Table 2,"RSE 1.8%; gamma column header lost in text extraction, assignment by column position"
+ANC hansson_2010,slope,17.3,1/uM,published-reprint,Hansson 2010 manuscript Table 2,RSE 3.4%; 'Slope 1'; mu sign lost in extraction
+ANC hansson_2010,circ_half_life,7.0,h,published-reprint,Hansson 2010 manuscript Methods,'fixed to the literature value of 7 hours'
+ANC hansson_2010,PK pairing,0.0,-,proposed,OncoRL v2,Driven here by Ozawa 2007 PK instead of Bruno 1996 PK
+ANC friberg_2002,circ0,5.05,1e9/L,published-reprint,Friberg 2003 thesis Table 8 (reprint of Friberg 2002),RSE 1.9%
+ANC friberg_2002,mtt,88.7,h,published-reprint,Friberg 2003 thesis Table 8,RSE 2.5%
+ANC friberg_2002,gamma,0.161,-,published-reprint,Friberg 2003 thesis Table 8,RSE 3.7%
+ANC friberg_2002,slope,8.58,1/uM,published-reprint,Friberg 2003 thesis Table 8,RSE 5.2%; total concentrations in uM
+ANC friberg_2002,PK pairing,0.0,-,proposed,OncoRL v2,Driven here by Ozawa 2007 PK instead of Bruno 1996 PK
+ANC kloft_2006,circ0,5.22,1e9/L,published-reprint,Netterberg 2017 Table 1 (Kloft 2006 estimates),95% CI 4.93-5.51
+ANC kloft_2006,mtt,84.2,h,published-reprint,Netterberg 2017 Table 1,95% CI 82.7-85.7
+ANC kloft_2006,gamma,0.145,-,published-reprint,Netterberg 2017 Table 1,95% CI 0.141-0.149
+ANC kloft_2006,slope,15.6,1/uM,published-reprint,Netterberg 2017 Table 1,"'L/umol', 95% CI 15.1-16.2"
+ANC kloft_2006,PK pairing,0.0,-,proposed,OncoRL v2,Driven here by Ozawa 2007 PK; Kloft's PK model not seen
+ANC ozawa_2007,mtt,113.0,h,published,Ozawa 2007 Table 3,SE 4.62
+ANC ozawa_2007,gamma,0.196,-,published,Ozawa 2007 Table 3,SE 0.013
+ANC ozawa_2007,slope,17.9,L/mg,inferred,Ozawa 2007 Table 3,"SE 1.75; unit not printed, L/mg inferred from dose mg / V1 L"
+ANC ozawa_2007,dex_ip0,5.19,1e9/L,inferred,Ozawa 2007 Table 3,printed '(x10^9)'; per-litre inferred
+ANC ozawa_2007,dex_mit,35.5,h,published,Ozawa 2007 Table 3,Table 4 prints 35.9 h for the same model
+ANC ozawa_2007,PK pairing,1.0,-,published,Ozawa 2007,PK and PD from the same publication
+TGI (Krishnan 2021),kGROW lung,0.00453,1/week,published,Krishnan 2021 Table 2 + supplement code,RSE 37%
+TGI (Krishnan 2021),kDRUG lung,0.000742,1/(mg*week),published,Krishnan 2021 Table 2 + supplement code,Table 2 prints week^-1; the code multiplies by the K-PD amount in mg (F1 = DOSE*BSA). RSE 27%
+TGI (Krishnan 2021),LD0 lung,19.1,mm,published,Krishnan 2021 Table 2,RSE 14%
+TGI (Krishnan 2021),kGROW liver,0.00917,1/week,published,Krishnan 2021 Table 2 + supplement code,RSE 32%
+TGI (Krishnan 2021),kDRUG liver,0.00123,1/(mg*week),published,Krishnan 2021 Table 2 + supplement code,Table 2 prints week^-1; the code multiplies by the K-PD amount in mg (F1 = DOSE*BSA). RSE 27%
+TGI (Krishnan 2021),LD0 liver,24.2,mm,published,Krishnan 2021 Table 2,RSE 11%
+TGI (Krishnan 2021),kGROW breast,0.00917,1/week,published,Krishnan 2021 Table 2 + supplement code,= liver
+TGI (Krishnan 2021),kDRUG breast,0.00123,1/(mg*week),published,Krishnan 2021 Table 2 + supplement code,Table 2 prints week^-1; the code multiplies by the K-PD amount in mg (F1 = DOSE*BSA). = liver
+TGI (Krishnan 2021),LD0 breast,41.9,mm,published,Krishnan 2021 Table 2,RSE 24%
+TGI (Krishnan 2021),kGROW lymph_node,0.00341,1/week,published,Krishnan 2021 Table 2 + supplement code,RSE 37%
+TGI (Krishnan 2021),kDRUG lymph_node,0.00101,1/(mg*week),published,Krishnan 2021 Table 2 + supplement code,Table 2 prints week^-1; the code multiplies by the K-PD amount in mg (F1 = DOSE*BSA). RSE 28%
+TGI (Krishnan 2021),LD0 lymph_node,20.4,mm,published,Krishnan 2021 Table 2,RSE 11%
+TGI (Krishnan 2021),kGROW mediastinum,0.00341,1/week,published,Krishnan 2021 Table 2 + supplement code,= lymph node
+TGI (Krishnan 2021),kDRUG mediastinum,0.000742,1/(mg*week),published,Krishnan 2021 Table 2 + supplement code,Table 2 prints week^-1; the code multiplies by the K-PD amount in mg (F1 = DOSE*BSA). = lung
+TGI (Krishnan 2021),LD0 mediastinum,23.0,mm,published,Krishnan 2021 Table 2,RSE 25%
+TGI (Krishnan 2021),kGROW soft_tissue,0.00676,1/week,published,Krishnan 2021 Table 2 + supplement code,RSE 48%
+TGI (Krishnan 2021),kDRUG soft_tissue,0.00123,1/(mg*week),published,Krishnan 2021 Table 2 + supplement code,Table 2 prints week^-1; the code multiplies by the K-PD amount in mg (F1 = DOSE*BSA). = liver
+TGI (Krishnan 2021),LD0 soft_tissue,44.0,mm,published,Krishnan 2021 Table 2,RSE 33%
+TGI (Krishnan 2021),kGROW other,0.00341,1/week,published,Krishnan 2021 Table 2 + supplement code,= lymph node
+TGI (Krishnan 2021),kDRUG other,0.000742,1/(mg*week),published,Krishnan 2021 Table 2 + supplement code,Table 2 prints week^-1; the code multiplies by the K-PD amount in mg (F1 = DOSE*BSA). = lung
+TGI (Krishnan 2021),LD0 other,28.8,mm,published,Krishnan 2021 Table 2,RSE 31%
+TGI (Krishnan 2021),lambda,0.126,1/week,published,Krishnan 2021 Table 2,RSE 26%; supplement $THETA initial estimate is 0.0855
+TGI (Krishnan 2021),kKPD,0.576,1/week,published,Krishnan 2021 Table 2,RSE 34%; supplement $THETA initial estimate is 0.906

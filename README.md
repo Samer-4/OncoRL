@@ -29,6 +29,7 @@ Documentation:
 | [`docs/td3_explained.md`](docs/td3_explained.md) | TD3 equations, the code map, how TD3 interacts with this environment, hyperparameters |
 | [`docs/architecture.md`](docs/architecture.md) | repository layout, execution and data flow, seeding, outputs |
 | [`docs/upstream_environment.md`](docs/upstream_environment.md) | provenance, dependency pins, compatibility fixes, preserved upstream quirks |
+| [`docs/pharmacometric_v2.md`](docs/pharmacometric_v2.md) | **OncoRL v2** (`oncorl.pmx`): research-only docetaxel PK / ANC / lesion-TGI simulator, separate from the unchanged AhnChemoEnv benchmark. Not clinically validated. Validation report: `python scripts/pmx_validation_report.py` |
 
 ---
 
