@@ -24,9 +24,16 @@ IDX_A1, IDX_A2, IDX_A3, IDX_AUC, IDX_ELIM = range(N_PK_STATES)
 
 
 class ThreeCompartmentPK:
-    def __init__(self, params: PKParameters = OZAWA_2007_PK) -> None:
+    def __init__(
+        self, params: PKParameters = OZAWA_2007_PK, *, cl: float | None = None, v1: float | None = None
+    ) -> None:
+        """``cl``/``v1`` override the typical values (individual parameters); the rest stay at typical values."""
         self.params = params
-        cl, v1, q2, v2, q3, v3 = (float(getattr(params, k).value) for k in ("cl", "v1", "q2", "v2", "q3", "v3"))
+        cl_t, v1_t, q2, v2, q3, v3 = (float(getattr(params, k).value) for k in ("cl", "v1", "q2", "v2", "q3", "v3"))
+        cl = cl_t if cl is None else float(cl)
+        v1 = v1_t if v1 is None else float(v1)
+        if not (np.isfinite(cl) and np.isfinite(v1) and cl > 0 and v1 > 0):
+            raise ValueError("cl and v1 must be finite and positive")
         self.cl, self.v1 = cl, v1
         k10, k12, k21, k13, k31 = cl / v1, q2 / v1, q2 / v2, q3 / v1, q3 / v3
         a = np.zeros((N_PK_STATES, N_PK_STATES))

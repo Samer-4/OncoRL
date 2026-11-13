@@ -1,0 +1,4 @@
+source,share of variance in log nadir
+ANC model configuration (model uncertainty),0.107626
+patient (shared deviates across configurations),0.770416
+patient x configuration interaction,0.121957

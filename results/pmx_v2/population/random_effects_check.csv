@@ -1,0 +1,22 @@
+config,target,level,reported,omega used,omega status,expected SD(log),sample mean(log),sample SD(log),SD ratio,KS p,n
+hansson_2010,mtt,patient,CV 9%,0.09,inferred,0.183576,-0.00809988,0.178502,0.972364,0.172711,1000
+hansson_2010,slope,patient,CV 37%,0.37,inferred,0.415933,0.0042435,0.421008,1.0122,0.761686,1000
+hansson_2010,circ0,patient,CV 33%,0.33,inferred,0.33,-0.00796818,0.330535,1.00162,0.881997,1000
+hansson_2010,MTT,occasion,CV 16%,0.16,inferred,0.16,-1.0777e-18,0.160619,1.00387,0.904069,12800
+hansson_2010,Slope,occasion,CV 19%,0.19,inferred,0.19,-7.46148e-18,0.191079,1.00568,0.949163,12800
+friberg_2002,mtt,patient,CV 16%,0.16,inferred,0.16,0.00171068,0.161661,1.01038,0.88461,1000
+friberg_2002,slope,patient,CV 60%,0.6,inferred,0.6,0.0108362,0.610169,1.01695,0.693663,1000
+friberg_2002,circ0,patient,CV 42%,0.42,inferred,0.42,-0.0101413,0.420681,1.00162,0.881997,1000
+kloft_2006,mtt,patient,CV 14%,0.14,inferred,0.14,0.00149684,0.141453,1.01038,0.88461,1000
+kloft_2006,slope,patient,CV 36%,0.36,inferred,0.36,0.0065017,0.366101,1.01695,0.693663,1000
+kloft_2006,circ0,patient,CV 25%,0.25,inferred,0.25,-0.0060365,0.250405,1.00162,0.881997,1000
+ozawa_2007,mtt,patient,CV 11.1%,0.111,inferred,0.111,0.00118678,0.112152,1.01038,0.88461,1000
+ozawa_2007,slope,patient,CV 68.2%,0.682,inferred,0.682,0.0123171,0.693559,1.01695,0.693663,1000
+ozawa_2007,ip0,patient,CV 110%,1.1,inferred,1.1,0.0139272,1.10681,1.00619,0.803658,1000
+PK (non-Hansson),CL,patient,CV 39.9%,0.399,inferred,0.399,-0.00853016,0.400298,1.00325,0.969443,1000
+PK (non-Hansson),V1,patient,CV 26.4%,0.264,inferred,0.264,-0.000658471,0.266594,1.00982,0.559196,1000
+TGI,"kGROW (all organs, shared eta)",patient,omega^2 1.84,1.35647,published,1.35647,-0.0453107,1.37935,1.01687,0.292722,1000
+TGI,"kDRUG (all organs, shared eta)",patient,omega^2 0.186,0.431277,published,0.431277,-0.00506655,0.42167,0.977724,0.981864,1000
+TGI,lambda,patient,omega^2 0.39,0.6245,published,0.6245,-0.0254481,0.630206,1.00914,0.202975,1000
+TGI,kKPD,patient,omega^2 0.385,0.620484,published,0.620484,-0.00655911,0.639176,1.03012,0.923758,1000
+TGI,LD0 patient component (all lesions),patient,omega^2 0.102,0.319374,published,0.515752,0.00255048,0.514428,0.997434,0.709199,1000

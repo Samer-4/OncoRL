@@ -1,0 +1,5 @@
+config,patients (most extreme |z|),worst relative error,worst error / (1e-3*|ANC| + 1e-4),failures,result
+hansson_2010,8,0.000330246,0.28689,0,PASS
+friberg_2002,8,0.000276675,0.2241,0,PASS
+kloft_2006,8,0.000437109,0.273874,0,PASS
+ozawa_2007,8,0.000573405,0.431808,0,PASS

@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import asdict, dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -38,6 +38,9 @@ from oncorl.pmx.parameters import (
 from oncorl.pmx.pk import IDX_AUC, ThreeCompartmentPK
 from oncorl.pmx.signals import SIGNAL_KEYS
 from oncorl.pmx.tumor import KrishnanTGI
+
+if TYPE_CHECKING:  # pragma: no cover
+    from oncorl.pmx.population import IndividualParameters
 
 HOURS_PER_DAY = 24.0
 _TOL = 1e-9
@@ -62,6 +65,10 @@ class SimulatorConfig:
     infusion_hours: float = float(INFUSION_HOURS.value)
     interval_hours: float = 6.0
     anc_substep_hours: float = 1.0
+    # Within ``post_dose_window_hours`` after a dose start, the ANC substep is divided by
+    # ``post_dose_refinement`` (drug-exposure phase, where most integration error is generated).
+    post_dose_refinement: int = 4
+    post_dose_window_hours: float = 48.0
     dex_input_each_dose: bool = True  # only affects Ozawa 2007 (PROPOSED multi-cycle extension)
     scan_noise: bool = False  # Krishnan log-scale residual error on scanned lesion diameters
     seed: int | None = None
@@ -75,6 +82,10 @@ class SimulatorConfig:
             raise ValueError("infusion_hours must be in (0, interval_hours]")
         if self.interval_hours <= 0 or self.anc_substep_hours <= 0:
             raise ValueError("interval_hours and anc_substep_hours must be positive")
+        if int(self.post_dose_refinement) != self.post_dose_refinement or self.post_dose_refinement < 1:
+            raise ValueError("post_dose_refinement must be a positive integer")
+        if self.post_dose_window_hours < 0:
+            raise ValueError("post_dose_window_hours must be non-negative")
         self.lesions = tuple(self.lesions)
 
 
@@ -129,17 +140,58 @@ class _State:
     cumulative_amount_mg: float = 0.0
 
 
+def build_models(
+    config: SimulatorConfig, patient: IndividualParameters | None = None
+) -> tuple[ThreeCompartmentPK, FribergANC, KrishnanTGI]:
+    """Model objects for the typical patient (``patient=None``) or for one sampled individual."""
+    pset = ANC_PARAMETER_SETS[config.anc_set]
+    if patient is None:
+        return (
+            ThreeCompartmentPK(OZAWA_2007_PK),
+            FribergANC(pset, circ0=config.circ0),
+            KrishnanTGI(config.lesions, KRISHNAN_2021),
+        )
+    if patient.anc_set != config.anc_set:
+        raise ValueError(f"patient was individualised for {patient.anc_set!r}, config uses {config.anc_set!r}")
+    if tuple(patient.lesions) != tuple(config.lesions):
+        raise ValueError("patient lesion configuration differs from the simulator config")
+    if config.circ0 is not None:
+        raise ValueError("config.circ0 must be None when a patient is given (the patient carries Circ0)")
+    return (
+        ThreeCompartmentPK(OZAWA_2007_PK, cl=patient.pk_cl, v1=patient.pk_v1),
+        FribergANC(pset, circ0=patient.circ0, mtt=patient.occasion_mtt[0],
+                   slope_per_mg_l=patient.occasion_slope[0], ip0=patient.ip0),
+        KrishnanTGI(config.lesions, KRISHNAN_2021, kgrow=patient.tgi_kgrow, kdrug=patient.tgi_kdrug,
+                    ld0=patient.tgi_ld0, lam=patient.tgi_lam, kkpd=patient.tgi_kkpd),
+    )
+
+
+def apply_occasion(anc_model: FribergANC, patient: IndividualParameters | None, occasion: int) -> None:
+    """Set the ANC parameters for treatment course ``occasion`` (0-based). A no-op without between-cycle variability."""
+    if patient is None or not patient.has_iov:
+        return
+    if occasion >= len(patient.occasion_mtt):
+        raise RuntimeError(f"more than {len(patient.occasion_mtt)} treatment courses; increase MAX_OCCASIONS")
+    anc_model.set_occasion(patient.occasion_mtt[occasion], patient.occasion_slope[occasion])
+
+
 class PharmacometricSimulator:
-    def __init__(self, config: SimulatorConfig | None = None) -> None:
+    def __init__(self, config: SimulatorConfig | None = None, patient: IndividualParameters | None = None) -> None:
+        """``patient=None`` simulates the typical patient; otherwise the sampled individual's parameters are used
+        and kept fixed for the episode, except Hansson 2010 between-course variability (switched at each dose)."""
         self.config = config or SimulatorConfig()
-        self.pk = ThreeCompartmentPK(OZAWA_2007_PK)
-        self.anc_model = FribergANC(ANC_PARAMETER_SETS[self.config.anc_set], circ0=self.config.circ0)
-        self.tgi = KrishnanTGI(self.config.lesions, KRISHNAN_2021)
+        self.patient = patient
+        self.pk, self.anc_model, self.tgi = build_models(self.config, patient)
         self.reset(seed=self.config.seed)
 
     # ------------------------------------------------------------------------------------------ setup
     def reset(self, seed: int | None = None) -> dict[str, float]:
-        self._rng = np.random.default_rng(seed)
+        """Reset to t=0. Scan-noise randomness: ``seed`` if given, else the patient's own scan stream."""
+        if seed is None and self.patient is not None:
+            self._rng = np.random.default_rng(self.patient.draw.scan_seed_sequence())
+        else:
+            self._rng = np.random.default_rng(seed)
+        apply_occasion(self.anc_model, self.patient, 0)
         s = _State()
         s.pk = self.pk.initial_state()
         s.anc = self.anc_model.steady_state()
@@ -200,6 +252,7 @@ class PharmacometricSimulator:
         if self.infusion_active:
             raise RuntimeError("an infusion is already running")
         s = self._s
+        apply_occasion(self.anc_model, self.patient, len(self.doses))  # one occasion = one treatment course
         amount = float(dose_mg_m2) * self.config.bsa_m2
         ev = DoseEvent(s.t, float(dose_mg_m2), amount, self.config.infusion_hours)
         s.infusion_rate = amount / self.config.infusion_hours
@@ -227,9 +280,12 @@ class PharmacometricSimulator:
             edges.append(s.infusion_end)
         edges.append(t1)
         c_max = self.pk.concentration(s.pk)
+        substep = self.config.anc_substep_hours
+        if s.last_dose_h is not None and t0 - s.last_dose_h < self.config.post_dose_window_hours - _TOL:
+            substep /= self.config.post_dose_refinement
         for a, b in zip(edges[:-1], edges[1:]):
             rate = s.infusion_rate if (s.infusion_end is not None and a < s.infusion_end - _TOL) else 0.0
-            n_sub = max(1, math.ceil((b - a) / self.config.anc_substep_hours - _TOL))
+            n_sub = max(1, math.ceil((b - a) / substep - _TOL))
             h = (b - a) / n_sub
             for _ in range(n_sub):
                 x_half = self.pk.propagate(s.pk, 0.5 * h, rate)

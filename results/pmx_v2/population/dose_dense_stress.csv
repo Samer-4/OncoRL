@@ -1,0 +1,5 @@
+config,patients,% with >=1 hold (14-day cycle),max holds
+hansson_2010,200,56,7
+friberg_2002,200,11.5,8
+kloft_2006,200,29,8
+ozawa_2007,200,53,12

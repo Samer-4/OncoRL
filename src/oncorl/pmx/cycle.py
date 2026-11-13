@@ -54,8 +54,13 @@ class CycleConfig:
 class TreatmentCycleInterface:
     """Visit-based interface. Actions are integers: ``0..n_levels-1`` select a dose level, ``n_levels`` = hold."""
 
-    def __init__(self, sim_config: SimulatorConfig | None = None, cycle_config: CycleConfig | None = None) -> None:
-        self.sim = PharmacometricSimulator(sim_config)
+    def __init__(
+        self,
+        sim_config: SimulatorConfig | None = None,
+        cycle_config: CycleConfig | None = None,
+        patient=None,
+    ) -> None:
+        self.sim = PharmacometricSimulator(sim_config, patient=patient)
         self.cfg = cycle_config or CycleConfig()
         interval = self.sim.config.interval_hours
         for name in ("cycle_days", "hold_days", "horizon_days"):

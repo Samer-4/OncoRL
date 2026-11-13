@@ -13,6 +13,15 @@ from oncorl.pmx.anc import FribergANC
 from oncorl.pmx.cycle import CycleConfig, TreatmentCycleInterface
 from oncorl.pmx.parameters import ANC_PARAMETER_SETS, KRISHNAN_2021, OZAWA_2007_PK
 from oncorl.pmx.pk import ThreeCompartmentPK
+from oncorl.pmx.population import (
+    IndividualParameters,
+    InvalidDrawError,
+    PatientDraw,
+    build_cohort,
+    build_cohorts,
+    draw_patient,
+    individualize,
+)
 from oncorl.pmx.provenance import Param, Status
 from oncorl.pmx.reference import reference_solution
 from oncorl.pmx.signals import (
@@ -36,6 +45,13 @@ __all__ = [
     "SIGNAL_SPEC",
     "UNAVAILABLE_SIGNALS",
     "CycleConfig",
+    "IndividualParameters",
+    "InvalidDrawError",
+    "PatientDraw",
+    "build_cohort",
+    "build_cohorts",
+    "draw_patient",
+    "individualize",
     "FribergANC",
     "IntervalRecord",
     "KrishnanTGI",

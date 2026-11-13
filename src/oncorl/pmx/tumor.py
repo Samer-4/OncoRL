@@ -27,7 +27,19 @@ from oncorl.pmx.parameters import KRISHNAN_2021, ORGANS, TGIParameters, per_hour
 
 
 class KrishnanTGI:
-    def __init__(self, organs: Sequence[str], params: TGIParameters = KRISHNAN_2021) -> None:
+    def __init__(
+        self,
+        organs: Sequence[str],
+        params: TGIParameters = KRISHNAN_2021,
+        *,
+        kgrow: Sequence[float] | None = None,
+        kdrug: Sequence[float] | None = None,
+        ld0: Sequence[float] | None = None,
+        lam: float | None = None,
+        kkpd: float | None = None,
+    ) -> None:
+        """Optional individual overrides, all per HOUR: kgrow (1/h) and kdrug (1/(mg*h)) per lesion, ld0 (mm) per
+        lesion, lam and kkpd (1/h). Without overrides the published typical values are used."""
         if len(organs) == 0:
             raise ValueError("at least one lesion is required")
         unknown = [o for o in organs if o not in ORGANS]
@@ -41,6 +53,20 @@ class KrishnanTGI:
         self.ld0 = np.array([float(params.organs[o].ld0.value) for o in organs])
         self.lam = per_hour(params.lam)
         self.kkpd = per_hour(params.kkpd)
+        n = len(self.organs)
+        for name, val in (("kgrow", kgrow), ("kdrug", kdrug), ("ld0", ld0)):
+            if val is not None:
+                arr = np.asarray(val, dtype=float)
+                if arr.shape != (n,):
+                    raise ValueError(f"{name} must have one value per lesion ({n})")
+                setattr(self, name, arr.copy())
+        if lam is not None:
+            self.lam = float(lam)
+        if kkpd is not None:
+            self.kkpd = float(kkpd)
+        values = np.concatenate([self.kgrow, self.kdrug, self.ld0, [self.lam, self.kkpd]])
+        if not (np.isfinite(values).all() and (values > 0).all()):
+            raise ValueError("tumour-model parameters must be finite and positive")
 
     def initial_lesions(self) -> np.ndarray:
         return self.ld0.copy()

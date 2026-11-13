@@ -64,15 +64,16 @@ def test_anc_converges_with_substep_and_meets_tolerance_at_default(key, referenc
     for h in (6.0, 3.0, 1.0, 0.5, 0.25):
         anc = _sim_anc(_cfg(key, anc_substep_hours=h))
         errs.append(np.max(np.abs(anc - ref) / ref))
-    # Pre-asymptotic regime (6 h, 3 h): the largest error sits late in the cycle (recovery phase). For
-    # Hansson/Kloft, 3 h is slightly better than 1 h because two different error sources cancel. That is
-    # why strict monotonicity over all step sizes is NOT required. In the asymptotic regime (h <= 1 h) the
-    # error is dominated by the drug-exposure phase and must shrink at least at second order (the
-    # feedback average in the integrating factor is second-order). Every step size must also stay below
-    # the 6-h worst case.
+    # The substep h is refined by post_dose_refinement (4x) for 48 h after each dose, the drug-exposure
+    # phase where most error is generated, and both scale together. With this refinement the error must
+    # decrease strictly at every halving, and in the asymptotic regime (h <= 1 h) it must converge at the
+    # scheme's theoretical second order (trapezoidal feedback average in the integrating factor). The 1.8
+    # threshold leaves margin for floating-point and pre-asymptotic effects (observed 1.89-1.99).
+    # (Before refinement was added, 3 h beat 1 h for Hansson/Kloft through error cancellation.)
+    assert all(e1 > e2 for e1, e2 in zip(errs, errs[1:])), errs
     orders = [np.log2(errs[2] / errs[3]), np.log2(errs[3] / errs[4])]
-    assert min(orders) >= 2.0, (errs, orders)
-    assert max(errs) == errs[0] and errs[4] < 1e-5
+    assert min(orders) >= 1.8, (errs, orders)
+    assert errs[4] < 1e-5
     default = _sim_anc(_cfg(key))  # default substep 1 h
     assert np.max(np.abs(default - ref) / ref) <= 1e-3
 

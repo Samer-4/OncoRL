@@ -34,7 +34,16 @@ _EPS = 1e-12
 
 
 class FribergANC:
-    def __init__(self, pset: ANCParameterSet, circ0: float | None = None) -> None:
+    def __init__(
+        self,
+        pset: ANCParameterSet,
+        circ0: float | None = None,
+        *,
+        mtt: float | None = None,
+        slope_per_mg_l: float | None = None,
+        ip0: float | None = None,
+    ) -> None:
+        """``mtt`` (h), ``slope_per_mg_l`` and ``ip0`` override typical values (individual parameters)."""
         if circ0 is None:
             if pset.circ0 is None:
                 raise ValueError(
@@ -46,13 +55,34 @@ class FribergANC:
             raise ValueError("circ0 must be positive")
         self.pset = pset
         self.circ0 = float(circ0)
-        self.ktr = 4.0 / float(pset.mtt.value)
-        self.kcirc = ln2_over(float(pset.circ_half_life.value)) if pset.circ_half_life is not None else self.ktr
+        self.mtt = float(pset.mtt.value) if mtt is None else float(mtt)
+        self.ktr = 4.0 / self.mtt
+        # kcirc is fixed by the parameter set (Hansson: 7-h half-life) or tied to ktr (Friberg structure)
+        self._kcirc_fixed = pset.circ_half_life is not None
+        self.kcirc = ln2_over(float(pset.circ_half_life.value)) if self._kcirc_fixed else self.ktr
         self.gamma = float(pset.gamma.value)
-        self.slope = pset.slope_per_mg_per_l()  # per mg/L
+        self.slope = pset.slope_per_mg_per_l() if slope_per_mg_l is None else float(slope_per_mg_l)  # per mg/L
         self.has_dex = pset.dex_ip0 is not None
-        self.ip0 = float(pset.dex_ip0.value) if self.has_dex else 0.0
+        if ip0 is not None and not self.has_dex:
+            raise ValueError(f"ANC set {pset.key!r} has no dexamethasone input; ip0 is not applicable")
+        self.ip0 = (float(pset.dex_ip0.value) if ip0 is None else float(ip0)) if self.has_dex else 0.0
+        for name, v in (("mtt", self.mtt), ("slope", self.slope), ("circ0", self.circ0)):
+            if not (math.isfinite(v) and v > 0):
+                raise ValueError(f"{name} must be finite and positive, got {v!r}")
         self.kin = 1.0 / float(pset.dex_mit.value) if self.has_dex else 0.0
+
+    def set_occasion(self, mtt: float, slope_per_mg_l: float) -> None:
+        """Switch MTT and Slope at an occasion boundary (between-cycle variability, Hansson 2010).
+
+        The state is continuous across the switch, as in NONMEM occasion handling. With kcirc tied to ktr,
+        kcirc follows the new MTT."""
+        if not (math.isfinite(mtt) and mtt > 0 and math.isfinite(slope_per_mg_l) and slope_per_mg_l > 0):
+            raise ValueError("occasion mtt and slope must be finite and positive")
+        self.mtt = float(mtt)
+        self.ktr = 4.0 / self.mtt
+        if not self._kcirc_fixed:
+            self.kcirc = self.ktr
+        self.slope = float(slope_per_mg_l)
 
     # ---------------------------------------------------------------------------------------------
     def steady_state(self) -> np.ndarray:

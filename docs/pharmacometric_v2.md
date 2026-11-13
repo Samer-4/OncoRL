@@ -26,6 +26,7 @@ dose record (mg/m2 x BSA) ─┬─► Ozawa 2007 three-compartment plasma PK �
 | `oncorl/pmx/simulator.py` | 6-hour interval core, common dose record, timers, AVADO scan schedule, the 11 signals |
 | `oncorl/pmx/cycle.py` | 21-day visit interface: configurable dose levels, ANC-based holds, **no reward** |
 | `oncorl/pmx/reference.py` | independent Radau reference solution (verification only) |
+| `oncorl/pmx/population.py` | published inter-individual / inter-occasion variability, seeded patient draws, fixed cohorts |
 
 ## 2. Equations
 
@@ -55,10 +56,16 @@ Rate constants: k10 = CL/V1, k12 = Q2/V1, k21 = Q2/V2, k13 = Q3/V1, k31 = Q3/V3.
 
 - **PK:** exact, via the matrix exponential of the augmented linear system. There is a breakpoint at the end of
   the infusion. Fixed-step RK4 on the PK diverges at 1–6 h steps: the central exit rate is about 7.7 h⁻¹.
-- **ANC:** default substep 1 h. Prol uses an integrating factor: ∫E dt = Slope·ΔAUC exactly, with the feedback
-  averaged over the substep (predictor/corrector). The transit compartments, Circ and Dex use RK4. This removes
-  the stiffness caused by E ≈ 57 at Cmax. Tolerance against Radau (rtol 1e-11): ≤ 1e-3 relative ANC error at
-  every 6-h point, nadir ≤ 1e-3, nadir in the same 6-h interval.
+- **ANC:** default substep 1 h, refined to 15 min (`post_dose_refinement = 4`) for 48 h after each dose start,
+  the drug-exposure phase where most integration error is generated. Prol uses an integrating factor: ∫E dt =
+  Slope·ΔAUC exactly, with the feedback averaged over the substep (predictor/corrector; second order). The transit
+  compartments, Circ and Dex use RK4. This removes the stiffness caused by E ≈ 57 at Cmax.
+  - **Typical-patient tolerance** against Radau (rtol 1e-11): ≤ 1e-3 relative ANC error at every 6-h point,
+    nadir ≤ 1e-3, nadir in the same 6-h interval.
+  - **Sampled patients:** mixed tolerance |err| ≤ 1e-3·|ANC| + 1e-4 ×10⁹/L. A pure relative criterion is
+    meaningless for extreme draws whose ANC approaches 1e-4 ×10⁹/L.
+  - Refinement was added in the variability milestone. Without it, the error over sampled patients reached
+    2.6e-3 at a 1-h substep.
 - **Tumour:** closed-form solution; RK4 converges to it at 4th order (verification only).
 
 ## 4. Published vs proposed
@@ -138,9 +145,71 @@ not parameters.
 | D6 | Kloft 2006 values come from a same-group reprint (Netterberg 2017); Kloft's PK model was not seen. |
 | D7 | Friberg 2002 values come from the 2003 thesis reprint; Slope_u (429 µM⁻¹) is undefined there and not used. |
 
-## 7. Known limitations
+## 7. Simulated patient variability and cohorts
 
-- **Typical patient only.** IIV/IOV values are documented but not sampled.
+> Synthetic patients are **not** a clinically validated population. Report:
+> `python scripts/pmx_population_report.py` → `results/pmx_v2/population/population_report.md`.
+
+**Sampled.** Only published magnitudes, in the published exponential form P_i = P_typ·exp(η_i), η ~ N(0, ω²):
+
+| Block | Random effects | Source of magnitude | ω |
+|---|---|---|---|
+| PK (Ozawa 2007) | CL 39.9%, V1 26.4% | Table 2 | CV/100 (INFERRED convention) |
+| ANC Hansson 2010 | ANC0 33%, MTT 9%, Slope 37%; **IOV** MTT 16%, Slope 19% | manuscript Table 2 | CV/100 (INFERRED) |
+| ANC Friberg 2002 | Circ0 42%, MTT 16%, Slope 60% | thesis Table 8 | CV/100 (INFERRED) |
+| ANC Kloft 2006 | ANC0 25%, MTT 14%, Slope 36% | Netterberg 2017 Table 1 | CV/100 (INFERRED) |
+| ANC Ozawa 2007 | MTT 11.1%, Slope 68.2%, IP0 110% | Table 3 | CV/100 (INFERRED) |
+| TGI Krishnan 2021 | kGROW, kDRUG, λ, LD0 (patient), kKPD; LD0 per lesion | supplement $OMEGA (ω² printed) | √ω² (PUBLISHED) |
+
+**Published dependencies preserved:**
+
+- **Krishnan:** one patient η per parameter is shared across organs. LD0 = θ_org·exp(η_patient + κ_lesion), so lesions of one patient are correlated, with r = 0.102/(0.102+0.164) ≈ 0.38 for non-"other" organs.
+- **Hansson IOV:** one occasion = one treatment course (Hansson Methods). P_ik = P_typ·exp(η_i + κ_ik), and the
+  parameters switch at each dose. The ODE state is continuous across the switch.
+- **PK variability:** **not** applied under Hansson, which fitted docetaxel with typical PK, so its Slope
+  variability already contains PK variability. It is applied under Friberg (individual concentration profiles,
+  thesis), Kloft (individual predicted profiles, Netterberg) and Ozawa (individual PK, inferred from code).
+- **No correlations are introduced.** All η are independent, matching the diagonal $OMEGA in the Krishnan and
+  Ozawa code; for the reprinted sets independence is INFERRED, since no covariance was reported.
+
+**Fixed (unsupported):**
+
+- γ, circulating half-life, Q2/V2/Q3/V3
+- Ozawa baseline ANC (scenario value; no published distribution)
+- BSA, lesion configuration, covariates and demographics
+- parameter uncertainty (RSE)
+- IOV outside Hansson
+
+**Patient variability vs model uncertainty.** A patient is a set of standard-normal deviates z, drawn
+independently of the ANC configuration. Under a configuration, η = ω_config·z. The same patient can therefore be
+evaluated under all four configurations with common random numbers (PROPOSED evaluation design), and
+configuration differences reflect model uncertainty only.
+
+**Reproducibility and cohorts:**
+
+- **Seeding:** each patient's streams come from `SeedSequence(master_seed, spawn_key=(cohort_index, patient_index))`,
+  spawned into independent PK, ANC, TGI, IOV and scan-noise `Generator`s. The global NumPy RNG is never used.
+- **Cohorts:** `train` (1000), `validation` (200) and `test` (200) are PROPOSED default sizes. IDs look like
+  `test-00042`; cohorts never share streams or IDs, and one cohort's size never changes another cohort's patients.
+
+**Invalid and extreme draws:**
+
+- **Invalid:** a non-finite or non-positive parameter, including exp overflow, raises `InvalidDrawError`. Cohort
+  building excludes and records such patients; nothing is clipped or resampled.
+- **Extreme:** |z| > 3 (PROPOSED reporting threshold) is flagged and kept, counting only slots the
+  configuration uses. It can optionally be excluded explicitly.
+
+**Numerical consequence.** Sampled patients can reach far deeper nadirs than the typical patient. A 1-h ANC
+substep then exceeded 1e-3 relative error (up to 2.6e-3), so the substep is refined 4× for 48 h after each dose
+(§3). Sampled patients are checked with a mixed tolerance (1e-3·|ANC| + 1e-4 ×10⁹/L).
+
+## 8. Known limitations
+
+- **Variability is partial.** Only published IIV/IOV is sampled (§7). Parameter uncertainty, covariates, BSA and
+  lesion-configuration variability are not represented. CV→ω conversion is inferred for every source except
+  Krishnan.
+- **ANC-based holds at q21d are rare.** In these models ANC has recovered, usually above baseline, by day 21. This
+  has not been compared with clinical dose-delay rates.
 - **No covariates.** AAG and other covariate effects are omitted (Kloft, Ozawa).
 - **ANC parameter sets disagree a lot.** The typical cycle-1 nadir ranges from about 0.23 to 0.93 ×10⁹/L across
   the four sets on the same PK.

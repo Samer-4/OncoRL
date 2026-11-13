@@ -14,11 +14,9 @@ from collections.abc import Sequence
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from oncorl.pmx.anc import IDX_CIRC, FribergANC
-from oncorl.pmx.parameters import ANC_PARAMETER_SETS, KRISHNAN_2021, OZAWA_2007_PK
-from oncorl.pmx.pk import IDX_AUC, N_PK_STATES, ThreeCompartmentPK
-from oncorl.pmx.simulator import SimulatorConfig
-from oncorl.pmx.tumor import KrishnanTGI
+from oncorl.pmx.anc import IDX_CIRC
+from oncorl.pmx.pk import IDX_AUC, N_PK_STATES
+from oncorl.pmx.simulator import SimulatorConfig, apply_occasion, build_models
 
 
 def reference_solution(
@@ -28,14 +26,14 @@ def reference_solution(
     grid_h: float | None = None,
     rtol: float = 1e-11,
     atol: float = 1e-13,
+    patient=None,
 ) -> dict[str, np.ndarray]:
     """Solve on ``[0, horizon_h]`` and return values on a regular grid (default: ``config.interval_hours``).
 
     ``dose_schedule`` holds ``(time_h, dose_mg_m2)`` pairs. Each dose time must lie on the grid.
     """
-    pk = ThreeCompartmentPK(OZAWA_2007_PK)
-    anc = FribergANC(ANC_PARAMETER_SETS[config.anc_set], circ0=config.circ0)
-    tgi = KrishnanTGI(config.lesions, KRISHNAN_2021)
+    pk, anc, tgi = build_models(config, patient)
+    apply_occasion(anc, patient, 0)
     grid_h = grid_h or config.interval_hours
     n_les = len(config.lesions)
     i_anc = N_PK_STATES
@@ -69,9 +67,12 @@ def reference_solution(
         dose_at[round(t, 9)] += d
     records = {round(float(grid[0]), 9): y.copy()}
     first_applied = False
+    n_doses = 0
     for a, b in zip(breaks[:-1], breaks[1:]):
         key = round(a, 9)
         if key in dose_at:
+            apply_occasion(anc, patient, n_doses)
+            n_doses += 1
             amount = dose_at[key] * config.bsa_m2
             y[i_kpd] += amount
             if anc.has_dex and (config.dex_input_each_dose or not first_applied):

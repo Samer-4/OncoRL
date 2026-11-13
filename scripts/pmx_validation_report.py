@@ -282,7 +282,9 @@ SCIENTIFIC_STATUS = [
     ("Resistance clock runs from first dose through holds", "PUBLISHED structure, UNVERIFIED under holds",
      "Krishnan data used regular q3w dosing."),
     ("Typical BSA 1.64 m2, lesion set liver+LN+lung", "PROPOSED scenario", "No published distributions used."),
-    ("Inter-individual variability", "NOT IMPLEMENTED", "Typical patient only; IIV values are documented."),
+    ("Inter-individual / inter-occasion variability", "IMPLEMENTED (published magnitudes only)",
+     "oncorl.pmx.population; see results/pmx_v2/population/population_report.md. This report covers the "
+     "typical patient."),
     ("Immune dynamics (signal I), Ahn healthy cells (signal N)", "NO VALID COUNTERPART", "Reported as NaN, masked."),
     ("ANC measurement error / sampling schedule", "NOT IMPLEMENTED", "ANC noise-free, observed every interval."),
     ("Ozawa AAG normaliser (94 in code vs Table 1 median 90)", "SOURCE DISCREPANCY", "Covariate not implemented."),
@@ -362,11 +364,10 @@ def main() -> None:
         "",
         "Single 100 mg/m2 cycle, 21 days, values compared at every 6-hour interval. The default internal "
         "substep is 1 h. Acceptance criteria at the default: max relative error <= 1e-3, nadir relative "
-        "error <= 1e-3, and nadir in the same 6-h interval. Convergence criterion (also enforced in "
-        "tests/test_pmx_anc.py): observed order >= 2 in the asymptotic regime (1 h -> 0.5 h -> 0.25 h). Above 1 h "
-        "the max-error metric is pre-asymptotic and need not be monotone: at 6 h and 3 h the worst error sits late "
-        "in the cycle (recovery), while for h <= 1 h it sits around day 5, from errors generated during the "
-        "drug-exposure phase. Two different error sources partly cancel at 3 h. "
+        "error <= 1e-3, and nadir in the same 6-h interval. The substep is refined 4x for 48 h after each dose "
+        "(drug-exposure phase); both scale with the listed substep. Convergence criteria (also enforced in "
+        "tests/test_pmx_anc.py): the error decreases strictly at every halving, and the observed order is >= 1.8 in "
+        "the asymptotic regime (1 h -> 0.5 h -> 0.25 h). The scheme's theoretical order is 2. "
         f"**Result: {'PASS' if anc_ok else 'FAIL'}.**",
         "",
         md_table(conv, ".3g"),
