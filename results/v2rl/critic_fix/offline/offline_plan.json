@@ -1,0 +1,73 @@
+{
+  "written_at": "2026-11-16 01:14:20 PST",
+  "before_confirmation_simulation": true,
+  "git_head": "7ef2bc32afa6dbfda7cd14dc9541a31d5b431192",
+  "fix": "class-balanced counterfactual dose-difference learning + Bellman anchor (C); controls A, B",
+  "confirmation_cohort": {
+    "index": 6,
+    "name": "critic_fix_confirm",
+    "patients": 60,
+    "master_seed": 20261112,
+    "blocks_of": 4
+  },
+  "training_data": {
+    "cached": {
+      "4": "results/v2rl/offline_critic/dataset_rows.csv.gz",
+      "5": "results/v2rl/offline_critic_diff/dataset_rows.csv.gz"
+    },
+    "validation": "(local index // 4) % 4 == 3"
+  },
+  "settings": {
+    "lr": 0.0001,
+    "steps": 300,
+    "batch": 2048,
+    "w_batch": 8192,
+    "eval_every": 10,
+    "grad_clip": 10.0,
+    "seed": 0,
+    "alpha": 1.0,
+    "huber_beta": 1.0,
+    "guard": 1.1,
+    "holdout": "replay index % 5 == 4",
+    "material": 0.005
+  },
+  "budget": {
+    "gen_deadline_s": 330,
+    "workers": 8,
+    "train_deadline_s": 560
+  },
+  "gate": {
+    "population": "confirmation patients (cohort 6), material pairs |dG| >= 0.005, pooled over the 10 critics; balanced accuracy = (higher-is-better recall + lower-is-better recall) / 2",
+    "intervals": "patient-cluster paired bootstrap 95% (2000) AND checkpoint-level paired t 95% (df = 9)",
+    "GO requires ALL": {
+      "G1": "balanced accuracy C - A >= +0.05 AND C - B >= +0.05, each with BOTH intervals excluding 0",
+      "G2": "state-level decision regret of the critic's argmax over the candidate doses: C < A and C < B, and regret(A) - regret(C) > 0 with BOTH intervals excluding 0",
+      "G3": "lower-is-better recall(C) >= 0.60 AND higher-is-better recall(C) >= 0.60",
+      "G4": "valid value learning: held-out Bellman loss at the selected step <= 1.10 x start for every critic, and absolute Q calibration RMSE(C) <= 1.10 x RMSE(A)",
+      "G5": "return-difference error: RMSE(dQ - dG) on reference pairs, C <= 1.10 x A",
+      "G6": "safety: lower-is-better recall on large increases (gap > 20 mg/m2), C >= A - 0.05",
+      "G7": "generalisation: balanced accuracy C - A >= 0 in every ANC model and every treatment-timing group",
+      "G8": "reliability: balanced accuracy C > A in >= 8 of 10 critics",
+      "G9": "integrity: finite values, exact restores, confirmation patients unused before evaluation"
+    },
+    "otherwise": "NO-GO: stop; no online RL training",
+    "fixed": "written before any confirmation patient is simulated; never changed after evaluation"
+  },
+  "checkpoint_sha256": {
+    "results/v2rl/pilot/td3_clean_k10/seed_0/best.pt": "d4db9027908e20dfa3cc0c42e7fbb7ec32acc7f52bdc06a9b778d0c206988873",
+    "results/v2rl/pilot/td3_clean_k10/seed_1/best.pt": "0e5ccad8c92e1c39cafe8000e4afbf0694a626e3e99d4817f6a090f95a57dba3",
+    "results/v2rl/pilot/td3_clean_k10/seed_2/best.pt": "91046636dd986850b30e27b0dc644e53bcfa7341eb9db2312c9a4e898b5ecf2b",
+    "results/v2rl/pilot/td3_clean_k10/seed_3/best.pt": "1ad5e2179e774c43b5955cfd484e11646e97f1f3b9ef3ca508ebd52e820b5317",
+    "results/v2rl/pilot/td3_clean_k10/seed_4/best.pt": "caa38b42f5f9d320756ff56ed1401b0275a60e21ae1d8bd5909352dfad116de1",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt": "9e6620097b78ed9e72ce0d55b00e224883224a7239b5e43ac83f6fe8fc22a687",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_1/best.pt": "47d1c2e0372b29b37b5bf2bbf48afb6ae63584fe7af7aefed0d13a22fb6deefc",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_2/best.pt": "50bf7bbc8d39fbd2f24501d0a5c23a2945ab5a26abcd51244e93da38aa8c22fe",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_3/best.pt": "9eff2d47413a425c9208b7bf368fd25df2a9d8feb60fdf9cd06faa2316a723ea",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_4/best.pt": "1e1806140943fe7233bdaf532d413647485a860c19727bdfba32d0cbd0415650"
+  },
+  "cached_sha256": {
+    "4": "1c8a0a55d648142e8837ba5f6205d5d692eec7f1e29cf2c7d6d1e86ad514f0f0",
+    "5": "0cb72996965edde300f8ed3dc9f2c2d057b2d7734aa9831f85a7d5174d6d545b"
+  },
+  "script_sha256": "9bf831482803a2aaf737d40ef37deae791c8a9cc49f5057085403643b40c6c8e"
+}

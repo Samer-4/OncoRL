@@ -1,0 +1,113 @@
+{
+  "evaluated_at": "2026-11-15 21:30:47 PST",
+  "passed": false,
+  "criteria": {
+    "C1": {
+      "passed": true,
+      "episodes_logged": 1000,
+      "replay_integrity": {
+        "applicable": true,
+        "learner": "SequentialBoundedMATD3Learner",
+        "transitions": 8224,
+        "episodes": 1000,
+        "problems": {},
+        "forced_holds_by_anc_model": {
+          "hansson_2010": 0,
+          "friberg_2002": 8,
+          "kloft_2006": 0,
+          "ozawa_2007": 18
+        },
+        "requested_holds": 234,
+        "max_dose_mismatch_mg": 2.9802322387695312e-06
+      }
+    },
+    "C2": {
+      "passed": true,
+      "max_block_mean_zero_grad_share": {
+        "frac_zero_grad_oncology": 0.002414940419823228,
+        "frac_zero_grad_toxicity": 0.005245768229166664
+      },
+      "min_actor_grad_norm": {
+        "actor_grad_norm_oncology": 0.0031856284331297,
+        "actor_grad_norm_toxicity": 0.0087404688238166
+      }
+    },
+    "C3": {
+      "passed": true,
+      "max_block_mean": {
+        "frac_request_ge99": 0.2680264864259005,
+        "act_sat999_oncology": 0.20170549307463367,
+        "act_sat999_toxicity": 0.010161083491161613
+      },
+      "block_mean_frac_request_ge99": [
+        0.1891,
+        0.268,
+        0.17,
+        0.1404,
+        0.1358,
+        0.0916,
+        0.0921,
+        0.099,
+        0.1305
+      ]
+    },
+    "C4": {
+      "passed": true,
+      "last200_mean": {
+        "frac_preact_gt5_oncology": 0.05644319661458333,
+        "frac_preact_gt5_toxicity": 0.001570800781249998
+      }
+    },
+    "C5": {
+      "passed": true,
+      "lambda_end": 0.0003749999999999,
+      "lambda_cap": 5.0
+    },
+    "C6": {
+      "passed": false,
+      "selection": [
+        {
+          "episode": 249,
+          "sel_tumour_control": -0.545165498682107,
+          "sel_dsn": 8.6825,
+          "sel_feasible": 1.0,
+          "lam_mean": 0.0968125
+        },
+        {
+          "episode": 499,
+          "sel_tumour_control": -0.5542640618026599,
+          "sel_dsn": 9.1425,
+          "sel_feasible": 1.0,
+          "lam_mean": 0.1203124999999999
+        },
+        {
+          "episode": 749,
+          "sel_tumour_control": -0.5699299305939166,
+          "sel_dsn": 9.125,
+          "sel_feasible": 1.0,
+          "lam_mean": 0.0384374999999999
+        },
+        {
+          "episode": 999,
+          "sel_tumour_control": -0.5757457947071987,
+          "sel_dsn": 10.385,
+          "sel_feasible": 0.0,
+          "lam_mean": 0.0003749999999999
+        }
+      ]
+    },
+    "C7": {
+      "passed": true,
+      "share_doses_ge99": 0.18078381795195955,
+      "share_visits_held": 0.045838359469240045,
+      "mean_tumour_control": -0.545165498682107,
+      "mean_dsn": 8.6825
+    },
+    "C8": {
+      "passed": true,
+      "spearman": -0.7679456193871693,
+      "dosed_episodes": 100
+    }
+  },
+  "registration_sha256": "1b5d57207cc6781e31ebce30084b1817e576a72536e2f411f88f1b8a237d0e6e"
+}

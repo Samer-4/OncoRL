@@ -1,0 +1,10 @@
+{
+  "written": "2026-11-15, before the intervention was run and before any code change",
+  "hypothesis": "F1 of docs/v2_rl_matd3_diagnostics.md: in patients who tolerate full dose, a higher dose raises day-189 tumour control without adding severe neutropenia, and the critics value it below the policy's own dose.",
+  "H1_benefit": "zero-toxicity third (fixed-100 DSN = 0; analysis label only): mean dTC > 0 with the 95% CI excluding 0, and mean dDSN < 0.5 day, in each arm and at each timepoint.",
+  "H2_critic_error": "same states: mean critic dQ1 (100 mg vs the policy's dose) < 0 while the realised Lagrangian change dG = dTC - lambda_ckpt * dDSN / 7 > 0, in each arm and at each timepoint.",
+  "smoke_test": "an 8-episode-per-arm smoke test of the pipeline was run before the full intervention; the rule was not changed after it (the text was aligned with the code, which already required every timepoint).",
+  "H3_observable": "reported, not a stop rule: the same effects in states that look tolerant AT THE VISIT (all measured ANC draws of the current course >= 1.0), which a policy could act on.",
+  "stop_rule": "stop before any training if H1 or H2 fails in either arm, or if a baseline does not reproduce.",
+  "timepoints": "the visit of the policy's 2nd administered dose and of its 4th administered dose"
+}

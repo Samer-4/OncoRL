@@ -1,0 +1,350 @@
+{
+  "config": "configs/v2rl/bounded_k10.yaml",
+  "git_head": "7ef2bc32afa6dbfda7cd14dc9541a31d5b431192",
+  "working_tree": "uncommitted changes present",
+  "passed": true,
+  "seconds": 539,
+  "torch": "2.1.2",
+  "checks": [
+    {
+      "gate": 1,
+      "check": "historical result files unchanged (frozen SHA-256 manifest)",
+      "passed": true,
+      "seconds": 13.7,
+      "details": {
+        "files_checked": 779,
+        "changed": [],
+        "missing": [],
+        "manifest_created": "2026-11-15 20:46:53 PST"
+      }
+    },
+    {
+      "gate": 1,
+      "check": "saved evaluations reproduce (original TD3 / coordinated checkpoints, tuned titration rule)",
+      "passed": true,
+      "seconds": 230.3,
+      "details": {
+        "episodes_per_policy": 400,
+        "source": "validation 100-199 (report), clean",
+        "matd3_seq-adj20_clean_k10/seed_0": {
+          "episodes_matched": 400,
+          "max_rel_diff": 4.57992238672156e-06
+        },
+        "td3_clean_k10/seed_0": {
+          "episodes_matched": 400,
+          "max_rel_diff": 4.567990611658586e-06
+        },
+        "tuned_titrate_k10": {
+          "episodes_matched": 400,
+          "max_rel_diff": 4.696856047879237e-06
+        }
+      }
+    },
+    {
+      "gate": 1,
+      "check": "original training runs reproduce value by value from their saved configs",
+      "passed": true,
+      "seconds": 244.1,
+      "details": {
+        "episodes": 130,
+        "note": "covers warm-up and the first learning updates",
+        "TD3 n=1": {
+          "episodes.csv": {
+            "rows": [
+              130,
+              130
+            ],
+            "columns_only_in_original": [],
+            "columns_only_in_rerun": [],
+            "identical_values": true
+          },
+          "updates.csv": {
+            "rows": [
+              30,
+              30
+            ],
+            "columns_only_in_original": [],
+            "columns_only_in_rerun": [],
+            "identical_values": true
+          }
+        },
+        "coordinated MATD3 n=1": {
+          "episodes.csv": {
+            "rows": [
+              130,
+              130
+            ],
+            "columns_only_in_original": [],
+            "columns_only_in_rerun": [],
+            "identical_values": true
+          },
+          "updates.csv": {
+            "rows": [
+              30,
+              30
+            ],
+            "columns_only_in_original": [],
+            "columns_only_in_rerun": [],
+            "identical_values": true
+          }
+        }
+      }
+    },
+    {
+      "gate": 2,
+      "check": "actions, requested doses, losses, targets, gradients and parameters finite; doses in range unguarded",
+      "passed": true,
+      "seconds": 0.2,
+      "details": {
+        "learner": "SequentialBoundedMATD3Learner",
+        "states": 4096,
+        "request_range_deterministic_mg": [
+          41.29699781537056,
+          55.064525827765465
+        ],
+        "request_range_exploring_mg": [
+          25.24955928325653,
+          74.37282681465149
+        ],
+        "box_actions": 50000,
+        "box_request_range_unguarded_mg": [
+          0.0,
+          100.0
+        ],
+        "max_execution_guard_correction_mg": 2.384185791015625e-06,
+        "updates_run": 6,
+        "update_diagnostics_finite": true,
+        "actor_grads_present": true
+      }
+    },
+    {
+      "gate": 2,
+      "check": "derivatives (analytic / autograd / finite differences) agree; interior actor gradients non-zero",
+      "passed": true,
+      "seconds": 2.9,
+      "details": {
+        "pytest": "31 passed in 1.30s",
+        "learner": "SequentialBoundedMATD3Learner",
+        "interior_states": 4096,
+        "share_interior_states_with_zero_actor_gradient": {
+          "oncology": 0.0,
+          "toxicity": 0.0
+        },
+        "grid_points": 160801,
+        "grid_min_dm_da_oncology": 0.0010000000000000009,
+        "grid_min_dm_da_toxicity": 0.0010000000000000009,
+        "grid_m_range": [
+          -0.999999,
+          0.999999
+        ]
+      }
+    },
+    {
+      "gate": 2,
+      "check": "mandatory ANC holds enforced for every ANC model; sub-minimum requests are holds",
+      "passed": true,
+      "seconds": 2.4,
+      "details": {
+        "pytest": "3 passed in 0.86s",
+        "hansson_2010": {
+          "request_mg": 100.0,
+          "held": true,
+          "reason": "anc_below_threshold",
+          "dose": 0.0,
+          "forced_holds": 1
+        },
+        "friberg_2002": {
+          "request_mg": 100.0,
+          "held": true,
+          "reason": "anc_below_threshold",
+          "dose": 0.0,
+          "forced_holds": 1
+        },
+        "kloft_2006": {
+          "request_mg": 100.0,
+          "held": true,
+          "reason": "anc_below_threshold",
+          "dose": 0.0,
+          "forced_holds": 1
+        },
+        "ozawa_2007": {
+          "request_mg": 100.0,
+          "held": true,
+          "reason": "anc_below_threshold",
+          "dose": 0.0,
+          "forced_holds": 1
+        }
+      }
+    },
+    {
+      "gate": 3,
+      "check": "replay buffers of the original runs: rewards, discounts, intervals, chaining, actions and holds",
+      "passed": true,
+      "seconds": 0.2,
+      "details": {
+        "TD3 n=1": {
+          "applicable": true,
+          "learner": "TD3Learner",
+          "transitions": 24623,
+          "episodes": 3000,
+          "problems": {},
+          "forced_holds_by_anc_model": {
+            "hansson_2010": 2,
+            "friberg_2002": 31,
+            "kloft_2006": 11,
+            "ozawa_2007": 60
+          },
+          "requested_holds": 662,
+          "max_dose_mismatch_mg": 2.9802322387695312e-06
+        },
+        "coordinated MATD3 n=1": {
+          "applicable": true,
+          "learner": "SequentialMATD3Learner",
+          "transitions": 25519,
+          "episodes": 3000,
+          "problems": {},
+          "forced_holds_by_anc_model": {
+            "hansson_2010": 2,
+            "friberg_2002": 31,
+            "kloft_2006": 3,
+            "ozawa_2007": 42
+          },
+          "requested_holds": 1753,
+          "max_dose_mismatch_mg": 2.9802322387695312e-06
+        }
+      }
+    },
+    {
+      "gate": 3,
+      "check": "historical n = 1 learners bit-for-bit unchanged; reward telescoping; n-step identity",
+      "passed": true,
+      "seconds": 9.8,
+      "details": {
+        "pytest": "17 passed in 8.44s",
+        "nodeids": [
+          "tests/test_v2rl_coordinated.py::test_preexisting_learners_are_bit_for_bit_unchanged",
+          "tests/test_v2rl_env.py::test_tumour_reward_telescopes_and_cost_matches_dsn",
+          "tests/test_v2rl_env.py::test_discount_uses_interval_length",
+          "tests/test_v2rl_nstep.py"
+        ]
+      }
+    },
+    {
+      "gate": 4,
+      "check": "simulator biology, observation construction and measured timing unchanged",
+      "passed": true,
+      "seconds": 19.8,
+      "details": {
+        "pytest": "5 passed in 18.51s",
+        "nodeids": [
+          "tests/test_v2rl_integrity.py::test_simulator_matches_pre_hardening_golden_record",
+          "tests/test_v2rl_integrity.py::test_measured_observation_timing",
+          "tests/test_v2rl_history.py::test_base_observation_is_unchanged",
+          "tests/test_v2rl_env.py::test_clean_observations_equal_true_values",
+          "tests/test_v2rl_env.py::test_noise_never_changes_hidden_dynamics"
+        ]
+      }
+    },
+    {
+      "gate": 4,
+      "check": "no privileged, future or analysis-only information reaches either actor; test cohort unreachable",
+      "passed": true,
+      "seconds": 3.8,
+      "details": {
+        "pytest": "6 passed in 2.62s",
+        "actor_inputs": {
+          "oncology": {
+            "inputs": [
+              "time_frac",
+              "n_doses_frac",
+              "cum_dose_frac",
+              "last_dose_frac",
+              "days_since_dose_frac",
+              "has_dosed",
+              "last_was_hold",
+              "onc_log_T_rel",
+              "onc_log_T_trend",
+              "onc_has_trend",
+              "onc_log_T_nadir_rel",
+              "onc_days_since_scan_frac",
+              "onc_n_scans_frac",
+              "onc_last_scan_missing",
+              "onc_log_T0",
+              "partner_proposal_D_tox/100"
+            ],
+            "matches_declared_partition": true
+          },
+          "toxicity": {
+            "inputs": [
+              "time_frac",
+              "n_doses_frac",
+              "cum_dose_frac",
+              "last_dose_frac",
+              "days_since_dose_frac",
+              "has_dosed",
+              "last_was_hold",
+              "tox_anc_visit",
+              "tox_log_anc_rel",
+              "tox_below_hold",
+              "tox_min_anc_course",
+              "tox_n_below_severe_course",
+              "tox_n_below_1_course",
+              "tox_missing_frac_course",
+              "tox_prev_course_min",
+              "tox_has_prev_course",
+              "tox_anc_trend",
+              "tox_n_courses_severe",
+              "tox_log_anc0"
+            ],
+            "matches_declared_partition": true
+          }
+        }
+      }
+    },
+    {
+      "gate": 5,
+      "check": "rollouts complete for every ANC model and noise level",
+      "passed": true,
+      "seconds": 1.3,
+      "details": {
+        "hansson_2010/clean": true,
+        "friberg_2002/clean": true,
+        "kloft_2006/clean": true,
+        "ozawa_2007/clean": true,
+        "hansson_2010/medium": true,
+        "friberg_2002/medium": true,
+        "kloft_2006/medium": true,
+        "ozawa_2007/medium": true
+      }
+    },
+    {
+      "gate": 5,
+      "check": "small training run: updates, checkpoints, bit-identical resume, replay integrity, reproducible eval",
+      "passed": true,
+      "seconds": 10.4,
+      "details": {
+        "learner": "SequentialBoundedMATD3Learner",
+        "update_rows": 8,
+        "resume_bit_identical": true,
+        "update_logs_finite": true,
+        "evaluation_reproducible": true,
+        "best_checkpoint_loads": true,
+        "replay_integrity": {
+          "applicable": true,
+          "learner": "SequentialBoundedMATD3Learner",
+          "transitions": 155,
+          "episodes": 12,
+          "problems": {},
+          "forced_holds_by_anc_model": {
+            "hansson_2010": 0,
+            "friberg_2002": 0,
+            "kloft_2006": 0,
+            "ozawa_2007": 0
+          },
+          "requested_holds": 87,
+          "max_dose_mismatch_mg": 2.9802322387695312e-06
+        }
+      }
+    }
+  ]
+}

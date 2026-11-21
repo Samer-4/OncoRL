@@ -1,0 +1,177 @@
+{
+  "decision": "GO",
+  "checks": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": true,
+    "T6": true,
+    "T7": true,
+    "T8": true,
+    "T9": true,
+    "T10": true,
+    "T11": true
+  },
+  "bootstrap": {
+    "bal S-A": {
+      "diff": 0.20435287114149614,
+      "lo": 0.15658503284026967,
+      "hi": 0.24961971305910796
+    },
+    "bal S-B": {
+      "diff": 0.15577423976678917,
+      "lo": 0.11637509796944344,
+      "hi": 0.19432233404948868
+    },
+    "bal S-L": {
+      "diff": -0.028457515714345627,
+      "lo": -0.053258196449143265,
+      "hi": -0.00232733330836188
+    },
+    "bal B-A": {
+      "diff": 0.04857863137470697,
+      "lo": 0.008720919122508455,
+      "hi": 0.08501316101516108
+    },
+    "regret A-S": {
+      "diff": 0.018108053919515678,
+      "lo": 0.014738479117801158,
+      "hi": 0.021411653319560908
+    },
+    "regret B-S": {
+      "diff": 0.012846193899072236,
+      "lo": 0.010052809116256004,
+      "hi": 0.01558078506271969
+    },
+    "grad S-A": {
+      "diff": 0.1970106165021419,
+      "lo": 0.12357235815938436,
+      "hi": 0.2661637621916237
+    }
+  },
+  "checkpoint_t": {
+    "bal S-A": {
+      "mean": 0.19780037051233973,
+      "lo": 0.16901177468021225,
+      "hi": 0.2265889663444672
+    },
+    "bal S-B": {
+      "mean": 0.1486292880738445,
+      "lo": 0.08483654543106639,
+      "hi": 0.21242203071662263
+    },
+    "bal S-L": {
+      "mean": -0.03087828659451548,
+      "lo": -0.04631094234381155,
+      "hi": -0.015445630845219408
+    },
+    "bal B-A": {
+      "mean": 0.04917108243849525,
+      "lo": -0.021314178570393562,
+      "hi": 0.11965634344738407
+    },
+    "regret A-S": {
+      "mean": 0.018108053919515678,
+      "lo": 0.01504419268995269,
+      "hi": 0.021171915149078666
+    },
+    "regret B-S": {
+      "mean": 0.012846193899072239,
+      "lo": 0.0050483675769636424,
+      "hi": 0.020644020221180837
+    }
+  },
+  "train_patients_balanced_acc": {
+    "S": 0.7640492874840198,
+    "A": 0.5490604722792709
+  },
+  "n_critics": 10,
+  "n_patients": 60,
+  "n_material_pairs": 18077,
+  "guard_met": {
+    "B": 10,
+    "S": 10
+  },
+  "updated": {
+    "B": 10,
+    "S": 10
+  },
+  "elapsed_s": 538.2781140804291,
+  "gate": {
+    "population": "confirmation cohort 8, material pairs |dG| >= 0.005, pooled over the 10 critics; balanced accuracy = (higher-is-better recall + lower-is-better recall) / 2",
+    "intervals": "patient-cluster paired bootstrap 95% (2000) AND checkpoint-level paired t 95% (df 9)",
+    "GO requires ALL": {
+      "T1": "balanced accuracy S >= 0.65; S - A >= +0.08 and S - B >= +0.03, each with BOTH intervals excluding 0",
+      "T2": "lower-is-better recall S >= 0.60, higher-is-better recall S >= 0.60, and lower-is-better recall on increases > 20 mg/m2 >= 0.60",
+      "T3": "no memorisation: balanced accuracy S on its training patients minus on confirmation <= 0.10",
+      "T4": "comparator: balanced accuracy S >= L - 0.05",
+      "T5": "gradient direction (sign of dQ1/d dose vs the +-5 mg/m2 central difference): balanced >= 0.60 and S - A > 0 with the patient bootstrap CI excluding 0",
+      "T6": "calibrated dose effects: RMSE(dQ - dG) S <= A, and size inflation S in [0.5, 2.0]",
+      "T7": "patient-specific: correlation of S's within-state dose slope with the true slope >= 0.30",
+      "T8": "decision regret of the argmax over candidate doses: S < A with BOTH intervals excluding 0 (always-highest reported, not gating)",
+      "T9": "valid value learning: for every critic, S's selected step has held-out Bellman loss <= 1.10 x the minimum reached by B (same architecture, Bellman only; both out-of-sample on the same held-out replay); absolute Q RMSE against the true counterfactual returns, S <= 1.10 x A",
+      "T10": "generalisation: balanced accuracy S - A >= 0 in every ANC model and timing group; S > A in >= 8 of 10 critics",
+      "T11": "integrity: finite values, exact restores, inputs = the layout's observations only, confirmation unused before evaluation"
+    },
+    "otherwise": "NO-GO: stop; no online RL training",
+    "fixed": "written before cohorts 7 and 8 are simulated; never changed after evaluation"
+  },
+  "total_elapsed_s": 538.2837100028992,
+  "generation": {
+    "tasks": 1012,
+    "ok": 1012,
+    "skipped": 0,
+    "errors": [],
+    "throughput_marks_s": {
+      "16": 5.901852130889893,
+      "200": 74.13742899894714,
+      "600": 249.18140697479248,
+      "1012": 445.4109902381897
+    },
+    "worker_env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    },
+    "blocks_kept": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "excluded_draws": [],
+    "patients_kept": {
+      "7": 32,
+      "8": 60
+    },
+    "elapsed_s": 449.0924069881439,
+    "sha256": "e6e5fa40c5a87c9d4ab386b5a429757f56e432f3404bc79188936a6cc04cb428",
+    "max_restore_err": 3.552713678800501e-15,
+    "forced_dose_mismatch_max": 0.0,
+    "held_at_forced_visit": 0
+  },
+  "training_patients": 188,
+  "dev_patients": 32
+}

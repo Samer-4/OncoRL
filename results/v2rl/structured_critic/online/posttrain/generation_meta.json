@@ -1,0 +1,32 @@
+{
+  "tasks": 504,
+  "ok": 504,
+  "skipped": 0,
+  "errors": [],
+  "throughput_marks_s": {
+    "16": 6.711544036865234,
+    "200": 74.15500688552856,
+    "504": 187.91773796081543
+  },
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "torch_threads": 1
+  },
+  "blocks_kept": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "excluded_draws": [],
+  "patients_kept": {
+    "9": 24
+  },
+  "elapsed_s": 190.53929495811462,
+  "max_restore_err": 8.881784197001252e-16
+}

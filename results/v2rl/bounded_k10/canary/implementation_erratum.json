@@ -1,0 +1,22 @@
+{
+  "written_at": "2026-11-15 21:32:32 PST",
+  "criterion": "C6",
+  "registered_text_unchanged": "at least one of the selection evaluations (every 250 episodes) is feasible (selection DSN <= kappa)",
+  "bug": "the first scripts/v2rl_canary.py parsed selection.csv column sel_feasible with .astype(str).str.lower().eq('true'); the training loop writes float(selection DSN <= kappa), i.e. 1.0/0.0, so that parser returned False for every run and C6 could never pass",
+  "timeline": {
+    "canary_registered": "2026-11-15 21:24:42 (canary_preregistration.json mtime)",
+    "bug_revealed": "2026-11-15 21:29:55: a dry run of scripts/v2rl_bounded_report.py on the HISTORICAL TD3/coordinated logs reported 'no feasible checkpoint' for all 10 historical seeds, contradicting their logs (scratchpad report_dryrun/failure_summary.csv mtime)",
+    "canary_result_written": "2026-11-15 21:30:47 (canary_result.json mtime): FAILED on C6 only; C1-C5, C7, C8 passed",
+    "this_erratum_written": "after the canary result existed (an attempt to write it at ~21:30:40 lost the race with the canary process)"
+  },
+  "evidence_that_C6_condition_holds": "canary seed_0/selection.csv: sel_dsn 8.6825 (ep 250), 9.1425 (ep 500), 9.125 (ep 750), 10.385 (ep 1000) with sel_feasible 1.0, 1.0, 1.0, 0.0 (kappa = 10); the training log printed 'feasible True' at episodes 250, 500 and 750",
+  "fix": "feasible_flags(): 1/1.0/True -> feasible, 0/0.0/False -> infeasible, anything else raises; unit-tested on historical selection logs (tests/test_v2rl_canary.py)",
+  "handling": "canary_result.json and canary_result.md are left exactly as the canary process wrote them (byte copies also kept as canary_result_as_run.*); the unchanged registered criteria and thresholds are re-applied with the registered 'evaluate' subcommand and the fixed parser into canary_result_corrected.*; no training is rerun, no criterion, threshold, hyperparameter or seed is changed",
+  "status": "PIPELINE HALTED. The registered halting rule says a failed canary halts the pipeline, and the canary as run failed (C6). Although the corrected evaluation of the unchanged criteria passes, overriding a halting gate is the user's decision: full training was NOT launched, and scripts/v2rl_bounded_k10.sh still requires canary_result.json (as run) to pass, so it halts. Awaiting the user's decision.",
+  "options_for_the_user": [
+    "accept the corrected canary evaluation (C6 failure = documented measurement defect) and authorise the five-seed run",
+    "treat the as-run failure as binding and stop the bounded study here",
+    "authorise a fresh canary under a new registration (which the original protocol would count as a rerun)"
+  ],
+  "status_written_at": "2026-11-15 21:38 PST (revised from an earlier draft that said the experiment would proceed; that action was not taken)"
+}

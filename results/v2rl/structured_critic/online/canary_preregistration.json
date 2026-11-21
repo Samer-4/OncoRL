@@ -1,0 +1,23 @@
+{
+  "registered_at": "2026-11-16 02:07:43 PST",
+  "git_head": "7ef2bc32afa6dbfda7cd14dc9541a31d5b431192",
+  "criteria": "(both canaries must pass all; thresholds as in the boundary-study canary where applicable):\n  K1  1,000 episodes completed; finite parameters; replay-integrity check clean\n  K2  gradients alive: every 100-episode block after warm-up has mean actor gradient norm > 0 for every actor, and\n      once counterfactual supervision is active a mean |u(s)| of the dose-effect head > 0\n  K3  no saturation collapse: in every block the share of training-batch requests at the ceiling < 0.9\n      (TD3: actor output > 0.98; MATD3: request clipped at 100)\n  K4  non-degenerate dosing, last.pt on validation patients 0-24 x 4 ANC models (clean): doses >= 99 mg/m2 < 0.75\n      and held visits < 0.5\n  K5  dual not pinned: final lambda < 1.0\n  K6  >= 1 selection evaluation with selection DSN <= kappa (sel_feasible is stored as 1.0/0.0)\n  K7  no divergence: every block has mean |Q1| < 10, finite critic losses, and mean |u|, |v| < 10\n  K8  counterfactual machinery: >= 150 states added; loss active in >= 90% of updates once the store holds\n      cf_min_states; extra simulator steps > 0 and reported",
+  "runs": {
+    "td3": "/Users/samerahmed/OncoRL/results/v2rl/structured_critic/online/canary/td3s_clean_k10/seed_0",
+    "matd3": "/Users/samerahmed/OncoRL/results/v2rl/structured_critic/online/canary/matd3_seqs-adj20_clean_k10/seed_0"
+  },
+  "configs": {
+    "td3": "configs/v2rl/structured_td3_canary.yaml",
+    "matd3": "configs/v2rl/structured_matd3_canary.yaml"
+  },
+  "sha256": {
+    "src/oncorl/v2rl/learners.py": "91dfcdf75da47a068ce1898111e60ddc4d624f6da3badf3704abd5819a3e2039",
+    "src/oncorl/v2rl/counterfactual.py": "2ccd385969e839792ef5f711ba359545e91abf3ae4f01d92725d96b7a885e2e3",
+    "src/oncorl/v2rl/train.py": "efc5200230c55bc16c8579175ecf13035e3eea019ae0495219bca0f0d7ca844f",
+    "src/oncorl/v2rl/config.py": "c14c364cfb38aa966acf1d34d9bde3276840f69ff2a5e432e388ae5f2d22dc42",
+    "configs/v2rl/structured_td3_k10.yaml": "712df0327a9f2d992f22039339a0fab7477cd48e91c57e0a4babfbaaf38269db",
+    "configs/v2rl/structured_matd3_k10.yaml": "018ece1757bce8fc45c480d82f65a2cca32a29c88354b11766dbc34517b6c1b1",
+    "configs/v2rl/structured_td3_canary.yaml": "42acca7cca0f5f9b92f234687ed9adcc997287fe910423e3e910b3dec2f1a30e",
+    "configs/v2rl/structured_matd3_canary.yaml": "67ca14f563ef8a98f3d547e5584a328d4ee28ff623a5f8d21fce0c0e66cb34b3"
+  }
+}

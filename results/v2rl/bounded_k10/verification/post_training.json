@@ -1,0 +1,85 @@
+{
+  "replay_integrity": {
+    "0": {
+      "applicable": true,
+      "learner": "SequentialBoundedMATD3Learner",
+      "transitions": 24373,
+      "episodes": 3000,
+      "problems": {},
+      "forced_holds_by_anc_model": {
+        "hansson_2010": 0,
+        "friberg_2002": 37,
+        "kloft_2006": 6,
+        "ozawa_2007": 56
+      },
+      "requested_holds": 335,
+      "max_dose_mismatch_mg": 2.9802322387695312e-06
+    },
+    "1": {
+      "applicable": true,
+      "learner": "SequentialBoundedMATD3Learner",
+      "transitions": 26510,
+      "episodes": 3000,
+      "problems": {},
+      "forced_holds_by_anc_model": {
+        "hansson_2010": 1,
+        "friberg_2002": 98,
+        "kloft_2006": 2,
+        "ozawa_2007": 62
+      },
+      "requested_holds": 3168,
+      "max_dose_mismatch_mg": 2.9802322387695312e-06
+    },
+    "2": {
+      "applicable": true,
+      "learner": "SequentialBoundedMATD3Learner",
+      "transitions": 25016,
+      "episodes": 3000,
+      "problems": {},
+      "forced_holds_by_anc_model": {
+        "hansson_2010": 0,
+        "friberg_2002": 38,
+        "kloft_2006": 2,
+        "ozawa_2007": 41
+      },
+      "requested_holds": 1098,
+      "max_dose_mismatch_mg": 2.9802322387695312e-06
+    },
+    "3": {
+      "applicable": true,
+      "learner": "SequentialBoundedMATD3Learner",
+      "transitions": 24975,
+      "episodes": 3000,
+      "problems": {},
+      "forced_holds_by_anc_model": {
+        "hansson_2010": 0,
+        "friberg_2002": 48,
+        "kloft_2006": 3,
+        "ozawa_2007": 49
+      },
+      "requested_holds": 1045,
+      "max_dose_mismatch_mg": 2.9802322387695312e-06
+    },
+    "4": {
+      "applicable": true,
+      "learner": "SequentialBoundedMATD3Learner",
+      "transitions": 26365,
+      "episodes": 3000,
+      "problems": {},
+      "forced_holds_by_anc_model": {
+        "hansson_2010": 5,
+        "friberg_2002": 80,
+        "kloft_2006": 0,
+        "ozawa_2007": 84
+      },
+      "requested_holds": 2731,
+      "max_dose_mismatch_mg": 2.9802322387695312e-06
+    }
+  },
+  "canary_reproduced": {
+    "episodes.csv": true,
+    "updates.csv": true,
+    "selection.csv": true
+  },
+  "historical_files_changed": []
+}

@@ -1,0 +1,113 @@
+{
+  "code_or_config_changed_since_registration": [],
+  "td3": {
+    "K1": {
+      "passed": true,
+      "episodes": 1000,
+      "finite": true,
+      "replay_problems": {}
+    },
+    "K2": {
+      "passed": true,
+      "min_block_actor_grad": {
+        "actor_grad_norm_dose": 0.026064161708220943
+      }
+    },
+    "K3": {
+      "passed": true,
+      "max_block_ceiling_share": 0.36147659729593323
+    },
+    "K4": {
+      "passed": true,
+      "share_doses_ge99": 0.5517751479289941,
+      "share_held": 0.37349397590361444
+    },
+    "K5": {
+      "passed": true,
+      "final_lambda": 0.0339375,
+      "max_lambda": 0.21
+    },
+    "K6": {
+      "passed": true,
+      "feasible": 2,
+      "of": 4,
+      "selection_dsn": [
+        8.9,
+        7.26,
+        10.31,
+        13.64
+      ]
+    },
+    "K7": {
+      "passed": true,
+      "max_block_abs_q1": 0.16533811038825033,
+      "max_block_head_u": 0.08072384204980178,
+      "max_block_head_v": 0.10383342664071767
+    },
+    "K8": {
+      "passed": true,
+      "cf_added": 189,
+      "cf_active_share": 1.0,
+      "cf_env_steps": 8996,
+      "training_visits": NaN,
+      "extra_sim_steps_per_training_step": NaN
+    },
+    "seconds_per_episode": 0.46783080911636354
+  },
+  "matd3": {
+    "K1": {
+      "passed": true,
+      "episodes": 1000,
+      "finite": true,
+      "replay_problems": {}
+    },
+    "K2": {
+      "passed": true,
+      "min_block_actor_grad": {
+        "actor_grad_norm_oncology": 0.008476718582647083,
+        "actor_grad_norm_toxicity": 0.03291159218728949
+      }
+    },
+    "K3": {
+      "passed": true,
+      "max_block_ceiling_share": 0.37437802692099564
+    },
+    "K4": {
+      "passed": true,
+      "share_doses_ge99": 0.4972375690607735,
+      "share_held": 0.25206611570247933
+    },
+    "K5": {
+      "passed": true,
+      "final_lambda": 0.066125,
+      "max_lambda": 0.2079375
+    },
+    "K6": {
+      "passed": true,
+      "feasible": 1,
+      "of": 4,
+      "selection_dsn": [
+        11.91,
+        3.84,
+        12.19,
+        10.74
+      ]
+    },
+    "K7": {
+      "passed": true,
+      "max_block_abs_q1": 0.13498824616324914,
+      "max_block_head_u": 0.10383521304830762,
+      "max_block_head_v": 0.0926565934082904
+    },
+    "K8": {
+      "passed": true,
+      "cf_added": 216,
+      "cf_active_share": 1.0,
+      "cf_env_steps": 9275,
+      "training_visits": NaN,
+      "extra_sim_steps_per_training_step": NaN
+    },
+    "seconds_per_episode": 0.5093564610481263
+  },
+  "passed": true
+}

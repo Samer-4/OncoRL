@@ -1,0 +1,33 @@
+{
+  "elapsed_s": 333.31669783592224,
+  "tasks": 1320,
+  "ok": 533,
+  "skipped": 787,
+  "errors": [],
+  "blocks_kept": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "blocks_dropped": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "patients_kept": 48,
+  "states": 960,
+  "rows": 6669,
+  "max_restore_err": 8.881784197001252e-16,
+  "forced_dose_mismatch_max": 0.0,
+  "held_at_forced_visit": 0,
+  "dataset_sha256": "1c8a0a55d648142e8837ba5f6205d5d692eec7f1e29cf2c7d6d1e86ad514f0f0"
+}

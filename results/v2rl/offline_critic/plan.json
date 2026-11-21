@@ -1,0 +1,77 @@
+{
+  "written_at": "2026-11-15 23:57:52 PST",
+  "before_any_simulation": true,
+  "git_head": "7ef2bc32afa6dbfda7cd14dc9541a31d5b431192",
+  "cohort": {
+    "generator": "oncorl.pmx.population.draw_patient",
+    "master_seed": 20261112,
+    "cohort_name": "offline_critic",
+    "cohort_index": 4,
+    "patients_drawn": 120,
+    "population_module_indices": {
+      "train": 0,
+      "validation": 1,
+      "test": 2
+    },
+    "audit_cohort_index": 3,
+    "excluded": [],
+    "test_cohort": "never built"
+  },
+  "anc_assignment": "ANC_SETS[i % 4]",
+  "noise": "clean",
+  "split": "i % 8 < 4 -> dev, else eval; dev with (i // 8) % 4 == 3 -> inner_val",
+  "policies": [
+    "results/v2rl/pilot/td3_clean_k10/seed_0/best.pt",
+    "results/v2rl/pilot/td3_clean_k10/seed_1/best.pt",
+    "results/v2rl/pilot/td3_clean_k10/seed_2/best.pt",
+    "results/v2rl/pilot/td3_clean_k10/seed_3/best.pt",
+    "results/v2rl/pilot/td3_clean_k10/seed_4/best.pt",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_1/best.pt",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_2/best.pt",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_3/best.pt",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_4/best.pt"
+  ],
+  "checkpoint_sha256": {
+    "results/v2rl/pilot/td3_clean_k10/seed_0/best.pt": "d4db9027908e20dfa3cc0c42e7fbb7ec32acc7f52bdc06a9b778d0c206988873",
+    "results/v2rl/pilot/td3_clean_k10/seed_1/best.pt": "0e5ccad8c92e1c39cafe8000e4afbf0694a626e3e99d4817f6a090f95a57dba3",
+    "results/v2rl/pilot/td3_clean_k10/seed_2/best.pt": "91046636dd986850b30e27b0dc644e53bcfa7341eb9db2312c9a4e898b5ecf2b",
+    "results/v2rl/pilot/td3_clean_k10/seed_3/best.pt": "1ad5e2179e774c43b5955cfd484e11646e97f1f3b9ef3ca508ebd52e820b5317",
+    "results/v2rl/pilot/td3_clean_k10/seed_4/best.pt": "caa38b42f5f9d320756ff56ed1401b0275a60e21ae1d8bd5909352dfad116de1",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt": "9e6620097b78ed9e72ce0d55b00e224883224a7239b5e43ac83f6fe8fc22a687",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_1/best.pt": "47d1c2e0372b29b37b5bf2bbf48afb6ae63584fe7af7aefed0d13a22fb6deefc",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_2/best.pt": "50bf7bbc8d39fbd2f24501d0a5c23a2945ab5a26abcd51244e93da38aa8c22fe",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_3/best.pt": "9eff2d47413a425c9208b7bf368fd25df2a9d8feb60fdf9cd06faa2316a723ea",
+    "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_4/best.pt": "1e1806140943fe7233bdaf532d413647485a860c19727bdfba32d0cbd0415650"
+  },
+  "states": "2nd administered dose; one later administered dose (uniform, rng([20261115, i]))",
+  "doses": "own d0; d0 +-5, +-10, +-20; 100; bounded [5, 100]; dedup 0.5 mg",
+  "target": "G = sum_t prod_{k<t} d_k (tumour_t - lambda_ckpt cost_t); frozen continuation policy",
+  "material_threshold": 0.005,
+  "truncation": "deadline -> skip unstarted tasks; keep complete 8-patient blocks only",
+  "budget_s": 330.0,
+  "workers": 8,
+  "train": {
+    "alpha": 1.0,
+    "lr": 0.0001,
+    "max_steps": 400,
+    "eval_every": 10,
+    "grad_clip": 10.0,
+    "torch_seed": 0
+  },
+  "go_rule": {
+    "primary_metric": "held-out (eval split) pairwise ranking accuracy of Q1 on material pairs (|\u0394G| >= 0.005), pooled over all evaluated checkpoints",
+    "GO": [
+      "G1 improvement >= 5 points and its 95% patient-cluster bootstrap CI excludes 0",
+      "G2 improvement point estimate > 0 for both TD3 and coordinated MATD3",
+      "G3 local gradient-direction accuracy falls by no more than 2 points (pooled)",
+      "G4 difference-calibration RMSE (dQ vs dG, reference pairs) rises by no more than 10% (pooled)",
+      "G5 improvement point estimate >= 0 in every ANC model and every dose-change bucket (pooled)",
+      "G6 no leakage, no non-finite values, restore checks exact"
+    ],
+    "NO-GO": "improvement point estimate < 2 points, or its CI lies entirely at or below 0",
+    "INCONCLUSIVE": "anything else",
+    "note": "a better offline critic is not evidence of a better RL policy; nothing is integrated online"
+  },
+  "script_sha256": "324652975e34fae762eb6781ef431eb049ea296238c84f497b06588aee9fe9f2"
+}

@@ -1,0 +1,103 @@
+{
+  "registered_at": "2026-11-15 21:24:43 PST",
+  "git_head": "7ef2bc32afa6dbfda7cd14dc9541a31d5b431192",
+  "bounded_models_existed_at_registration": false,
+  "cohort": {
+    "generator": "oncorl.pmx.population.draw_patient",
+    "master_seed": 20261112,
+    "cohort_name": "audit",
+    "cohort_index": 3,
+    "patients_drawn": 200,
+    "validation": "individualize for every ANC parameter set (nonmem CVs, default lesions, circ0 5.0), as population.build_cohort",
+    "excluded": [],
+    "patients_included": 200,
+    "sha256_patient_deviates": "8617ae0a1de2169dc9ebf691c6b8f3031fc6c4a11752aa9d344dec13b81235a0",
+    "disjointness": {
+      "audit_spawn_keys": "(3, 0..199)",
+      "population_cohort_indices": {
+        "train": 0,
+        "validation": 1,
+        "test": 2
+      },
+      "train": {
+        "shared_spawn_keys": 0,
+        "shared_patient_ids": 0,
+        "min_euclidean_distance_patient_deviates": 1.219157262454982
+      },
+      "validation": {
+        "shared_spawn_keys": 0,
+        "shared_patient_ids": 0,
+        "min_euclidean_distance_patient_deviates": 1.17325884408937
+      },
+      "test": "never built (the RL data module raises for 'test'); its spawn keys are (2, i), disjoint from (3, i)"
+    }
+  },
+  "episodes": {
+    "anc_models": [
+      "hansson_2010",
+      "friberg_2002",
+      "kloft_2006",
+      "ozawa_2007"
+    ],
+    "noise_levels": [
+      "clean",
+      "medium"
+    ],
+    "noise_replicate": 0,
+    "environment_config": "configs/v2rl/pilot.yaml",
+    "environment_config_sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859"
+  },
+  "policies": {
+    "agents": {
+      "A1": [
+        "results/v2rl/pilot/td3_clean_k10/seed_0/best.pt",
+        "results/v2rl/pilot/td3_clean_k10/seed_1/best.pt",
+        "results/v2rl/pilot/td3_clean_k10/seed_2/best.pt",
+        "results/v2rl/pilot/td3_clean_k10/seed_3/best.pt",
+        "results/v2rl/pilot/td3_clean_k10/seed_4/best.pt"
+      ],
+      "C1": [
+        "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt",
+        "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_1/best.pt",
+        "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_2/best.pt",
+        "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_3/best.pt",
+        "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_4/best.pt"
+      ],
+      "B1": [
+        "results/v2rl/bounded_k10/matd3_seqb-adj20_clean_k10/seed_0/best.pt",
+        "results/v2rl/bounded_k10/matd3_seqb-adj20_clean_k10/seed_1/best.pt",
+        "results/v2rl/bounded_k10/matd3_seqb-adj20_clean_k10/seed_2/best.pt",
+        "results/v2rl/bounded_k10/matd3_seqb-adj20_clean_k10/seed_3/best.pt",
+        "results/v2rl/bounded_k10/matd3_seqb-adj20_clean_k10/seed_4/best.pt"
+      ]
+    },
+    "rules": [
+      "tuned_titrate_k5",
+      "tuned_titrate_k10",
+      "tuned_titrate_k15",
+      "tuned_titrate_k20",
+      "fixed_100 (susceptibility thirds only)"
+    ],
+    "rule_parameters": "results/v2rl/study_k10/tuned_baselines.json",
+    "rule_parameters_sha256": "7e841696d91061f42bb1503a636cb537750a761e8f32d31c65c65eacfabd7119",
+    "checkpoint_hashes": "recorded by evaluate before any episode is run"
+  },
+  "analysis": {
+    "primary": "clean noise; contrast B1 - C1 on matched-toxicity tumour control (adj)",
+    "secondary": [
+      "B1 - A1",
+      "B1 - D",
+      "C1 - A1",
+      "C1 - D",
+      "A1 - D",
+      "raw TC and DSN",
+      "medium noise"
+    ],
+    "methods": "scripts/v2rl_bounded_stats.py: polyline titration frontier (kappa 5/10/15/20) recomputed on the audit cohort with support flags; hierarchical percentile bootstrap (2000 replicates, patients clustered, C-family seeds paired) and seed-level t intervals",
+    "decision_rule": "a difference is called only if both 95% intervals exclude zero",
+    "stats_module_sha256": "5d6dfa83f7f2464079641eb33e3be300d95141f2872139528dee49db2d574596",
+    "this_script_sha256": "6bf3c55205abd4f2f57c88f3f80e282af741ce9ac60e0b736b086409025edd87",
+    "bootstrap_replicates": 2000
+  },
+  "single_use": "evaluated exactly once after the main validation analysis; no model, checkpoint, rule, threshold or analysis is changed afterwards; results are reported whatever they show"
+}

@@ -1,0 +1,83 @@
+{
+  "tasks": 1320,
+  "ok": 942,
+  "skipped": 378,
+  "errors": [],
+  "throughput_marks_s": {
+    "16": 7.199164867401123,
+    "100": 37.74101495742798,
+    "400": 182.04678392410278,
+    "1320": 418.6734027862549
+  },
+  "worker_env": [
+    {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    },
+    {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    },
+    {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    },
+    {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    },
+    {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    },
+    {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    },
+    {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    },
+    {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    }
+  ],
+  "superblocks_kept": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "excluded_draws": [],
+  "patients_kept": 80,
+  "elapsed_s": 423.0606451034546,
+  "dataset_sha256": "0cb72996965edde300f8ed3dc9f2c2d057b2d7734aa9831f85a7d5174d6d545b",
+  "max_restore_err": 1.7763568394002505e-15,
+  "forced_dose_mismatch_max": 0.0,
+  "held_at_forced_visit": 0
+}

@@ -1,0 +1,54 @@
+{
+  "tasks": 1012,
+  "ok": 1012,
+  "skipped": 0,
+  "errors": [],
+  "throughput_marks_s": {
+    "16": 5.901852130889893,
+    "200": 74.13742899894714,
+    "600": 249.18140697479248,
+    "1012": 445.4109902381897
+  },
+  "worker_env": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "torch_threads": 1
+  },
+  "blocks_kept": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "excluded_draws": [],
+  "patients_kept": {
+    "7": 32,
+    "8": 60
+  },
+  "elapsed_s": 449.0924069881439,
+  "sha256": "e6e5fa40c5a87c9d4ab386b5a429757f56e432f3404bc79188936a6cc04cb428",
+  "max_restore_err": 3.552713678800501e-15,
+  "forced_dose_mismatch_max": 0.0,
+  "held_at_forced_visit": 0
+}

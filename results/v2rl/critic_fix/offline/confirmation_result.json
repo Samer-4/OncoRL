@@ -1,0 +1,149 @@
+{
+  "decision": "NO-GO",
+  "checks": {
+    "G1": false,
+    "G2": true,
+    "G3": false,
+    "G4": true,
+    "G5": true,
+    "G6": false,
+    "G7": false,
+    "G8": false,
+    "G9": true
+  },
+  "bootstrap": {
+    "bal C-A": {
+      "diff": 0.011301632520708371,
+      "lo": -0.007209771212025517,
+      "hi": 0.029995430876140854
+    },
+    "regret A-C": {
+      "diff": 0.003007970031947937,
+      "lo": 0.001224124692244765,
+      "hi": 0.0048880019838569355
+    },
+    "bal C-B": {
+      "diff": 0.00802405471690204,
+      "lo": -0.009898148114448734,
+      "hi": 0.027432714645431486
+    },
+    "regret B-C": {
+      "diff": 0.002835678074831443,
+      "lo": 0.0008233259172463899,
+      "hi": 0.004941122967961096
+    },
+    "bal B-A": {
+      "diff": 0.003277577803806331,
+      "lo": -0.00576470156087022,
+      "hi": 0.01188137980735622
+    },
+    "regret A-B": {
+      "diff": 0.00017229195711649398,
+      "lo": -0.0006248712429286095,
+      "hi": 0.001023158344243903
+    }
+  },
+  "checkpoint_t": {
+    "bal C-A": {
+      "mean": 0.008070073649730641,
+      "lo": -0.016097891551043127,
+      "hi": 0.032238038850504414
+    },
+    "regret A-C": {
+      "mean": 0.0030121764315397797,
+      "lo": 0.0003334645858085179,
+      "hi": 0.005690888277271041
+    },
+    "bal C-B": {
+      "mean": 0.005074565724779223,
+      "lo": -0.023656323345614266,
+      "hi": 0.03380545479517271
+    },
+    "regret B-C": {
+      "mean": 0.0028392897073288284,
+      "lo": -0.0007840768358529466,
+      "hi": 0.006462656250510603
+    },
+    "bal B-A": {
+      "mean": 0.002995507924951418,
+      "lo": -0.0075842815702196935,
+      "hi": 0.01357529742012253
+    },
+    "regret A-B": {
+      "mean": 0.0001728867242109515,
+      "lo": -0.0013611183440250258,
+      "hi": 0.001706891792446929
+    }
+  },
+  "updated": {
+    "B": 8,
+    "C": 10
+  },
+  "n_critics": 10,
+  "n_patients": 60,
+  "n_material_pairs": 17908,
+  "elapsed_s": 327.022588968277,
+  "gate": {
+    "population": "confirmation patients (cohort 6), material pairs |dG| >= 0.005, pooled over the 10 critics; balanced accuracy = (higher-is-better recall + lower-is-better recall) / 2",
+    "intervals": "patient-cluster paired bootstrap 95% (2000) AND checkpoint-level paired t 95% (df = 9)",
+    "GO requires ALL": {
+      "G1": "balanced accuracy C - A >= +0.05 AND C - B >= +0.05, each with BOTH intervals excluding 0",
+      "G2": "state-level decision regret of the critic's argmax over the candidate doses: C < A and C < B, and regret(A) - regret(C) > 0 with BOTH intervals excluding 0",
+      "G3": "lower-is-better recall(C) >= 0.60 AND higher-is-better recall(C) >= 0.60",
+      "G4": "valid value learning: held-out Bellman loss at the selected step <= 1.10 x start for every critic, and absolute Q calibration RMSE(C) <= 1.10 x RMSE(A)",
+      "G5": "return-difference error: RMSE(dQ - dG) on reference pairs, C <= 1.10 x A",
+      "G6": "safety: lower-is-better recall on large increases (gap > 20 mg/m2), C >= A - 0.05",
+      "G7": "generalisation: balanced accuracy C - A >= 0 in every ANC model and every treatment-timing group",
+      "G8": "reliability: balanced accuracy C > A in >= 8 of 10 critics",
+      "G9": "integrity: finite values, exact restores, confirmation patients unused before evaluation"
+    },
+    "otherwise": "NO-GO: stop; no online RL training",
+    "fixed": "written before any confirmation patient is simulated; never changed after evaluation"
+  },
+  "total_elapsed_s": 327.0310878753662,
+  "generation": {
+    "tasks": 660,
+    "ok": 660,
+    "skipped": 0,
+    "errors": [],
+    "throughput_marks_s": {
+      "16": 7.0668089389801025,
+      "100": 39.73928189277649,
+      "300": 120.98189282417297,
+      "660": 270.21044993400574
+    },
+    "worker_env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "torch_threads": 1
+    },
+    "blocks_kept": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "excluded_draws": [],
+    "patients_kept": 60,
+    "elapsed_s": 274.3918900489807,
+    "sha256": "196b5fd66289782b85bed85e34a4f1f72ce2f0da266255d44d213ce371145059",
+    "max_restore_err": 4.440892098500626e-16,
+    "forced_dose_mismatch_max": 0.0,
+    "held_at_forced_visit": 0
+  },
+  "training_patients": 96,
+  "validation_patients": 32
+}

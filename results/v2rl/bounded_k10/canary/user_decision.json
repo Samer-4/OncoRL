@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-15 21:58:26 PST",
+  "decision": "Option 1: accept the corrected canary evaluation",
+  "user_statement": "I approve Option 1. Accept the corrected canary based on the documented parsing bug and the unchanged pre-registered criteria. Preserve both the original failed record and the erratum. Proceed with the five-seed bounded MATD3 experiment exactly as specified. Keep all baselines, reward definitions, cohorts, and evaluation criteria unchanged. Report every seed, including failures.",
+  "scope": "authorises the five-seed run of configs/v2rl/bounded_k10.yaml (unchanged) and the pre-specified evaluation, diagnostics, one-time audit-cohort evaluation and report; no additional experiments, no critic changes, no commit or push",
+  "preserved_unmodified": ["canary_result.json", "canary_result.md", "canary_result_as_run.json", "canary_result_as_run.md", "implementation_erratum.json"],
+  "sha256_at_decision": {
+    "canary_result.json": "a43442ad5cfc2da45231f26f805cdc9991f92704b69af84280cbda3e41a46c9a",
+    "canary_result.md": "25abff5b9706423c094940778a09006e92af913fcddeaf1b2d1e83288b247b82",
+    "implementation_erratum.json": "184f3d38978f93dec7f58a84510db25d02c663f2700d88b3a96052a8e556a9c5",
+    "canary_result_corrected.json": "e1c0e445001f35c98abd14cdafe1c00e1e8ed0db04ba38adaaac857ad0d9651c"
+  }
+}
