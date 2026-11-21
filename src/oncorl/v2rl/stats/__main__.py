@@ -3,7 +3,8 @@
     python -m oncorl.v2rl.stats designs [NAME]
     python -m oncorl.v2rl.stats contrasts --episodes EPISODES.csv (--design NAME | --design-file FILE) --out DIR
         [--source S] [--noise N] [--checkpoint best|last] [--n-boot 2000] [--seed 20261115]
-        [--allow-missing-arms] [--float-format FMT] [--no-provenance]
+        [--calling-rule historical_both_intervals|direction_consistent] [--allow-missing-arms]
+        [--float-format FMT] [--no-provenance]
     python -m oncorl.v2rl.stats paired --episodes EPISODES.csv --out DIR [--n-boot 2000] [--float-format FMT]
         [--no-provenance]
 
@@ -29,6 +30,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .calling import CALLING_RULES, DEFAULT_CALLING_RULE
 from .cluster import POLICY_ALIASES, AliasConflictError, paired_comparisons
 from .design import DEFAULT_SEED, DESIGNS, DesignError, StudyDesign, get_design
 from .intervals import bootstrap
@@ -38,8 +40,12 @@ from .tables import arm_table, contrast_table, per_seed_table
 ROOT = Path(__file__).resolve().parents[4]
 SCHEMA = "oncorl.v2rl.stats-run/1"
 METHOD = ("CURRENT: polyline matched-toxicity frontier through the tuned titration rules; hierarchical percentile "
-          "bootstrap (patients clustered, seeds paired within family) and seed-level t intervals; a difference is "
-          "called only if both 95% intervals exclude zero")
+          "bootstrap (patients clustered, seeds paired within family) and seed-level t intervals; calls follow "
+          "the calling rule recorded in 'calling_rule'")
+RULE_TEXT = {"historical_both_intervals": "a difference is called only if both 95% intervals exclude zero; the "
+                                          "direction is the sign of the point estimate (historical rule)",
+             "direction_consistent": "a difference is called only if both 95% intervals exclude zero on the same "
+                                     "side and the point estimate agrees; opposing directions are inconclusive"}
 
 
 class OutputRefused(RuntimeError):
@@ -147,7 +153,7 @@ def cmd_contrasts(args) -> int:
             raise PanelError(f"arm(s) {p.missing_arms} have no rows in the selected episodes (pass "
                              "--allow-missing-arms to skip them and their contrasts)")
         boot = bootstrap(p, args.n_boot, args.seed)
-        ct = contrast_table(p, args.n_boot, args.seed, boot=boot)
+        ct = contrast_table(p, args.n_boot, args.seed, boot=boot, calling_rule=args.calling_rule)
         at = arm_table(p, args.n_boot, args.seed, boot=boot)
         ps = per_seed_table(p)
     notes = [f"{w.category.__name__}: {w.message}" for w in caught if issubclass(w.category, StatsWarning)]
@@ -163,6 +169,7 @@ def cmd_contrasts(args) -> int:
                "per_seed.csv": ps.to_csv(index=False, float_format=ff)}
     meta = {"schema": SCHEMA, "command": "contrasts", "method": METHOD, "design": design.to_dict(),
             "filters": {"source": args.source, "noise": args.noise, "checkpoint": args.checkpoint},
+            "calling_rule": args.calling_rule, "calling_rule_definition": RULE_TEXT[args.calling_rule],
             "n_boot": args.n_boot, "seed": args.seed, "input": _input_record(args.episodes),
             "panel": {"patients": len(p.groups), "rows": len(p.index), "arms_present": list(p.arms),
                       "seeds": {L: [str(s) for s in v] for L, v in p.seeds.items()}, "missing_arms": p.missing_arms,
@@ -210,6 +217,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="'last' appends @last to every arm group")
     c.add_argument("--n-boot", type=int, default=2000)
     c.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    c.add_argument("--calling-rule", choices=sorted(CALLING_RULES), default=DEFAULT_CALLING_RULE,
+                   help="how a contrast is called (default: the historical both-intervals rule)")
     c.add_argument("--allow-missing-arms", action="store_true")
     c.add_argument("--float-format", default=None, help="e.g. %%.5g as in the historical reports (default: full)")
     c.add_argument("--no-provenance", action="store_true")

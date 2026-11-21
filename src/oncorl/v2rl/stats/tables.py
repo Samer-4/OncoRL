@@ -6,6 +6,9 @@ boot_excludes_0, t_excludes_0, called.
 ``arm_table`` columns: arm, name, supported, tc, tc_lo, tc_hi, dsn, dsn_lo, dsn_hi, adj, adj_lo, adj_hi, and for
 learned arms seeds, seeds_feasible (per-seed mean DSN <= kappa) and seed_sd_adj.
 
+``called`` follows ``calling_rule``. The default is the historical both-intervals rule, which reproduces every
+historical call; ``"direction_consistent"`` is the opt-in alternative (:mod:`~oncorl.v2rl.stats.calling`).
+
 Historically each table ran its own bootstrap with the default seed. Both functions still do that by default. A
 precomputed :func:`~oncorl.v2rl.stats.intervals.bootstrap` result for the same panel, replicate count and seed can be
 passed as ``boot`` to avoid the repeat; the numbers are identical.
@@ -15,7 +18,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from .calling import call, excludes_zero
+from .calling import DEFAULT_CALLING_RULE, excludes_zero, get_calling_rule
 from .design import DEFAULT_SEED, METRICS
 from .intervals import bootstrap, seed_t
 from .panel import Panel
@@ -26,8 +29,10 @@ def _boot(p: Panel, n_boot: int, seed: int, boot: pd.DataFrame | None) -> pd.Dat
     return b.set_index("metric")
 
 
-def contrast_table(p: Panel, n_boot: int, seed: int = DEFAULT_SEED, boot: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Every design contrast whose arms are present: both intervals and the both-intervals call, per metric."""
+def contrast_table(p: Panel, n_boot: int, seed: int = DEFAULT_SEED, boot: pd.DataFrame | None = None,
+                   calling_rule: str = DEFAULT_CALLING_RULE) -> pd.DataFrame:
+    """Every design contrast whose arms are present: both intervals and the call under ``calling_rule``."""
+    rule = get_calling_rule(calling_rule)
     b = _boot(p, n_boot, seed, boot)
     rows = []
     for x, y in p.design.contrasts:
@@ -40,7 +45,7 @@ def contrast_table(p: Panel, n_boot: int, seed: int = DEFAULT_SEED, boot: pd.Dat
             excl_t = excludes_zero(t["t_lo"], t["t_hi"])
             rows.append({"contrast": f"{x}-{y}", "metric": m, "point": r.point, "boot_lo": r.boot_lo,
                          "boot_hi": r.boot_hi, **t, "boot_excludes_0": excl_b, "t_excludes_0": excl_t,
-                         "called": call(r.point, r.boot_lo, r.boot_hi, t["t_lo"], t["t_hi"])})
+                         "called": rule(r.point, r.boot_lo, r.boot_hi, t["t_lo"], t["t_hi"])})
     return pd.DataFrame(rows)
 
 

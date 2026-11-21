@@ -12,6 +12,7 @@ import importlib.util
 import math
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -68,3 +69,96 @@ def test_contrast_table_calls_follow_the_rule_on_data():
         assert r.called == C.call(r.point, r.boot_lo, r.boot_hi, r.t_lo, r.t_hi)
         assert r.boot_excludes_0 == C.excludes_zero(r.boot_lo, r.boot_hi)
         assert r.t_excludes_0 == C.excludes_zero(r.t_lo, r.t_hi)
+
+
+# ------------------------------------------------------------------------------------------------ calling modes
+#: (point, boot_lo, boot_hi, t_lo, t_hi, historical call, direction-consistent call)
+MODES = {
+    "agree above": (0.05, 0.01, 0.09, 0.02, 0.08, "higher", "higher"),
+    "agree below": (-0.05, -0.09, -0.01, -0.08, -0.02, "lower", "lower"),
+    "disagree, bootstrap above, t below": (0.02, 0.01, 0.04, -0.05, -0.01, "higher", C.INCONCLUSIVE),
+    "disagree, bootstrap below, t above": (-0.02, -0.04, -0.01, 0.01, 0.05, "lower", C.INCONCLUSIVE),
+    "bootstrap crosses zero": (0.05, -0.01, 0.09, 0.02, 0.08, "no detectable difference",
+                               "no detectable difference"),
+    "t crosses zero": (-0.05, -0.09, -0.01, -0.08, 0.02, "no detectable difference", "no detectable difference"),
+    "both cross zero": (0.0, -0.1, 0.1, -0.2, 0.2, "no detectable difference", "no detectable difference"),
+    "lower bound exactly zero": (0.05, 0.0, 0.09, 0.02, 0.08, "no detectable difference",
+                                 "no detectable difference"),
+    "upper bound exactly zero": (-0.05, -0.09, -0.01, -0.08, 0.0, "no detectable difference",
+                                 "no detectable difference"),
+    "smallest positive bounds": (1e-300, 5e-324, 1e-300, 5e-324, 1e-300, "higher", "higher"),
+    "NaN bootstrap bound": (0.05, NAN, 0.09, 0.02, 0.08, "no detectable difference", "no detectable difference"),
+    "point exactly zero, intervals above": (0.0, 0.01, 0.09, 0.02, 0.08, "lower", C.INCONCLUSIVE),
+    "point contradicts both intervals": (-0.01, 0.01, 0.09, 0.02, 0.08, "lower", C.INCONCLUSIVE),
+}
+
+
+@pytest.mark.parametrize("case", sorted(MODES))
+def test_named_calling_rules(case):
+    point, blo, bhi, tlo, thi, hist, dirc = MODES[case]
+    assert C.historical_both_intervals(point, blo, bhi, tlo, thi) == hist
+    assert C.direction_consistent(point, blo, bhi, tlo, thi) == dirc
+    assert C.call(point, blo, bhi, tlo, thi) == hist  # the default stays historical
+    assert C.call(point, blo, bhi, tlo, thi, rule="historical_both_intervals") == hist
+    assert C.call(point, blo, bhi, tlo, thi, rule="direction_consistent") == dirc
+
+
+def test_rule_registry_and_default():
+    assert C.DEFAULT_CALLING_RULE == "historical_both_intervals"
+    assert set(C.CALLING_RULES) == {"historical_both_intervals", "direction_consistent"}
+    assert C.get_calling_rule("direction_consistent") is C.direction_consistent
+    with pytest.raises(ValueError, match="unknown calling rule"):
+        C.call(0.1, 0.01, 0.2, 0.01, 0.2, rule="majority_vote")
+    with pytest.raises(TypeError):
+        C.CALLING_RULES["x"] = C.call
+
+
+def test_contrast_table_applies_the_selected_rule(monkeypatch):
+    from oncorl.v2rl.stats import tables
+
+    ep = H.synthetic_episodes({"td3_clean_k10": (0.05, 13.0), "matd3_seq-adj20_clean_k10": (0.22, 8.9),
+                               "matd3_seqb-adj20_clean_k10": (0.21, 9.0)}, n_patients=30)
+    p = C.Panel(ep, C.BOUNDED_K10)
+    boot = C.bootstrap(p, 200)
+    default = C.contrast_table(p, 200, boot=boot)
+    hist = C.contrast_table(p, 200, boot=boot, calling_rule="historical_both_intervals")
+    dirc = C.contrast_table(p, 200, boot=boot, calling_rule="direction_consistent")
+    pd.testing.assert_frame_equal(default, hist)
+    assert (dirc.drop(columns="called") == hist.drop(columns="called")).all().all()
+    agree = hist.apply(lambda r: C.intervals_agree(r.boot_lo, r.boot_hi, r.t_lo, r.t_hi) is not False, axis=1)
+    assert agree.all() and (dirc.called == hist.called).all()  # no disagreement here, so identical calls
+    real_seed_t = tables.seed_t
+
+    def opposing(panel, x, y, m):  # force every seed-level interval to the opposite side of the bootstrap point
+        t = real_seed_t(panel, x, y, m)
+        pt = boot.set_index("metric").loc[f"{x}-{y}:{m}", "point"]
+        lo, hi = (-0.2, -0.1) if pt > 0 else (0.1, 0.2)
+        return {**t, "t_lo": lo, "t_hi": hi}
+
+    monkeypatch.setattr(tables, "seed_t", opposing)
+    h2 = C.contrast_table(p, 200, boot=boot)
+    d2 = C.contrast_table(p, 200, boot=boot, calling_rule="direction_consistent")
+    both = h2.boot_excludes_0 & h2.t_excludes_0
+    assert both.any()
+    assert (h2.called[both] == np.where(h2.point[both] > 0, "higher", "lower")).all()  # historical: point sign
+    assert (d2.called[both] == C.INCONCLUSIVE).all() and (d2.called[~both] == "no detectable difference").all()
+
+
+STUDY_CONTRASTS = ["results/v2rl/bounded_k10/audit_cohort/contrasts.csv",
+                   *[f"results/v2rl/{s}/contrasts_{v}.csv" for s in ("bounded_k10/report",
+                                                                     "structured_critic/online/report")
+                     for v in ("report_clean_best", "report_medium_best", "report_clean_last",
+                               "confirm_clean_best")]]
+
+
+def test_historical_study_calls_are_retained_under_both_rules():
+    """Every stored contrast call is the historical rule's call. The direction-consistent rule gives the same calls
+    on every stored row, because no stored contrast has intervals that disagree in direction."""
+    n = 0
+    for f in STUDY_CONTRASTS:
+        df = pd.read_csv(ROOT / f)
+        for r in df.itertuples():
+            assert C.call(r.point, r.boot_lo, r.boot_hi, r.t_lo, r.t_hi) == r.called, (f, r.contrast, r.metric)
+            assert C.direction_consistent(r.point, r.boot_lo, r.boot_hi, r.t_lo, r.t_hi) == r.called
+            n += 1
+    assert n == 18 * 2 + 18 * 4 + 24 * 4

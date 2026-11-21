@@ -34,7 +34,8 @@ boot = S.bootstrap(panel, 2000)              # seed 20261115 by default
 contrasts = S.contrast_table(panel, 2000, boot=boot)
 arms = S.arm_table(panel, 2000, boot=boot)
 per_seed = S.per_seed_table(panel)
-S.call(point, boot_lo, boot_hi, t_lo, t_hi)  # "higher" | "lower" | "no detectable difference"
+S.call(point, boot_lo, boot_hi, t_lo, t_hi)  # historical rule: "higher" | "lower" | "no detectable difference"
+S.call(point, boot_lo, boot_hi, t_lo, t_hi, rule="direction_consistent")  # opt-in; may be "inconclusive ..."
 S.paired_comparisons(pilot_episodes, 2000)   # cluster bootstrap, label_reduction -> two_draw_reduction
 ```
 
@@ -44,7 +45,7 @@ S.paired_comparisons(pilot_episodes, 2000)   # cluster bootstrap, label_reductio
 | `frontier` | `polyline`, `is_supported` |
 | `panel` | `Panel` (aligned patient × seed matrices; validation), warnings |
 | `intervals` | `bootstrap`, `seed_t` |
-| `calling` | `call`, `excludes_zero`, `intervals_agree` (diagnostic only) |
+| `calling` | `call`, `historical_both_intervals`, `direction_consistent`, `CALLING_RULES`, `excludes_zero`, `intervals_agree` (diagnostic only) |
 | `tables` | `contrast_table`, `arm_table`, `per_seed_table` |
 | `cluster` | `cluster_boot`, `paired_comparisons`, `POLICY_ALIASES`, `normalize_policy_names` |
 | `legacy` | `linear_frontier`, `legacy_adj`, `legacy_extrapolated`, `compare_frontiers` |
@@ -71,14 +72,28 @@ last-checkpoint variant.
 | stored pilot `paired_comparisons.csv` (needs artifacts) | **not exactly reproducible** (errata N1). The canonical table adds 8 `fixed_55` rows that the older code lacked. In 10 of the 352 overlapping cells the last printed digit differs (by at most 1×10⁻⁵): the stored table was computed before `episodes.csv` was written at 6 significant digits |
 | every stored contrast call in `results/` (327 rows) | equal to the canonical rule; no row has the two intervals excluding zero in opposite directions |
 
-## 4. The calling rule and its known property
+## 4. Calling rules
 
-A contrast is called "higher" or "lower" only if both the bootstrap and the seed-level t interval exclude zero.
-NaN bounds never exclude zero. The direction comes from the sign of the bootstrap point estimate. The historical
-rule **does not check that the two intervals agree in direction**. If they exclude zero on opposite sides, the
-contrast is still called, in the direction of the point estimate. The canonical rule keeps this exactly, because
-changing it would change how results are called. `intervals_agree()` reports the situation as a diagnostic. None of
-the stored historical results is affected (§3). Changing the rule needs an explicit decision.
+Two named rules are available (`stats.calling`). **The default is the historical rule**, and every historical study
+used it.
+
+| rule | a contrast is called "higher" or "lower" when | intervals excluding zero on opposite sides |
+|---|---|---|
+| `historical_both_intervals` (default) | both intervals exclude zero; direction = sign of the bootstrap point estimate | still called, in the direction of the point estimate |
+| `direction_consistent` (opt-in, added 2026-11-21) | both intervals exclude zero on the **same** side and the point estimate lies strictly on that side | `"inconclusive (direction disagreement)"` |
+
+For both rules, "no detectable difference" means at least one interval includes zero. Exclusion is strict: a bound
+exactly at zero does not exclude zero, and a NaN bound never does. `direction_consistent` also returns
+"inconclusive" when both intervals agree but the point estimate is zero or on the other side; the historical rule
+calls that case "lower".
+
+The rule is selected with `contrast_table(..., calling_rule=...)`, `call(..., rule=...)` or the CLI's
+`--calling-rule`, and the CLI records it in `stats_metadata.json` (`calling_rule`, `calling_rule_definition`).
+
+On every stored historical contrast call in `results/`, the two rules give the same calls. That is 327 rows, 204 of
+them in the audit-cohort, bounded and structured contrast tables that the tests check. The reason is that no stored
+contrast has intervals that disagree in direction, so historical results are unchanged under either rule.
+`intervals_agree()` remains as a diagnostic.
 
 ## 5. Input validation and edge cases
 
@@ -114,7 +129,8 @@ python -m oncorl.v2rl.stats contrasts --episodes results/v2rl/bounded_k10/audit_
     --design audit_cohort_k10 --noise clean --out <scratch>/audit_clean --float-format %.5g
 
 python -m oncorl.v2rl.stats contrasts --episodes <eval>/episodes.csv --design-file my_design.yaml \
-    --source report --noise clean --checkpoint last --n-boot 2000 --seed 20261115 --out <scratch>/run
+    --source report --noise clean --checkpoint last --n-boot 2000 --seed 20261115 \
+    --calling-rule direction_consistent --out <scratch>/run
 
 python -m oncorl.v2rl.stats paired --episodes results/v2rl/pilot/eval/episodes.csv --out <scratch>/pilot
 ```
@@ -133,7 +149,7 @@ python -m oncorl.v2rl.stats paired --episodes results/v2rl/pilot/eval/episodes.c
 | `arms.csv` | arm, name, supported, tc, tc_lo, tc_hi, dsn, dsn_lo, dsn_hi, adj, adj_lo, adj_hi, seeds, seeds_feasible, seed_sd_adj (as `arm_table`) |
 | `per_seed.csv` | seed, tc, dsn, adj, supported, arm (as the reports' `per_seed*.csv`) |
 | `paired_comparisons.csv` | A, B, noise, n, delta_tumour_control, dtc_ci_lo, dtc_ci_hi, delta_dsn_days, ddsn_ci_lo, ddsn_ci_hi, delta_cum_dose (as `analysis.paired_comparisons`) |
-| `stats_metadata.json` | schema `oncorl.v2rl.stats-run/1`, command, method, design, filters, n_boot, seed, input (file, SHA-256, bytes), panel (patients, rows, arms present, seeds, missing and unsupported arms), warnings, outputs (SHA-256, bytes), provenance, created_utc |
+| `stats_metadata.json` | schema `oncorl.v2rl.stats-run/1`, command, method, design, filters, calling_rule and calling_rule_definition (contrasts), n_boot, seed, input (file, SHA-256, bytes), panel (patients, rows, arms present, seeds, missing and unsupported arms), warnings, outputs (SHA-256, bytes), provenance, created_utc |
 
 ## 7. `analysis.py` is superseded (documentation note)
 
@@ -147,6 +163,6 @@ current tables ([errata N1](../research/errata.md#n1-renamed-baseline-and-analys
 - Not ported: the structured report's interaction contrast `(C2 − C1) − (A2 − A1)`, the supplement's subgroup and
   secondary-toxicity tables, and the older reports' own bootstraps. They stay in their scripts.
 - The design comes from built-in names or a file. A machine-readable study registry (`studies.yaml`) is a later batch.
-- The calling-rule property in §4 is preserved, not fixed.
+- The historical calling rule stays the default, so its direction property (§4) is preserved; `direction_consistent` must be chosen explicitly.
 - A degenerate frontier gives non-finite values, as historically. The historical supplement labelled such rows
   "undefined (degenerate frontier)".

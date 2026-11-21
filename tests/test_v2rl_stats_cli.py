@@ -182,3 +182,20 @@ def test_module_entry_point_with_provenance(table, tmp_path):
     assert prov["config"]["sha256"] == __import__("oncorl.provenance", fromlist=["x"]).config_sha256(
         C.BOUNDED_K10.to_dict())
     assert str(Path.home()) not in (out / "stats_metadata.json").read_text()
+
+
+def test_calling_rule_is_selected_and_recorded(table, tmp_path):
+    base = ["contrasts", "--episodes", table, "--design", "bounded_k10", "--noise", "clean", "--n-boot", 60,
+            "--no-provenance"]
+    assert run(*base, "--out", tmp_path / "default") == 0
+    assert run(*base, "--out", tmp_path / "dc", "--calling-rule", "direction_consistent") == 0
+    m0 = json.loads((tmp_path / "default" / "stats_metadata.json").read_text())
+    m1 = json.loads((tmp_path / "dc" / "stats_metadata.json").read_text())
+    assert m0["calling_rule"] == "historical_both_intervals" and "historical" in m0["calling_rule_definition"]
+    assert m1["calling_rule"] == "direction_consistent" and "inconclusive" in m1["calling_rule_definition"]
+    ep = pd.read_csv(table, low_memory=False)
+    p = C.Panel(ep[ep.noise == "clean"], C.BOUNDED_K10)
+    expected = C.contrast_table(p, 60, calling_rule="direction_consistent")
+    assert (tmp_path / "dc" / "contrasts.csv").read_text() == expected.to_csv(index=False)
+    with pytest.raises(SystemExit):
+        run(*base, "--out", tmp_path / "bad", "--calling-rule", "vote")  # argparse rejects unknown rules
