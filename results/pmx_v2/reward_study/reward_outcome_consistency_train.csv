@@ -1,0 +1,7 @@
+return,rho vs -log SLD ratio d189,rho vs confirmed >=30% decrease,rho vs -DSN,rho vs number of visits
+R0 Ahn-transfer sum_v[ANC/ANC0 - SLD/SLD0 - d/100],0.585343,0.430289,-0.192807,0.230166
+"R1 w_N=0.3, w_u=0",0.631627,0.475422,0.552287,-0.109221
+"R1 w_N=0.3, w_u=0.1",0.508703,0.387773,0.596658,0.178956
+R2 oncology agent (-y),1,0.788463,-0.166433,-0.311455
+R2 toxicity agent (-DSN/7),-0.166433,-0.121023,1,0.216693
+"R3 objective (-y), constraint DSN separate",1,0.788463,-0.166433,-0.311455

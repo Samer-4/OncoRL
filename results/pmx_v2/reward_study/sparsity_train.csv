@@ -1,0 +1,9 @@
+schedule,visits/episode,% visits with a new scan (observed-T reward nonzero),% visits with ANC<0.5 in interval (DSN cost nonzero),SD per-visit true dlogSLD,SD per-visit DSN/7,% episodes with team bonus
+no_treatment,24,8.33333,0,0.046006,0,0.5
+fixed_100,8.05975,24.8147,54.2076,0.180895,0.441074,46.3
+fixed_75,8.039,24.8787,38.2883,0.163787,0.3722,39.025
+fixed_55,8.02075,24.9353,21.9181,0.152427,0.280993,29.05
+fixed_100_x4,16.006,12.4953,13.876,0.115248,0.287522,41.925
+label_reduction,8.1905,24.4185,51.9657,0.177716,0.388265,46.3
+nadir_guided,8.03175,24.9012,29.1873,0.174295,0.334173,43
+nadir_titrate,8.023,24.9283,26.3648,0.164617,0.3014,39.525

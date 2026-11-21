@@ -1,0 +1,9 @@
+diagnostic,value
+"observed vs true '>=30% at any scan' disagree (fixed_100), %",12.4
+"true day-126 change within 30 +/- 5 percentage points (fixed_100), %",11.8
+"of confirmed responders on fixed_100, % also confirmed on fixed_75",75.8993
+  ... their mean log-kill forgone on fixed_75 (binary reward sees 0),0.348856
+"of confirmed responders on fixed_100, % also confirmed on fixed_55",53.2374
+  ... their mean log-kill forgone on fixed_55 (binary reward sees 0),0.720745
+"of confirmed responders on fixed_100, % also confirmed on fixed_100_x4",89.0288
+  ... their mean log-kill forgone on fixed_100_x4 (binary reward sees 0),0.329602

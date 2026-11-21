@@ -1,0 +1,29 @@
+config,constraint,kappa,best (train),mean log ratio (train),best (validation),mean log ratio (validation),fixed_100 meets it (train)
+hansson_2010,E[DSN 0-189] <= 1.0 d,1,no_treatment,0.456029,no_treatment,0.524603,False
+hansson_2010,E[DSN 0-189] <= 0.5 x fixed_100,14.5893,nadir_guided,-0.276371,nadir_guided,-0.175087,False
+hansson_2010,P(run<0.5 >7 d) <= 5%,0.05,nadir_titrate,-0.199829,nadir_titrate,-0.0979772,False
+hansson_2010,P(run<0.5 >7 d) <= 1%,0.01,no_treatment,0.456029,no_treatment,0.524603,False
+hansson_2010,ORACLE per patient: run<0.5 <= 7 d,7,per-patient constant level,-0.371369,-,,False
+hansson_2010,  for comparison: label_reduction,,label_reduction,-0.430869,-,,
+hansson_2010,  for comparison: nadir_guided,,nadir_guided,-0.276371,-,,
+friberg_2002,E[DSN 0-189] <= 1.0 d,1,no_treatment,0.456029,no_treatment,0.524603,False
+friberg_2002,E[DSN 0-189] <= 0.5 x fixed_100,6.51525,nadir_guided,-0.38197,nadir_guided,-0.276716,False
+friberg_2002,P(run<0.5 >7 d) <= 5%,0.05,nadir_titrate,-0.295842,nadir_titrate,-0.193144,False
+friberg_2002,P(run<0.5 >7 d) <= 1%,0.01,no_treatment,0.456029,nadir_titrate,-0.193144,False
+friberg_2002,ORACLE per patient: run<0.5 <= 7 d,7,per-patient constant level,-0.431491,-,,False
+friberg_2002,  for comparison: label_reduction,,label_reduction,-0.446837,-,,
+friberg_2002,  for comparison: nadir_guided,,nadir_guided,-0.38197,-,,
+kloft_2006,E[DSN 0-189] <= 1.0 d,1,no_treatment,0.456029,no_treatment,0.524603,False
+kloft_2006,E[DSN 0-189] <= 0.5 x fixed_100,15.3102,nadir_guided,-0.303438,nadir_guided,-0.201064,False
+kloft_2006,P(run<0.5 >7 d) <= 5%,0.05,fixed_55,-0.0580904,fixed_55,0.0396866,False
+kloft_2006,P(run<0.5 >7 d) <= 1%,0.01,no_treatment,0.456029,fixed_55,0.0396866,False
+kloft_2006,ORACLE per patient: run<0.5 <= 7 d,7,per-patient constant level,-0.386516,-,,False
+kloft_2006,  for comparison: label_reduction,,label_reduction,-0.421113,-,,
+kloft_2006,  for comparison: nadir_guided,,nadir_guided,-0.303438,-,,
+ozawa_2007,E[DSN 0-189] <= 1.0 d,1,no_treatment,0.456029,no_treatment,0.524603,False
+ozawa_2007,E[DSN 0-189] <= 0.5 x fixed_100,9.514,nadir_guided,-0.356238,nadir_titrate,-0.161321,False
+ozawa_2007,P(run<0.5 >7 d) <= 5%,0.05,fixed_55,-0.0570523,fixed_55,0.0402226,False
+ozawa_2007,P(run<0.5 >7 d) <= 1%,0.01,no_treatment,0.456029,no_treatment,0.524603,False
+ozawa_2007,ORACLE per patient: run<0.5 <= 7 d,7,per-patient constant level,-0.388563,-,,False
+ozawa_2007,  for comparison: label_reduction,,label_reduction,-0.42564,-,,
+ozawa_2007,  for comparison: nadir_guided,,nadir_guided,-0.356238,-,,
