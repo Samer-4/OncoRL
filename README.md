@@ -98,23 +98,27 @@ src/oncorl/
   pmx/        v2 docetaxel simulator: PK, neutrophil (ANC) and tumour models, synthetic cohorts, provenance
   v2rl/       v2 RL: dosing environment, measurement noise, TD3/MATD3 learners, training, baselines
   envs/ agents/ policies/ training.py evaluation/ …   v1 TD3 benchmark on DTRGym AhnChemoEnv (frozen)
+  provenance.py artifacts.py   run metadata; artifact status, verification and local bundle install
 configs/      v1 settings (ahn_setting*.yaml) and v2 experiments (v2rl/*.yaml)
 scripts/      training, evaluation, gates, diagnostics and report scripts for every study
 results/      summaries, figures and gate records (large artifacts listed in ARTIFACTS.sha256)
+artifacts/    bundles.json: versioned artifact-bundle registry (no bundles published yet)
 docs/         guides, research index, errata, integrity records and the historical study reports
 showcase/     Hugging Face showcase: data export, reference app, static site
-tests/        344 tests, including golden records for the simulator and learners
+tests/        unit, golden-regression, integrity and end-to-end tests
 ```
 
 ## Quick start
 
-Requires Python 3.10 (DTRGym's requirement). These commands were verified on 2026-11-20.
+Requires Python 3.10 (DTRGym's requirement). These commands were verified on 2026-11-20, and the `oncorl.artifacts`
+line on 2026-11-21.
 
 ```bash
 uv venv --python 3.10 .venv && source .venv/bin/activate
 uv pip install -r requirements-lock.txt && uv pip install -e . --no-deps
 
-python -m pytest -q             # 344 tests; 7 need unpublished checkpoints (see the reproducibility guide)
+python -m pytest -q             # without the unpublished artifacts, 10 tests are skipped (reproducibility guide §2)
+python -m oncorl.artifacts status   # which artifacts listed in ARTIFACTS.sha256 are present and intact
 python scripts/check_env.py     # v1: checks the pinned upstream simulator
 python scripts/v2rl_train.py --config configs/v2rl/smoke.yaml --seed 0 --set output_dir=/tmp/oncorl_smoke
 python scripts/v2rl_evaluate.py --config configs/v2rl/smoke.yaml --out /tmp/oncorl_eval   # rule baselines only
@@ -146,7 +150,20 @@ The full index, with configs, scripts, results and caveats for every study, is
   `v2rl-snapshot-2026-11-20`.
 - **Artifacts.** Trained checkpoints and per-episode evaluation tables (937 files, 1.59 GB) are listed with SHA-256 in
   `ARTIFACTS.sha256`, but are **not yet publicly hosted**. Without them, the reported v2 statistics cannot be
-  recomputed from a clean clone, and seven tests fail.
+  recomputed from a clean clone. The ten tests that need them are marked `requires_artifacts` and are skipped. A
+  present but corrupted artifact fails its test instead of being skipped.
+- **Artifact tooling.** `python -m oncorl.artifacts status` and `verify` check local copies against
+  `ARTIFACTS.sha256`. `fetch` installs a registered bundle from a **local** archive, with hash, path and
+  overwrite checks. Remote hosting is **not implemented**: the registry `artifacts/bundles.json` lists no bundles or
+  URLs, and nothing is downloaded.
+- **Run provenance.** New runs of `scripts/v2rl_train.py` write `run_metadata.json`: git commit and dirty state,
+  environment and package versions, configuration and source-file hashes, and output-file hashes. It changes no other
+  output, and `--no-provenance` turns it off. Runs made before 2026-11-20 have no such file.
+- **Tests.** In the verified environment, after Phase 2 Batch 0: **484 passed** in the working copy with every
+  artifact present, and **474 passed with 10 expected skips** in a fresh clone. After Batch 1, which added provenance
+  and artifact tests: 565 passed, and 555 passed with 10 skips. These are observed counts, not permanent guarantees.
+  They change as tests are added, and other platforms skip some exact-only golden comparisons
+  ([details](docs/guides/reproducibility.md#2-tests)).
 - **Safeguards.** Pre-registered gates, a one-shot audit cohort, a test cohort never used by the RL pipeline,
   hash-frozen statistics and configs, every seed reported, and failed seeds never replaced.
 - **Corrections** are published in [docs/research/errata.md](docs/research/errata.md). The integrity record is in

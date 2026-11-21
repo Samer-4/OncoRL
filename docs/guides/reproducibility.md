@@ -4,15 +4,16 @@
 > evidence.
 
 **The short version.** From a clean clone you can install the environment, run the test suite, run the simulators and
-baselines, and retrain any reported agent from scratch. You **cannot** recompute the reported v2 statistics, or run
-seven of the 344 tests, without the trained checkpoints and per-episode evaluation tables. Those are gitignored and
-**not currently publicly available** (§6).
+baselines, and retrain any reported agent from scratch. You **cannot** recompute the reported v2 statistics without the
+trained checkpoints and per-episode evaluation tables. The ten tests that need them are skipped. Those artifacts are
+gitignored and **not currently publicly available** (§6).
 
 ## Status labels
 
 | label | meaning |
 |---|---|
 | **Verified** | Run successfully on 2026-11-20 against tag `v2rl-snapshot-2026-11-20`, on Apple M1 (8 cores, CPU only), macOS 14.3, Python 3.10.20, packages exactly as `requirements-lock.txt`. Outputs were written to a scratch directory. |
+| **Verified (Phase 2)** | Same machine and environment, run on branch `phase2-refactor` on 2026-11-20 or 2026-11-21 at the commit named in the row. |
 | **Inferred** | Expected to work from reading the source code and the study reports, but not run during documentation. |
 | **Not available** | Needs artifacts that are not published. |
 
@@ -39,12 +40,34 @@ uv pip install -r requirements-lock.txt && uv pip install -e . --no-deps
 
 | command | status | result |
 |---|---|---|
-| `python -m pytest -q` (with the local artifacts present) | Verified | **344 passed** in about 5–6 minutes |
-| `python -m pytest -q` in a fresh clone (no artifacts) | Verified | **337 passed, 7 failed.** All 7 fail with `FileNotFoundError` for two gitignored checkpoints (listed below). |
+| `python -m pytest -q` (working copy with all 937 artifacts present) | Verified (Phase 2) | after Batch 0 (`a9cab91`): **484 passed**. After Batch 1 (tests as of `d90936e`): **565 passed**. |
+| `python -m pytest -q` in a fresh clone (no artifacts) | Verified (Phase 2) | after Batch 0: **474 passed, 10 skipped**. After Batch 1: **555 passed, 10 skipped**. The skips are the `requires_artifacts` tests listed below. |
+| `python -m pytest -q` at tag `v2rl-snapshot-2026-11-20` | Verified | 344 passed with artifacts. In a fresh clone, 337 passed and 7 **failed** with `FileNotFoundError`; Phase 2 Batch 0 made them skip instead. |
 | `python -m pytest -q tests/test_pmx_*.py` (simulator only) | Inferred | subset of the verified run |
 | `cd showcase/huggingface_space && ../.venv/bin/python -m pytest -q tests` | Verified | 32 passed (showcase environment) |
 
-The seven tests that need unavailable artifacts load `results/v2rl/pilot/td3_clean_k10/seed_0/best.pt` or
+**These counts are observations, not guarantees.** They hold for the verified environment and the commits named.
+They change whenever tests are added, and on other platforms the exact-only golden comparisons are skipped (see
+"Golden regression tests" below). A full run takes several minutes; the slowest tests are marked `slow`.
+
+**The `requires_artifacts` marker.** A test that needs gitignored files declares them with
+`@pytest.mark.requires_artifacts("path", ...)` (`tests/conftest.py`). Before the test runs:
+
+- if any declared file is **absent**, the test is **skipped**, and the skip reason names the files;
+- if a declared file is **present but its SHA-256 differs** from `ARTIFACTS.sha256`, the test **fails**. A corrupted
+  artifact is never silently skipped.
+
+Three integrity tests in `tests/test_frozen_files.py` also need artifacts:
+
+- the ten pinned checkpoints, declared as paths;
+- the gitignored part of the 779-file manifest;
+- every file in `ARTIFACTS.sha256`.
+
+The last two carry the marker without paths and check availability themselves. They first verify every file that is
+present, then skip only if some are absent. These three tests and the seven below make up the ten skips of a fresh
+clone.
+
+The seven research tests that need unavailable artifacts load `results/v2rl/pilot/td3_clean_k10/seed_0/best.pt` or
 `results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt`:
 
 - `tests/test_v2rl_offline_critic.py::test_snapshot_restore_equals_full_replay`
@@ -54,6 +77,18 @@ The seven tests that need unavailable artifacts load `results/v2rl/pilot/td3_cle
 - `tests/test_v2rl_structured_critic.py::test_gradient_flow_to_both_parts_and_no_imposed_sign`
 - `tests/test_v2rl_structured_critic.py::test_inputs_are_the_policy_observation_layout_only`
 - `tests/test_v2rl_structured_online.py::test_counterfactual_helpers_equal_the_validated_offline_versions`
+
+**Golden regression tests.** `tests/test_golden_*.py` recompute recorded cases and compare them with fixtures in
+`tests/data/golden/`: learner updates, training traces, rule policies, evaluation, statistics and cohorts. The fixtures
+come from the unmodified implementation. `metadata.json` records the platform they were generated on.
+
+- **Exact mode.** If OS, machine, Python, PyTorch, NumPy, SciPy and pandas all match `metadata.json` (macOS 14.3
+  arm64, Python 3.10.20, PyTorch 2.1.2, NumPy 1.25.2, SciPy 1.11.1, pandas 2.0.3), every comparison is exact.
+- **Portable mode** applies automatically on any other platform. Simulator, statistics and learner outputs are
+  compared within numerical tolerances, and training traces get behavioural checks. Those traces are chaotic under
+  floating-point differences, so the exact trace and cohort-hash comparisons are skipped. On the verified machine,
+  `ONCORL_GOLDEN_PORTABLE=1 python -m pytest -q tests/test_golden_*.py` forces portable mode: 105 passed, 9 skipped.
+  Expect those 9 extra skips on other platforms.
 
 `ruff check scripts src tests` reports 55 pre-existing style findings. They are left unfixed because three are in the
 hash-frozen `src/oncorl/v2rl/learners.py` ([`docs/research/integrity.md`](../research/integrity.md) §4).
@@ -99,6 +134,40 @@ equality across platforms or library versions is not expected. The per-study she
 (`scripts/v2rl_*_k10.sh`, `scripts/v2rl_structured_online.sh`) record the exact training invocations, and every run
 directory stores its resolved `config.yaml`.
 
+### Run provenance (`run_metadata.json`)
+
+Implemented 2026-11-20 (Phase 2 Batch 1). Every run directory created by `scripts/v2rl_train.py` also receives
+`run_metadata.json`, schema `oncorl.run-metadata/1`. Each invocation records one session. A fresh run starts a new
+record, as it also rewrites the other outputs; a `--resume` run appends to the existing one. A session holds:
+
+- the provenance record (`oncorl.provenance/1`): git commit, branch, `git describe`, dirty state (changed tracked
+  paths and an untracked-file count), Python, OS and machine, versions of the relevant packages, the SHA-256 of the
+  configuration file and of the training source files (the script, `seeding.py`, and the `v2rl`, `pmx` and `agents`
+  packages), the SHA-256 of the effective configuration after `--set` overrides, the command, and a UTC timestamp;
+- start and finish times, and the SHA-256 and size of every output file as left on disk.
+
+Guarantees, and how they were checked:
+
+- **Additive.** The record is collected before training without using random numbers, and written after it. The
+  smoke run was compared with provenance, with `--no-provenance`, and with the original script. `config.yaml`,
+  `selection.csv`, `updates.csv`, `trainer_state.json`, `best.pt` and `last.pt` were byte-identical in all three.
+  `episodes.csv` was identical apart from its wall-clock `elapsed_s` column, the replay-buffer arrays were identical,
+  and `train_summary.json` was identical apart from `wall_s` and `run_dir`. `tests/test_v2rl_train_provenance.py`
+  repeats this check.
+- **Complete or nothing.** If any part cannot be collected, for example outside a git checkout, the script exits
+  before training with an error naming the problem. `--no-provenance` trains exactly as before, without the file.
+- **Privacy.** Paths inside the repository are recorded relative to its root. Paths outside it are recorded by file
+  name only, the home directory is shown as `~`, and no user or host names are recorded.
+- Runs made before 2026-11-20, including every reported study run, have no `run_metadata.json`. Their record is the
+  saved `config.yaml`, the study reports and the registered hashes.
+
+A stand-alone record for any files and configuration (the CLI hashes the YAML as loaded, without training defaults):
+
+```bash
+python -m oncorl.provenance --config configs/v2rl/smoke.yaml --out <scratch>/provenance.json
+python -m oncorl.provenance --file <path> --file <path>     # prints to stdout; exit 2 if incomplete
+```
+
 ## 6. Checkpoints and other artifacts
 
 `ARTIFACTS.sha256` lists every gitignored research artifact: **937 files, 1.59 GB**. They exist on the author's machine
@@ -121,15 +190,44 @@ and in a local backup, but **are not publicly hosted** (the hosting decision is 
 |---|---|
 | recompute report statistics (`scripts/v2rl_*_report.py`, `scripts/v2rl_bounded_stats.py`) | v2 evaluation tables, which later studies merge with earlier ones |
 | diagnostics on trained agents (`scripts/v2rl_audit.py`, `v2rl_coordinated.py probe`, `v2rl_nstep.py calibrate`) | v2 checkpoints and evaluation tables |
-| the 7 tests above | two `best.pt` files |
+| the 7 research tests in §2 (skipped without them) | two `best.pt` files |
 | the 779-file baseline manifest check | the files it lists |
 
 The one-shot audit-cohort and canary episode tables **are** in git, because by design they cannot be regenerated.
 
-**Verifying artifacts** once they are obtained (the retrieval method is not yet available):
+### Artifact commands
+
+`python -m oncorl.artifacts` (Phase 2 Batch 1) uses `ARTIFACTS.sha256` as the authoritative list of files and hashes.
+
+| command | status | what it does |
+|---|---|---|
+| `python -m oncorl.artifacts status` | Verified (Phase 2, `d90936e`): 937 listed, 937 matching | Puts every listed artifact in one of four groups: **matching**; **missing**; **corrupted**, meaning present with a different SHA-256; or **unsafe**, meaning a symbolic link, under a symlinked directory, or not a regular file. Add `--show missing` (or `corrupted`, `unsafe`, `matching`) to list files, or `--json` for machine-readable output. |
+| `python -m oncorl.artifacts verify` | Verified (Phase 2): `verify: OK` | Same check. Exits 1 if anything is corrupted or unsafe, and with `--require-all` also if anything is missing. Exits 2 if the manifest is malformed. |
+| `python -m oncorl.artifacts fetch --bundle NAME --source FILE` | Implemented and tested with local test bundles only. No real bundle exists. | Installs one bundle listed in `artifacts/bundles.json` from a local `tar.gz` archive (`--dry-run` verifies without placing). |
+
+**What `fetch` checks**, in order, before anything is placed:
+
+1. The archive's SHA-256 and size match the registry, which catches partial downloads and corruption.
+2. Destinations: no symlinked path component, and no existing file with different content. Identical existing files
+   are reported as already present. A conflict aborts the fetch before extraction.
+3. Members: each must be a regular file with a normalised relative path, listed in the bundle entry and in
+   `ARTIFACTS.sha256`. Absolute paths, `..`, duplicates, unexpected or missing members, symlinks, hard links and
+   devices are rejected.
+4. Each member is extracted to a staging directory inside the repository, and must match its SHA-256 in
+   `ARTIFACTS.sha256`.
+5. Only then are files placed, by hard link, which never overwrites an existing file. The staging directory is
+   always removed.
+
+**Not implemented: remote hosting.** `artifacts/bundles.json` (schema `oncorl.artifact-bundles/1`) lists **no bundles
+and no download URLs**. `fetch` never accesses the network. Without `--source`, or given a URL, it refuses and exits 1.
+How and where the artifacts will be hosted is still undecided. Until then the artifacts cannot be obtained from this
+repository.
+
+**Verifying artifacts** once they are obtained:
 
 ```bash
-shasum -a 256 -c --quiet ARTIFACTS.sha256
+python -m oncorl.artifacts verify --require-all
+shasum -a 256 -c --quiet ARTIFACTS.sha256     # equivalent manual check
 ```
 
 ## 7. Pitfalls checklist
