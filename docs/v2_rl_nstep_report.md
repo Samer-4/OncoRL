@@ -1,5 +1,14 @@
 # OncoRL v2: n-step (n = 3) critic targets for TD3 and coordinated MATD3 at κ = 10, five seeds (research only, exploratory)
 
+> **Erratum notice (added 2026-11-20; the report body below is unchanged).** The matched-toxicity values for
+> coordinated MATD3 n = 3 in this report extrapolated the straight κ10–κ15 rule frontier beyond its support (DSN
+> 6.9–11.1) and overstate its deficits about fourfold (erratum E1, `docs/v2_rl_engineering_audit.md` F3). With the full
+> piecewise frontier: C3 − C1 −0.096 → **−0.010** (bootstrap [−0.041, +0.059], seed-level t [−0.042, +0.085]);
+> C3 − rule −0.111 → **−0.026** (bootstrap [−0.044, +0.016]); interaction −0.079 → +0.006. TD3 n = 3 − rule is
+> unchanged (−0.059, lower under both intervals). The qualitative conclusions stand: no critic-accuracy gain, no
+> detectable n = 3 benefit, and 2 of 5 coordinated seeds collapsed. Details:
+> [`docs/research/errata.md`](research/errata.md), entry E1.
+
 > **Simulation only.** Synthetic patients drawn from published population models; not a clinically validated
 > population. Nothing here makes a claim about real-world dosing safety or efficacy.
 

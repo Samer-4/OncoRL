@@ -1,5 +1,13 @@
 # OncoRL v2: sequential (toxicity-led) coordinated MATD3 at κ = 10, five seeds (research only, exploratory)
 
+> **Erratum notice (added 2026-11-20; the report body below is unchanged).** Intervals in this report are
+> hierarchical-bootstrap only. Erratum E2 (`docs/v2_rl_engineering_audit.md` F4) recomputed the main contrasts with
+> seed-level Welch t intervals. C − B raw tumour control (+0.060) stays called: t [+0.016, +0.104]. C − B at matched
+> toxicity, +0.055 with bootstrap [+0.007, +0.101], is **not** excluded from zero by the t interval [−0.003, +0.113].
+> C − A at matched toxicity, +0.027, has t [−0.035, +0.088]: still no demonstrable difference. Under the
+> both-intervals rule, the "Better" verdict for C over B therefore rests on raw tumour control, not on the
+> matched-toxicity contrast. Details: [`docs/research/errata.md`](research/errata.md), entry E2.
+
 > **Simulation only.** Synthetic patients are drawn from published population models; this is not a clinically
 > validated population. The 0–100 mg/m² range and the ±20 mg/m² adjustment bound are experimental design choices,
 > not dosing recommendations or safety margins. Nothing here makes a claim about real-world dosing safety or efficacy.

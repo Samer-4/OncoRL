@@ -1,5 +1,13 @@
 # OncoRL v2: TD3 vs MATD3 at κ = 10, five seeds (research only)
 
+> **Later re-analysis notice (added 2026-11-20; the report body below is unchanged).** This report called differences
+> with a hierarchical bootstrap only. The engineering audit later found that interval about 20–25% narrower than a
+> seed-level t interval, and adopted a stricter rule: a difference is called only if both intervals exclude zero
+> (erratum E2). Under that rule, original TD3 versus the tuned titration rule at matched toxicity is −0.042, bootstrap
+> [−0.086, −0.009], seed-level t [−0.089, +0.004]: **not called** on clean observations, and called lower with medium
+> noise (−0.074) (`docs/v2_rl_structured_critic.md` §6.1 and §6.3). The MATD3 − TD3 contrasts below were not recomputed
+> with seed-level intervals. Details: [`docs/research/errata.md`](research/errata.md), entries E2 and R1.
+
 > **Simulation only.** Synthetic patients drawn from published population models (not a clinically validated
 > population). The combined model is not clinically validated. The 0–100 mg/m² range is an exploratory simulated
 > dose range, not a dosing recommendation. Nothing here makes a claim about real-world dosing safety or efficacy.

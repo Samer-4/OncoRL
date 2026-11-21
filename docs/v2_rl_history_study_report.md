@@ -1,5 +1,12 @@
 # OncoRL v2: history-aware TD3 and MATD3 at κ = 10, five seeds (research only, exploratory)
 
+> **Erratum notice (added 2026-11-20; the report body below is unchanged).** (1) Four ablation rows lay outside the
+> support of the straight κ10–κ15 rule frontier used here. With the full piecewise frontier the largest change is
+> TD3-history "no-tox": −0.193 → −0.128; the primary contrasts were within support (erratum E1,
+> `docs/v2_rl_engineering_audit.md` F3). (2) Intervals here are hierarchical-bootstrap only (erratum E2). Under the later
+> both-intervals rule, arm A (original TD3) versus the titration rule is not called on clean observations (entry R1);
+> arms B–D were not re-analysed. Details: [`docs/research/errata.md`](research/errata.md), entries E1, E2 and R1.
+
 > **Simulation only.** Synthetic patients drawn from published population models (not a clinically validated
 > population). The combined model is not clinically validated. The 0–100 mg/m² range is an exploratory simulated
 > dose range, not a dosing recommendation. Nothing here makes a claim about real-world dosing safety or efficacy.
