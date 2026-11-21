@@ -1,0 +1,16 @@
+matd3-hard_min-exec_clean_k10/seed_0 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+matd3-hard_min-exec_clean_k10/seed_1 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+matd3-hard_min-exec_clean_k10/seed_2 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+matd3-hard_min-exec_clean_k10/seed_3 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+matd3-hard_min-exec_clean_k10/seed_4 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+td3_clean_k10/seed_0 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+td3_clean_k10/seed_1 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+td3_clean_k10/seed_2 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+td3_clean_k10/seed_3 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+td3_clean_k10/seed_4 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+matd3-hard_min_clean_k10/seed_0 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+matd3-hard_min_clean_k10/seed_1 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+matd3-hard_min_clean_k10/seed_2 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+matd3-hard_min_clean_k10/seed_3 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+matd3-hard_min_clean_k10/seed_4 {'episodes.csv': True, 'updates.csv': True, 'selection.csv': False} {}
+MISMATCH

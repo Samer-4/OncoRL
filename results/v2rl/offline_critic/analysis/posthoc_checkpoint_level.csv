@@ -1,0 +1,16 @@
+metric,group,n_checkpoints,mean_change,t_lo,t_hi,n_unchanged,posthoc
+pairwise_acc_material,pooled,10,0.05358,-0.0074251,0.11459,6,True
+pairwise_acc_material,TD3 n=1,5,0.079882,-0.061754,0.22152,3,True
+pairwise_acc_material,coordinated MATD3 n=1,5,0.027278,-0.022727,0.077283,3,True
+pairwise_acc_all,pooled,10,0.042892,-0.011052,0.096836,6,True
+pairwise_acc_all,TD3 n=1,5,0.066162,-0.058755,0.19108,3,True
+pairwise_acc_all,coordinated MATD3 n=1,5,0.019622,-0.025484,0.064728,3,True
+gradient_acc,pooled,10,0.028175,-0.0084137,0.064764,7,True
+gradient_acc,TD3 n=1,5,0.047048,-0.036827,0.13092,3,True
+gradient_acc,coordinated MATD3 n=1,5,0.009302,-0.016524,0.035128,4,True
+calib_rmse_diff,pooled,10,-0.003966,-0.019981,0.012049,6,True
+calib_rmse_diff,TD3 n=1,5,-0.00054,-0.037304,0.036224,3,True
+calib_rmse_diff,coordinated MATD3 n=1,5,-0.007392,-0.025878,0.011094,3,True
+level_rmse,pooled,10,0.039508,-0.0085492,0.087565,6,True
+level_rmse,TD3 n=1,5,0.059224,-0.054798,0.17325,3,True
+level_rmse,coordinated MATD3 n=1,5,0.019792,-0.014208,0.053792,3,True

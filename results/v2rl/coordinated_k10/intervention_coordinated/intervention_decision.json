@@ -1,0 +1,11 @@
+{
+  "decision": {
+    "C coordinated": {
+      "H1": true,
+      "H2": true,
+      "H3_dG_positive_in_tolerant_looking": true
+    }
+  },
+  "proceed": true,
+  "wall_s": 1085
+}

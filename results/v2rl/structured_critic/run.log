@@ -1,0 +1,22 @@
+[0 s] simulating cohorts 7 (dev) and 8 (confirmation)
+  16/1012 tasks in 6 s
+  200/1012 tasks in 74 s
+  600/1012 tasks in 249 s
+  1012/1012 tasks in 445 s
+[449 s] new cohorts: {7: 32, 8: 60} | ok 1012 skipped 0 errors 0
+  A1 seed 0: B step 250, S step 260 (guard True, bell x1.020 of B min; |W_g| 0.099) [458 s]
+  A1 seed 1: B step 300, S step 210 (guard True, bell x1.023 of B min; |W_g| 0.108) [467 s]
+  A1 seed 2: B step 220, S step 60 (guard True, bell x1.037 of B min; |W_g| 0.066) [475 s]
+  A1 seed 3: B step 250, S step 350 (guard True, bell x1.009 of B min; |W_g| 0.099) [484 s]
+  A1 seed 4: B step 290, S step 270 (guard True, bell x1.026 of B min; |W_g| 0.115) [493 s]
+  C1 seed 0: B step 360, S step 100 (guard True, bell x1.089 of B min; |W_g| 0.089) [502 s]
+  C1 seed 1: B step 290, S step 270 (guard True, bell x1.021 of B min; |W_g| 0.186) [510 s]
+  C1 seed 2: B step 140, S step 300 (guard True, bell x1.006 of B min; |W_g| 0.179) [519 s]
+  C1 seed 3: B step 330, S step 330 (guard True, bell x1.004 of B min; |W_g| 0.132) [527 s]
+  C1 seed 4: B step 250, S step 270 (guard True, bell x1.014 of B min; |W_g| 0.098) [536 s]
+[536 s] evaluating the confirmation cohort once
+{"decision": "GO", "checks": {"T1": true, "T2": true, "T3": true, "T4": true, "T5": true, "T6": true, "T7": true, "T8": true, "T9": true, "T10": true, "T11": true}, "updated": {"B": 10, "S": 10}, "guard_met": {"B": 10, "S": 10}, "n_patients": 60, "total_elapsed_s": 538.2837100028992}
+real 540.27
+user 2995.57
+sys 32.34
+exit=0

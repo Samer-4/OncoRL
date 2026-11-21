@@ -1,0 +1,423 @@
+{
+  "all_identical": true,
+  "history_eval": {
+    "fixed_100": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "nadir_guided": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "no_treatment": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_fixed_k10": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_fixed_k15": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_fixed_k20": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_fixed_k5": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_taper_k10": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_taper_k15": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_taper_k20": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_taper_k5": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_titrate_k10": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_titrate_k15": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_titrate_k20": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_titrate_k5": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "two_draw_reduction": {
+      "rows": 1400,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    }
+  },
+  "study_k10": {
+    "fixed_100": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "nadir_guided": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "no_treatment": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_fixed_k10": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_fixed_k15": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_fixed_k20": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_fixed_k5": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_taper_k10": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_taper_k15": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_taper_k20": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_taper_k5": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_titrate_k10": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_titrate_k15": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_titrate_k20": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "tuned_titrate_k5": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    },
+    "two_draw_reduction": {
+      "rows": 800,
+      "max_abs_diff": {
+        "tumour_control": 0.0,
+        "dsn_days": 0.0,
+        "cum_dose": 0.0,
+        "n_doses": 0.0,
+        "forced_holds": 0.0,
+        "requested_holds": 0.0,
+        "anc_nadir": 0.0
+      },
+      "identical_to_csv_precision": true
+    }
+  }
+}

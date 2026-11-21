@@ -1,0 +1,99 @@
+kind,subgroup,rows,row_type,label,metric,tc,dsn,adj,adj_lo,adj_hi,supported,cum_dose,point,boot_lo,boot_hi,t_lo,t_hi,called,rule_dsn_span
+susceptibility,zero-tox,134,arm,A1,levels,0.19708,0,,,,False,620.43,,,,,,,
+susceptibility,zero-tox,134,arm,C1,levels,0.21588,0,,,,False,655.53,,,,,,,
+susceptibility,zero-tox,134,arm,A2,levels,0.31602,0,,,,False,727.49,,,,,,,
+susceptibility,zero-tox,134,arm,C2,levels,0.27907,0,,,,False,713.53,,,,,,,
+susceptibility,zero-tox,134,arm,D,levels,0.16955,0,,,,False,640,,,,,,,
+susceptibility,zero-tox,134,contrast,A2-A1,tc,,,,,,,,0.11893,0.078854,0.16867,0.060516,0.17735,higher,0
+susceptibility,zero-tox,134,contrast,A2-A1,dsn,,,,,,,,0,0,0,0,0,no detectable difference,0
+susceptibility,zero-tox,134,contrast,A2-A1,adj,,,,,,,,,,,,,undefined (degenerate frontier),0
+susceptibility,zero-tox,134,contrast,C2-C1,tc,,,,,,,,0.063196,-0.014713,0.12421,-0.04307,0.16946,no detectable difference,0
+susceptibility,zero-tox,134,contrast,C2-C1,dsn,,,,,,,,0,0,0,0,0,no detectable difference,0
+susceptibility,zero-tox,134,contrast,C2-C1,adj,,,,,,,,,,,,,undefined (degenerate frontier),0
+susceptibility,zero-tox,134,contrast,C2-A2,tc,,,,,,,,-0.036942,-0.1264,0.017523,-0.15403,0.080149,no detectable difference,0
+susceptibility,zero-tox,134,contrast,C2-A2,dsn,,,,,,,,0,0,0,,,no detectable difference,0
+susceptibility,zero-tox,134,contrast,C2-A2,adj,,,,,,,,,,,,,undefined (degenerate frontier),0
+susceptibility,mid,133,arm,A1,levels,0.18946,5.6368,-0.046316,-0.076588,-0.019948,True,555.28,,,,,,,
+susceptibility,mid,133,arm,C1,levels,0.20634,6,-0.038768,-0.074664,-0.012811,True,578.77,,,,,,,
+susceptibility,mid,133,arm,A2,levels,0.305,8.9519,-0.0021148,-0.021671,0.02198,True,599.93,,,,,,,
+susceptibility,mid,133,arm,C2,levels,0.25742,8.032,-0.039887,-0.14219,0.022592,True,590.44,,,,,,,
+susceptibility,mid,133,arm,D,levels,0.15896,2.6485,0,-2.7756e-17,3.6473e-17,True,580.3,,,,,,,
+susceptibility,mid,133,contrast,A2-A1,tc,,,,,,,,0.11554,0.074863,0.16661,0.062302,0.16879,higher,10.654
+susceptibility,mid,133,contrast,A2-A1,dsn,,,,,,,,3.315,1.7964,4.8461,1.0029,5.6272,higher,10.654
+susceptibility,mid,133,contrast,A2-A1,adj,,,,,,,,0.044201,0.023789,0.076131,0.028784,0.068679,higher,10.654
+susceptibility,mid,133,contrast,C2-C1,tc,,,,,,,,0.051082,-0.059833,0.13382,-0.08691,0.18907,no detectable difference,10.654
+susceptibility,mid,133,contrast,C2-C1,dsn,,,,,,,,2.032,0.32513,3.7455,-0.47414,4.5381,no detectable difference,10.654
+susceptibility,mid,133,contrast,C2-C1,adj,,,,,,,,-0.0011192,-0.080163,0.058203,-0.088106,0.098423,no detectable difference,10.654
+susceptibility,mid,133,contrast,C2-A2,tc,,,,,,,,-0.047578,-0.17679,0.02429,-0.19737,0.10221,no detectable difference,10.654
+susceptibility,mid,133,contrast,C2-A2,dsn,,,,,,,,-0.91992,-3.1444,0.78341,-3.502,1.6622,no detectable difference,10.654
+susceptibility,mid,133,contrast,C2-A2,adj,,,,,,,,-0.037772,-0.14276,0.023015,-0.15899,0.086943,no detectable difference,10.654
+susceptibility,high,133,arm,A1,levels,0.2593,22.731,-0.0053553,-0.038167,0.028217,True,452.9,,,,,,,
+susceptibility,high,133,arm,C1,levels,0.25352,20.819,0.014953,-0.036628,0.053628,True,449.17,,,,,,,
+susceptibility,high,133,arm,A2,levels,0.27756,21.043,0.035939,0.00274,0.064226,True,386.23,,,,,,,
+susceptibility,high,133,arm,C2,levels,0.25154,21.148,0.0084817,-0.047159,0.051897,True,396.25,,,,,,,
+susceptibility,high,133,arm,D,levels,0.20297,18.209,-2.7756e-17,-2.7756e-17,2.7756e-17,True,442.67,,,,,,,
+susceptibility,high,133,contrast,A2-A1,tc,,,,,,,,0.018265,-0.0093615,0.046717,-0.0076454,0.044176,no detectable difference,27.494
+susceptibility,high,133,contrast,A2-A1,dsn,,,,,,,,-1.6883,-4.5101,0.65296,-4.4556,1.0789,no detectable difference,27.494
+susceptibility,high,133,contrast,A2-A1,adj,,,,,,,,0.041294,0.015484,0.065356,0.020246,0.061465,higher,27.494
+susceptibility,high,133,contrast,C2-C1,tc,,,,,,,,-0.001984,-0.039391,0.039515,-0.062252,0.058284,no detectable difference,27.494
+susceptibility,high,133,contrast,C2-C1,dsn,,,,,,,,0.32895,-1.7952,2.3254,-2.0653,2.7232,no detectable difference,27.494
+susceptibility,high,133,contrast,C2-C1,adj,,,,,,,,-0.0064708,-0.030613,0.021217,-0.039273,0.026746,no detectable difference,27.494
+susceptibility,high,133,contrast,C2-A2,tc,,,,,,,,-0.026026,-0.08407,0.022353,-0.089108,0.037055,no detectable difference,27.494
+susceptibility,high,133,contrast,C2-A2,dsn,,,,,,,,0.10489,-2.2451,2.8395,-2.6273,2.8371,no detectable difference,27.494
+susceptibility,high,133,contrast,C2-A2,adj,,,,,,,,-0.027457,-0.083131,0.016566,-0.098794,0.044597,no detectable difference,27.494
+anc_model,friberg_2002,100,arm,A1,levels,0.23261,5.098,-0.043768,-0.13157,0.052415,True,588.07,,,,,,,
+anc_model,friberg_2002,100,arm,C1,levels,0.24348,4.7805,-0.0071787,-0.12769,0.095711,True,602.66,,,,,,,
+anc_model,friberg_2002,100,arm,A2,levels,0.34038,5.3545,0.043234,-0.018527,0.16032,True,646.37,,,,,,,
+anc_model,friberg_2002,100,arm,C2,levels,0.30735,5.4725,0.00064697,-0.099,0.11326,True,644.96,,,,,,,
+anc_model,friberg_2002,100,arm,D,levels,0.216,4.3525,0,-2.7756e-17,4.198e-17,True,609.3,,,,,,,
+anc_model,friberg_2002,100,contrast,A2-A1,tc,,,,,,,,0.10778,0.069602,0.1529,0.055769,0.15978,higher,7.315
+anc_model,friberg_2002,100,contrast,A2-A1,dsn,,,,,,,,0.2565,-0.66314,1.196,-0.407,0.92,no detectable difference,7.315
+anc_model,friberg_2002,100,contrast,A2-A1,adj,,,,,,,,0.087003,0.025707,0.16091,0.059862,0.12776,higher,7.315
+anc_model,friberg_2002,100,contrast,C2-C1,tc,,,,,,,,0.063869,-0.0053913,0.11666,-0.028585,0.15632,no detectable difference,7.315
+anc_model,friberg_2002,100,contrast,C2-C1,dsn,,,,,,,,0.692,-0.38925,1.7399,-0.61149,1.9955,no detectable difference,7.315
+anc_model,friberg_2002,100,contrast,C2-C1,adj,,,,,,,,0.0078257,-0.037404,0.060087,-0.019041,0.025089,no detectable difference,7.315
+anc_model,friberg_2002,100,contrast,C2-A2,tc,,,,,,,,-0.033031,-0.11758,0.017347,-0.14088,0.074816,no detectable difference,7.315
+anc_model,friberg_2002,100,contrast,C2-A2,dsn,,,,,,,,0.118,-0.88591,1.1793,-1.0271,1.2631,no detectable difference,7.315
+anc_model,friberg_2002,100,contrast,C2-A2,adj,,,,,,,,-0.042587,-0.15401,0.036783,-0.16997,0.071356,no detectable difference,7.315
+anc_model,hansson_2010,100,arm,A1,levels,0.20698,11.059,-0.057587,-0.086313,-0.024349,True,524.75,,,,,,,
+anc_model,hansson_2010,100,arm,C1,levels,0.21701,10.786,-0.040866,-0.077782,-0.002827,True,534.3,,,,,,,
+anc_model,hansson_2010,100,arm,A2,levels,0.29462,12.79,0.011138,-0.014452,0.036242,True,528.84,,,,,,,
+anc_model,hansson_2010,100,arm,C2,levels,0.24419,11.907,-0.031273,-0.11314,0.023675,True,519.36,,,,,,,
+anc_model,hansson_2010,100,arm,D,levels,0.13932,5.945,0,-2.7756e-17,2.7756e-17,True,493.9,,,,,,,
+anc_model,hansson_2010,100,contrast,A2-A1,tc,,,,,,,,0.087633,0.033597,0.13613,0.013342,0.16192,higher,14.68
+anc_model,hansson_2010,100,contrast,A2-A1,dsn,,,,,,,,1.731,-0.57805,3.9946,-1.5792,5.0412,no detectable difference,14.68
+anc_model,hansson_2010,100,contrast,A2-A1,adj,,,,,,,,0.068725,0.03391,0.09708,0.034991,0.094272,higher,14.68
+anc_model,hansson_2010,100,contrast,C2-C1,tc,,,,,,,,0.027185,-0.053943,0.10328,-0.093595,0.14797,no detectable difference,14.68
+anc_model,hansson_2010,100,contrast,C2-C1,dsn,,,,,,,,1.121,-1.5922,4.3553,-3.4596,5.7016,no detectable difference,14.68
+anc_model,hansson_2010,100,contrast,C2-C1,adj,,,,,,,,0.009593,-0.04527,0.04538,-0.053613,0.064365,no detectable difference,14.68
+anc_model,hansson_2010,100,contrast,C2-A2,tc,,,,,,,,-0.050424,-0.15684,0.028569,-0.18315,0.082303,no detectable difference,14.68
+anc_model,hansson_2010,100,contrast,C2-A2,dsn,,,,,,,,-0.8835,-3.3077,1.591,-3.7814,2.0144,no detectable difference,14.68
+anc_model,hansson_2010,100,contrast,C2-A2,adj,,,,,,,,-0.04241,-0.12771,0.018241,-0.15034,0.066814,no detectable difference,14.68
+anc_model,kloft_2006,100,arm,A1,levels,0.20697,13.236,-0.053527,-0.096748,-0.011034,True,519.55,,,,,,,
+anc_model,kloft_2006,100,arm,C1,levels,0.20977,12.201,-0.024943,-0.07502,0.025408,True,528.98,,,,,,,
+anc_model,kloft_2006,100,arm,A2,levels,0.27164,13.47,0.0053022,-0.024118,0.056185,True,516.56,,,,,,,
+anc_model,kloft_2006,100,arm,C2,levels,0.22183,12.239,-0.013824,-0.095109,0.052852,True,493.23,,,,,,,
+anc_model,kloft_2006,100,arm,D,levels,0.16032,9.2175,2.7756e-17,-2.7756e-17,2.7756e-17,True,526.35,,,,,,,
+anc_model,kloft_2006,100,contrast,A2-A1,tc,,,,,,,,0.064662,0.030572,0.09732,0.030157,0.099168,higher,16.67
+anc_model,kloft_2006,100,contrast,A2-A1,dsn,,,,,,,,0.234,-1.5445,1.7581,-1.2049,1.6729,no detectable difference,16.67
+anc_model,kloft_2006,100,contrast,A2-A1,adj,,,,,,,,0.058829,0.029988,0.10109,0.025474,0.097567,higher,16.67
+anc_model,kloft_2006,100,contrast,C2-C1,tc,,,,,,,,0.012067,-0.060052,0.073141,-0.08608,0.11021,no detectable difference,16.67
+anc_model,kloft_2006,100,contrast,C2-C1,dsn,,,,,,,,0.038,-1.5779,1.9661,-2.3208,2.3968,no detectable difference,16.67
+anc_model,kloft_2006,100,contrast,C2-C1,adj,,,,,,,,0.01112,-0.042042,0.053159,-0.050642,0.072882,no detectable difference,16.67
+anc_model,kloft_2006,100,contrast,C2-A2,tc,,,,,,,,-0.049802,-0.14855,0.019658,-0.17757,0.077964,no detectable difference,16.67
+anc_model,kloft_2006,100,contrast,C2-A2,dsn,,,,,,,,-1.2305,-2.923,0.2122,-2.8907,0.42969,no detectable difference,16.67
+anc_model,kloft_2006,100,contrast,C2-A2,adj,,,,,,,,-0.019126,-0.10694,0.030839,-0.12953,0.081137,no detectable difference,16.67
+anc_model,ozawa_2007,100,arm,A1,levels,0.21437,8.336,0.018048,-0.041059,0.094114,True,539.87,,,,,,,
+anc_model,ozawa_2007,100,arm,C1,levels,0.23063,7.901,0.053741,-0.0033819,0.1251,True,579.62,,,,,,,
+anc_model,ozawa_2007,100,arm,A2,levels,0.29164,8.278,0.097093,0.037517,0.21168,True,594.66,,,,,,,
+anc_model,ozawa_2007,100,arm,C2,levels,0.2775,9.19,0.055001,-0.039661,0.1514,True,610.86,,,,,,,
+anc_model,ozawa_2007,100,arm,D,levels,0.19292,8.225,0,-2.7756e-17,2.7756e-17,True,588.6,,,,,,,
+anc_model,ozawa_2007,100,contrast,A2-A1,tc,,,,,,,,0.077267,0.02126,0.13176,-0.0011626,0.1557,no detectable difference,12.073
+anc_model,ozawa_2007,100,contrast,A2-A1,dsn,,,,,,,,-0.058,-2.9026,3.0971,-4.346,4.23,no detectable difference,12.073
+anc_model,ozawa_2007,100,contrast,A2-A1,adj,,,,,,,,0.079044,0.0091151,0.18217,-0.013089,0.19385,no detectable difference,12.073
+anc_model,ozawa_2007,100,contrast,C2-C1,tc,,,,,,,,0.046862,-0.011905,0.091863,-0.030288,0.12401,no detectable difference,12.073
+anc_model,ozawa_2007,100,contrast,C2-C1,dsn,,,,,,,,1.289,-0.58361,3.0844,-1.2512,3.8292,no detectable difference,12.073
+anc_model,ozawa_2007,100,contrast,C2-C1,adj,,,,,,,,0.0012595,-0.077592,0.085649,-0.12896,0.13707,no detectable difference,12.073
+anc_model,ozawa_2007,100,contrast,C2-A2,tc,,,,,,,,-0.01414,-0.076827,0.036544,-0.08772,0.059441,no detectable difference,12.073
+anc_model,ozawa_2007,100,contrast,C2-A2,dsn,,,,,,,,0.912,-2.002,3.9371,-2.7347,4.5587,no detectable difference,12.073
+anc_model,ozawa_2007,100,contrast,C2-A2,adj,,,,,,,,-0.042092,-0.17349,0.048139,-0.19677,0.087718,no detectable difference,12.073

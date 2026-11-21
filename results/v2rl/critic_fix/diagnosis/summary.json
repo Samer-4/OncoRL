@@ -1,0 +1,25 @@
+{
+  "variance": {
+    "sd_between_states": 0.9521630543175531,
+    "sd_within_state": 0.03437046872969131,
+    "sd_dG_material_pairs": 0.06122949035818823,
+    "median_abs_dG_10mg_vs_own": 0.007595322045000001
+  },
+  "slopes": {
+    "corr_true_vs_A_within_state_slope": 0.026522469640797932,
+    "corr_true_vs_C_within_state_slope": 0.20301198570653015,
+    "sd_true_slope_per_10mg": 0.01791788724522802,
+    "sd_A_slope_per_10mg": 0.10368667827864128,
+    "mean_true_slope_per_10mg": 0.008875807644833115,
+    "mean_A_slope_per_10mg": -0.0011241790289122366,
+    "share_states_true_slope_positive": 0.7671875
+  },
+  "timing": {
+    "critic_values_and_support_s": 1.3013858795166016,
+    "A_and_C_s": 1.9706368446350098,
+    "B_s": 49.03885293006897,
+    "total_s": 49.163952112197876
+  },
+  "n_rows": 17591,
+  "n_patients": 128
+}

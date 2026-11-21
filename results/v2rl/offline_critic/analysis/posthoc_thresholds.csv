@@ -1,0 +1,9 @@
+variant,threshold,n_pairs,n_correct,acc,posthoc
+candidate (α=1),1e-09,10421,5614,0.53872,True
+candidate (α=1),0.005,6963,3787,0.54387,True
+candidate (α=1),0.02,3443,1892,0.54952,True
+candidate (α=1),0.05,1257,700,0.55688,True
+existing,1e-09,10421,5168,0.49592,True
+existing,0.005,6963,3416,0.49059,True
+existing,0.02,3443,1670,0.48504,True
+existing,0.05,1257,600,0.47733,True

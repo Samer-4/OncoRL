@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/pilot/matd3-softmin_st_clean_k10/seed_0",
+  "episode": 3000,
+  "best_score": -0.5960134001209919,
+  "best_episode": 2749,
+  "lam": [
+    0.071,
+    0.071,
+    0.071,
+    0.071
+  ],
+  "wall_s": 1969.4975261688232,
+  "torch_version": "2.1.2"
+}

@@ -1,0 +1,5 @@
+arm,name,supported,tc,tc_lo,tc_hi,dsn,dsn_lo,dsn_hi,adj,adj_lo,adj_hi,seeds,seeds_feasible,seed_sd_adj,noise
+A1,"TD3, n=1",True,0.30745,0.046878,0.51848,10.619,8.9275,12.389,-0.077075,-0.11161,-0.046267,5,1,0.032626,clean
+C1,"coordinated MATD3, n=1",True,0.31076,0.057736,0.51358,10.296,8.5863,12.034,-0.062904,-0.10247,-0.023189,5,2,0.042893,clean
+B1,"bounded coordinated MATD3, n=1",True,0.28657,0.032096,0.49394,9.3556,7.8633,11.025,-0.055553,-0.087311,-0.02485,5,4,0.035153,clean
+D,titrate-κ10 rule,True,0.24249,0.0011859,0.43399,6.3856,5.3696,7.4216,0,-5.5511e-17,5.5511e-17,,,,clean

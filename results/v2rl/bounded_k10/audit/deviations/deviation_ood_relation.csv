@@ -1,0 +1,17 @@
+arm,indicator,quartile,n,rank_accuracy,mean_abs_error,mean_abs_step_mg
+A1,local coverage,lowest,2838,0.51198,0.27565,22.5
+A1,local coverage,low,2838,0.44574,0.2885,19.383
+A1,local coverage,high,2838,0.44327,0.26188,18.091
+A1,local coverage,highest,2838,0.47216,0.20497,14.339
+A1,twin disagreement,lowest,2838,0.47886,0.20313,16.497
+A1,twin disagreement,low,2838,0.47075,0.2119,16.678
+A1,twin disagreement,high,2838,0.46195,0.23062,17.526
+A1,twin disagreement,highest,2838,0.46159,0.38534,23.611
+C1,local coverage,lowest,2760,0.50109,0.17179,15.997
+C1,local coverage,low,2759,0.51214,0.221,17.601
+C1,local coverage,high,2759,0.41573,0.2609,21.277
+C1,local coverage,highest,2760,0.46703,0.21934,18.56
+C1,twin disagreement,lowest,2760,0.475,0.17965,16.999
+C1,twin disagreement,low,2759,0.48677,0.17445,17.067
+C1,twin disagreement,high,2759,0.48641,0.20251,17.904
+C1,twin disagreement,highest,2760,0.44783,0.31638,21.462

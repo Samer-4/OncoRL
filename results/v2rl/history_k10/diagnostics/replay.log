@@ -1,0 +1,8 @@
+{
+  "rows_replay": 134886,
+  "rows_matched": 134886,
+  "rows_unmatched": 0,
+  "max_abs_diff_request": 4.999980926356784e-05,
+  "max_abs_diff_dose": 4.999980926356784e-05,
+  "max_abs_diff_severe_days": 0.0
+}

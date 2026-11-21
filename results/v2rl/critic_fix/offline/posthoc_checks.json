@@ -1,0 +1,12 @@
+{
+  "G7_registered_groups": {
+    "anc_set=friberg_2002": 0.0011299999999999644,
+    "anc_set=hansson_2010": 0.015249999999999986,
+    "anc_set=kloft_2006": 0.008560000000000012,
+    "anc_set=ozawa_2007": 0.022340000000000027,
+    "timing=course 2": 0.007719999999999949,
+    "timing=course 5+": 0.0008599999999999719,
+    "timing=courses 3-4": 0.011520000000000086
+  },
+  "posthoc": true
+}

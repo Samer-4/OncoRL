@@ -1,0 +1,7 @@
+A,B,noise,n,delta_tumour_control,dtc_ci_lo,dtc_ci_hi,delta_dsn_days,ddsn_ci_lo,ddsn_ci_hi,delta_cum_dose
+matd3-hard_min_gap_clean_k10,matd3-softmin_st_clean_k10,clean,400,0.033149,0.018196,0.050163,0.88,0.11116,1.6882,65.391
+matd3-hard_min_gap_clean_k10,matd3-softmin_st_clean_k10,medium,400,0.03213,0.016679,0.049286,0.855,0.16998,1.5731,51.004
+matd3-hard_min_gap_clean_k10,matd3-softmin_st_gap_clean_k10,clean,400,0.064065,0.038154,0.092677,0.63875,0.059328,1.2175,61.962
+matd3-hard_min_gap_clean_k10,matd3-softmin_st_gap_clean_k10,medium,400,0.052213,0.031798,0.073523,0.88375,0.31311,1.5002,42.759
+matd3-softmin_st_clean_k10,matd3-softmin_st_gap_clean_k10,clean,400,0.030916,0.010113,0.054735,-0.24125,-0.92153,0.405,-3.4294
+matd3-softmin_st_clean_k10,matd3-softmin_st_gap_clean_k10,medium,400,0.020083,0.0066366,0.034041,0.02875,-0.65375,0.68256,-8.2455

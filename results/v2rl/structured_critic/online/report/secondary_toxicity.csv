@@ -1,0 +1,85 @@
+row,metric,point,per_seed,boot_lo,boot_hi,t_lo,t_hi,called
+A1,prolonged_severe,0.1095,0.092 0.130 0.122 0.077 0.125,,,,,
+A1,anc_nadir,0.65988,0.717 0.613 0.612 0.705 0.653,,,,,
+A1,longest_severe_run_days,2.9961,2.731 3.254 3.249 2.714 3.033,,,,,
+A1,cum_dose,543.06,537.930 557.812 585.704 490.316 543.551,,,,,
+A1,n_doses,7.9765,7.990 7.968 7.992 7.952 7.980,,,,,
+A1,requested_holds,0.208,0.098 0.485 0.147 0.217 0.092,,,,,
+A1,n_visits,8.192,8.090 8.465 8.148 8.175 8.082,,,,,
+C1,prolonged_severe,0.1115,0.085 0.130 0.083 0.140 0.120,,,,,
+C1,anc_nadir,0.63482,0.674 0.601 0.681 0.603 0.615,,,,,
+C1,longest_severe_run_days,3.1161,2.855 3.331 2.842 3.344 3.209,,,,,
+C1,cum_dose,561.39,531.424 578.655 589.984 567.703 539.190,,,,,
+C1,n_doses,7.973,7.945 7.997 7.940 7.990 7.992,,,,,
+C1,requested_holds,0.2375,0.525 0.107 0.250 0.135 0.170,,,,,
+C1,n_visits,8.2165,8.475 8.110 8.193 8.140 8.165,,,,,
+A2,prolonged_severe,0.1415,0.145 0.142 0.145 0.138 0.138,,,,,
+A2,anc_nadir,0.59789,0.595 0.599 0.593 0.596 0.607,,,,,
+A2,longest_severe_run_days,3.3865,3.419 3.364 3.440 3.408 3.301,,,,,
+A2,cum_dose,571.61,561.496 562.421 611.671 603.310 519.143,,,,,
+A2,n_doses,6.825,6.295 7.460 6.485 7.553 6.332,,,,,
+A2,requested_holds,3.687,5.150 2.015 4.543 1.385 5.343,,,,,
+A2,n_visits,10.518,11.450 9.482 11.030 8.940 11.690,,,,,
+C2,prolonged_severe,0.135,0.142 0.133 0.122 0.140 0.138,,,,,
+C2,anc_nadir,0.60505,0.594 0.597 0.636 0.600 0.598,,,,,
+C2,longest_severe_run_days,3.3396,3.423 3.361 3.184 3.354 3.376,,,,,
+C2,cum_dose,567.11,590.017 602.315 459.651 580.687 602.856,,,,,
+C2,n_doses,7.046,6.955 7.753 6.317 6.905 7.300,,,,,
+C2,requested_holds,2.992,3.147 0.968 5.315 3.348 2.183,,,,,
+C2,n_visits,10.045,10.107 8.730 11.645 10.258 9.485,,,,,
+D,prolonged_severe,0.0775,,,,,,
+D,anc_nadir,0.80917,,,,,,
+D,longest_severe_run_days,2.4444,,,,,,
+D,cum_dose,554.54,,,,,,
+D,n_doses,8,,,,,,
+D,requested_holds,0,,,,,,
+D,n_visits,8.005,,,,,,
+A2-A1,prolonged_severe,0.032,,0.0115,0.058512,0.0038564,0.060144,higher
+A2-A1,anc_nadir,-0.061985,,-0.10321,-0.023287,-0.12426,0.00028628,no detectable difference
+A2-A1,longest_severe_run_days,0.39037,,0.17175,0.62729,0.04228,0.73847,higher
+A2-A1,cum_dose,28.546,,-9.1105,75.101,-35.191,92.283,no detectable difference
+A2-A1,n_doses,-1.1515,,-1.702,-0.60093,-1.9484,-0.3546,lower
+A2-A1,requested_holds,3.479,,1.8138,5.1336,1.0275,5.9305,higher
+A2-A1,n_visits,2.3265,,1.2144,3.441,0.66411,3.9889,higher
+C2-C1,prolonged_severe,0.0235,,0.0035,0.049,-0.0072766,0.054277,no detectable difference
+C2-C1,anc_nadir,-0.029769,,-0.056623,-0.0065439,-0.070187,0.01065,no detectable difference
+C2-C1,longest_severe_run_days,0.2235,,0.05185,0.4159,-0.066863,0.51386,no detectable difference
+C2-C1,cum_dose,5.7138,,-65.795,56.015,-92.524,103.95,no detectable difference
+C2-C1,n_doses,-0.927,,-1.3896,-0.48747,-1.5579,-0.29608,lower
+C2-C1,requested_holds,2.7545,,1.4649,4.1905,0.8204,4.6886,higher
+C2-C1,n_visits,1.8285,,0.98275,2.8261,0.51469,3.1423,higher
+C2-A2,prolonged_severe,-0.0065,,-0.0175,0.0015,-0.019033,0.0060325,no detectable difference
+C2-A2,anc_nadir,0.007159,,-0.0042135,0.023446,-0.018931,0.033249,no detectable difference
+C2-A2,longest_severe_run_days,-0.046875,,-0.14664,0.028753,-0.20286,0.10911,no detectable difference
+C2-A2,cum_dose,-4.5033,,-65.192,44.892,-117.17,108.16,no detectable difference
+C2-A2,n_doses,0.221,,-0.48556,0.85102,-0.57896,1.021,no detectable difference
+C2-A2,requested_holds,-0.695,,-2.5776,1.3967,-3.2642,1.8742,no detectable difference
+C2-A2,n_visits,-0.4735,,-1.713,0.93001,-2.2538,1.3068,no detectable difference
+A2-D,prolonged_severe,0.064,,0.0385,0.0905,0.059292,0.068708,higher
+A2-D,anc_nadir,-0.21128,,-0.23513,-0.18769,-0.21824,-0.20431,lower
+A2-D,longest_severe_run_days,0.94212,,0.83737,1.0545,0.87376,1.0105,higher
+A2-D,cum_dose,17.071,,-17.705,50.406,-29.177,63.319,no detectable difference
+A2-D,n_doses,-1.175,,-1.717,-0.63194,-1.9533,-0.39672,lower
+A2-D,requested_holds,3.687,,2.0829,5.2677,1.3884,5.9856,higher
+A2-D,n_visits,2.5135,,1.446,3.5661,0.98435,4.0427,higher
+C2-D,prolonged_severe,0.0575,,0.033488,0.083,0.047684,0.067316,higher
+C2-D,anc_nadir,-0.20412,,-0.2301,-0.17713,-0.22599,-0.18225,lower
+C2-D,longest_severe_run_days,0.89525,,0.76224,1.0157,0.78204,1.0085,higher
+C2-D,cum_dose,12.568,,-43.968,52.924,-62.893,88.028,no detectable difference
+C2-D,n_doses,-0.954,,-1.4305,-0.49796,-1.6118,-0.29623,lower
+C2-D,requested_holds,2.992,,1.6335,4.4667,0.99945,4.9845,higher
+C2-D,n_visits,2.04,,1.1344,3.0326,0.70097,3.379,higher
+A1-D,prolonged_severe,0.032,,0.0085,0.057512,0.0032635,0.060737,higher
+A1-D,anc_nadir,-0.14929,,-0.19186,-0.10608,-0.21068,-0.087908,lower
+A1-D,longest_severe_run_days,0.55175,,0.33011,0.77651,0.22184,0.88166,higher
+A1-D,cum_dose,-11.475,,-45.262,17.097,-54.687,31.737,no detectable difference
+A1-D,n_doses,-0.0235,,-0.047012,-0.0064875,-0.044161,-0.0028393,lower
+A1-D,requested_holds,0.208,,0.0885,0.37151,0.0058431,0.41016,higher
+A1-D,n_visits,0.187,,0.079,0.34452,-0.0085301,0.38253,no detectable difference
+C1-D,prolonged_severe,0.034,,0.0095,0.061512,0.0013251,0.066675,higher
+C1-D,anc_nadir,-0.17435,,-0.21127,-0.13694,-0.22325,-0.12545,lower
+C1-D,longest_severe_run_days,0.67175,,0.45375,0.87589,0.36129,0.98221,higher
+C1-D,cum_dose,6.8538,,-16.054,29.101,-24.474,38.182,no detectable difference
+C1-D,n_doses,-0.027,,-0.062512,-0.0045,-0.061803,0.0078026,no detectable difference
+C1-D,requested_holds,0.2375,,0.122,0.41752,0.027172,0.44783,higher
+C1-D,n_visits,0.2115,,0.1155,0.36054,0.028123,0.39488,higher

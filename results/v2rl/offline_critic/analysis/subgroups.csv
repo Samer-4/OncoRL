@@ -1,0 +1,127 @@
+variant,by,level,group,n_pairs,acc,share_higher_truly_better
+existing,anc_set,friberg_2002,pooled,1426,0.45863,0.87237
+existing,anc_set,friberg_2002,TD3 n=1,693,0.40981,0.87302
+existing,anc_set,friberg_2002,coordinated MATD3 n=1,733,0.50477,0.87176
+existing,anc_set,hansson_2010,pooled,2017,0.49876,0.82796
+existing,anc_set,hansson_2010,TD3 n=1,1033,0.48306,0.85479
+existing,anc_set,hansson_2010,coordinated MATD3 n=1,984,0.51524,0.7998
+existing,anc_set,kloft_2006,pooled,1642,0.47868,0.77771
+existing,anc_set,kloft_2006,TD3 n=1,832,0.47476,0.78966
+existing,anc_set,kloft_2006,coordinated MATD3 n=1,810,0.48272,0.76543
+existing,anc_set,ozawa_2007,pooled,1878,0.51651,0.76997
+existing,anc_set,ozawa_2007,TD3 n=1,949,0.51528,0.79979
+existing,anc_set,ozawa_2007,coordinated MATD3 n=1,929,0.51776,0.7395
+existing,sus_tertile,high,pooled,2600,0.53231,0.70654
+existing,sus_tertile,high,TD3 n=1,1318,0.47496,0.75038
+existing,sus_tertile,high,coordinated MATD3 n=1,1282,0.59126,0.66147
+existing,sus_tertile,low,pooled,2238,0.44281,0.979
+existing,sus_tertile,low,TD3 n=1,1063,0.43932,0.99436
+existing,sus_tertile,low,coordinated MATD3 n=1,1175,0.44596,0.96511
+existing,sus_tertile,mid,pooled,2125,0.48988,0.75718
+existing,sus_tertile,mid,TD3 n=1,1126,0.50977,0.76199
+existing,sus_tertile,mid,coordinated MATD3 n=1,999,0.46747,0.75175
+existing,timing,course 2,pooled,4274,0.48058,0.87038
+existing,timing,course 2,TD3 n=1,2172,0.45856,0.8895
+existing,timing,course 2,coordinated MATD3 n=1,2102,0.50333,0.85062
+existing,timing,course 5+,pooled,2034,0.49459,0.73255
+existing,timing,course 5+,TD3 n=1,995,0.47337,0.76382
+existing,timing,course 5+,coordinated MATD3 n=1,1039,0.51492,0.7026
+existing,timing,courses 3-4,pooled,655,0.54351,0.65191
+existing,timing,courses 3-4,TD3 n=1,340,0.58824,0.62353
+existing,timing,courses 3-4,coordinated MATD3 n=1,315,0.49524,0.68254
+existing,bucket,large increase (to 100),pooled,221,0.43891,0.71041
+existing,bucket,large increase (to 100),TD3 n=1,111,0.40541,0.71171
+existing,bucket,large increase (to 100),coordinated MATD3 n=1,110,0.47273,0.70909
+existing,bucket,medium (±10–20),pooled,1126,0.52753,0.84103
+existing,bucket,medium (±10–20),TD3 n=1,569,0.49736,0.87346
+existing,bucket,medium (±10–20),coordinated MATD3 n=1,557,0.55835,0.8079
+existing,bucket,non-reference,pooled,5230,0.48547,0.80554
+existing,bucket,non-reference,TD3 n=1,2627,0.47278,0.82147
+existing,bucket,non-reference,coordinated MATD3 n=1,2603,0.49827,0.78947
+existing,bucket,small (±5),pooled,386,0.48187,0.82902
+existing,bucket,small (±5),TD3 n=1,200,0.485,0.85
+existing,bucket,small (±5),coordinated MATD3 n=1,186,0.47849,0.80645
+control (α=0),anc_set,friberg_2002,pooled,1426,0.45863,0.87237
+control (α=0),anc_set,friberg_2002,TD3 n=1,693,0.40981,0.87302
+control (α=0),anc_set,friberg_2002,coordinated MATD3 n=1,733,0.50477,0.87176
+control (α=0),anc_set,hansson_2010,pooled,2017,0.49876,0.82796
+control (α=0),anc_set,hansson_2010,TD3 n=1,1033,0.48306,0.85479
+control (α=0),anc_set,hansson_2010,coordinated MATD3 n=1,984,0.51524,0.7998
+control (α=0),anc_set,kloft_2006,pooled,1642,0.47868,0.77771
+control (α=0),anc_set,kloft_2006,TD3 n=1,832,0.47476,0.78966
+control (α=0),anc_set,kloft_2006,coordinated MATD3 n=1,810,0.48272,0.76543
+control (α=0),anc_set,ozawa_2007,pooled,1878,0.51651,0.76997
+control (α=0),anc_set,ozawa_2007,TD3 n=1,949,0.51528,0.79979
+control (α=0),anc_set,ozawa_2007,coordinated MATD3 n=1,929,0.51776,0.7395
+control (α=0),sus_tertile,high,pooled,2600,0.53231,0.70654
+control (α=0),sus_tertile,high,TD3 n=1,1318,0.47496,0.75038
+control (α=0),sus_tertile,high,coordinated MATD3 n=1,1282,0.59126,0.66147
+control (α=0),sus_tertile,low,pooled,2238,0.44281,0.979
+control (α=0),sus_tertile,low,TD3 n=1,1063,0.43932,0.99436
+control (α=0),sus_tertile,low,coordinated MATD3 n=1,1175,0.44596,0.96511
+control (α=0),sus_tertile,mid,pooled,2125,0.48988,0.75718
+control (α=0),sus_tertile,mid,TD3 n=1,1126,0.50977,0.76199
+control (α=0),sus_tertile,mid,coordinated MATD3 n=1,999,0.46747,0.75175
+control (α=0),timing,course 2,pooled,4274,0.48058,0.87038
+control (α=0),timing,course 2,TD3 n=1,2172,0.45856,0.8895
+control (α=0),timing,course 2,coordinated MATD3 n=1,2102,0.50333,0.85062
+control (α=0),timing,course 5+,pooled,2034,0.49459,0.73255
+control (α=0),timing,course 5+,TD3 n=1,995,0.47337,0.76382
+control (α=0),timing,course 5+,coordinated MATD3 n=1,1039,0.51492,0.7026
+control (α=0),timing,courses 3-4,pooled,655,0.54351,0.65191
+control (α=0),timing,courses 3-4,TD3 n=1,340,0.58824,0.62353
+control (α=0),timing,courses 3-4,coordinated MATD3 n=1,315,0.49524,0.68254
+control (α=0),bucket,large increase (to 100),pooled,221,0.43891,0.71041
+control (α=0),bucket,large increase (to 100),TD3 n=1,111,0.40541,0.71171
+control (α=0),bucket,large increase (to 100),coordinated MATD3 n=1,110,0.47273,0.70909
+control (α=0),bucket,medium (±10–20),pooled,1126,0.52753,0.84103
+control (α=0),bucket,medium (±10–20),TD3 n=1,569,0.49736,0.87346
+control (α=0),bucket,medium (±10–20),coordinated MATD3 n=1,557,0.55835,0.8079
+control (α=0),bucket,non-reference,pooled,5230,0.48547,0.80554
+control (α=0),bucket,non-reference,TD3 n=1,2627,0.47278,0.82147
+control (α=0),bucket,non-reference,coordinated MATD3 n=1,2603,0.49827,0.78947
+control (α=0),bucket,small (±5),pooled,386,0.48187,0.82902
+control (α=0),bucket,small (±5),TD3 n=1,200,0.485,0.85
+control (α=0),bucket,small (±5),coordinated MATD3 n=1,186,0.47849,0.80645
+candidate (α=1),anc_set,friberg_2002,pooled,1426,0.50351,0.87237
+candidate (α=1),anc_set,friberg_2002,TD3 n=1,693,0.46176,0.87302
+candidate (α=1),anc_set,friberg_2002,coordinated MATD3 n=1,733,0.54297,0.87176
+candidate (α=1),anc_set,hansson_2010,pooled,2017,0.55875,0.82796
+candidate (α=1),anc_set,hansson_2010,TD3 n=1,1033,0.54889,0.85479
+candidate (α=1),anc_set,hansson_2010,coordinated MATD3 n=1,984,0.56911,0.7998
+candidate (α=1),anc_set,kloft_2006,pooled,1642,0.53959,0.77771
+candidate (α=1),anc_set,kloft_2006,TD3 n=1,832,0.57212,0.78966
+candidate (α=1),anc_set,kloft_2006,coordinated MATD3 n=1,810,0.50617,0.76543
+candidate (α=1),anc_set,ozawa_2007,pooled,1878,0.5623,0.76997
+candidate (α=1),anc_set,ozawa_2007,TD3 n=1,949,0.60274,0.79979
+candidate (α=1),anc_set,ozawa_2007,coordinated MATD3 n=1,929,0.52099,0.7395
+candidate (α=1),sus_tertile,high,pooled,2600,0.57077,0.70654
+candidate (α=1),sus_tertile,high,TD3 n=1,1318,0.5478,0.75038
+candidate (α=1),sus_tertile,high,coordinated MATD3 n=1,1282,0.59438,0.66147
+candidate (α=1),sus_tertile,low,pooled,2238,0.50492,0.979
+candidate (α=1),sus_tertile,low,TD3 n=1,1063,0.53151,0.99436
+candidate (α=1),sus_tertile,low,coordinated MATD3 n=1,1175,0.48085,0.96511
+candidate (α=1),sus_tertile,mid,pooled,2125,0.552,0.75718
+candidate (α=1),sus_tertile,mid,TD3 n=1,1126,0.57549,0.76199
+candidate (α=1),sus_tertile,mid,coordinated MATD3 n=1,999,0.52553,0.75175
+candidate (α=1),timing,course 2,pooled,4274,0.54562,0.87038
+candidate (α=1),timing,course 2,TD3 n=1,2172,0.54098,0.8895
+candidate (α=1),timing,course 2,coordinated MATD3 n=1,2102,0.55043,0.85062
+candidate (α=1),timing,course 5+,pooled,2034,0.52852,0.73255
+candidate (α=1),timing,course 5+,TD3 n=1,995,0.5407,0.76382
+candidate (α=1),timing,course 5+,coordinated MATD3 n=1,1039,0.51684,0.7026
+candidate (α=1),timing,courses 3-4,pooled,655,0.58015,0.65191
+candidate (α=1),timing,courses 3-4,TD3 n=1,340,0.65294,0.62353
+candidate (α=1),timing,courses 3-4,coordinated MATD3 n=1,315,0.50159,0.68254
+candidate (α=1),bucket,large increase (to 100),pooled,221,0.49774,0.71041
+candidate (α=1),bucket,large increase (to 100),TD3 n=1,111,0.4955,0.71171
+candidate (α=1),bucket,large increase (to 100),coordinated MATD3 n=1,110,0.5,0.70909
+candidate (α=1),bucket,medium (±10–20),pooled,1126,0.57993,0.84103
+candidate (α=1),bucket,medium (±10–20),TD3 n=1,569,0.58172,0.87346
+candidate (α=1),bucket,medium (±10–20),coordinated MATD3 n=1,557,0.5781,0.8079
+candidate (α=1),bucket,non-reference,pooled,5230,0.54034,0.80554
+candidate (α=1),bucket,non-reference,TD3 n=1,2627,0.54815,0.82147
+candidate (α=1),bucket,non-reference,coordinated MATD3 n=1,2603,0.53246,0.78947
+candidate (α=1),bucket,small (±5),pooled,386,0.51295,0.82902
+candidate (α=1),bucket,small (±5),TD3 n=1,200,0.545,0.85
+candidate (α=1),bucket,small (±5),coordinated MATD3 n=1,186,0.47849,0.80645

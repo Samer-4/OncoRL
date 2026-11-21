@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/structured_critic/online/canary/td3s_clean_k10/seed_0",
+  "episode": 1000,
+  "best_score": -0.5414649964066368,
+  "best_episode": 249,
+  "lam": [
+    0.039937500000000035,
+    0.039937500000000035,
+    0.039937500000000035,
+    0.039937500000000035
+  ],
+  "wall_s": 484.825865983963,
+  "torch_version": "2.1.2"
+}

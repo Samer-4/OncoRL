@@ -1,0 +1,4 @@
+policy,noise,n_pairs,delta_tumour_control,dtc_ci,delta_dsn_days,ddsn_ci
+fixed_60,medium,400,-9.8078e-06,"[-0.000, 0.000]",0.000625,"[0.00, 0.00]"
+fixed_65,medium,400,-1.0618e-05,"[-0.000, 0.000]",0.00125,"[0.00, 0.00]"
+fixed_70,medium,400,-1.1428e-05,"[-0.000, 0.000]",0.00125,"[0.00, 0.00]"

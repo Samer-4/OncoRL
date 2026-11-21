@@ -1,0 +1,15 @@
+rule,mean_regret,subset
+own dose,0.029184,all cached patients
+always highest,0.011184,all cached patients
+always lowest,0.048857,all cached patients
+uniform random,0.031942,all cached patients
+critic A argmax,0.029268,all cached patients
+critic B argmax,0.029352,all cached patients
+critic C argmax,0.013421,all cached patients
+own dose,0.027548,cohort-5 eval (consumed)
+always highest,0.0098718,cohort-5 eval (consumed)
+always lowest,0.050268,cohort-5 eval (consumed)
+uniform random,0.031523,cohort-5 eval (consumed)
+critic A argmax,0.029747,cohort-5 eval (consumed)
+critic B argmax,0.029844,cohort-5 eval (consumed)
+critic C argmax,0.024261,cohort-5 eval (consumed)

@@ -1,0 +1,13 @@
+arm,tert,pct_course_ends_true_severe,pct_course_ends_hidden_severe,pct_of_true_severe_hidden,median_true_nadir_day
+A TD3,low,0,0,0,
+A TD3,mid,26.35,10.05,38.15,8
+A TD3,high,60.58,14.23,23.49,9.5
+B TD3-history,low,0,0,0,
+B TD3-history,mid,24.68,10.04,40.69,8
+B TD3-history,high,56.27,12.66,22.5,9.5
+C MATD3,low,0.02035,0.02035,100,7.75
+C MATD3,mid,21.41,8.748,40.86,8
+C MATD3,high,53.96,12.33,22.84,9.5
+D MATD3-history,low,0,0,0,
+D MATD3-history,mid,25.65,10.37,40.45,8
+D MATD3-history,high,58.75,15.69,26.7,9.25

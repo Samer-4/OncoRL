@@ -1,0 +1,20 @@
+{
+  "rows_new": 4400,
+  "rows_matched": 4400,
+  "identical_to_csv_precision": true,
+  "max_abs_diff": {
+    "tumour_control": 0.0,
+    "dsn_days": 0.0,
+    "cum_dose": 0.0,
+    "n_doses": 0.0,
+    "forced_holds": 0.0,
+    "requested_holds": 0.0,
+    "anc_nadir": 0.0
+  },
+  "policies": [
+    "matd3_seq-adj20_clean_k10/seed_0",
+    "matd3_seq-adj20_clean_k10/seed_0@last",
+    "td3_clean_k10/seed_0",
+    "td3_clean_k10/seed_0@last"
+  ]
+}

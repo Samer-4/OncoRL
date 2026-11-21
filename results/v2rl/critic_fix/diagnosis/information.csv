@@ -1,0 +1,7 @@
+features,model,n_features,n_pairs,TPR_higher,TNR_lower,balanced_acc,auc
+dose only,logistic,5,36891,0.67692,0.51751,0.59721,0.63408
+dose only,mlp,5,36891,0.67975,0.5214,0.60057,0.63496
+dose + observations (deployable),logistic,32,36891,0.7476,0.72368,0.73564,0.82915
+dose + observations (deployable),mlp,32,36891,0.80387,0.65609,0.72998,0.8145
+dose + observations + hidden parameters (ORACLE),logistic,49,36891,0.80834,0.7824,0.79537,0.87536
+dose + observations + hidden parameters (ORACLE),mlp,49,36891,0.88481,0.64418,0.76449,0.8579

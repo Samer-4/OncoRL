@@ -1,0 +1,4 @@
+arm,ceiling_collapse,dual_pinned,no_feasible_ckpt,zero_gradient,seeds
+A1,0,0,0,n/a,5
+B1,0,0,0,0,5
+C1,0,0,0,1,5

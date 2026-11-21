@@ -1,0 +1,9 @@
+contrast,x,y,metric,point,lo,hi
+E_TD3,A3,A1,cum_dose,-7.8529,-54.688,39.945
+E_TD3,A3,A1,tumour_control,-0.019875,-0.043968,0.0060843
+E_MAT,C3,C1,cum_dose,51.826,-10.9,119.38
+E_MAT,C3,C1,tumour_control,0.066319,0.045668,0.090678
+X3,C3,A3,cum_dose,94.776,12.427,176.65
+X3,C3,A3,tumour_control,0.10499,0.050883,0.16639
+X1,C1,A1,cum_dose,35.097,-6.8244,71.751
+X1,C1,A1,tumour_control,0.018796,-0.022209,0.06143

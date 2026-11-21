@@ -1,0 +1,2 @@
+sel_tumour_control,sel_dsn,sel_prolonged,sel_cum_dose,sel_lagrangian,sel_max_config_dsn,sel_feasible,sel_score,episode,lam_mean
+-0.639457580626548,4.1525,0.12,338.6089513247134,-0.7454946341979763,6.51,1.0,-0.639457580626548,129,0.17875000000000002

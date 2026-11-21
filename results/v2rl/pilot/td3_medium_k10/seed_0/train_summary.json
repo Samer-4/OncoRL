@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/pilot/td3_medium_k10/seed_0",
+  "episode": 3000,
+  "best_score": -0.52772962845318,
+  "best_episode": 2749,
+  "lam": [
+    0.12475,
+    0.12475,
+    0.12475,
+    0.12475
+  ],
+  "wall_s": 2440.855161190033,
+  "torch_version": "2.1.2"
+}

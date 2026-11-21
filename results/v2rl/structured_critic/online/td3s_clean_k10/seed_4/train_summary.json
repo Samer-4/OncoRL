@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/structured_critic/online/td3s_clean_k10/seed_4",
+  "episode": 3000,
+  "best_score": -0.4739839370682592,
+  "best_episode": 1499,
+  "lam": [
+    0.11756249999999993,
+    0.11756249999999993,
+    0.11756249999999993,
+    0.11756249999999993
+  ],
+  "wall_s": 1734.1697371006012,
+  "torch_version": "2.1.2"
+}

@@ -1,0 +1,31 @@
+arm,seed,input,auc_zero_tox_vs_rest
+C MATD3,0,oncology actor input,0.7082
+C MATD3,0,toxicity actor input,0.9332
+C MATD3,0,joint input (TD3 actor),0.9319
+C MATD3,1,oncology actor input,0.6305
+C MATD3,1,toxicity actor input,0.9418
+C MATD3,1,joint input (TD3 actor),0.9397
+C MATD3,2,oncology actor input,0.7826
+C MATD3,2,toxicity actor input,0.9356
+C MATD3,2,joint input (TD3 actor),0.9329
+C MATD3,3,oncology actor input,0.5762
+C MATD3,3,toxicity actor input,0.9284
+C MATD3,3,joint input (TD3 actor),0.9259
+C MATD3,4,oncology actor input,0.766
+C MATD3,4,toxicity actor input,0.9379
+C MATD3,4,joint input (TD3 actor),0.9363
+D MATD3-history,0,oncology actor input,0.7567
+D MATD3-history,0,toxicity actor input,0.9261
+D MATD3-history,0,joint input (TD3 actor),0.9226
+D MATD3-history,1,oncology actor input,0.6535
+D MATD3-history,1,toxicity actor input,0.9426
+D MATD3-history,1,joint input (TD3 actor),0.9399
+D MATD3-history,2,oncology actor input,0.8308
+D MATD3-history,2,toxicity actor input,0.943
+D MATD3-history,2,joint input (TD3 actor),0.942
+D MATD3-history,3,oncology actor input,0.8397
+D MATD3-history,3,toxicity actor input,0.9397
+D MATD3-history,3,joint input (TD3 actor),0.9374
+D MATD3-history,4,oncology actor input,0.8053
+D MATD3-history,4,toxicity actor input,0.9462
+D MATD3-history,4,joint input (TD3 actor),0.9453

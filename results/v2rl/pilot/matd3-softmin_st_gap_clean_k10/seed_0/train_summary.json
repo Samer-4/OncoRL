@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/pilot/matd3-softmin_st_gap_clean_k10/seed_0",
+  "episode": 3000,
+  "best_score": -0.6098643959312775,
+  "best_episode": 1749,
+  "lam": [
+    0.09381250000000002,
+    0.09381250000000002,
+    0.09381250000000002,
+    0.09381250000000002
+  ],
+  "wall_s": 1942.9193758964539,
+  "torch_version": "2.1.2"
+}

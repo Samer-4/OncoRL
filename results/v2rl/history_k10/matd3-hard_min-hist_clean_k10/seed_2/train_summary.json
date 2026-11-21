@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/history_k10/matd3-hard_min-hist_clean_k10/seed_2",
+  "episode": 3000,
+  "best_score": -0.5177616872172226,
+  "best_episode": 1999,
+  "lam": [
+    0.0333125,
+    0.0333125,
+    0.0333125,
+    0.0333125
+  ],
+  "wall_s": 3563.1561329364777,
+  "torch_version": "2.1.2"
+}

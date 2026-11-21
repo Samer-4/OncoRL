@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/pilot/matd3-hard_min_gap-exec_clean_k10/seed_2",
+  "episode": 3000,
+  "best_score": -0.5373965561887232,
+  "best_episode": 2999,
+  "lam": [
+    0.045625000000000006,
+    0.045625000000000006,
+    0.045625000000000006,
+    0.045625000000000006
+  ],
+  "wall_s": 2620.7958228588104,
+  "torch_version": "2.1.2"
+}

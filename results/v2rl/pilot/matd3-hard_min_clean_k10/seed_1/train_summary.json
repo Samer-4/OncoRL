@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/pilot/matd3-hard_min_clean_k10/seed_1",
+  "episode": 3000,
+  "best_score": -0.6076352828595436,
+  "best_episode": 1749,
+  "lam": [
+    0.028375,
+    0.028375,
+    0.028375,
+    0.028375
+  ],
+  "wall_s": 2519.20760679245,
+  "torch_version": "2.1.2"
+}

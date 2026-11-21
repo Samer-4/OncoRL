@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/nstep_k10/matd3_seq-adj20-n3_clean_k10/seed_1",
+  "episode": 3000,
+  "best_score": -1014.075,
+  "best_episode": 249,
+  "lam": [
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "wall_s": 3058.7009060382843,
+  "torch_version": "2.1.2"
+}

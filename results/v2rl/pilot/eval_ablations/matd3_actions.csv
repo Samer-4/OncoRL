@@ -1,0 +1,7 @@
+policy,noise,mean_oncology_proposal,mean_ceiling,mean_request,mean_executed_dose,override_rate,mean_abs_disagreement,proposal_at_max_frac,proposal_at_zero_frac,ceiling_at_max_frac,ceiling_at_zero_frac,safety_hold_frac,requested_hold_frac
+matd3-hard_min_gap_clean_k10/seed_0,clean,75.88,77.37,67.98,67.96,0.4205,17.29,0.007437,0.0009297,0.1996,0.003099,0.0009297,0.007747
+matd3-hard_min_gap_clean_k10/seed_0,medium,73.94,72.14,62.57,62.45,0.4591,20.95,0.007723,0.0003089,0.2017,0.003707,0.001545,0.01081
+matd3-softmin_st_clean_k10/seed_0,clean,70.11,75.52,58.83,58.71,0.2784,27.98,0.1453,0.0009119,0.3386,0.006687,0.0006079,0.03009
+matd3-softmin_st_clean_k10/seed_0,medium,70.04,69.57,53.94,53.76,0.3812,31.73,0.1639,0.0008873,0.3114,0.01301,0.0005915,0.06329
+matd3-softmin_st_gap_clean_k10/seed_0,clean,72.03,66.45,60.07,60.04,0.5438,18.34,0.02037,0,0.07593,0.009568,0.0006173,0.01605
+matd3-softmin_st_gap_clean_k10/seed_0,medium,71.84,63.44,56.5,56.42,0.5665,22.29,0.03293,0,0.07652,0.01768,0.003354,0.02774

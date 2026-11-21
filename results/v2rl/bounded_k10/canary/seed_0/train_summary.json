@@ -1,0 +1,14 @@
+{
+  "run_dir": "/Users/samerahmed/OncoRL/results/v2rl/bounded_k10/canary/seed_0",
+  "episode": 1000,
+  "best_score": -0.545165498682107,
+  "best_episode": 249,
+  "lam": [
+    0.0003749999999999965,
+    0.0003749999999999965,
+    0.0003749999999999965,
+    0.0003749999999999965
+  ],
+  "wall_s": 295.19331407546997,
+  "torch_version": "2.1.2"
+}

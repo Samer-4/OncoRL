@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/structured_critic/online/matd3_seqs-adj20_clean_k10/seed_0",
+  "episode": 3000,
+  "best_score": -0.4548016148212639,
+  "best_episode": 2249,
+  "lam": [
+    0.0804375,
+    0.0804375,
+    0.0804375,
+    0.0804375
+  ],
+  "wall_s": 4335.306842803955,
+  "torch_version": "2.1.2"
+}

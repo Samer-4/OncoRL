@@ -1,0 +1,16 @@
+arm,seed,episodes,max_block_ceiling_share,mean_ceiling_share_last500,max_block_zero_grad_share,lambda_max,lambda_final,n_selection_evals,n_feasible_selection,best_episode,lambda_at_best,ceiling_collapse,dual_pinned,no_feasible_ckpt,zero_gradient
+A1,0,3000,0.096969,0.074885,,0.2,0.064875,12,8,1749,0.079125,False,False,False,
+A1,1,3000,0.20327,0.17514,,0.22994,0.03675,12,11,2749,0.046062,False,False,False,
+A1,2,3000,0.17769,0.14189,,0.2,0.071312,12,11,2749,0.022687,False,False,False,
+A1,3,3000,0.17383,0.12802,,0.2,0.021188,12,6,1749,0.090375,False,False,False,
+A1,4,3000,0.18021,0.11502,,0.2,0.069312,12,11,2749,0.06175,False,False,False,
+C1,0,3000,0.15283,0.13655,0.35294,0.2,0.070625,12,9,749,0.019813,False,False,False,False
+C1,1,3000,0.48553,0.26703,0.66223,0.2,0.0695,12,9,2749,0.10113,False,False,False,True
+C1,2,3000,0.24347,0.16884,0.49483,0.2,0.065375,12,10,1999,0.03075,False,False,False,False
+C1,3,3000,0.25692,0.24175,0.44412,0.2,0.040438,12,9,2499,0.0715,False,False,False,False
+C1,4,3000,0.24106,0.21476,0.29877,0.2,0.025313,12,6,1749,0.090313,False,False,False,False
+B1,0,3000,0.26803,0.205,0.041874,0.2,0.072875,12,8,249,0.096813,False,False,False,False
+B1,1,3000,0.35639,0.25105,0.20101,0.2,0.015562,12,7,2749,0.061937,False,False,False,False
+B1,2,3000,0.30338,0.16789,0.0154,0.2,0.088625,12,8,249,0.10469,False,False,False,False
+B1,3,3000,0.24361,0.15433,0.02046,0.2,0.018125,12,9,1749,0.085688,False,False,False,False
+B1,4,3000,0.22764,0.19365,0.17009,0.2,0.037312,12,6,1749,0.12537,False,False,False,False

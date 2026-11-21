@@ -1,0 +1,25 @@
+contrast,metric,point,boot_lo,boot_hi,t_point,t_lo,t_hi,t_df,t_kind,boot_excludes_0,t_excludes_0,called
+A2-A1,tc,0.097098,0.061534,0.13965,0.097098,0.047073,0.14712,4,paired t (seeds),True,True,higher
+A2-A1,dsn,0.41688,-0.64868,1.3204,0.41688,-0.66901,1.5028,4,paired t (seeds),False,False,no detectable difference
+A2-A1,adj,0.084971,0.057563,0.12122,0.080559,0.040006,0.12111,4,paired t (seeds),True,True,higher
+C2-C1,tc,0.052185,-0.0040894,0.098933,0.052185,-0.027738,0.13211,4,paired t (seeds),False,False,no detectable difference
+C2-C1,dsn,0.75,-0.32163,1.8657,0.75,-0.74633,2.2463,4,paired t (seeds),False,False,no detectable difference
+C2-C1,adj,0.030367,-0.010036,0.062456,0.031831,-0.021538,0.0852,4,paired t (seeds),False,False,no detectable difference
+C2-A2,tc,-0.033245,-0.11225,0.016664,-0.033245,-0.14189,0.075404,4.0861,Welch t (seeds),False,False,no detectable difference
+C2-A2,dsn,0.006,-1.045,1.123,0.006,-1.0786,1.0906,7.9981,Welch t (seeds),False,False,no detectable difference
+C2-A2,adj,-0.03342,-0.10328,0.012452,-0.032014,-0.12713,0.0631,4.2892,Welch t (seeds),False,False,no detectable difference
+A2-D,tc,0.12741,0.092955,0.16678,0.12741,0.1161,0.13871,4,one-sample t vs rule,True,True,higher
+A2-D,dsn,3.9946,2.8765,5.09,3.9946,3.0641,4.9251,4,one-sample t vs rule,True,True,higher
+A2-D,adj,0.0112,-0.0096443,0.033987,0.011258,-0.0069946,0.029511,4,one-sample t vs rule,False,False,no detectable difference
+C2-D,tc,0.094161,0.013362,0.15848,0.094161,-0.014807,0.20313,4,one-sample t vs rule,True,False,no detectable difference
+C2-D,dsn,4.0006,3.0827,5.0109,4.0006,3.0844,4.9168,4,one-sample t vs rule,True,True,higher
+C2-D,adj,-0.022219,-0.091607,0.025386,-0.020756,-0.11669,0.075181,4,one-sample t vs rule,False,False,no detectable difference
+C1-A1,tc,0.011668,-0.035209,0.056601,0.011668,-0.047792,0.071129,7.182,Welch t (seeds),False,False,no detectable difference
+C1-A1,dsn,-0.32712,-1.7776,0.90554,-0.32712,-2.0544,1.4001,6.7776,Welch t (seeds),False,False,no detectable difference
+C1-A1,adj,0.021184,-0.023387,0.063872,0.016715,-0.038016,0.071446,7.9721,Welch t (seeds),False,False,no detectable difference
+A1-D,tc,0.030308,-0.00947,0.07152,0.030308,-0.027079,0.087695,4,one-sample t vs rule,False,False,no detectable difference
+A1-D,dsn,3.5777,2.325,4.9919,3.5777,1.8774,5.2781,4,one-sample t vs rule,True,True,higher
+A1-D,adj,-0.073771,-0.11347,-0.041862,-0.069301,-0.11447,-0.024133,4,one-sample t vs rule,True,True,lower
+C1-D,tc,0.041976,0.011392,0.072837,0.041976,0.0015865,0.082366,4,one-sample t vs rule,True,True,higher
+C1-D,dsn,3.2506,2.2645,4.2648,3.2506,2.1701,4.3311,4,one-sample t vs rule,True,True,higher
+C1-D,adj,-0.052586,-0.091912,-0.021239,-0.052586,-0.10051,-0.0046605,4,one-sample t vs rule,True,True,lower

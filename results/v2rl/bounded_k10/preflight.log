@@ -1,0 +1,14 @@
+[gate 1] PASS  historical result files unchanged (frozen SHA-256 manifest)  (13.7 s)
+[gate 1] PASS  saved evaluations reproduce (original TD3 / coordinated checkpoints, tuned titration rule)  (230.3 s)
+[gate 1] PASS  original training runs reproduce value by value from their saved configs  (244.1 s)
+[gate 2] PASS  actions, requested doses, losses, targets, gradients and parameters finite; doses in range unguarded  (0.2 s)
+[gate 2] PASS  derivatives (analytic / autograd / finite differences) agree; interior actor gradients non-zero  (2.9 s)
+[gate 2] PASS  mandatory ANC holds enforced for every ANC model; sub-minimum requests are holds  (2.4 s)
+[gate 3] PASS  replay buffers of the original runs: rewards, discounts, intervals, chaining, actions and holds  (0.2 s)
+[gate 3] PASS  historical n = 1 learners bit-for-bit unchanged; reward telescoping; n-step identity  (9.8 s)
+[gate 4] PASS  simulator biology, observation construction and measured timing unchanged  (19.8 s)
+[gate 4] PASS  no privileged, future or analysis-only information reaches either actor; test cohort unreachable  (3.8 s)
+[gate 5] PASS  rollouts complete for every ANC model and noise level  (1.3 s)
+[gate 5] PASS  small training run: updates, checkpoints, bit-identical resume, replay integrity, reproducible eval  (10.4 s)
+ALL GATES PASSED
+exit=0

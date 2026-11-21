@@ -1,0 +1,101 @@
+run,n_step_trained,buffer_position,mean_abs_dose_gap_mg,median
+td3_clean_k10/seed_0,1,20-40%,19.77,13.887
+td3_clean_k10/seed_0,1,40-60%,16.02,10.873
+td3_clean_k10/seed_0,1,60-80%,14.074,10.064
+td3_clean_k10/seed_0,1,newest 20%,10.366,7.248
+td3_clean_k10/seed_0,1,oldest 20%,23.7,16.891
+td3-n3_clean_k10/seed_0,3,20-40%,23.85,17.291
+td3-n3_clean_k10/seed_0,3,40-60%,17.41,11.756
+td3-n3_clean_k10/seed_0,3,60-80%,14.318,9.4933
+td3-n3_clean_k10/seed_0,3,newest 20%,8.6971,6.3098
+td3-n3_clean_k10/seed_0,3,oldest 20%,29,23.324
+matd3_seq-adj20_clean_k10/seed_0,1,20-40%,20.316,15.501
+matd3_seq-adj20_clean_k10/seed_0,1,40-60%,16.804,12.509
+matd3_seq-adj20_clean_k10/seed_0,1,60-80%,12.75,9.5015
+matd3_seq-adj20_clean_k10/seed_0,1,newest 20%,9.253,6.3986
+matd3_seq-adj20_clean_k10/seed_0,1,oldest 20%,30.488,23.66
+matd3_seq-adj20-n3_clean_k10/seed_0,3,20-40%,17.951,13.027
+matd3_seq-adj20-n3_clean_k10/seed_0,3,40-60%,14.832,10.065
+matd3_seq-adj20-n3_clean_k10/seed_0,3,60-80%,12.099,8.0914
+matd3_seq-adj20-n3_clean_k10/seed_0,3,newest 20%,8.6576,5.9265
+matd3_seq-adj20-n3_clean_k10/seed_0,3,oldest 20%,25.667,19.465
+td3_clean_k10/seed_1,1,20-40%,18.791,13.374
+td3_clean_k10/seed_1,1,40-60%,17.058,11.786
+td3_clean_k10/seed_1,1,60-80%,11.854,8.7314
+td3_clean_k10/seed_1,1,newest 20%,8.0346,6.2641
+td3_clean_k10/seed_1,1,oldest 20%,25.015,18.01
+td3-n3_clean_k10/seed_1,3,20-40%,17.831,11.842
+td3-n3_clean_k10/seed_1,3,40-60%,14.184,9.3003
+td3-n3_clean_k10/seed_1,3,60-80%,11.139,7.8658
+td3-n3_clean_k10/seed_1,3,newest 20%,8.9169,6.422
+td3-n3_clean_k10/seed_1,3,oldest 20%,26.833,20.988
+matd3_seq-adj20_clean_k10/seed_1,1,20-40%,15.891,11.642
+matd3_seq-adj20_clean_k10/seed_1,1,40-60%,14.328,10.784
+matd3_seq-adj20_clean_k10/seed_1,1,60-80%,13.121,9.8576
+matd3_seq-adj20_clean_k10/seed_1,1,newest 20%,9.7963,7.4319
+matd3_seq-adj20_clean_k10/seed_1,1,oldest 20%,41.558,31.246
+matd3_seq-adj20-n3_clean_k10/seed_1,3,20-40%,0.047236,0
+matd3_seq-adj20-n3_clean_k10/seed_1,3,40-60%,0.044411,0
+matd3_seq-adj20-n3_clean_k10/seed_1,3,60-80%,0.054857,0
+matd3_seq-adj20-n3_clean_k10/seed_1,3,newest 20%,0.042355,0
+matd3_seq-adj20-n3_clean_k10/seed_1,3,oldest 20%,8.9605,0
+td3_clean_k10/seed_2,1,20-40%,20.366,14.17
+td3_clean_k10/seed_2,1,40-60%,15.028,10.564
+td3_clean_k10/seed_2,1,60-80%,11.846,8.4783
+td3_clean_k10/seed_2,1,newest 20%,8.1718,6.1528
+td3_clean_k10/seed_2,1,oldest 20%,25.866,18.739
+td3-n3_clean_k10/seed_2,3,20-40%,20.535,13.893
+td3-n3_clean_k10/seed_2,3,40-60%,15.039,9.7579
+td3-n3_clean_k10/seed_2,3,60-80%,11.262,7.9872
+td3-n3_clean_k10/seed_2,3,newest 20%,8.1517,5.9797
+td3-n3_clean_k10/seed_2,3,oldest 20%,27.773,21.408
+matd3_seq-adj20_clean_k10/seed_2,1,20-40%,18.299,13.609
+matd3_seq-adj20_clean_k10/seed_2,1,40-60%,15.897,11.721
+matd3_seq-adj20_clean_k10/seed_2,1,60-80%,12.848,9.2935
+matd3_seq-adj20_clean_k10/seed_2,1,newest 20%,9.6594,6.7494
+matd3_seq-adj20_clean_k10/seed_2,1,oldest 20%,26.903,20.831
+matd3_seq-adj20-n3_clean_k10/seed_2,3,20-40%,20.419,15.809
+matd3_seq-adj20-n3_clean_k10/seed_2,3,40-60%,15.702,10.614
+matd3_seq-adj20-n3_clean_k10/seed_2,3,60-80%,12.395,7.7059
+matd3_seq-adj20-n3_clean_k10/seed_2,3,newest 20%,10.053,6.2346
+matd3_seq-adj20-n3_clean_k10/seed_2,3,oldest 20%,36.881,28.601
+td3_clean_k10/seed_3,1,20-40%,18.582,12.744
+td3_clean_k10/seed_3,1,40-60%,15.676,10.694
+td3_clean_k10/seed_3,1,60-80%,12.851,8.7181
+td3_clean_k10/seed_3,1,newest 20%,8.7956,6.1721
+td3_clean_k10/seed_3,1,oldest 20%,40.005,30.697
+td3-n3_clean_k10/seed_3,3,20-40%,22.73,16.293
+td3-n3_clean_k10/seed_3,3,40-60%,15.339,11.305
+td3-n3_clean_k10/seed_3,3,60-80%,13.476,9.4941
+td3-n3_clean_k10/seed_3,3,newest 20%,9.1241,6.8008
+td3-n3_clean_k10/seed_3,3,oldest 20%,54.239,50.885
+matd3_seq-adj20_clean_k10/seed_3,1,20-40%,20.538,15.908
+matd3_seq-adj20_clean_k10/seed_3,1,40-60%,16.379,11.879
+matd3_seq-adj20_clean_k10/seed_3,1,60-80%,14.377,10.067
+matd3_seq-adj20_clean_k10/seed_3,1,newest 20%,10.53,7.0782
+matd3_seq-adj20_clean_k10/seed_3,1,oldest 20%,26.217,20.522
+matd3_seq-adj20-n3_clean_k10/seed_3,3,20-40%,19.34,14.701
+matd3_seq-adj20-n3_clean_k10/seed_3,3,40-60%,17.225,12.648
+matd3_seq-adj20-n3_clean_k10/seed_3,3,60-80%,14.645,10.041
+matd3_seq-adj20-n3_clean_k10/seed_3,3,newest 20%,10.433,7.0495
+matd3_seq-adj20-n3_clean_k10/seed_3,3,oldest 20%,24.843,19.805
+td3_clean_k10/seed_4,1,20-40%,17.678,13.158
+td3_clean_k10/seed_4,1,40-60%,14.475,10.565
+td3_clean_k10/seed_4,1,60-80%,11.279,8.2896
+td3_clean_k10/seed_4,1,newest 20%,8.4637,6.3468
+td3_clean_k10/seed_4,1,oldest 20%,29.054,21.987
+td3-n3_clean_k10/seed_4,3,20-40%,17.645,11.201
+td3-n3_clean_k10/seed_4,3,40-60%,13.655,8.5981
+td3-n3_clean_k10/seed_4,3,60-80%,11.483,7.4845
+td3-n3_clean_k10/seed_4,3,newest 20%,8.2616,5.8979
+td3-n3_clean_k10/seed_4,3,oldest 20%,24.741,16.892
+matd3_seq-adj20_clean_k10/seed_4,1,20-40%,18.197,13.462
+matd3_seq-adj20_clean_k10/seed_4,1,40-60%,17.686,13.391
+matd3_seq-adj20_clean_k10/seed_4,1,60-80%,15.18,11.523
+matd3_seq-adj20_clean_k10/seed_4,1,newest 20%,11.801,8.7536
+matd3_seq-adj20_clean_k10/seed_4,1,oldest 20%,26.541,21.241
+matd3_seq-adj20-n3_clean_k10/seed_4,3,20-40%,0.047471,0
+matd3_seq-adj20-n3_clean_k10/seed_4,3,40-60%,0.038037,0
+matd3_seq-adj20-n3_clean_k10/seed_4,3,60-80%,0.045003,0
+matd3_seq-adj20-n3_clean_k10/seed_4,3,newest 20%,0.034551,0
+matd3_seq-adj20-n3_clean_k10/seed_4,3,oldest 20%,9.3605,0

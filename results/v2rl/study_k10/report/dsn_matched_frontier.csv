@@ -1,0 +1,151 @@
+noise,anc_set,arm,family,rule_lo,rule_hi,w_hi,arm_dsn,dtc,dtc_lo,dtc_hi,ddsn,ddsn_lo,ddsn_hi
+clean,all,TD3,fixed,tuned_fixed_k10,tuned_fixed_k15,0.5482,9.432,0.1316,0.08795,0.1771,-5.116e-16,-1.623,1.405
+clean,all,TD3,taper,tuned_taper_k15,tuned_taper_k20,0.002364,9.432,0.0141,-0.02363,0.05526,-1.393e-15,-1.331,1.148
+clean,all,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.6067,9.432,-0.04246,-0.07188,-0.0147,-6.963e-16,-1.3,1.171
+clean,all,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.2098,7.947,0.09996,0.06345,0.1478,-5.684e-17,-1.525,1.375
+clean,all,MATD3 hard-min,taper,tuned_taper_k10,tuned_taper_k15,0.2998,7.947,-0.01832,-0.05207,0.02435,-5.4e-16,-0.9472,0.9929
+clean,all,MATD3 hard-min,titrate,tuned_titrate_k10,tuned_titrate_k15,0.2458,7.947,-0.06113,-0.1016,-0.0243,-2.132e-16,-1.082,1.078
+clean,all,MATD3 + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4778,9.123,0.0882,0.04305,0.1399,-1.421e-17,-1.128,1.141
+clean,all,MATD3 + gap,taper,tuned_taper_k10,tuned_taper_k15,0.8588,9.123,-0.02955,-0.07423,0.01736,-4.974e-16,-0.805,0.7553
+clean,all,MATD3 + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.5317,9.123,-0.08318,-0.1305,-0.03999,-2.416e-16,-0.9968,1.013
+clean,all,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.3967,8.767,0.09745,0.06633,0.1361,-9.379e-16,-1.14,0.9501
+clean,all,MATD3 exec-critic,taper,tuned_taper_k10,tuned_taper_k15,0.6896,8.767,-0.02045,-0.04776,0.01418,-1.066e-15,-0.5872,0.5543
+clean,all,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.4451,8.767,-0.07081,-0.09938,-0.04269,-1.009e-15,-0.787,0.8547
+clean,all,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.3886,8.732,0.08511,0.04488,0.1351,-1.137e-16,-1.122,1.144
+clean,all,MATD3 exec + gap,taper,tuned_taper_k10,tuned_taper_k15,0.6727,8.732,-0.03281,-0.07478,0.009624,-3.411e-16,-0.8892,0.7856
+clean,all,MATD3 exec + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.4365,8.732,-0.08284,-0.1266,-0.04419,-2.274e-16,-1.122,1.197
+clean,hansson_2010,TD3,fixed,tuned_fixed_k10,tuned_fixed_k15,0.9503,11.06,0.0816,0.036,0.1278,4.263e-16,-1.931,1.871
+clean,hansson_2010,TD3,taper,tuned_taper_k15,tuned_taper_k20,0.1819,11.06,-0.008912,-0.05125,0.02869,1.137e-16,-1.743,1.549
+clean,hansson_2010,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.9609,11.06,-0.05759,-0.0967,-0.024,1.421e-16,-1.688,1.619
+clean,hansson_2010,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.5623,9.181,0.04762,0.0207,0.07982,-1.137e-16,-1.928,1.829
+clean,hansson_2010,MATD3 hard-min,taper,tuned_taper_k10,tuned_taper_k15,0.6011,9.181,-0.04906,-0.07817,-0.01998,1.421e-16,-1.724,1.614
+clean,hansson_2010,MATD3 hard-min,titrate,tuned_titrate_k10,tuned_titrate_k15,0.6079,9.181,-0.08571,-0.1275,-0.0527,-1.99e-16,-1.62,1.629
+clean,hansson_2010,MATD3 + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.8677,10.66,0.04058,-0.0104,0.08263,1.137e-15,-2.342,1.74
+clean,hansson_2010,MATD3 + gap,taper,tuned_taper_k15,tuned_taper_k20,0.1091,10.66,-0.05264,-0.1079,-0.01009,1.023e-15,-2.066,1.6
+clean,hansson_2010,MATD3 + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.8858,10.66,-0.09737,-0.1538,-0.05376,3.411e-16,-1.999,1.902
+clean,hansson_2010,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.7118,9.905,0.04744,0.02208,0.07883,-3.979e-16,-1.571,1.465
+clean,hansson_2010,MATD3 exec-critic,taper,tuned_taper_k10,tuned_taper_k15,0.9295,9.905,-0.04972,-0.07654,-0.02015,1.137e-16,-1.326,1.198
+clean,hansson_2010,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.7439,9.905,-0.08815,-0.1235,-0.05817,-2.274e-16,-1.353,1.406
+clean,hansson_2010,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.8435,10.54,0.02853,-0.002882,0.06497,7.958e-16,-1.844,1.6
+clean,hansson_2010,MATD3 exec + gap,taper,tuned_taper_k15,tuned_taper_k20,0.08772,10.54,-0.06547,-0.0999,-0.03049,7.958e-16,-1.441,1.42
+clean,hansson_2010,MATD3 exec + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.8637,10.54,-0.109,-0.1553,-0.06928,-2.274e-16,-1.545,1.815
+clean,friberg_2002,TD3,fixed,tuned_fixed_k10,tuned_fixed_k15,0.5951,5.098,0.144,0.1001,0.1991,-1.918e-16,-1.231,1.39
+clean,friberg_2002,TD3,taper,tuned_taper_k15,tuned_taper_k20,0.1085,5.098,0.02261,-0.02155,0.0636,3.73e-16,-0.9129,0.9762
+clean,friberg_2002,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.4328,5.098,-0.04377,-0.08312,-0.01255,3.34e-16,-1.42,1.308
+clean,friberg_2002,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.1815,4.08,0.1246,0.07764,0.1814,-7.39e-16,-1.181,1.1
+clean,friberg_2002,MATD3 hard-min,taper,tuned_taper_k10,tuned_taper_k15,0.3466,4.08,0.0008281,-0.04361,0.05493,-3.695e-16,-0.7238,0.8101
+clean,friberg_2002,MATD3 hard-min,titrate,tuned_titrate_k5,tuned_titrate_k10,0.917,4.08,-0.02631,-0.06788,0.0158,-1.847e-16,-1.335,1.197
+clean,friberg_2002,MATD3 + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4114,4.646,0.1076,0.0464,0.163,-5.4e-16,-1.168,1.169
+clean,friberg_2002,MATD3 + gap,taper,tuned_taper_k10,tuned_taper_k15,0.8635,4.646,-0.01739,-0.06703,0.0373,-1.847e-16,-0.8384,0.9136
+clean,friberg_2002,MATD3 + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.1701,4.646,-0.06247,-0.1164,-0.01708,-7.105e-17,-1.781,1.713
+clean,friberg_2002,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.3777,4.562,0.12,0.06924,0.1795,2.842e-17,-1.287,1.154
+clean,friberg_2002,MATD3 exec-critic,taper,tuned_taper_k10,tuned_taper_k15,0.7877,4.562,-0.004823,-0.04799,0.0476,8.527e-17,-0.9796,0.9638
+clean,friberg_2002,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.1219,4.562,-0.04686,-0.09051,0.002577,-4.263e-17,-1.56,1.535
+clean,friberg_2002,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.3951,4.606,0.1025,0.05761,0.1562,-5.116e-16,-1.005,1.012
+clean,friberg_2002,MATD3 exec + gap,taper,tuned_taper_k10,tuned_taper_k15,0.8269,4.606,-0.02246,-0.0686,0.02699,-8.527e-17,-0.77,0.6599
+clean,friberg_2002,MATD3 exec + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.1469,4.606,-0.06607,-0.1129,-0.02526,-2.7e-16,-1.564,1.542
+clean,kloft_2006,TD3,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4465,13.24,0.1337,0.08965,0.1797,-2.188e-15,-2.479,2.182
+clean,kloft_2006,TD3,taper,tuned_taper_k10,tuned_taper_k15,0.8982,13.24,0.01064,-0.02876,0.05155,-1.023e-15,-1.99,1.838
+clean,kloft_2006,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.8372,13.24,-0.05353,-0.08653,-0.0189,-6.821e-16,-2.296,2.201
+clean,kloft_2006,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.05499,10.58,0.09486,0.05707,0.145,-1.535e-15,-2.69,2.751
+clean,kloft_2006,MATD3 hard-min,taper,tuned_taper_k10,tuned_taper_k15,0.03039,10.58,-0.02661,-0.06523,0.01489,0,-2.001,2.277
+clean,kloft_2006,MATD3 hard-min,titrate,tuned_titrate_k10,tuned_titrate_k15,0.284,10.58,-0.06671,-0.1102,-0.02425,-1.933e-15,-2.243,2.572
+clean,kloft_2006,MATD3 + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.5185,13.72,0.07836,0.02543,0.1307,-1.506e-15,-1.985,1.8
+clean,kloft_2006,MATD3 + gap,taper,tuned_taper_k15,tuned_taper_k20,0.02463,13.72,-0.0442,-0.09379,0.004468,-5.684e-16,-1.687,1.67
+clean,kloft_2006,MATD3 + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.9389,13.72,-0.1136,-0.1692,-0.06327,4.263e-17,-2.518,2.719
+clean,kloft_2006,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.1705,11.36,0.09596,0.06305,0.1314,-1.393e-15,-1.882,1.802
+clean,kloft_2006,MATD3 exec-critic,taper,tuned_taper_k10,tuned_taper_k15,0.2864,11.36,-0.02599,-0.05826,0.00871,-1.052e-15,-0.7834,0.8994
+clean,kloft_2006,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.4472,11.36,-0.0732,-0.1098,-0.0433,-4.832e-16,-1.787,1.931
+clean,kloft_2006,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.2573,11.95,0.08292,0.04374,0.1263,-1.251e-15,-1.785,1.725
+clean,kloft_2006,MATD3 exec + gap,taper,tuned_taper_k10,tuned_taper_k15,0.4788,11.95,-0.03939,-0.07532,-0.004305,-7.674e-16,-1.097,1.275
+clean,kloft_2006,MATD3 exec + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.5698,11.95,-0.09193,-0.1342,-0.05446,-5.684e-16,-1.992,2.009
+clean,ozawa_2007,TD3,fixed,tuned_fixed_k10,tuned_fixed_k15,0.1528,8.336,0.1717,0.1209,0.2368,-5.684e-16,-2.065,1.826
+clean,ozawa_2007,TD3,taper,tuned_taper_k10,tuned_taper_k15,0.5417,8.336,0.03662,-0.006045,0.0945,-5.684e-16,-1.443,1.298
+clean,ozawa_2007,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.02403,8.336,0.01805,-0.01074,0.05714,-3.979e-16,-2.129,1.823
+clean,ozawa_2007,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.04072,7.947,0.1326,0.08506,0.1924,-2.416e-16,-2.066,1.776
+clean,ozawa_2007,MATD3 hard-min,taper,tuned_taper_k10,tuned_taper_k15,0.3527,7.947,-0.004811,-0.05058,0.04719,-1.137e-15,-1.377,1.097
+clean,ozawa_2007,MATD3 hard-min,titrate,tuned_titrate_k5,tuned_titrate_k10,0.9362,7.947,-0.01536,-0.05369,0.03021,-7.105e-16,-1.633,1.657
+clean,ozawa_2007,MATD3 + gap,fixed,tuned_fixed_k5,tuned_fixed_k10,0.909,7.465,0.147,0.09807,0.2135,0,-2.342,2.474
+clean,ozawa_2007,MATD3 + gap,taper,tuned_taper_k10,tuned_taper_k15,0.1189,7.465,0.007208,-0.03234,0.05935,-2.274e-16,-1.856,1.981
+clean,ozawa_2007,MATD3 + gap,titrate,tuned_titrate_k5,tuned_titrate_k10,0.8258,7.465,0.009153,-0.02207,0.05189,-1.137e-16,-1.976,2.385
+clean,ozawa_2007,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4124,9.238,0.1175,0.07947,0.1602,-3.979e-16,-2.442,1.896
+clean,ozawa_2007,MATD3 exec-critic,taper,tuned_taper_k10,tuned_taper_k15,0.9796,9.238,-0.01217,-0.0417,0.02979,-2.274e-16,-2.108,1.623
+clean,ozawa_2007,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.2193,9.238,-0.03717,-0.06349,-0.008664,0,-2.051,2.309
+clean,ozawa_2007,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.006331,7.827,0.1315,0.06802,0.208,-2.274e-16,-2.624,2.502
+clean,ozawa_2007,MATD3 exec + gap,taper,tuned_taper_k10,tuned_taper_k15,0.2947,7.827,-0.006603,-0.06647,0.06071,-2.842e-16,-2.11,2.16
+clean,ozawa_2007,MATD3 exec + gap,titrate,tuned_titrate_k5,tuned_titrate_k10,0.9088,7.827,-0.01405,-0.07348,0.04961,-1.705e-16,-2.698,2.493
+medium,all,TD3,fixed,tuned_fixed_k10,tuned_fixed_k15,0.7723,10.41,0.09772,0.05681,0.1509,1.421e-16,-1.612,1.545
+medium,all,TD3,taper,tuned_taper_k15,tuned_taper_k20,0.2008,10.41,-0.01263,-0.05305,0.0358,5.969e-16,-1.435,1.456
+medium,all,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.7345,10.41,-0.07377,-0.1152,-0.03743,5.684e-17,-1.226,1.373
+medium,all,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.475,9.096,0.08344,0.04975,0.1227,3.126e-16,-1.259,1.162
+medium,all,MATD3 hard-min,taper,tuned_taper_k10,tuned_taper_k15,0.8494,9.096,-0.03424,-0.06755,0.0001825,7.674e-16,-0.8756,0.7766
+medium,all,MATD3 hard-min,titrate,tuned_titrate_k10,tuned_titrate_k15,0.4647,9.096,-0.08057,-0.1154,-0.04887,-5.684e-17,-0.7243,0.8505
+medium,all,MATD3 + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4445,8.962,0.07403,0.04196,0.113,-5.116e-16,-1.228,0.9821
+medium,all,MATD3 + gap,taper,tuned_taper_k10,tuned_taper_k15,0.7853,8.962,-0.04369,-0.0744,-0.004956,-2.274e-16,-0.7369,0.7018
+medium,all,MATD3 + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.4371,8.962,-0.08922,-0.1274,-0.05661,-1.165e-15,-0.73,0.7744
+medium,all,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.543,9.397,0.07176,0.04474,0.1129,-1.137e-15,-1.131,1.056
+medium,all,MATD3 exec-critic,taper,tuned_taper_k10,tuned_taper_k15,0.9928,9.397,-0.04584,-0.07304,-0.01019,-5.116e-16,-0.632,0.6264
+medium,all,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.5264,9.397,-0.09396,-0.1277,-0.06021,-1.563e-15,-0.697,0.8051
+medium,all,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4219,8.862,0.06911,0.02088,0.1174,-4.263e-16,-1.294,1.224
+medium,all,MATD3 exec + gap,taper,tuned_taper_k10,tuned_taper_k15,0.7375,8.862,-0.04863,-0.09574,-0.0001089,1.99e-16,-0.9725,0.849
+medium,all,MATD3 exec + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.4166,8.862,-0.09357,-0.1445,-0.04746,-7.958e-16,-1.144,1.138
+medium,hansson_2010,TD3,fixed,tuned_fixed_k15,tuned_fixed_k20,0.1561,12.06,0.0503,0.001858,0.1053,2.416e-16,-2.188,2.109
+medium,hansson_2010,TD3,taper,tuned_taper_k15,tuned_taper_k20,0.3643,12.06,-0.03694,-0.08451,0.009005,9.948e-16,-2,2.051
+medium,hansson_2010,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.8383,12.06,-0.06893,-0.1203,-0.02768,-7.105e-17,-1.837,2.015
+medium,hansson_2010,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.7959,10.31,0.03706,0.007156,0.06714,-2.274e-16,-1.752,1.68
+medium,hansson_2010,MATD3 hard-min,taper,tuned_taper_k15,tuned_taper_k20,0.04543,10.31,-0.05848,-0.08757,-0.02734,7.105e-16,-1.621,1.474
+medium,hansson_2010,MATD3 hard-min,titrate,tuned_titrate_k10,tuned_titrate_k15,0.574,10.31,-0.07717,-0.1151,-0.04713,3.411e-16,-1.422,1.411
+medium,hansson_2010,MATD3 + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.8269,10.46,0.0283,-0.003135,0.05954,-7.603e-16,-1.553,1.517
+medium,hansson_2010,MATD3 + gap,taper,tuned_taper_k15,tuned_taper_k20,0.07274,10.46,-0.06623,-0.09702,-0.03689,-2.984e-16,-1.194,1.29
+medium,hansson_2010,MATD3 + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.5967,10.46,-0.08606,-0.1235,-0.05333,1.847e-16,-1.244,1.462
+medium,hansson_2010,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.8533,10.59,0.02362,-0.00649,0.05654,-9.663e-16,-1.561,1.539
+medium,hansson_2010,MATD3 exec-critic,taper,tuned_taper_k15,tuned_taper_k20,0.09604,10.59,-0.07005,-0.1047,-0.03598,2.558e-16,-1.661,1.327
+medium,hansson_2010,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.616,10.59,-0.09085,-0.1326,-0.05301,-2.274e-16,-1.453,1.363
+medium,hansson_2010,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.8073,10.37,0.01785,-0.01923,0.05235,-7.39e-16,-1.435,1.537
+medium,hansson_2010,MATD3 exec + gap,taper,tuned_taper_k15,tuned_taper_k20,0.05553,10.37,-0.07731,-0.1183,-0.04282,5.684e-16,-1.236,1.18
+medium,hansson_2010,MATD3 exec + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.5824,10.37,-0.09642,-0.1399,-0.0586,2.274e-16,-1.297,1.242
+medium,friberg_2002,TD3,fixed,tuned_fixed_k10,tuned_fixed_k15,0.7667,5.523,0.1159,0.06157,0.1682,4.192e-16,-1.209,1.3
+medium,friberg_2002,TD3,taper,tuned_taper_k15,tuned_taper_k20,0.2607,5.523,5.244e-05,-0.0487,0.04974,2.274e-16,-0.8278,0.8682
+medium,friberg_2002,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.6598,5.523,-0.08129,-0.1315,-0.0428,1.421e-16,-1.197,1.213
+medium,friberg_2002,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4181,4.665,0.1101,0.07153,0.1587,-2.842e-16,-1.047,0.9717
+medium,friberg_2002,MATD3 hard-min,taper,tuned_taper_k10,tuned_taper_k15,0.8808,4.665,-0.01513,-0.05063,0.02525,-3.837e-16,-0.6685,0.5863
+medium,friberg_2002,MATD3 hard-min,titrate,tuned_titrate_k10,tuned_titrate_k15,0.2945,4.665,-0.07065,-0.1072,-0.03722,-2.558e-16,-1.408,1.239
+medium,friberg_2002,MATD3 + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4372,4.712,0.08327,0.03801,0.1307,2.416e-16,-1.241,0.9993
+medium,friberg_2002,MATD3 + gap,taper,tuned_taper_k10,tuned_taper_k15,0.9237,4.712,-0.04203,-0.08468,0.0006604,3.908e-17,-0.6657,0.6273
+medium,friberg_2002,MATD3 + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.3145,4.712,-0.09834,-0.1434,-0.05458,3.695e-16,-1.39,1.371
+medium,friberg_2002,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4311,4.697,0.09875,0.05251,0.1673,-5.116e-16,-1.307,1.207
+medium,friberg_2002,MATD3 exec-critic,taper,tuned_taper_k10,tuned_taper_k15,0.91,4.697,-0.02652,-0.07415,0.03312,-4.263e-16,-0.9503,0.8682
+medium,friberg_2002,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.3081,4.697,-0.08258,-0.1318,-0.02405,-4.832e-16,-1.279,1.338
+medium,friberg_2002,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4467,4.735,0.08868,0.03751,0.1423,-2.984e-16,-1.118,1.048
+medium,friberg_2002,MATD3 exec + gap,taper,tuned_taper_k10,tuned_taper_k15,0.9452,4.735,-0.03667,-0.08601,0.007139,-3.837e-16,-0.7507,0.6678
+medium,friberg_2002,MATD3 exec + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.3245,4.735,-0.09339,-0.1485,-0.05202,-5.187e-16,-1.429,1.41
+medium,kloft_2006,TD3,fixed,tuned_fixed_k10,tuned_fixed_k15,0.6254,14.45,0.1027,0.05409,0.1568,-1.251e-15,-2.548,2.617
+medium,kloft_2006,TD3,taper,tuned_taper_k15,tuned_taper_k20,0.1258,14.45,-0.01698,-0.06071,0.0251,-5.684e-17,-2.082,2.028
+medium,kloft_2006,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.9763,14.45,-0.08613,-0.1357,-0.04233,-3.411e-16,-2.325,2.459
+medium,kloft_2006,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.3996,12.92,0.0744,0.0443,0.1093,-1.705e-15,-1.965,2.062
+medium,kloft_2006,MATD3 hard-min,taper,tuned_taper_k10,tuned_taper_k15,0.7941,12.92,-0.0485,-0.07943,-0.01684,-8.527e-16,-1.506,1.45
+medium,kloft_2006,MATD3 hard-min,titrate,tuned_titrate_k10,tuned_titrate_k15,0.704,12.92,-0.1025,-0.1473,-0.0668,-1.307e-15,-1.72,1.953
+medium,kloft_2006,MATD3 + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4023,12.94,0.07133,0.03703,0.1203,-8.811e-16,-1.805,1.613
+medium,kloft_2006,MATD3 + gap,taper,tuned_taper_k10,tuned_taper_k15,0.8002,12.94,-0.05158,-0.0887,-0.007278,-1.421e-16,-1.135,1.027
+medium,kloft_2006,MATD3 + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.7073,12.94,-0.1057,-0.1511,-0.06103,-4.547e-16,-1.771,1.653
+medium,kloft_2006,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.406,12.96,0.06752,0.0433,0.09788,-1.592e-15,-1.941,1.75
+medium,kloft_2006,MATD3 exec-critic,taper,tuned_taper_k10,tuned_taper_k15,0.8083,12.96,-0.0554,-0.08316,-0.02273,-7.39e-16,-1.175,1.144
+medium,kloft_2006,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.7117,12.96,-0.1097,-0.1427,-0.07809,-4.547e-16,-1.461,1.626
+medium,kloft_2006,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.3246,12.41,0.06298,0.01572,0.1059,-1.648e-15,-1.775,1.817
+medium,kloft_2006,MATD3 exec + gap,taper,tuned_taper_k10,tuned_taper_k15,0.6279,12.41,-0.0596,-0.1063,-0.01781,-4.263e-16,-1.253,1.197
+medium,kloft_2006,MATD3 exec + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.6136,12.41,-0.11,-0.1626,-0.06801,-8.527e-16,-2.185,1.835
+medium,ozawa_2007,TD3,fixed,tuned_fixed_k10,tuned_fixed_k15,0.5343,9.608,0.126,0.07926,0.1832,-7.958e-16,-2.436,2.133
+medium,ozawa_2007,TD3,taper,tuned_taper_k15,tuned_taper_k20,0.08185,9.608,0.0009192,-0.03985,0.05278,-1.762e-15,-1.811,1.697
+medium,ozawa_2007,TD3,titrate,tuned_titrate_k10,tuned_titrate_k15,0.3508,9.608,-0.03851,-0.07241,0.002279,-7.39e-16,-1.968,2.017
+medium,ozawa_2007,MATD3 hard-min,fixed,tuned_fixed_k10,tuned_fixed_k15,0.2238,8.493,0.1186,0.07027,0.1765,7.958e-16,-1.84,1.714
+medium,ozawa_2007,MATD3 hard-min,taper,tuned_taper_k10,tuned_taper_k15,0.6289,8.493,-0.01399,-0.05978,0.03445,3.979e-16,-1.356,1.116
+medium,ozawa_2007,MATD3 hard-min,titrate,tuned_titrate_k10,tuned_titrate_k15,0.1226,8.493,-0.04453,-0.08746,-0.003867,2.274e-16,-1.628,1.731
+medium,ozawa_2007,MATD3 + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.01393,7.74,0.1232,0.0818,0.177,-2.274e-16,-2.294,2.53
+medium,ozawa_2007,MATD3 + gap,taper,tuned_taper_k10,tuned_taper_k15,0.2568,7.74,-0.01305,-0.05063,0.03487,-5.684e-16,-1.75,1.999
+medium,ozawa_2007,MATD3 + gap,titrate,tuned_titrate_k5,tuned_titrate_k10,0.9657,7.74,-0.0362,-0.0785,0.003128,-7.39e-16,-2.061,2.57
+medium,ozawa_2007,MATD3 exec-critic,fixed,tuned_fixed_k10,tuned_fixed_k15,0.4602,9.342,0.09936,0.06482,0.1431,-8.242e-16,-2.146,1.705
+medium,ozawa_2007,MATD3 exec-critic,taper,tuned_taper_k15,tuned_taper_k20,0.02187,9.342,-0.02859,-0.06069,0.009963,-1.563e-15,-1.632,1.241
+medium,ozawa_2007,MATD3 exec-critic,titrate,tuned_titrate_k10,tuned_titrate_k15,0.2964,9.342,-0.06483,-0.0995,-0.0365,-8.527e-16,-1.727,1.86
+medium,ozawa_2007,MATD3 exec + gap,fixed,tuned_fixed_k10,tuned_fixed_k15,0.06894,7.938,0.111,0.04684,0.1844,6.537e-16,-2.679,2.296
+medium,ozawa_2007,MATD3 exec + gap,taper,tuned_taper_k10,tuned_taper_k15,0.3543,7.938,-0.02436,-0.0882,0.0434,-3.979e-16,-2.026,1.931
+medium,ozawa_2007,MATD3 exec + gap,titrate,tuned_titrate_k10,tuned_titrate_k15,0.008705,7.938,-0.05155,-0.1257,0.01347,-3.411e-16,-2.381,2.344

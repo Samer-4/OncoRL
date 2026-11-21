@@ -1,0 +1,7 @@
+group,noise,share_doses_ge99,share_held
+matd3_seq-adj20_clean_k10,clean,0.2268,0.025477
+matd3_seq-adj20_clean_k10,medium,0.24567,0.039044
+matd3_seqb-adj20_clean_k10,clean,0.20783,0.031149
+matd3_seqb-adj20_clean_k10,medium,0.21051,0.048067
+td3_clean_k10,clean,0.15049,0.027083
+td3_clean_k10,medium,0.17885,0.038706

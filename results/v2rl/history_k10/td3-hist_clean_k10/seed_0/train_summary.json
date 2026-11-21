@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/history_k10/td3-hist_clean_k10/seed_0",
+  "episode": 3000,
+  "best_score": -0.554787809682267,
+  "best_episode": 499,
+  "lam": [
+    0.137375,
+    0.137375,
+    0.137375,
+    0.137375
+  ],
+  "wall_s": 3466.1220650672913,
+  "torch_version": "2.1.2"
+}

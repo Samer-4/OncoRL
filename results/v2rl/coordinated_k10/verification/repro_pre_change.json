@@ -1,0 +1,499 @@
+{
+  "all_identical": false,
+  "runs": [
+    {
+      "run": "matd3-hard_min-exec_clean_k10/seed_0",
+      "episodes": 260,
+      "wall_s": 170.0,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "matd3-hard_min-exec_clean_k10/seed_1",
+      "episodes": 260,
+      "wall_s": 166.9,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "matd3-hard_min-exec_clean_k10/seed_2",
+      "episodes": 260,
+      "wall_s": 167.8,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "matd3-hard_min-exec_clean_k10/seed_3",
+      "episodes": 260,
+      "wall_s": 181.2,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "matd3-hard_min-exec_clean_k10/seed_4",
+      "episodes": 260,
+      "wall_s": 170.0,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "td3_clean_k10/seed_0",
+      "episodes": 260,
+      "wall_s": 165.8,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "td3_clean_k10/seed_1",
+      "episodes": 260,
+      "wall_s": 165.0,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "td3_clean_k10/seed_2",
+      "episodes": 260,
+      "wall_s": 168.0,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "td3_clean_k10/seed_3",
+      "episodes": 260,
+      "wall_s": 166.0,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "td3_clean_k10/seed_4",
+      "episodes": 260,
+      "wall_s": 163.5,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "matd3-hard_min_clean_k10/seed_0",
+      "episodes": 260,
+      "wall_s": 167.1,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": [
+          "dq_da_oncology_binding",
+          "dq_da_oncology_nonbinding",
+          "dq_da_toxicity_binding",
+          "dq_da_toxicity_nonbinding",
+          "frac_oncology_binding"
+        ]
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "matd3-hard_min_clean_k10/seed_1",
+      "episodes": 260,
+      "wall_s": 164.1,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": [
+          "dq_da_oncology_binding",
+          "dq_da_oncology_nonbinding",
+          "dq_da_toxicity_binding",
+          "dq_da_toxicity_nonbinding",
+          "frac_oncology_binding"
+        ]
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "matd3-hard_min_clean_k10/seed_2",
+      "episodes": 260,
+      "wall_s": 167.8,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "matd3-hard_min_clean_k10/seed_3",
+      "episodes": 260,
+      "wall_s": 164.3,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    },
+    {
+      "run": "matd3-hard_min_clean_k10/seed_4",
+      "episodes": 260,
+      "wall_s": 167.9,
+      "episodes.csv": {
+        "rows": [
+          260,
+          260
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "updates.csv": {
+        "rows": [
+          160,
+          160
+        ],
+        "identical_on_common_columns": true,
+        "only_in_original": [],
+        "only_in_rerun": []
+      },
+      "selection.csv": {
+        "rows": [
+          1,
+          2
+        ],
+        "identical_on_common_columns": false,
+        "only_in_original": [],
+        "only_in_rerun": []
+      }
+    }
+  ],
+  "selection_note": "selection.csv: a run stopped at episode 260 adds a final-episode selection row (episode 259) that the 3000-episode original does not have; the shared row (episode 249) was compared directly and is identical for all runs: True",
+  "all_identical_corrected": true
+}

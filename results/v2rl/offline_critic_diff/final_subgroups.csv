@@ -1,0 +1,25 @@
+variant,by,level,n_pairs,acc
+A,anc_set,friberg_2002,2056,0.46839
+A,anc_set,hansson_2010,2308,0.53986
+A,anc_set,kloft_2006,2083,0.50552
+A,anc_set,ozawa_2007,2333,0.50064
+A,bucket,large increase (to 100),266,0.43233
+A,bucket,medium (±10–20),1447,0.53214
+A,bucket,non-reference,6550,0.49954
+A,bucket,small (±5),517,0.52805
+B,anc_set,friberg_2002,2056,0.48784
+B,anc_set,hansson_2010,2308,0.54203
+B,anc_set,kloft_2006,2083,0.51704
+B,anc_set,ozawa_2007,2333,0.49979
+B,bucket,large increase (to 100),266,0.42857
+B,bucket,medium (±10–20),1447,0.5425
+B,bucket,non-reference,6550,0.50794
+B,bucket,small (±5),517,0.52418
+C,anc_set,friberg_2002,2056,0.54767
+C,anc_set,hansson_2010,2308,0.55243
+C,anc_set,kloft_2006,2083,0.59482
+C,anc_set,ozawa_2007,2333,0.5658
+C,bucket,large increase (to 100),266,0.54511
+C,bucket,medium (±10–20),1447,0.57498
+C,bucket,non-reference,6550,0.56473
+C,bucket,small (±5),517,0.54932

@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0",
+  "episode": 3000,
+  "best_score": -0.5300747047087843,
+  "best_episode": 749,
+  "lam": [
+    0.08,
+    0.08,
+    0.08,
+    0.08
+  ],
+  "wall_s": 2150.975131750107,
+  "torch_version": "2.1.2"
+}

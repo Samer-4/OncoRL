@@ -1,0 +1,37 @@
+contrast,metric,point,boot_lo,boot_hi,t_point,t_lo,t_hi,t_df,t_kind,boot_excludes_0,t_excludes_0,called,noise
+B1-C1,tc,-0.024192,-0.075301,0.024749,-0.024192,-0.10072,0.05234,4,paired t (seeds),False,False,no detectable difference,clean
+B1-C1,dsn,-0.94025,-1.7777,-0.18604,-0.94025,-2.0354,0.15492,4,paired t (seeds),True,False,no detectable difference,clean
+B1-C1,adj,0.0073502,-0.054983,0.07086,0.004079,-0.091713,0.099871,4,paired t (seeds),False,False,no detectable difference,clean
+B1-A1,tc,-0.020875,-0.071452,0.030702,-0.020875,-0.087914,0.046163,7.9049,Welch t (seeds),False,False,no detectable difference,clean
+B1-A1,dsn,-1.2638,-2.5342,0.038666,-1.2638,-2.8228,0.29518,7.6476,Welch t (seeds),False,False,no detectable difference,clean
+B1-A1,adj,0.021521,-0.01854,0.059275,0.019638,-0.02987,0.069147,7.9559,Welch t (seeds),False,False,no detectable difference,clean
+B1-D,tc,0.04408,0.0068434,0.087299,0.04408,-0.015917,0.10408,4,one-sample t vs rule,True,False,no detectable difference,clean
+B1-D,dsn,2.97,1.9703,4.0523,2.97,1.5189,4.4211,4,one-sample t vs rule,True,True,higher,clean
+B1-D,adj,-0.055553,-0.087311,-0.02485,-0.055553,-0.099202,-0.011905,4,one-sample t vs rule,True,True,lower,clean
+C1-A1,tc,0.0033166,-0.041641,0.052206,0.0033166,-0.056808,0.063441,7.9101,Welch t (seeds),False,False,no detectable difference,clean
+C1-A1,dsn,-0.32356,-1.58,0.94731,-0.32356,-1.9711,1.324,7.3884,Welch t (seeds),False,False,no detectable difference,clean
+C1-A1,adj,0.014171,-0.031224,0.059311,0.015559,-0.040715,0.071834,7.4677,Welch t (seeds),False,False,no detectable difference,clean
+C1-D,tc,0.068272,0.035656,0.1057,0.068272,0.019986,0.11656,4,one-sample t vs rule,True,True,higher,clean
+C1-D,dsn,3.9103,2.7176,5.1229,3.9103,2.3414,5.4791,4,one-sample t vs rule,True,True,higher,clean
+C1-D,adj,-0.062904,-0.10247,-0.023189,-0.059633,-0.11289,-0.0063733,4,one-sample t vs rule,True,True,lower,clean
+A1-D,tc,0.064956,0.024864,0.1066,0.064956,0.011215,0.1187,4,one-sample t vs rule,True,True,higher,clean
+A1-D,dsn,4.2338,3.0805,5.3124,4.2338,3.067,5.4006,4,one-sample t vs rule,True,True,higher,clean
+A1-D,adj,-0.077075,-0.11161,-0.046267,-0.075192,-0.1157,-0.034681,4,one-sample t vs rule,True,True,lower,clean
+B1-C1,tc,-0.034953,-0.094057,0.031914,-0.034953,-0.13732,0.067414,4,paired t (seeds),False,False,no detectable difference,medium
+B1-C1,dsn,-1.2731,-1.7336,-0.78361,-1.2731,-1.7231,-0.82307,4,paired t (seeds),True,True,lower,medium
+B1-C1,adj,0.0024428,-0.052501,0.062495,0.0024428,-0.09043,0.095315,4,paired t (seeds),False,False,no detectable difference,medium
+B1-A1,tc,-0.030594,-0.099887,0.035398,-0.030594,-0.12161,0.06042,7.5181,Welch t (seeds),False,False,no detectable difference,medium
+B1-A1,dsn,-1.4966,-3.0056,-0.099469,-1.4966,-3.2961,0.3028,7.8678,Welch t (seeds),True,False,no detectable difference,medium
+B1-A1,adj,0.013368,-0.028225,0.053986,0.0092919,-0.045583,0.064167,7.9109,Welch t (seeds),False,False,no detectable difference,medium
+B1-D,tc,0.024171,-0.027739,0.079866,0.024171,-0.061604,0.10995,4,one-sample t vs rule,False,False,no detectable difference,medium
+B1-D,dsn,3.5689,2.4242,4.6864,3.5689,1.9455,5.1924,4,one-sample t vs rule,True,True,higher,medium
+B1-D,adj,-0.080665,-0.11567,-0.04704,-0.080665,-0.1297,-0.031626,4,one-sample t vs rule,True,True,lower,medium
+C1-A1,tc,0.0043583,-0.048232,0.059566,0.0043583,-0.066419,0.075135,7.5976,Welch t (seeds),False,False,no detectable difference,medium
+C1-A1,dsn,-0.22356,-1.5142,0.98127,-0.22356,-1.8349,1.3878,7.9471,Welch t (seeds),False,False,no detectable difference,medium
+C1-A1,adj,0.010925,-0.028427,0.049528,0.0068491,-0.045958,0.059656,7.9884,Welch t (seeds),False,False,no detectable difference,medium
+C1-D,tc,0.059123,0.024636,0.09926,0.059123,0.0067405,0.11151,4,one-sample t vs rule,True,True,higher,medium
+C1-D,dsn,4.842,3.7653,5.9247,4.842,3.5289,6.1551,4,one-sample t vs rule,True,True,higher,medium
+C1-D,adj,-0.083107,-0.11831,-0.052241,-0.083107,-0.1289,-0.037313,4,one-sample t vs rule,True,True,lower,medium
+A1-D,tc,0.054765,0.0085645,0.10163,0.054765,-0.011452,0.12098,4,one-sample t vs rule,True,False,no detectable difference,medium
+A1-D,dsn,5.0656,3.9139,6.3967,5.0656,3.6405,6.4906,4,one-sample t vs rule,True,True,higher,medium
+A1-D,adj,-0.094033,-0.12875,-0.064643,-0.089957,-0.13404,-0.045874,4,one-sample t vs rule,True,True,lower,medium

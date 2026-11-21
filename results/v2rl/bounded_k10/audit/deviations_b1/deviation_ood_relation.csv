@@ -1,0 +1,9 @@
+arm,indicator,quartile,n,rank_accuracy,mean_abs_error,mean_abs_step_mg
+B1,local coverage,lowest,2081,0.53196,0.18302,17.275
+B1,local coverage,low,2081,0.53772,0.15584,16.814
+B1,local coverage,high,2081,0.57328,0.15142,20.624
+B1,local coverage,highest,2081,0.4815,0.12074,11.823
+B1,twin disagreement,lowest,2081,0.56223,0.11765,14.195
+B1,twin disagreement,low,2081,0.57665,0.12527,15.386
+B1,twin disagreement,high,2081,0.51177,0.14211,16.276
+B1,twin disagreement,highest,2081,0.47381,0.226,20.68
