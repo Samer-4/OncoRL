@@ -20,6 +20,7 @@
 | [`guides/rl_algorithms.md`](guides/rl_algorithms.md) | TD3 and every MATD3 variant, structured critics, hyperparameters, checkpoints, limitations |
 | [`guides/baselines.md`](guides/baselines.md) | v1 and v2 baselines, tuned rule families, the matched-toxicity frontier |
 | [`guides/reproducibility.md`](guides/reproducibility.md) | install, tests, verified and inferred commands, artifacts |
+| [`guides/statistics.md`](guides/statistics.md) | canonical statistics package: current vs legacy methods, exact parity, edge cases, `python -m oncorl.v2rl.stats` |
 | [`limitations.md`](limitations.md) | clinical, simulator, RL, statistical and reproducibility limitations |
 
 ## Research record

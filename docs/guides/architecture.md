@@ -204,7 +204,9 @@ flowchart LR
   test cohort is never built. From the coordinated study onward, `scripts/v2rl_coordinated.py evaluate` and `merge` are
   the evaluator. The pilot used `scripts/v2rl_evaluate.py`, and the κ = 10 study used `scripts/v2rl_study.py evaluate`.
 - **Statistics:** `scripts/v2rl_bounded_stats.py` (hash-frozen) implements the piecewise frontier, the hierarchical
-  bootstrap and seed-level t intervals ([`docs/research/integrity.md`](../research/integrity.md) §5).
+  bootstrap and seed-level t intervals ([`docs/research/integrity.md`](../research/integrity.md) §5). The
+  canonical package `src/oncorl/v2rl/stats/` is an exact, tested port with an explicit study design, for new work
+  ([`statistics.md`](statistics.md)).
 - **What is in git:** run configs, selection logs, summaries, figures, gate records and the one-shot audit and canary
   episode tables. Checkpoints, replay buffers and per-episode evaluation tables are not; they are listed with hashes in
   `ARTIFACTS.sha256` ([`reproducibility.md`](reproducibility.md)).

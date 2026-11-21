@@ -40,8 +40,8 @@ uv pip install -r requirements-lock.txt && uv pip install -e . --no-deps
 
 | command | status | result |
 |---|---|---|
-| `python -m pytest -q` (working copy with all 937 artifacts present) | Verified (Phase 2) | after Batch 0 (`a9cab91`): **484 passed**. After Batch 1 (tests as of `d90936e`): **565 passed**. |
-| `python -m pytest -q` in a fresh clone (no artifacts) | Verified (Phase 2) | after Batch 0: **474 passed, 10 skipped**. After Batch 1: **555 passed, 10 skipped**. The skips are the `requires_artifacts` tests listed below. |
+| `python -m pytest -q` (working copy with all 937 artifacts present) | Verified (Phase 2) | after Batch 0 (`a9cab91`): **484 passed**. After Batch 1 (tests as of `d90936e`): **565 passed**. After Batch 2: **754 passed**. |
+| `python -m pytest -q` in a fresh clone (no artifacts) | Verified (Phase 2) | after Batch 0: **474 passed, 10 skipped**. After Batch 1: **555 passed, 10 skipped**. After Batch 2: **741 passed, 13 skipped**. The skips are the `requires_artifacts` tests listed below. |
 | `python -m pytest -q` at tag `v2rl-snapshot-2026-11-20` | Verified | 344 passed with artifacts. In a fresh clone, 337 passed and 7 **failed** with `FileNotFoundError`; Phase 2 Batch 0 made them skip instead. |
 | `python -m pytest -q tests/test_pmx_*.py` (simulator only) | Inferred | subset of the verified run |
 | `cd showcase/huggingface_space && ../.venv/bin/python -m pytest -q tests` | Verified | 32 passed (showcase environment) |
@@ -65,7 +65,9 @@ Three integrity tests in `tests/test_frozen_files.py` also need artifacts:
 
 The last two carry the marker without paths and check availability themselves. They first verify every file that is
 present, then skip only if some are absent. These three tests and the seven below make up the ten skips of a fresh
-clone.
+clone before Batch 2. Batch 2 adds three more, which compare the canonical statistics with saved report tables and need
+the gitignored evaluation tables of the bounded, structured and pilot studies
+(`tests/test_v2rl_stats_saved_outputs.py`; [statistics guide](statistics.md) §3).
 
 The seven research tests that need unavailable artifacts load `results/v2rl/pilot/td3_clean_k10/seed_0/best.pt` or
 `results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt`:
