@@ -1,0 +1,6 @@
+{
+  "schema": "oncorl.artifact-bundles/1",
+  "manifest": "ARTIFACTS.sha256",
+  "hosting": "No bundles are published and no download URLs exist yet. `python -m oncorl.artifacts fetch` installs a bundle only from a local archive file (--source) and never accesses the network. Each bundle entry needs: name, version, format ('tar.gz'), sha256 and bytes of the archive, url (null until hosting exists), and members (relative paths, each listed in ARTIFACTS.sha256).",
+  "bundles": []
+}
