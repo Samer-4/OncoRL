@@ -1,0 +1,86 @@
+/* OncoRL static build: the page chrome that Gradio provided in the reference app (base text, tabs, controls,
+   accordions, Markdown prose). assets/style.css is the reference app's own stylesheet, unchanged. */
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body { margin: 0; background: var(--oc-navy); color: var(--oc-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+.oc-static { min-height: 100vh; }
+.oc-static .main.app { display: flex; flex-direction: column; gap: 10px; }
+a { color: #5eead4; }
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- tabs */
+.oc-tabbar { display: flex; gap: 4px; border-bottom: 1px solid var(--oc-border); margin-top: 6px; }
+.oc-tabbar button { background: none; border: none; border-bottom: 3px solid transparent; color: var(--oc-muted);
+  font: inherit; font-size: 16px; font-weight: 650; padding: 10px 18px; cursor: pointer; margin-bottom: -1px; }
+.oc-tabbar button[aria-selected="true"] { color: var(--oc-ink); border-bottom-color: var(--oc-teal); }
+.oc-tabbar button:focus-visible { outline: 2px solid var(--oc-teal); outline-offset: 2px; }
+[role="tabpanel"] { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------------------------------------------------------------- form controls */
+.oc-field { display: flex; flex-direction: column; gap: 6px; color: var(--oc-muted); font-size: 14px; min-width: 0; }
+.oc-row > .oc-field { flex: 1 1 200px; }
+.oc-field select, .oc-slider-row input[type=number] { background: var(--oc-raised); color: var(--oc-ink);
+  border: 1px solid #24406b; border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; width: 100%; }
+.oc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.oc-radio { border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.oc-radio legend { color: var(--oc-muted); font-size: 14px; margin-bottom: 6px; width: 100%; }
+.oc-radio label { display: inline-flex; align-items: center; gap: 6px; background: var(--oc-raised);
+  border: 1px solid #24406b; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
+.oc-radio input { accent-color: var(--oc-teal); margin: 0; }
+.oc-check { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; padding: 10px 14px;
+  background: var(--oc-card); border: 1px solid var(--oc-border); border-radius: 12px; cursor: pointer; }
+.oc-check input { width: 18px; height: 18px; accent-color: var(--oc-teal); margin: 0; }
+.oc-check-label { font-weight: 600; color: var(--oc-ink); }
+.oc-check-info { grid-column: 1 / -1; color: var(--oc-muted); font-size: 13px; line-height: 1.45; }
+.oc-btn { min-height: 44px; font: inherit; font-size: 15px; font-weight: 650; border-radius: 8px; padding: 8px 18px;
+  cursor: pointer; background: var(--oc-raised); color: var(--oc-ink); border: 1px solid #24406b; flex: 1 1 100px; }
+.oc-btn:hover { background: var(--oc-border); }
+.oc-btn.oc-primary { background: var(--oc-teal); color: #04201c; border-color: var(--oc-teal); }
+.oc-btn.oc-primary:hover { background: #2dd4bf; }
+.oc-btn:focus-visible, .oc-field select:focus-visible, .oc-day-slider input:focus-visible { outline: 2px solid var(--oc-teal);
+  outline-offset: 2px; }
+
+.oc-static .oc-controls { display: flex; flex-direction: column; gap: 12px; padding: 14px !important; }
+.oc-playrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.oc-buttons { display: flex; gap: 8px; flex: 3 1 320px; }
+.oc-playrow .oc-radio { flex: 2 1 240px; }
+.oc-day-slider label { color: var(--oc-muted); font-size: 14px; }
+.oc-slider-row { display: flex; gap: 12px; align-items: center; margin-top: 6px; }
+.oc-slider-row input[type=range] { flex: 1; accent-color: var(--oc-teal); min-width: 0; }
+.oc-slider-row input[type=number] { width: 84px; flex: 0 0 84px; padding: 6px 8px; }
+
+/* ---------------------------------------------------------------- accordions and prose */
+details.oc-acc, details.oc-advanced { background: var(--oc-card); border: 1px solid var(--oc-border); border-radius: 12px; }
+details.oc-advanced { background: rgba(19, 41, 74, .45); }
+details > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--oc-ink); list-style: none;
+  display: flex; justify-content: space-between; gap: 12px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after { content: "◀"; color: var(--oc-muted); font-size: 12px; transition: transform .15s; }
+details[open] > summary::after { transform: rotate(-90deg); }
+.oc-acc-body { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.prose { font-size: 15px; line-height: 1.6; color: var(--oc-ink); overflow-wrap: anywhere; }
+.prose p { margin: 0 0 10px; }
+.prose ul, .prose ol { margin: 0 0 10px; padding-left: 22px; }
+.prose li { margin: 3px 0; }
+.prose strong { color: var(--oc-ink); }
+.prose code { background: var(--oc-raised); color: #cfe3ff; border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+.prose table { border-collapse: collapse; font-size: 13px; display: block; overflow-x: auto; max-width: 100%; }
+.prose th, .prose td { border: 1px solid var(--oc-border); padding: 6px 10px; text-align: left; vertical-align: top; }
+
+/* ---------------------------------------------------------------- layout of the reference app's blocks */
+.oc-static .oc-pop-grid, .oc-static .oc-race { display: flex; }
+.oc-static .oc-pop-col, .oc-static .oc-col { display: flex; flex-direction: column; }
+.oc-static .oc-plot { width: 100%; min-height: 330px; overflow: hidden; }
+.oc-static .oc-col > .oc-plot { min-height: 576px; margin-top: auto; }
+.oc-static .oc-pop-summary { display: block; }
+.oc-status-box { padding: 12px 16px; border-radius: 12px; background: var(--oc-raised); border: 1px solid var(--oc-border);
+  color: var(--oc-muted); }
+.oc-status-box.oc-error { color: #ffd2ca; border-color: rgba(255, 140, 122, .6); background: rgba(255, 140, 122, .08); }
+.oc-static .oc-footer { margin: 8px 0 30px; }
+
+@media (max-width: 520px) {
+  .oc-tabbar button { padding: 10px 10px; font-size: 15px; }
+  .oc-static .oc-hero { padding-top: 22px; }
+  .oc-buttons .oc-btn { padding: 8px 6px; }
+}
