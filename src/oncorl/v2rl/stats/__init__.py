@@ -12,6 +12,8 @@ CURRENT method (the bounded and structured studies, and the pre-registered audit
 * two 95% intervals per contrast: the hierarchical patient/seed bootstrap and the seed-level t (:mod:`.intervals`);
 * the both-intervals calling rule (:mod:`.calling`).
 
+LEGACY method, for historical re-analysis only: the κ10–κ15 straight-line frontier (:mod:`.legacy`; errata E1).
+
 Also: the patient-cluster bootstrap and paired comparisons, with the ``label_reduction`` -> ``two_draw_reduction``
 alias (:mod:`.cluster`; errata N1).
 """
