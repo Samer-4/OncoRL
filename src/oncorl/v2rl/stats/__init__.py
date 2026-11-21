@@ -1,7 +1,8 @@
 """Canonical statistics for OncoRL v2 experiments (research only; simulated patients; no clinical claims).
 
-A faithful port of the hash-frozen ``scripts/v2rl_bounded_stats.py``. That file is not modified, and the tests
-compare this package with it exactly. Configuration is an explicit :class:`StudyDesign`, not module globals.
+A faithful port of the hash-frozen ``scripts/v2rl_bounded_stats.py`` and of ``src/oncorl/v2rl/analysis.py``.
+Neither file is modified, and the tests compare this package with both, exactly. Configuration is an explicit
+:class:`StudyDesign`, not module globals.
 
 CURRENT method (the bounded and structured studies, and the pre-registered audit cohort):
 
@@ -10,9 +11,20 @@ CURRENT method (the bounded and structured studies, and the pre-registered audit
   unsupported and its ``adj`` is not interpreted;
 * two 95% intervals per contrast: the hierarchical patient/seed bootstrap and the seed-level t (:mod:`.intervals`);
 * the both-intervals calling rule (:mod:`.calling`).
+
+Also: the patient-cluster bootstrap and paired comparisons, with the ``label_reduction`` -> ``two_draw_reduction``
+alias (:mod:`.cluster`; errata N1).
 """
 
 from .calling import HIGHER, LOWER, NO_DIFFERENCE, call, excludes_zero, intervals_agree
+from .cluster import (
+    POLICY_ALIASES,
+    AliasConflictError,
+    canonical_policy_name,
+    cluster_boot,
+    normalize_policy_names,
+    paired_comparisons,
+)
 from .design import (
     BOUNDED_K10,
     DEFAULT_SEED,
@@ -32,8 +44,10 @@ from .panel import MissingArmWarning, Panel, PanelError, SeedPairingWarning, Sta
 from .tables import arm_table, contrast_table, per_seed_table
 
 __all__ = [
-    "BOUNDED_K10", "DEFAULT_SEED", "DESIGNS", "HIGHER", "KEY", "LOWER", "METRICS", "NO_DIFFERENCE", "REFERENCE_RULE",
-    "STRUCTURED_K10", "TITRATE_RULES", "DesignError", "MissingArmWarning", "Panel", "PanelError", "SeedPairingWarning",
-    "SeedSampleWarning", "StatsWarning", "StudyDesign", "arm_table", "bootstrap", "call", "contrast_table",
-    "excludes_zero", "get_design", "intervals_agree", "is_supported", "per_seed_table", "polyline", "seed_t",
+    "BOUNDED_K10", "DEFAULT_SEED", "DESIGNS", "HIGHER", "KEY", "LOWER", "METRICS", "NO_DIFFERENCE", "POLICY_ALIASES",
+    "REFERENCE_RULE", "STRUCTURED_K10", "TITRATE_RULES", "AliasConflictError", "DesignError", "MissingArmWarning",
+    "Panel", "PanelError", "SeedPairingWarning", "SeedSampleWarning", "StatsWarning", "StudyDesign", "arm_table",
+    "bootstrap", "call", "canonical_policy_name", "cluster_boot", "contrast_table", "excludes_zero", "get_design",
+    "intervals_agree", "is_supported", "normalize_policy_names", "paired_comparisons", "per_seed_table", "polyline",
+    "seed_t",
 ]
