@@ -1,0 +1,260 @@
+# Research index
+
+> **Simulation only.** Every result here describes synthetic patients in a research simulator. The integrated models
+> are not clinically validated, the 0–100 mg/m² range is an exploratory simulated range, and nothing here is a dosing
+> recommendation or evidence about real-world safety or efficacy.
+
+This page maps every study to its question, configuration, scripts, results, findings and caveats. Verdicts are quoted
+or condensed from each study's own report; the report is the authority. Corrections made after a report was written are
+in [`errata.md`](errata.md). Integrity records are in [`integrity.md`](integrity.md). Cohort indices are in
+[`cohort_ledger.md`](cohort_ledger.md).
+
+**Reading tip.** Studies from S9 onward call a difference only if both the hierarchical bootstrap and the seed-level t
+interval exclude zero. Earlier reports used the bootstrap alone ([E2](errata.md#e2-bootstrap-intervals-narrower-than-seed-level-intervals)).
+
+## Timeline
+
+| id | date | study | one-line verdict | report |
+|---|---|---|---|---|
+| S0 | 2026-11-02 | v1 TD3 benchmark on DTRGym AhnChemoEnv | TD3 did not reliably beat a tumour-feedback heuristic; frequent collapse to zero dose | [`v1_ahn_benchmark.md`](../v1_ahn_benchmark.md) |
+| S1 | 2026-11-12 | pmx docetaxel simulator and cohorts | simulator, numerical verification, variability report | [`pharmacometric_v2.md`](../pharmacometric_v2.md) |
+| S2 | 2026-11-13 | reward-design study (no agent) | constrained formulation E[DSN] ≤ κ recommended | [`reward_design_study.md`](../reward_design_study.md) |
+| S3 | 2026-11-13 | RL pilot (2 seeds) | MATD3 did not outperform TD3; "not a result" | [`v2_rl_pilot_report.md`](../v2_rl_pilot_report.md) |
+| S4 | 2026-11-13 | κ = 10: TD3 vs four MATD3 variants | every MATD3 variant below TD3 in tumour control | [`v2_rl_k10_study_report.md`](../v2_rl_k10_study_report.md) |
+| S5 | 2026-11-15 | treatment-history features | no detectable benefit | [`v2_rl_history_study_report.md`](../v2_rl_history_study_report.md) |
+| S6 | 2026-11-15 | MATD3 diagnostics (no training) | agents under-dose tolerant patients; critics undervalue higher doses | [`v2_rl_matd3_diagnostics.md`](../v2_rl_matd3_diagnostics.md) |
+| S7 | 2026-11-15 | sequential coordinated MATD3 | recovers MATD3's deficit; no demonstrable difference from TD3 | [`v2_rl_coordinated_matd3_report.md`](../v2_rl_coordinated_matd3_report.md) |
+| S8 | 2026-11-15 | n-step (n = 3) critic targets | no critic-accuracy gain; 2 of 5 coordinated seeds collapsed | [`v2_rl_nstep_report.md`](../v2_rl_nstep_report.md) |
+| S9 | 2026-11-15 | engineering and mathematical audit | critics rank dose changes at chance; errata E1/E2 | [`v2_rl_engineering_audit.md`](../v2_rl_engineering_audit.md) |
+| S10 | 2026-11-15 | action-boundary fix + audit cohort | zero gradients removed; no reliability or tumour-control gain | [`v2_rl_action_boundary_report.md`](../v2_rl_action_boundary_report.md) |
+| S11 | 2026-11-15/16 | offline critic benchmark | INCONCLUSIVE (critics at chance) | [`v2_rl_offline_critic_benchmark.md`](../v2_rl_offline_critic_benchmark.md) |
+| S12 | 2026-11-16 | difference-supervised critic (offline) | GO by registered criteria; gain is a dose-lean correction | [`v2_rl_offline_critic_difference.md`](../v2_rl_offline_critic_difference.md) |
+| S13 | 2026-11-16 | critic root cause + class-balanced fix | NO-GO: the critic memorises its training patients | [`v2_rl_critic_root_cause_and_fix.md`](../v2_rl_critic_root_cause_and_fix.md) |
+| S14 | 2026-11-16 | structured dose-effect critic, online | TD3 improved vs original TD3, not vs the rule; MATD3 no gain | [`v2_rl_structured_critic.md`](../v2_rl_structured_critic.md) |
+| S15 | 2026-11-16 | Hugging Face showcase | educational display of 12 selected patients; not evidence | [`showcase/README.md`](../../showcase/README.md) |
+
+Dates come from the reports where they state one; otherwise from the timestamps of the results files. S0's runs date
+from 2026-11-02 (v1 README), committed in `515e66d`.
+
+## How the studies depend on each other
+
+```mermaid
+flowchart LR
+  S0["S0 v1 TD3 benchmark"] --> S1["S1 pmx simulator"]
+  S1 --> S2["S2 reward design"]
+  S2 --> S3["S3 RL pilot"]
+  S3 --> S4["S4 kappa = 10 study"]
+  S4 --> S5["S5 history features"]
+  S5 --> S6["S6 MATD3 diagnostics"]
+  S6 --> S7["S7 coordinated MATD3"]
+  S7 --> S8["S8 n-step targets"]
+  S8 --> S9["S9 engineering audit"]
+  S9 --> S10["S10 action boundary + audit cohort"]
+  S9 --> S11["S11 offline critic benchmark"]
+  S11 --> S12["S12 difference-supervised critic"]
+  S12 --> S13["S13 critic root cause"]
+  S13 --> S14["S14 structured critic"]
+  S14 --> S15["S15 showcase"]
+  S4 -. "reuses TD3 runs (A1)" .-> S7
+  S7 -. "reuses coordinated runs (C1)" .-> S14
+```
+
+The canonical TD3 arm used by every later study (A1, `results/v2rl/pilot/td3_clean_k10`) was trained by the pilot
+(seeds 0–1) and the κ = 10 study (seeds 2–4) from `configs/v2rl/pilot.yaml`. That is why it lives under
+`results/v2rl/pilot/`.
+
+## Studies
+
+### S0 · v1 TD3 benchmark on DTRGym AhnChemoEnv
+
+- **Question:** can reference-hyperparameter TD3 beat simple baselines across the five upstream settings?
+- **Config / scripts:** `configs/ahn_setting{1..5}.yaml`; `scripts/reproduce_all.sh`, which runs `check_env.py`,
+  `run_baselines.py`, `train_td3.py`, `evaluate.py`, `aggregate_results.py` and `diagnose_saturation.py`.
+- **Results:** `results/ahn_setting*/`, `results/summary_all_settings.md`.
+- **Finding:** the tumour-feedback heuristic was the strongest baseline in every setting. TD3 did not reliably
+  outperform it. The main failure mode was collapse to the zero-dose bound (19 of 25 runs right after warm-up). Where
+  TD3 matched or beat the heuristic's return, more patients died (`docs/v1_ahn_benchmark.md` §5.3).
+- **Limitations:** qualitative upstream model; untuned hyperparameters; memoryless policy; 5 seeds
+  (`docs/v1_ahn_benchmark.md` §7).
+
+### S1 · pmx docetaxel simulator and cohorts
+
+- **Scripts:** `scripts/pmx_validation_report.py`, `scripts/pmx_population_report.py`.
+- **Results:** `results/pmx_v2/validation_report.md`, `results/pmx_v2/population/`.
+- **Content:** Ozawa 2007 PK driving a Friberg-type ANC model (four published parameter sets), and a separate Krishnan
+  2021 K-PD lesion tumour model. Exact or verified integrators, provenance-labelled parameters, and synthetic patients
+  with published variability (`docs/pharmacometric_v2.md`).
+- **Limitations:** numerical verification is not clinical validation. Variability is partial. The ANC parameter sets
+  disagree (typical cycle-1 nadir 0.23–0.93 ×10⁹/L). See `docs/pharmacometric_v2.md` §8.
+
+### S2 · Reward-design study (no agent trained)
+
+- **Script / results:** `scripts/pmx_reward_study.py`; `results/pmx_v2/reward_study/`.
+- **Findings** (`docs/reward_design_study.md` §0):
+  - a tumour-only reward is maximised by the maximum dose;
+  - the Krishnan resistance term makes later courses less effective, so cost-weighted rewards learn to stop early;
+  - weighted rewards have sharp phase transitions;
+  - a product two-agent rule is degenerate;
+  - recommendation: maximise tumour control subject to E[DSN] ≤ κ.
+- **Note:** `docs/rl_environment_spec.md` is the proposal from this stage. It is marked NOT IMPLEMENTED and was
+  superseded by the locked continuous design (`docs/v2_rl_architecture.md` §0).
+
+### S3 · RL pilot (2 seeds; "not a result")
+
+- **Config / scripts:** `configs/v2rl/pilot.yaml`; `scripts/v2rl_pilot.sh`, `v2rl_evaluate.py`,
+  `v2rl_pilot_figures.py`, `v2rl_gradient_probe.py`.
+- **Results:** `results/v2rl/pilot/eval/`, `eval_ablations/`, `eval_fixed_frontier/`.
+- **Finding:** both architectures learned non-trivial behaviour. "MATD3 did not outperform TD3 in this pilot": 0.05–0.095
+  less tumour control at similar toxicity. Neither beat the `nadir_guided` rule on efficiency
+  (`docs/v2_rl_pilot_report.md` §3).
+- **Caveats:** 2 seeds; renamed baseline and non-regenerable paired table ([N1](errata.md#n1-renamed-baseline-and-analysis-code-drift)).
+
+### S4 · κ = 10: TD3 vs MATD3, five seeds
+
+- **Config / scripts:** `configs/v2rl/pilot.yaml` with overrides (`scripts/v2rl_k10_study.sh`);
+  `scripts/v2rl_study.py` (`tune`, `project`, `evaluate`), `scripts/v2rl_study_report.py`.
+- **Results:** `results/v2rl/study_k10/` (tuned rules in `tuned_baselines.json`); runs in `results/v2rl/pilot/`.
+- **Finding:** every MATD3 variant (hard-min, + gap, executed-dose critic, executed + gap) reached lower tumour control
+  than TD3, by 0.05–0.07 (bootstrap 95% CIs exclude 0 on clean observations). The executed-dose critic removed the
+  spurious gradient but did not change performance.
+- **Caveats:** bootstrap-only intervals. Under the later both-intervals rule, original TD3 versus the tuned titration
+  rule is **not called** on clean observations, and is called lower with medium noise
+  ([R1](errata.md#r1-original-td3-versus-the-tuned-titration-rule)). One κ, clean training only.
+
+### S5 · Treatment-history features
+
+- **Config / scripts:** `pilot.yaml` with `agent.observation=history_v1` (`scripts/v2rl_history_k10.sh`);
+  `scripts/v2rl_history_report.py`.
+- **Results:** `results/v2rl/history_k10/`.
+- **Finding:** no detectable benefit. TD3 Δadj +0.015 [−0.018, +0.052]; MATD3 +0.006 [−0.039, +0.048];
+  MATD3-history − TD3-history −0.027 [−0.061, +0.005]. The agents use the features, but behaviour changed and outcomes
+  did not.
+- **Caveats:** exploratory (minimum detectable effect about 0.07). Errata [E1](errata.md#e1-frontier-extrapolation)
+  (ablation rows), [E2](errata.md#e2-bootstrap-intervals-narrower-than-seed-level-intervals) and
+  [R1](errata.md#r1-original-td3-versus-the-tuned-titration-rule). Missingness inputs are untrained under clean training.
+
+### S6 · MATD3 diagnostics (no training)
+
+- **Script / results:** `scripts/v2rl_matd3_diagnostics.py`; `results/v2rl/history_k10/diagnostics/`.
+- **Findings F1–F7** (`docs/v2_rl_matd3_diagnostics.md`):
+  - every agent under-doses patients who tolerate full dose, and the critics value the maximum dose below the current
+    dose there;
+  - the hard-min gives the non-binding actor misleading gradients;
+  - taking the min of two noisy actions biases exploration downward.
+- **Caveat:** the code line numbers in that report are stale ([D1](errata.md#d1-stale-references-in-historical-documents)).
+
+### S7 · Sequential (toxicity-led) coordinated MATD3
+
+- **Config / scripts:** `configs/v2rl/coordinated_k10.yaml`; `scripts/v2rl_coordinated_k10.sh`,
+  `scripts/v2rl_coordinated.py` (`repro`, `intervene`, `evaluate`, `merge`, `verify`, `probe`),
+  `scripts/v2rl_coordinated_report.py`.
+- **Results:** `results/v2rl/coordinated_k10/`.
+- **Findings:**
+  - vs hard-min MATD3 with the executed-dose critic: +0.060 raw tumour control [+0.023, +0.101];
+  - vs TD3: no demonstrable difference (+0.010 [−0.025, +0.049]);
+  - vs the tuned rule: C did not beat it. Matched toxicity −0.016 [−0.064, +0.023] in the primary setting; −0.030 to
+    −0.080, excluding 0, with medium noise, patients 25–99 or the final checkpoint;
+  - a pre-registered single-visit intervention showed every critic predicting a loss where a higher dose truly helped.
+- **Caveat:** [E2](errata.md#e2-bootstrap-intervals-narrower-than-seed-level-intervals). The +0.055 matched-toxicity
+  advantage over hard-min MATD3 is not excluded from zero by the seed-level t interval.
+
+### S8 · n-step (n = 3) critic targets
+
+- **Config / scripts:** `pilot.yaml` / `coordinated_k10.yaml` with `agent.n_step=3` (`scripts/v2rl_nstep_k10.sh`,
+  `scripts/v2rl_nstep_pipeline.sh`); `scripts/v2rl_nstep.py`, `v2rl_nstep_report.py`, `v2rl_nstep_figures.py`.
+- **Results:** `results/v2rl/nstep_k10/`.
+- **Finding:** n = 3 did not improve critic accuracy or TD3. Coordinated MATD3 collapsed irrecoverably in 2 of 5 seeds
+  (the clipped composition has an absorbing zero-gradient region).
+- **Caveat:** [E1](errata.md#e1-frontier-extrapolation). The coordinated n = 3 matched-toxicity deficits were overstated
+  about fourfold (C3 − C1 −0.096 → −0.010; C3 − rule −0.111 → −0.026).
+
+### S9 · Engineering and mathematical audit
+
+- **Scripts:** `scripts/v2rl_audit.py` (`deviations`, `smoothing`, `frontier`), `scripts/v2rl_preflight.py`.
+- **Results:** `results/v2rl/bounded_k10/audit/`, `results/v2rl/bounded_k10/verification/baseline_manifest.json`.
+- **Findings:**
+  - **F1:** at the policies' own 2nd dose, the true training objective favours a higher dose in about 82% of states;
+    the critics pick the better direction 48–51% of the time (TD3 and coordinated MATD3).
+  - **F2:** clamp zero-gradient plateaus.
+  - Errata E1 and E2, and adoption of the both-intervals rule.
+  - The pipeline plumbing was verified correct ("Verified correct" table).
+
+### S10 · Action-boundary fix (bounded MATD3) and audit cohort
+
+- **Config / scripts:** `configs/v2rl/bounded_k10.yaml`; `scripts/v2rl_bounded_k10.sh`, `v2rl_canary.py`,
+  `v2rl_audit_cohort.py`, `v2rl_bounded_report.py`, `v2rl_bounded_stats.py`, `v2rl_bounded_figures.py`.
+- **Results:** `results/v2rl/bounded_k10/`.
+- **Finding:** zero-gradient states were mostly removed, but training was not measurably more reliable.
+  - Matched-toxicity tumour control vs coordinated MATD3: −0.014, bootstrap [−0.058, +0.039], t [−0.090, +0.062].
+  - All three learners' point estimates stayed below the tuned titration rule. Bounded − rule is −0.030, bootstrap
+    [−0.054, −0.009], t [−0.050, −0.010]: called lower. On the audit cohort, all three learners were called lower than
+    the rule.
+- **Integrity:** the canary failed as run because of an evaluator defect; the continuation was user-authorised
+  ([C1](errata.md#c1-canary-evaluator-parser-defect)).
+
+### S11 · Offline critic benchmark
+
+- **Script / results:** `scripts/v2rl_offline_critic.py`; `results/v2rl/offline_critic/`.
+- **Finding:** **INCONCLUSIVE.** Existing critics rank dose pairs correctly 49% of the time; the ranking-trained
+  candidate scores 54% on held-out patients. The registered rule returned GO, but the author did not follow it, for
+  reasons given in the report.
+- **Caveat:** the script changed after registration ([P1](errata.md#p1-scripts-modified-after-their-registered-plans)).
+
+### S12 · Difference-supervised critic (offline)
+
+- **Script / results:** `scripts/v2rl_offline_critic_diff.py`; `results/v2rl/offline_critic_diff/`.
+- **Finding:** **GO** by the pre-registered criteria: pairwise ranking 56.5% vs 50.5%. Post-hoc caveat: the gain is a
+  corrected lean toward higher doses, and balanced accuracy is unchanged (54.7% vs 55.0%).
+
+### S13 · Critic root cause and class-balanced fix
+
+- **Scripts / results:** `scripts/v2rl_critic_diagnosis.py`, `scripts/v2rl_critic_fix.py`; `results/v2rl/critic_fix/`.
+- **Finding:** **NO-GO** on fresh patients; online training was not run. The critic memorises (81% on training
+  patients, 56% on new ones), while a 32-parameter logistic model on the same observations reaches 74.5% balanced
+  accuracy.
+- **Caveat:** [P1](errata.md#p1-scripts-modified-after-their-registered-plans).
+
+### S14 · Structured dose-effect critic (offline gate → online, five seeds)
+
+- **Configs:** `configs/v2rl/structured_{td3,matd3}_{canary,k10}.yaml`.
+- **Scripts:** `scripts/v2rl_structured_critic.py` (offline gate), `v2rl_structured_online.{py,sh}`,
+  `v2rl_structured_eval.sh`, `v2rl_structured_report.py`, `v2rl_structured_posttrain.py`,
+  `v2rl_structured_posttrain_ci.py`, `v2rl_structured_supplement.py`.
+- **Results:** `results/v2rl/structured_critic/`.
+- **Findings** (both intervals):
+  - offline gate GO: 73.7% vs 53.3% balanced accuracy;
+  - TD3 + structured − original TD3: **+0.067** [+0.040, +0.102] · [+0.035, +0.099];
+  - coordinated MATD3: no detectable difference (+0.012); seed 2 failed;
+  - vs the tuned rule: TD3 +0.024 [−0.005, +0.057] · [−0.007, +0.056], not called;
+  - prolonged severe neutropenia 14.2% vs 11.0% (rule 7.8%);
+  - 2.1× (TD3) and 2.3× (MATD3) the simulator steps.
+- **Caveats:** the primary endpoint matches toxicity on DSN only. The secondary toxicity analysis is post hoc.
+
+### S15 · Hugging Face showcase
+
+- **Scripts / data:** `showcase/export_demo_data.py`, `showcase/build_static_space.py`;
+  `showcase/huggingface_space/data/`.
+- **What it is:** an educational "dosing race" between the tuned titration rule, TD3 with the structured critic and
+  coordinated MATD3, on 12 synthetic patients deliberately selected from cohort 10. Its averages are **not** a
+  performance estimate (`showcase/huggingface_space/README.md`, Limitations).
+
+## Glossary
+
+**Arm codes** (letters were reused across reports, so the run directory is the identifier):
+
+| code | meaning | run directory |
+|---|---|---|
+| A1 | TD3, n = 1 | `results/v2rl/pilot/td3_clean_k10` |
+| "B" (coordinated report) | hard-min MATD3, executed-dose critic | `results/v2rl/pilot/matd3-hard_min-exec_clean_k10` |
+| C1 | sequential coordinated MATD3, n = 1 | `results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10` |
+| A3 / C3 | TD3 / coordinated MATD3 with n = 3 | `results/v2rl/nstep_k10/td3-n3_clean_k10`, `.../matd3_seq-adj20-n3_clean_k10` |
+| B1 (boundary report) | bounded coordinated MATD3 | `results/v2rl/bounded_k10/matd3_seqb-adj20_clean_k10` |
+| A2 / C2 | TD3 / coordinated MATD3 with the structured critic | `results/v2rl/structured_critic/online/td3s_clean_k10`, `.../matd3_seqs-adj20_clean_k10` |
+| D | tuned ANC-titration rule for κ = 10 | `tuned_titrate_k10` in `results/v2rl/study_k10/tuned_baselines.json` |
+
+**Metrics:**
+
+- **TC:** −log(SLD₁₈₉/SLD₀), using the true sum of lesion diameters.
+- **DSN:** days with true ANC < 0.5 ×10⁹/L.
+- **κ:** the research threshold on mean DSN (10 days in all RL studies); it is not a safety limit.
+- **adj:** matched-toxicity tumour control. See [`integrity.md` §5](integrity.md#5-statistical-conventions-used-in-the-reports).
