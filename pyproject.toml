@@ -42,6 +42,7 @@ testpaths = ["tests"]
 addopts = "-ra"
 markers = [
     "slow: end-to-end tests that train for a few hundred steps (still < 1 minute)",
+    "requires_artifacts(*paths): needs gitignored research artifacts listed in ARTIFACTS.sha256; skipped only when a declared file is absent, and fails when a present file does not match its listed SHA-256 (see tests/conftest.py)",
 ]
 filterwarnings = [
     # Known, documented warnings emitted by legacy upstream dependencies (see src/oncorl/envs/ahn_chemo.py).

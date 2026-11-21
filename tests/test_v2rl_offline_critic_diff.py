@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,8 @@ def test_new_cohort_and_partitions():
         assert r[r.p // dx.SUPER == sb].role.value_counts().to_dict() == {"eval": 8, "train": 8, "val": 4}
 
 
+@pytest.mark.requires_artifacts(*(oc.POLICIES[a] + f"/seed_0/{f}" for a in ("A1", "C1")
+                                  for f in ("best.pt", "last_buffer.npz")))
 def test_bellman_targets_equal_learners_own_update_target():
     for run in (oc.POLICIES["A1"] + "/seed_0", oc.POLICIES["C1"] + "/seed_0"):
         lr = load_learner(ROOT / run / "best.pt")

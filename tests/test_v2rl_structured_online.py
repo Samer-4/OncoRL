@@ -94,6 +94,7 @@ def test_store_class_balance_pairs_and_multiplier():
     assert not np.allclose(lo["dg"], hi["dg"])  # differences use the CURRENT multiplier
 
 
+@pytest.mark.requires_artifacts("results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt")
 def test_counterfactual_helpers_equal_the_validated_offline_versions():
     import v2rl_offline_critic as oc
     from oncorl.v2rl.data import EpisodeKey

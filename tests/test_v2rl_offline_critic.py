@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +65,7 @@ def test_pair_metrics_on_toy_states():
     assert abs(acc - 2 / 3) < 1e-12  # (45,50): critic says lower is better -> wrong; the other two are right
 
 
+@pytest.mark.requires_artifacts(oc.POLICIES["A1"] + "/seed_0/best.pt")
 def test_snapshot_restore_equals_full_replay():
     """Continuing from a deep-copied snapshot reproduces the trajectory exactly, and a forced dose from the
     snapshot equals the existing full-replay intervention (_Override) from the start of the episode."""

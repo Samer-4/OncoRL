@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +13,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import v2rl_offline_critic as oc  # noqa: E402
 import v2rl_structured_critic as sc  # noqa: E402
 from oncorl.v2rl.learners import load_learner  # noqa: E402
+
+# gitignored checkpoints and replay buffers these tests read (listed in ARTIFACTS.sha256)
+C1_ARTIFACTS = (oc.POLICIES["C1"] + "/seed_0/best.pt", oc.POLICIES["C1"] + "/seed_0/last_buffer.npz")
+A1_ARTIFACTS = (oc.POLICIES["A1"] + "/seed_0/best.pt", oc.POLICIES["A1"] + "/seed_0/last_buffer.npz")
 
 
 def _critic(run=oc.POLICIES["C1"] + "/seed_0", seed=0):
@@ -35,6 +40,7 @@ def test_reference_dose_is_observation_derived_and_feasible():
     assert bool(((ar >= -1) & (ar <= 1)).all())
 
 
+@pytest.mark.requires_artifacts(*C1_ARTIFACTS)
 def test_decomposition_value_at_reference_and_differences_from_head_only():
     lr, q1, _, o = _critic()
     ar = sc.ref_action(o)
@@ -50,6 +56,7 @@ def test_decomposition_value_at_reference_and_differences_from_head_only():
     assert torch.allclose(q0(torch.cat([o, a], -1)), lr.critic1(torch.cat([o, ar], -1)), atol=1e-6)
 
 
+@pytest.mark.requires_artifacts(*C1_ARTIFACTS)
 def test_action_gradient_is_analytic_and_independent_of_the_value_network():
     _, q1, _, o = _critic()
     a = torch.linspace(-0.9, 0.9, len(o))[:, None].requires_grad_(True)
@@ -66,6 +73,7 @@ def test_action_gradient_is_analytic_and_independent_of_the_value_network():
     assert torch.allclose(g, g2, atol=1e-6)
 
 
+@pytest.mark.requires_artifacts(*C1_ARTIFACTS)
 def test_gradient_flow_to_both_parts_and_no_imposed_sign():
     _, q1, _, o = _critic()
     a = torch.full((len(o), 1), 0.4)
@@ -83,6 +91,7 @@ def test_gradient_flow_to_both_parts_and_no_imposed_sign():
     assert bool((up > 0).all()) and bool((dn < 0).all())
 
 
+@pytest.mark.requires_artifacts(*A1_ARTIFACTS)
 def test_inputs_are_the_policy_observation_layout_only():
     lr, q1, _, _ = _critic(oc.POLICIES["A1"] + "/seed_0")
     assert lr.layout.features[sc.I_LAST] == "last_dose_frac" and lr.layout.features[sc.I_HAS] == "has_dosed"
