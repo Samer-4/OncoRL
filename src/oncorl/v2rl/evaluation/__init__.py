@@ -9,6 +9,8 @@ unchanged, and the tests compare this package with them exactly. The reference i
 * :mod:`.recorders`: the historical episode and visit schemas, the units, and the agent observation recorder.
 * :mod:`.runner`: :func:`run_task` and :func:`run_plan`, with common random numbers and deterministic seeds.
 * :mod:`.io`: read, validate, write (never overwriting), merge and verify evaluation directories.
+
+Command line: ``python -m oncorl.v2rl.evaluation --help``.
 """
 
 from .io import (
