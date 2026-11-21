@@ -62,11 +62,12 @@ def test_encoder_rejects_infinite_values_unknown_keys_and_bad_fill():
         encode_observation(signals, fill_value=float("nan"))
 
 
-def test_no_rl_code_consumes_the_v2_simulator_yet():
-    # The RL stack (agents, training, policies, experiment) must not be wired to oncorl.pmx in this milestone.
+def test_original_rl_stack_is_not_wired_to_the_v2_simulator():
+    # The original AhnChemoEnv RL stack (agents, training, policies, experiment, envs, evaluation) must never import
+    # oncorl.pmx. Since the v2 RL phase, only the separate oncorl.v2rl package may consume the v2 simulator.
     root = pathlib.Path(__file__).resolve().parents[1] / "src" / "oncorl"
     offenders = [
         str(p.relative_to(root)) for p in root.rglob("*.py")
-        if "pmx" not in p.parts and "pmx" in p.read_text()
+        if not {"pmx", "v2rl"} & set(p.parts) and "pmx" in p.read_text()
     ]
     assert offenders == []

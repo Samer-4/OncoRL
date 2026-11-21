@@ -1,0 +1,74 @@
+# OncoRL v2: sequential (toxicity-led) coordinated MATD3 at kappa = 10. Research only; simulated patients.
+# Identical to configs/v2rl/pilot.yaml (used by the TD3 and MATD3 comparators) except name, output_dir and the agent
+# block (type, combiner, critic_input, seq_adjust_mg). The +/-20 mg/m2 adjustment bound is an experimental design
+# choice, not a clinically validated safety margin.
+#   python scripts/v2rl_train.py --config configs/v2rl/coordinated_k10.yaml --seed 0
+name: v2rl_coordinated_k10
+output_dir: results/v2rl/coordinated_k10
+seeds: [0, 1, 2, 3, 4]
+cohort_master_seed: 20261112          # oncorl.pmx.population.DEFAULT_MASTER_SEED (train/validation only)
+
+env:
+  horizon_days: 168.0                 # decisions strictly before day 168 (8 x 21 d)
+  evaluation_day: 189.0               # fixed outcome day (week-27 scan); no early termination
+  cycle_days: 21.0
+  hold_days: 7.0
+  max_dose: 100.0                     # exploratory continuous range [0, 100] mg/m2 (not a dosing recommendation)
+  min_administered_dose: 5.0          # PROPOSED: requests below 5 mg/m2 are holds
+  anc_hold_threshold: 1.5             # label: no dose if measured ANC < 1.5e9/L (mandatory)
+  anc_sets: [hansson_2010, friberg_2002, kloft_2006, ozawa_2007]
+  ozawa_circ0: 5.0
+  lab_days_after_visit: [7.0, 14.0]   # PROPOSED interim CBC days within a course
+
+noise:
+  level: clean                        # training observation noise; evaluation uses eval.noise_levels
+  master_seed: 7000001
+
+reward:
+  tumour_scale: 1.0
+  cost_unit_days: 7.0                 # cost in severe-neutropenia weeks
+  severe_anc: 0.5                     # CTCAE grade 4
+  mode: lagrangian
+  lam: 0.2                            # initial multiplier (reward-design study: shadow price ~0.1-0.3 per week)
+  kappa_days: 10.0                    # research threshold from the sweep {5, 10, 15, 20}; not a safe limit
+  dual_lr: 0.05
+  dual_every_episodes: 20
+  lam_max: 5.0
+  per_config_multiplier: false
+  gamma_per_cycle: 1.0
+
+agent:
+  type: matd3_seq                     # toxicity actor proposes D_tox; oncology actor adds dD in [-R, R] given D_tox
+  combiner: sequential                # D_req = clip(D_tox + dD, 0, 100); mandatory holds applied afterwards
+  softmin_temperature_mg: 5.0
+  gap_coef: 0.05                      # unused by matd3_seq
+  critic_input: executed              # centralised twin critics Q(o, D_req): the executed request only
+  seq_adjust_mg: 20.0                 # R: bound on the oncology adjustment (design choice)
+  hidden_sizes: [256, 256]
+  actor_lr: 3.0e-4
+  critic_lr: 3.0e-4
+  tau: 0.005
+  policy_noise: 0.2
+  noise_clip: 0.5
+  policy_delay: 2
+  exploration_noise: 0.15
+  batch_size: 256
+  buffer_size: 200000
+  grad_clip: 10.0
+
+train:
+  episodes: 3000
+  warmup_episodes: 100
+  updates_per_step: 2
+  eval_every_episodes: 250
+  checkpoint_every_episodes: 250
+  selection_patients: 25              # validation patients 0..24 x 4 ANC sets (checkpoint selection only)
+  torch_threads: 1
+  device: cpu
+
+eval:
+  report_patient_start: 100           # validation patients 100..199 x 4 ANC sets (reporting only)
+  report_patients: 100
+  noise_levels: [clean, medium]
+  noise_replicate: 0
+  bootstrap_samples: 2000

@@ -1,0 +1,90 @@
+# OncoRL v2: structured dose-effect critic, Q = V(s) + g(s,a) - g(s,a_ref), with class-balanced counterfactual
+# dose-difference supervision (approved design 2026-11-16; offline gate passed: results/v2rl/structured_critic).
+# Research only; simulated patients. Identical to the saved config of the verified baseline (td3_clean_k10) except
+# name, output_dir, agent.type and the cf_* / head_l2 / ref_default_mg fields. Extra counterfactual simulator
+# steps are counted per run (episodes.csv: cf_env_steps).
+name: v2rl_structured_td3_k10
+output_dir: results/v2rl/structured_critic/online
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+cohort_master_seed: 20261112
+env:
+  horizon_days: 168.0
+  evaluation_day: 189.0
+  cycle_days: 21.0
+  hold_days: 7.0
+  max_dose: 100.0
+  min_administered_dose: 5.0
+  anc_hold_threshold: 1.5
+  anc_sets:
+  - hansson_2010
+  - friberg_2002
+  - kloft_2006
+  - ozawa_2007
+  ozawa_circ0: 5.0
+  lab_days_after_visit:
+  - 7.0
+  - 14.0
+noise:
+  level: clean
+  master_seed: 7000001
+reward:
+  tumour_scale: 1.0
+  cost_unit_days: 7.0
+  severe_anc: 0.5
+  mode: lagrangian
+  lam: 0.2
+  kappa_days: 10.0
+  dual_lr: 0.05
+  dual_every_episodes: 20
+  lam_max: 5.0
+  per_config_multiplier: false
+  gamma_per_cycle: 1.0
+agent:
+  type: td3_struct
+  combiner: hard_min
+  softmin_temperature_mg: 5.0
+  gap_coef: 0.05
+  hidden_sizes:
+  - 256
+  - 256
+  actor_lr: 0.0003
+  critic_lr: 0.0003
+  tau: 0.005
+  policy_noise: 0.2
+  noise_clip: 0.5
+  policy_delay: 2
+  exploration_noise: 0.15
+  batch_size: 256
+  buffer_size: 200000
+  grad_clip: 10.0
+  cf_every_episodes: 4
+  cf_buffer_states: 300
+  cf_batch_states: 32
+  cf_min_states: 8
+  cf_weight: 1.0
+  cf_material: 0.005
+  cf_huber_beta: 1.0
+  head_l2: 0.001
+  ref_default_mg: 75.0
+train:
+  episodes: 3000
+  warmup_episodes: 100
+  updates_per_step: 2
+  eval_every_episodes: 250
+  checkpoint_every_episodes: 250
+  selection_patients: 25
+  torch_threads: 1
+  device: cpu
+eval:
+  report_patient_start: 100
+  report_patients: 100
+  noise_levels:
+  - clean
+  - medium
+  noise_replicate: 0
+  bootstrap_samples: 2000
