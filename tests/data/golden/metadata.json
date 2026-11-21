@@ -1,0 +1,37 @@
+{
+ "comparison_policy": "exact on the recorded platform (keys: system, machine, python, torch, numpy, scipy, pandas); otherwise numerical tolerances (learners, policies, evaluation, statistics, cohorts) and behavioural checks (training traces)",
+ "generated_from_commit": "eccc8a2d1ff8585c1d450ce8fe680eb4e5a53f2d",
+ "generator": "python tests/data/golden/batch0_cases.py",
+ "implementation_changes_since_commit": "",
+ "platform": {
+  "machine": "arm64",
+  "numpy": "1.25.2",
+  "os_release": "14.3",
+  "pandas": "2.0.3",
+  "python": "3.10.20",
+  "scipy": "1.11.1",
+  "system": "Darwin",
+  "torch": "2.1.2"
+ },
+ "seeds": {
+  "bootstrap_frozen_default": 20261115,
+  "cohort_master_seed": 20261112,
+  "counterfactual_states": 9,
+  "eval_observations": 11,
+  "evaluation_agents": {
+   "matd3_hard_min_raw": 4,
+   "matd3_seq": 5,
+   "matd3_seq_bounded": 6,
+   "td3": 3
+  },
+  "learner_build": 7,
+  "replay_fill": 5,
+  "synthetic_statistics": 20261120,
+  "training_trace": 3
+ },
+ "settings": {
+  "device": "cpu",
+  "note": "compute_traces runs the frozen training loop, which calls torch.use_deterministic_algorithms(True, warn_only=True) and torch.set_num_threads(1)",
+  "torch_num_threads": 1
+ }
+}

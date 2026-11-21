@@ -1,0 +1,707 @@
+{
+ "matd3_hard_min_raw": {
+  "best_episode": 5,
+  "episode_columns": [
+   "episode",
+   "patient_id",
+   "anc_set",
+   "warmup",
+   "lam",
+   "tumour_control",
+   "dsn_days",
+   "anc_nadir",
+   "prolonged_severe",
+   "cum_dose",
+   "n_doses",
+   "forced_holds",
+   "requested_holds",
+   "mean_proposal",
+   "mean_request",
+   "mean_dose_given",
+   "safety_holds",
+   "min_dose_holds",
+   "mean_ceiling",
+   "override_rate",
+   "mean_disagreement",
+   "updates"
+  ],
+  "episodes": {
+   "cum_dose": [
+    255.58246914297345,
+    314.54276107251644,
+    383.2054063677788,
+    375.81062857061625,
+    367.1951445750892,
+    400.1546737272293
+   ],
+   "dsn_days": [
+    0.75,
+    0.0,
+    12.5,
+    4.25,
+    0.0,
+    0.0
+   ],
+   "lam": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.191875,
+    0.191875
+   ],
+   "mean_dose_given": [
+    31.94780864287168,
+    34.94919567472405,
+    47.90067579597235,
+    46.97632857132703,
+    45.89939307188615,
+    50.019334215903655
+   ],
+   "n_doses": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "tumour_control": [
+    -0.4823850570308302,
+    -0.3425098235354719,
+    0.0804643644811482,
+    0.2691503915683768,
+    0.146566610489164,
+    0.0794206013323514
+   ]
+  },
+  "episodes_sha256": "e77241753d0b63d95643c1646d108a96650a28631e14d5e300836f486500a165",
+  "lam_final": [
+   0.14187500000000003,
+   0.14187500000000003,
+   0.14187500000000003,
+   0.14187500000000003
+  ],
+  "n_episodes": 6,
+  "n_selection_rows": 2,
+  "n_update_rows": 4,
+  "selection_sha256": "a0459b9e62b928aa0a6605638453c7dd9ac78762bc38933beaa3c4ed4c889a0c",
+  "updates_sha256": "f62f64f80b0b3efaf9f2557dec9f8e3e53e5ddc8e142130ac890d373911f51df",
+  "weights_sha256": "36a4c09be30081e8d098d266f2239dda5ab26e7beca8ac5ecc2163be41b9e2b2"
+ },
+ "matd3_seq": {
+  "best_episode": 2,
+  "episode_columns": [
+   "episode",
+   "patient_id",
+   "anc_set",
+   "warmup",
+   "lam",
+   "tumour_control",
+   "dsn_days",
+   "anc_nadir",
+   "prolonged_severe",
+   "cum_dose",
+   "n_doses",
+   "forced_holds",
+   "requested_holds",
+   "mean_proposal",
+   "mean_request",
+   "mean_dose_given",
+   "safety_holds",
+   "min_dose_holds",
+   "updates"
+  ],
+  "episodes": {
+   "cum_dose": [
+    489.6835670992732,
+    406.738805770874,
+    310.44554587453604,
+    321.5506148338318,
+    319.8446995206177,
+    332.56751152453944
+   ],
+   "dsn_days": [
+    28.75,
+    0.0,
+    9.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lam": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.1725,
+    0.1725
+   ],
+   "mean_dose_given": [
+    61.21044588740915,
+    50.84235072135925,
+    38.805693234317005,
+    40.19382685422897,
+    39.980587440077215,
+    41.57093894056743
+   ],
+   "n_doses": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "tumour_control": [
+    -0.2297826034238482,
+    -0.3038831369767107,
+    0.0635654771480158,
+    0.2297511916003288,
+    0.0987781266491434,
+    0.0487203681402001
+   ]
+  },
+  "episodes_sha256": "21b0b505eb1545d70daec7cc53ad69ecea07b99df48759fdb99d162f1c7099bd",
+  "lam_final": [
+   0.12250000000000001,
+   0.12250000000000001,
+   0.12250000000000001,
+   0.12250000000000001
+  ],
+  "n_episodes": 6,
+  "n_selection_rows": 2,
+  "n_update_rows": 4,
+  "selection_sha256": "82c3b9d95c265f6a3ee7939165fcf4291dd69c13898887b0083e57e1c4c67872",
+  "updates_sha256": "9e65e066c991a75d12173ab8f500a8527a37912fc4ef210c52ac7b47b5afd3ab",
+  "weights_sha256": "1a69da5bf17ff0f5d781ba89752a9b9faa56699c686b59277188f2dffec4614f"
+ },
+ "matd3_seq_bounded": {
+  "best_episode": 2,
+  "episode_columns": [
+   "episode",
+   "patient_id",
+   "anc_set",
+   "warmup",
+   "lam",
+   "tumour_control",
+   "dsn_days",
+   "anc_nadir",
+   "prolonged_severe",
+   "cum_dose",
+   "n_doses",
+   "forced_holds",
+   "requested_holds",
+   "mean_proposal",
+   "mean_request",
+   "mean_dose_given",
+   "safety_holds",
+   "min_dose_holds",
+   "updates"
+  ],
+  "episodes": {
+   "cum_dose": [
+    489.843709987136,
+    406.738805770874,
+    310.4455418512225,
+    321.550575196743,
+    319.8446332104504,
+    332.56736057577655
+   ],
+   "dsn_days": [
+    28.75,
+    0.0,
+    9.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lam": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.1725,
+    0.1725
+   ],
+   "mean_dose_given": [
+    61.230463748392,
+    50.84235072135925,
+    38.805692731402814,
+    40.19382189959288,
+    39.9805791513063,
+    41.57092007197207
+   ],
+   "n_doses": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "tumour_control": [
+    -0.2296785631655159,
+    -0.3038831369767107,
+    0.0635654767755223,
+    0.2297511832337437,
+    0.0987781013746253,
+    0.0487203203447205
+   ]
+  },
+  "episodes_sha256": "f6cf72a7b98ce8819f2f0bca4a56542bba9485c47f1c6c047f30c79b6ce7ff79",
+  "lam_final": [
+   0.12250000000000001,
+   0.12250000000000001,
+   0.12250000000000001,
+   0.12250000000000001
+  ],
+  "n_episodes": 6,
+  "n_selection_rows": 2,
+  "n_update_rows": 4,
+  "selection_sha256": "78699de5c74e8c7d87cac4443881895f0b26d0896457333dc7e4c4a8579172d4",
+  "updates_sha256": "1290f20132f54214c6f90c0ca5e9b68639d67cdad000d3a079866704929bacfe",
+  "weights_sha256": "e09bf577543977baffe1ab68f67ce132000f4f242e0c05a219122b4f55319a87"
+ },
+ "matd3_seq_struct": {
+  "best_episode": 5,
+  "episode_columns": [
+   "episode",
+   "patient_id",
+   "anc_set",
+   "warmup",
+   "lam",
+   "tumour_control",
+   "dsn_days",
+   "anc_nadir",
+   "prolonged_severe",
+   "cum_dose",
+   "n_doses",
+   "forced_holds",
+   "requested_holds",
+   "mean_proposal",
+   "mean_request",
+   "mean_dose_given",
+   "safety_holds",
+   "min_dose_holds",
+   "updates",
+   "cf_states",
+   "cf_added",
+   "cf_env_steps"
+  ],
+  "episodes": {
+   "cum_dose": [
+    489.6835670992732,
+    406.738805770874,
+    311.80756349116564,
+    329.603125564754,
+    333.08936934918165,
+    351.3183395098895
+   ],
+   "dsn_days": [
+    28.75,
+    0.0,
+    9.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lam": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.175,
+    0.175
+   ],
+   "mean_dose_given": [
+    61.21044588740915,
+    50.84235072135925,
+    38.975945436395705,
+    41.20039069559425,
+    41.63617116864771,
+    43.914792438736185
+   ],
+   "n_doses": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "tumour_control": [
+    -0.2297826034238482,
+    -0.3038831369767107,
+    0.0637329937269077,
+    0.2339634509319986,
+    0.106806625547398,
+    0.0554503109929563
+   ]
+  },
+  "episodes_sha256": "e85a83885188e7001f3cea2afc61dd152a7499ff2517ade802df4ebea2439281",
+  "lam_final": [
+   0.125,
+   0.125,
+   0.125,
+   0.125
+  ],
+  "n_episodes": 6,
+  "n_selection_rows": 2,
+  "n_update_rows": 4,
+  "selection_sha256": "a625cbda9623ba5c550c14faf743a7db68fbc9647f7e98b4dc2967754910e646",
+  "updates_sha256": "df7621bb89f8dde4ab27a853dfb6fd2e3d2ca6b58a78431b8dca8b788b8b7747",
+  "weights_sha256": "a81e3fa630034880090f44b683a962ee0a79fb554898668482c9a2340d9bc9f3"
+ },
+ "td3": {
+  "best_episode": 5,
+  "episode_columns": [
+   "episode",
+   "patient_id",
+   "anc_set",
+   "warmup",
+   "lam",
+   "tumour_control",
+   "dsn_days",
+   "anc_nadir",
+   "prolonged_severe",
+   "cum_dose",
+   "n_doses",
+   "forced_holds",
+   "requested_holds",
+   "mean_proposal",
+   "mean_request",
+   "mean_dose_given",
+   "safety_holds",
+   "min_dose_holds",
+   "updates"
+  ],
+  "episodes": {
+   "cum_dose": [
+    434.0096199885011,
+    443.8789797946811,
+    397.9279874823988,
+    407.9928035847842,
+    377.59302691556513,
+    404.7195665538311
+   ],
+   "dsn_days": [
+    21.5,
+    0.0,
+    13.75,
+    9.75,
+    0.0,
+    0.0
+   ],
+   "lam": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.20875,
+    0.20875
+   ],
+   "mean_dose_given": [
+    54.25120249856264,
+    55.484872474335134,
+    49.74099843529984,
+    50.999100448098034,
+    47.19912836444564,
+    50.58994581922889
+   ],
+   "n_doses": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "tumour_control": [
+    -0.3168803852931728,
+    -0.3515601195290193,
+    0.0894827669747146,
+    0.3106366600346228,
+    0.1189731823883474,
+    0.0956914403038749
+   ]
+  },
+  "episodes_sha256": "1b108131905d19d86d34fa86abca7775bddd43978573031997a6c94728365f1d",
+  "lam_final": [
+   0.15875,
+   0.15875,
+   0.15875,
+   0.15875
+  ],
+  "n_episodes": 6,
+  "n_selection_rows": 2,
+  "n_update_rows": 4,
+  "selection_sha256": "8a0094ead51773f394c9d284c8c1154960def01ed74432a36cdb0427571952d2",
+  "updates_sha256": "5b579664d27f57fe386787240769f00a796f6565bdd18f81e541db2a36398c22",
+  "weights_sha256": "ad6c30d4be8960ce2aa655bdf03c31c275bb5befd1480f4c4e3e2a4c2869ab68"
+ },
+ "td3_history": {
+  "best_episode": 5,
+  "episode_columns": [
+   "episode",
+   "patient_id",
+   "anc_set",
+   "warmup",
+   "lam",
+   "tumour_control",
+   "dsn_days",
+   "anc_nadir",
+   "prolonged_severe",
+   "cum_dose",
+   "n_doses",
+   "forced_holds",
+   "requested_holds",
+   "mean_proposal",
+   "mean_request",
+   "mean_dose_given",
+   "safety_holds",
+   "min_dose_holds",
+   "updates"
+  ],
+  "episodes": {
+   "cum_dose": [
+    434.0096199885011,
+    443.8789797946811,
+    401.97963807731867,
+    413.47447640728205,
+    372.1992124337703,
+    387.94077802449465
+   ],
+   "dsn_days": [
+    21.5,
+    0.0,
+    14.0,
+    10.75,
+    0.0,
+    0.0
+   ],
+   "lam": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.211875,
+    0.211875
+   ],
+   "mean_dose_given": [
+    54.25120249856264,
+    55.484872474335134,
+    50.24745475966483,
+    51.68430955091026,
+    46.52490155422129,
+    48.49259725306183
+   ],
+   "n_doses": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "tumour_control": [
+    -0.3168803852931728,
+    -0.3515601195290193,
+    0.0893056492314226,
+    0.3073742462327761,
+    0.1127415691534916,
+    0.0890276257762145
+   ]
+  },
+  "episodes_sha256": "e2241ea18d12dff1ed8c3418c369608ef0834686f9a8ca60710379faea93613e",
+  "lam_final": [
+   0.161875,
+   0.161875,
+   0.161875,
+   0.161875
+  ],
+  "n_episodes": 6,
+  "n_selection_rows": 2,
+  "n_update_rows": 4,
+  "selection_sha256": "818b068f5fdd086bbb0c4cb5bbef54f3e69285dca751bf12c6778c5e966075b9",
+  "updates_sha256": "26c2fa33363eb1c9f388e3e19ff47caeaa1cd9a5a77920a07935b538169f260d",
+  "weights_sha256": "3e49bdd0d93019ad77501344e3660c2d49c4174ff21f17bd1e279a2f668ea5de"
+ },
+ "td3_nstep3": {
+  "best_episode": 5,
+  "episode_columns": [
+   "episode",
+   "patient_id",
+   "anc_set",
+   "warmup",
+   "lam",
+   "tumour_control",
+   "dsn_days",
+   "anc_nadir",
+   "prolonged_severe",
+   "cum_dose",
+   "n_doses",
+   "forced_holds",
+   "requested_holds",
+   "mean_proposal",
+   "mean_request",
+   "mean_dose_given",
+   "safety_holds",
+   "min_dose_holds",
+   "updates"
+  ],
+  "episodes": {
+   "cum_dose": [
+    434.0096199885011,
+    443.8789797946811,
+    397.9311276227236,
+    408.0067150760442,
+    377.64819343574345,
+    404.783402569592
+   ],
+   "dsn_days": [
+    21.5,
+    0.0,
+    13.5,
+    9.75,
+    0.0,
+    0.0
+   ],
+   "lam": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.208125,
+    0.208125
+   ],
+   "mean_dose_given": [
+    54.25120249856264,
+    55.484872474335134,
+    49.74139095284045,
+    51.000839384505525,
+    47.20602417946793,
+    50.597925321199
+   ],
+   "n_doses": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "tumour_control": [
+    -0.3168803852931728,
+    -0.3515601195290193,
+    0.0894844071445367,
+    0.3106130386688908,
+    0.1189676282088606,
+    0.0957025989463084
+   ]
+  },
+  "episodes_sha256": "12e9454cc6a9d5b6fd1d7f46ab5681cae319a098401273866215f392e24576da",
+  "lam_final": [
+   0.15812500000000002,
+   0.15812500000000002,
+   0.15812500000000002,
+   0.15812500000000002
+  ],
+  "n_episodes": 6,
+  "n_selection_rows": 2,
+  "n_update_rows": 4,
+  "selection_sha256": "761b94f7381ef0b8f2d1ed73da59f62b238697b9cdbedbd45e79a23fd3e1c2f1",
+  "updates_sha256": "db98059bede8d805f3b0fb8f512139e99fa67a20dff359935f62af229f0967fc",
+  "weights_sha256": "adb55fe84c038744e3e3ec6ca32286ebdea578fa0f7a31a9130133c91eed86fd"
+ },
+ "td3_struct": {
+  "best_episode": 5,
+  "episode_columns": [
+   "episode",
+   "patient_id",
+   "anc_set",
+   "warmup",
+   "lam",
+   "tumour_control",
+   "dsn_days",
+   "anc_nadir",
+   "prolonged_severe",
+   "cum_dose",
+   "n_doses",
+   "forced_holds",
+   "requested_holds",
+   "mean_proposal",
+   "mean_request",
+   "mean_dose_given",
+   "safety_holds",
+   "min_dose_holds",
+   "updates",
+   "cf_states",
+   "cf_added",
+   "cf_env_steps"
+  ],
+  "episodes": {
+   "cum_dose": [
+    434.0096199885011,
+    443.8789797946811,
+    397.29314371943474,
+    405.47978724353015,
+    373.87725547887385,
+    399.6184812160209
+   ],
+   "dsn_days": [
+    21.5,
+    0.0,
+    13.5,
+    9.5,
+    0.0,
+    0.0
+   ],
+   "lam": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2075,
+    0.2075
+   ],
+   "mean_dose_given": [
+    54.25120249856264,
+    55.484872474335134,
+    49.66164296492934,
+    50.68497340544127,
+    46.73465693485923,
+    49.95231015200261
+   ],
+   "n_doses": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "tumour_control": [
+    -0.3168803852931728,
+    -0.3515601195290193,
+    0.0893869788182372,
+    0.3085779694924808,
+    0.1162406721798769,
+    0.093696299378737
+   ]
+  },
+  "episodes_sha256": "1df62e72d18bb4bf3bc7bace71891bb5957521ddaae313914bba03f05162267b",
+  "lam_final": [
+   0.15750000000000003,
+   0.15750000000000003,
+   0.15750000000000003,
+   0.15750000000000003
+  ],
+  "n_episodes": 6,
+  "n_selection_rows": 2,
+  "n_update_rows": 4,
+  "selection_sha256": "cd2a1b016f794a698e9d971a290c7bbe43eb531459f777b54a9bd9d9d2c9fcfb",
+  "updates_sha256": "432efa5baf9a630879c495df603e26b817ed35b224a498735f6a6a5226084831",
+  "weights_sha256": "3ac45382020d06b82930edb4d0e708196ba36c1f30edfc01495a9d408062cf5d"
+ }
+}

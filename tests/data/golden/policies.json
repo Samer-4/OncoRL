@@ -1,0 +1,7698 @@
+{
+ "fixed_100": [
+  {
+   "anc_nadir": 0.22477588658365388,
+   "anc_set": "hansson_2010",
+   "cost_return": 1.7857142857142856,
+   "cum_dose": 800.0,
+   "dsn_days": 12.5,
+   "forced_holds": 0,
+   "longest_severe_run_days": 5.5,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 1.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.4669114320397547,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.330352930783068,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.3525880147468374,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.25,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.618043318345972,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.5,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.5774687311125635,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.351514246463462,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.3399439926822154,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.9473571521681473,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.022518164363206,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.0272107864162305,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.027072881651839,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.0270630796059117,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.0270628423596655,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.0270628429107544,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.0270628431626263,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.27705336193847685,
+   "anc_set": "kloft_2006",
+   "cost_return": 4.321428571428571,
+   "cum_dose": 800.0,
+   "dsn_days": 30.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 4.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 4.386683862060285,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 4.381885491854387,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.381579505478323,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 4.381576399332493,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 4.381576438125113,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 4.381576439533727,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 4.381576439543497,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 1.493970910631496,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.477748374150283,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 6.314119376434112,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 6.299026249122521,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.300602403651876,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 6.300735616959509,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 6.30072034545416,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 6.300719174152135,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.06787387550600742,
+   "anc_set": "hansson_2010",
+   "cost_return": 5.25,
+   "cum_dose": 800.0,
+   "dsn_days": 36.75,
+   "forced_holds": 0,
+   "longest_severe_run_days": 6.5,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 9.749373650349852,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.25,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 9.54221962375115,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.5,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 8.38929819894408,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.5,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 8.364723100894787,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.5,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 8.028377639078373,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 6.5,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 7.419522399664926,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.943642579986204,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 1.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.566775847681283,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.5,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.8429128619866815,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 6.999082715018752,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 11.771961450789867,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 10.233198098464063,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 10.412333650056697,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 10.816308663499209,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 9.530095065247922,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.858209069322237,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.94529404519116,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.2593503181994432,
+   "anc_set": "kloft_2006",
+   "cost_return": 3.7857142857142865,
+   "cum_dose": 800.0,
+   "dsn_days": 26.5,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 7.5515066979809315,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.595932069048809,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 8.60277256282834,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 10.677991615297433,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 10.936363866049733,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 10.97998140636607,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 10.507151071071572,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.824486780417988,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.31271397541249396,
+   "anc_set": "ozawa_2007",
+   "cost_return": 3.035714285714286,
+   "cum_dose": 800.0,
+   "dsn_days": 21.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 4.543734658112259,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.4603178030730914,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 9.702702426072758,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.5439844474556095,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.404096106768426,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 11.531488286309498,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.111850691250902,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.354620450551433,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 147.0
+    }
+   ]
+  }
+ ],
+ "fixed_55": [
+  {
+   "anc_nadir": 0.6559666916519089,
+   "anc_set": "hansson_2010",
+   "cost_return": 0.0,
+   "cum_dose": 440.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.27083028460137065,
+   "tumour_return": 0.27083028460137065,
+   "visits": [
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.2381872902234563,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.1705333569297403,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.1672495648517276,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.343980847524076,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.330605439636866,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.167294056295451,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.1653448169033336,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 1.5125429204665097,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 440.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.27083028460137065,
+   "tumour_return": 0.27083028460137065,
+   "visits": [
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 2.8830061067231623,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 2.8859486159524184,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 2.885883074140529,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 2.8858775859895736,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 2.885877444217735,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 2.8858774444193815,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 2.8858774445713853,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.8366311288849807,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.0,
+   "cum_dose": 440.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.27083028460137065,
+   "tumour_return": 0.27083028460137065,
+   "visits": [
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 4.0371164653366485,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 4.036831923803989,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.0366411746049105,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 4.036638342376481,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 4.036638376914801,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 4.036638378611567,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 4.036638378623609,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 2.536016287511081,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 440.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.27083028460137065,
+   "tumour_return": 0.27083028460137065,
+   "visits": [
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 5.788736072189293,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 5.717211958338189,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.708614252634077,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 5.709319665210911,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 5.709406671934273,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.709399677407505,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 5.7093987964059965,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.387721470139126,
+   "anc_set": "hansson_2010",
+   "cost_return": 0.4642857142857143,
+   "cum_dose": 440.0,
+   "dsn_days": 3.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 2.25,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.20101539471287727,
+   "tumour_return": 0.20101539471287727,
+   "visits": [
+    {
+     "anc_visit_measured": 9.749373650349852,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 8.611050511212985,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 2.25,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 7.260835967452243,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 8.59627412611617,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 1.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.9226288010847234,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 8.146191428124956,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 8.665525289449725,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.741297142258839,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 2.1048158617578494,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 440.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.20101539471287727,
+   "tumour_return": 0.20101539471287727,
+   "visits": [
+    {
+     "anc_visit_measured": 6.999082715018752,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 10.608200811030235,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 9.24081977458193,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 9.403639550981026,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 9.768482949202237,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 8.606870342540384,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.290697056222722,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.981847064108518,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.9889718385663493,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.0,
+   "cum_dose": 440.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.20101539471287727,
+   "tumour_return": 0.20101539471287727,
+   "visits": [
+    {
+     "anc_visit_measured": 7.5515066979809315,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.8375297608853,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 7.775809518872383,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 9.651387111820183,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 9.884917174475515,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 9.92434156689837,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.49697019313694,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.879938765834073,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.9783926158955727,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 440.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.20101539471287727,
+   "tumour_return": 0.20101539471287727,
+   "visits": [
+    {
+     "anc_visit_measured": 4.543734658112259,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.077022472673605,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 8.45491361139053,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.8034364075484985,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 5.551149154649049,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 9.995685017849349,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 7.8982582813363615,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.108697167560926,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  }
+ ],
+ "nadir_guided": [
+  {
+   "anc_nadir": 0.43662763379168695,
+   "anc_set": "hansson_2010",
+   "cost_return": 0.6071428571428572,
+   "cum_dose": 545.0,
+   "dsn_days": 4.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 2.5,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.561486224529574,
+   "tumour_return": 0.561486224529574,
+   "visits": [
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 1.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.4669114320397547,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.237049263115674,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.2496519653963967,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 2.5,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.4709258825791465,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.3221208357988212,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.167209519571875,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.1653474912561594,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.9473571521681473,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.022518164363206,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.0272107864162305,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.027072881651839,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.0270630796059117,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.0270628423596655,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.0270628429107544,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.0270628431626263,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.27705336193847685,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.5714285714285714,
+   "cum_dose": 625.0,
+   "dsn_days": 4.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 4.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5853871840738527,
+   "tumour_return": 0.5853871840738527,
+   "visits": [
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 4.386683862060285,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 4.1899576253995345,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.190579147214013,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 4.190657795529057,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 4.190658757933078,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 4.190658744113505,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 4.190658743558267,
+     "dose": 75.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 1.493970910631496,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.477748374150283,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 6.314119376434112,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 6.299026249122521,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.300602403651876,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 6.300735616959509,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 6.30072034545416,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 6.300719174152135,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.17381699395281455,
+   "anc_set": "hansson_2010",
+   "cost_return": 1.3214285714285712,
+   "cum_dose": 505.0,
+   "dsn_days": 9.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 4.25,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.31582084923283105,
+   "tumour_return": 0.31582084923283105,
+   "visits": [
+    {
+     "anc_visit_measured": 9.749373650349852,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.25,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 9.54221962375115,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 4.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 7.746879628893105,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 8.553793448092673,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 1.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.922867946094123,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 8.146229191767315,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 8.665524852352512,
+     "dose": 55.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.741297102325067,
+     "dose": 55.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 55.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.8429128619866815,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 6.999082715018752,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 11.771961450789867,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 10.233198098464063,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 10.412333650056697,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 10.816308663499209,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 9.530095065247922,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.858209069322237,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.94529404519116,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.2593503181994432,
+   "anc_set": "kloft_2006",
+   "cost_return": 1.0,
+   "cum_dose": 650.0,
+   "dsn_days": 7.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.38785715214292577,
+   "tumour_return": 0.38785715214292577,
+   "visits": [
+    {
+     "anc_visit_measured": 7.5515066979809315,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.595932069048809,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 8.60277256282834,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 10.108584341573449,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 10.36796050162909,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 10.409605402158347,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.961333484094984,
+     "dose": 75.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.314131607473525,
+     "dose": 75.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 75.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.31271397541249396,
+   "anc_set": "ozawa_2007",
+   "cost_return": 3.035714285714286,
+   "cum_dose": 800.0,
+   "dsn_days": 21.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 4.543734658112259,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.4603178030730914,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 9.702702426072758,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.5439844474556095,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.404096106768426,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 11.531488286309498,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.111850691250902,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.354620450551433,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 147.0
+    }
+   ]
+  }
+ ],
+ "no_treatment": [
+  {
+   "anc_nadir": 2.952361228458702,
+   "anc_set": "hansson_2010",
+   "cost_return": 0.0,
+   "cum_dose": 0.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 0,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 0.0,
+   "progression_obs": 1.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 24,
+   "tumour_control": -0.31058337179658235,
+   "tumour_return": -0.31058337179658235,
+   "visits": [
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 7.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 14.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 28.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 35.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 49.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 56.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 70.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 77.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 91.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 98.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 112.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 119.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 133.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 140.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 154.0
+    },
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 0.0,
+     "dt_days": 28.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 161.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 2.713340345169716,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 0.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 0,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 0.0,
+   "progression_obs": 1.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 24,
+   "tumour_control": -0.31058337179658235,
+   "tumour_return": -0.31058337179658235,
+   "visits": [
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 7.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 14.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 28.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 35.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 49.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 56.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 70.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 77.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 91.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 98.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 112.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 119.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 133.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 140.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 154.0
+    },
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 0.0,
+     "dt_days": 28.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 161.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 3.6064751171206275,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.0,
+   "cum_dose": 0.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 0,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 0.0,
+   "progression_obs": 1.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 24,
+   "tumour_control": -0.31058337179658235,
+   "tumour_return": -0.31058337179658235,
+   "visits": [
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 7.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 14.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 28.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 35.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 49.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 56.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 70.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 77.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 91.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 98.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 112.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 119.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 133.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 140.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 154.0
+    },
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 0.0,
+     "dt_days": 28.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 161.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 5.0,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 0.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 0,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 0.0,
+   "progression_obs": 1.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 24,
+   "tumour_control": -0.31058337179658235,
+   "tumour_return": -0.31058337179658235,
+   "visits": [
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 7.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 14.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 28.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 35.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 49.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 56.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 70.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 77.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 91.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 98.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 112.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 119.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 133.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 140.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 154.0
+    },
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 0.0,
+     "dt_days": 28.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 161.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 6.220291733764877,
+   "anc_set": "hansson_2010",
+   "cost_return": 0.0,
+   "cum_dose": 0.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 0,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 24,
+   "tumour_control": -0.09162804993990069,
+   "tumour_return": -0.09162804993990069,
+   "visits": [
+    {
+     "anc_visit_measured": 9.749373650349852,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.351846655241965,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 7.0
+    },
+    {
+     "anc_visit_measured": 6.238580825494887,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 14.0
+    },
+    {
+     "anc_visit_measured": 7.282979702185902,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 5.155802225269745,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 28.0
+    },
+    {
+     "anc_visit_measured": 7.1231235470847665,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 35.0
+    },
+    {
+     "anc_visit_measured": 6.124159116803174,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.956066805189595,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 49.0
+    },
+    {
+     "anc_visit_measured": 5.888176722229494,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 56.0
+    },
+    {
+     "anc_visit_measured": 7.85022948204801,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.868476030141091,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 70.0
+    },
+    {
+     "anc_visit_measured": 5.710580144709177,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 77.0
+    },
+    {
+     "anc_visit_measured": 5.582814756732858,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 6.72965316053468,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 91.0
+    },
+    {
+     "anc_visit_measured": 5.917772116537773,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 98.0
+    },
+    {
+     "anc_visit_measured": 7.574115715638302,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 6.048745707278938,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 112.0
+    },
+    {
+     "anc_visit_measured": 5.312740827966693,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 119.0
+    },
+    {
+     "anc_visit_measured": 7.197847679016167,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 7.272829982703146,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 133.0
+    },
+    {
+     "anc_visit_measured": 6.173714960542282,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 140.0
+    },
+    {
+     "anc_visit_measured": 8.349601218709545,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    },
+    {
+     "anc_visit_measured": 5.88122822200013,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 154.0
+    },
+    {
+     "anc_visit_measured": 5.638986753547401,
+     "dose": 0.0,
+     "dt_days": 28.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 161.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 7.005051477663462,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 0.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 0,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 1.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 24,
+   "tumour_control": -0.09162804993990069,
+   "tumour_return": -0.09162804993990069,
+   "visits": [
+    {
+     "anc_visit_measured": 6.999082715018752,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.687132366926379,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 7.0
+    },
+    {
+     "anc_visit_measured": 5.290875953708614,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 14.0
+    },
+    {
+     "anc_visit_measured": 9.219874634135243,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 5.903185155587175,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 28.0
+    },
+    {
+     "anc_visit_measured": 6.270924886115437,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 35.0
+    },
+    {
+     "anc_visit_measured": 8.032521614127846,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 6.625221202799745,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 49.0
+    },
+    {
+     "anc_visit_measured": 8.859355190977128,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 56.0
+    },
+    {
+     "anc_visit_measured": 8.175579631668437,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.194926296020324,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 70.0
+    },
+    {
+     "anc_visit_measured": 7.258817213861017,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 77.0
+    },
+    {
+     "anc_visit_measured": 8.492817758686948,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 7.601736444406944,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 91.0
+    },
+    {
+     "anc_visit_measured": 6.071459367868143,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 98.0
+    },
+    {
+     "anc_visit_measured": 7.482899162994514,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 6.480215826534718,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 112.0
+    },
+    {
+     "anc_visit_measured": 6.232646470300547,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 119.0
+    },
+    {
+     "anc_visit_measured": 4.599784895628693,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 7.169769602609941,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 133.0
+    },
+    {
+     "anc_visit_measured": 8.074687410649293,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 140.0
+    },
+    {
+     "anc_visit_measured": 7.808907600844805,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    },
+    {
+     "anc_visit_measured": 5.340812808770492,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 154.0
+    },
+    {
+     "anc_visit_measured": 11.28982984945703,
+     "dose": 0.0,
+     "dt_days": 28.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 161.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 6.3425764856313975,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.0,
+   "cum_dose": 0.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 0,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 1.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 24,
+   "tumour_control": -0.09162804993990069,
+   "tumour_return": -0.09162804993990069,
+   "visits": [
+    {
+     "anc_visit_measured": 7.5515066979809315,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 8.726389752996838,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 7.0
+    },
+    {
+     "anc_visit_measured": 8.641230749767573,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 14.0
+    },
+    {
+     "anc_visit_measured": 5.854111388257111,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 7.115455418106406,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 28.0
+    },
+    {
+     "anc_visit_measured": 5.093617223389624,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 35.0
+    },
+    {
+     "anc_visit_measured": 6.672190629427008,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.332783290534628,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 49.0
+    },
+    {
+     "anc_visit_measured": 5.685325326834649,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 56.0
+    },
+    {
+     "anc_visit_measured": 8.282336983047898,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 7.835065336848025,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 70.0
+    },
+    {
+     "anc_visit_measured": 9.537621144848565,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 77.0
+    },
+    {
+     "anc_visit_measured": 8.482736693368082,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 6.80473731616792,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 91.0
+    },
+    {
+     "anc_visit_measured": 5.691771208384973,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 98.0
+    },
+    {
+     "anc_visit_measured": 8.516568293133497,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 6.3120746389930575,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 112.0
+    },
+    {
+     "anc_visit_measured": 7.22036458752815,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 119.0
+    },
+    {
+     "anc_visit_measured": 8.149819781495896,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.03148897825135,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 133.0
+    },
+    {
+     "anc_visit_measured": 7.150305547048369,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 140.0
+    },
+    {
+     "anc_visit_measured": 7.620314599525154,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    },
+    {
+     "anc_visit_measured": 7.642495123970707,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 154.0
+    },
+    {
+     "anc_visit_measured": 4.454081862308384,
+     "dose": 0.0,
+     "dt_days": 28.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 161.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 5.0,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 0.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 0,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 24,
+   "tumour_control": -0.09162804993990069,
+   "tumour_return": -0.09162804993990069,
+   "visits": [
+    {
+     "anc_visit_measured": 4.543734658112259,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 5.237342152920389,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 7.0
+    },
+    {
+     "anc_visit_measured": 7.448679066292091,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 14.0
+    },
+    {
+     "anc_visit_measured": 4.352112598812386,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 5.376161969041359,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 28.0
+    },
+    {
+     "anc_visit_measured": 5.413967019733551,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 35.0
+    },
+    {
+     "anc_visit_measured": 6.406892127242325,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.7831879849520185,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 49.0
+    },
+    {
+     "anc_visit_measured": 3.832283210794692,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 56.0
+    },
+    {
+     "anc_visit_measured": 3.642645927883193,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 4.777890090032308,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 70.0
+    },
+    {
+     "anc_visit_measured": 4.5725913037696815,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 77.0
+    },
+    {
+     "anc_visit_measured": 4.207259342032583,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 4.85844353203244,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 91.0
+    },
+    {
+     "anc_visit_measured": 6.925923085210864,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 98.0
+    },
+    {
+     "anc_visit_measured": 7.5759611970807565,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 4.515801207065898,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 112.0
+    },
+    {
+     "anc_visit_measured": 5.052808410817185,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 119.0
+    },
+    {
+     "anc_visit_measured": 5.986299303411467,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.507552364023508,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 133.0
+    },
+    {
+     "anc_visit_measured": 5.342264172741292,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 140.0
+    },
+    {
+     "anc_visit_measured": 6.145794050631346,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    },
+    {
+     "anc_visit_measured": 4.269336248176994,
+     "dose": 0.0,
+     "dt_days": 7.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 154.0
+    },
+    {
+     "anc_visit_measured": 5.72538906833803,
+     "dose": 0.0,
+     "dt_days": 28.0,
+     "held": true,
+     "hold_reason": "below_min_dose",
+     "request": 0.0,
+     "severe_days": 0.0,
+     "visit_day": 161.0
+    }
+   ]
+  }
+ ],
+ "tuned_taper_k10": [
+  {
+   "anc_nadir": 0.4653428503266297,
+   "anc_set": "hansson_2010",
+   "cost_return": 0.25,
+   "cum_dose": 416.11392,
+   "dsn_days": 1.75,
+   "forced_holds": 0,
+   "longest_severe_run_days": 1.75,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5107848297897071,
+   "tumour_return": 0.5107848297897071,
+   "visits": [
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 1.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.4669114320397547,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.255960460190449,
+     "dose": 64.00000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 64.00000000000001,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.2029838411496234,
+     "dose": 51.20000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 51.20000000000001,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.317480132311595,
+     "dose": 40.96000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 40.96000000000001,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.2356228137030465,
+     "dose": 32.76800000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 32.76800000000001,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.0736664342609137,
+     "dose": 26.21440000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 26.21440000000001,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.0528540492281775,
+     "dose": 20.97152000000001,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 20.97152000000001,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.9473571521681473,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 416.11392,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5107848297897071,
+   "tumour_return": 0.5107848297897071,
+   "visits": [
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.022518164363206,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 2.9652849378975943,
+     "dose": 64.00000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 64.00000000000001,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 2.9148208536384375,
+     "dose": 51.20000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 51.20000000000001,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 2.8745977407073515,
+     "dose": 40.96000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 40.96000000000001,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 2.84241842427039,
+     "dose": 32.76800000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 32.76800000000001,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 2.816658791101774,
+     "dose": 26.21440000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 26.21440000000001,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 2.7960358051093253,
+     "dose": 20.97152000000001,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 20.97152000000001,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.27705336193847685,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.7857142857142857,
+   "cum_dose": 416.11392,
+   "dsn_days": 5.5,
+   "forced_holds": 0,
+   "longest_severe_run_days": 4.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5107848297897071,
+   "tumour_return": 0.5107848297897071,
+   "visits": [
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 4.386683862060285,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 1.5,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 4.228424871369286,
+     "dose": 64.00000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 64.00000000000001,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.1055292906043395,
+     "dose": 51.20000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 51.20000000000001,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 4.007012735999826,
+     "dose": 40.96000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 40.96000000000001,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.927839010423533,
+     "dose": 32.76800000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 32.76800000000001,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.8642303781724414,
+     "dose": 26.21440000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 26.21440000000001,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.8131425988724,
+     "dose": 20.97152000000001,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 20.97152000000001,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 1.493970910631496,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 416.11392,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5107848297897071,
+   "tumour_return": 0.5107848297897071,
+   "visits": [
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.477748374150283,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 6.02030445743837,
+     "dose": 64.00000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 64.00000000000001,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.799752675785216,
+     "dose": 51.20000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 51.20000000000001,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 5.6400377931699275,
+     "dose": 40.96000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 40.96000000000001,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 5.511308515787075,
+     "dose": 32.76800000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 32.76800000000001,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.408543342223397,
+     "dose": 26.21440000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 26.21440000000001,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 5.326687661152261,
+     "dose": 20.97152000000001,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 20.97152000000001,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.14272421476740493,
+   "anc_set": "hansson_2010",
+   "cost_return": 1.2142857142857142,
+   "cum_dose": 416.11392,
+   "dsn_days": 8.5,
+   "forced_holds": 0,
+   "longest_severe_run_days": 4.25,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.3119947022801259,
+   "tumour_return": 0.3119947022801259,
+   "visits": [
+    {
+     "anc_visit_measured": 9.749373650349852,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.25,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 9.54221962375115,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 4.25,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 7.872259116343699,
+     "dose": 64.00000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 64.00000000000001,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 8.572289843899025,
+     "dose": 51.20000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 51.20000000000001,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.820116777183961,
+     "dose": 40.96000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 40.96000000000001,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 8.117099974968275,
+     "dose": 32.76800000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 32.76800000000001,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 8.033964907972642,
+     "dose": 26.21440000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 26.21440000000001,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.660386947948004,
+     "dose": 20.97152000000001,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 20.97152000000001,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.8429128619866815,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 416.11392,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 1.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.3119947022801259,
+   "tumour_return": 0.3119947022801259,
+   "visits": [
+    {
+     "anc_visit_measured": 6.999082715018752,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 11.771961450789867,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 9.788303814873867,
+     "dose": 64.00000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 64.00000000000001,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 9.60214189852727,
+     "dose": 51.20000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 51.20000000000001,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 9.678325978385512,
+     "dose": 40.96000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 40.96000000000001,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 8.318541568923358,
+     "dose": 32.76800000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 32.76800000000001,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.010737289815275,
+     "dose": 26.21440000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 26.21440000000001,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.367062583260326,
+     "dose": 20.97152000000001,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 20.97152000000001,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.2593503181994432,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.5357142857142857,
+   "cum_dose": 416.11392,
+   "dsn_days": 3.75,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.3119947022801259,
+   "tumour_return": 0.3119947022801259,
+   "visits": [
+    {
+     "anc_visit_measured": 7.5515066979809315,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.595932069048809,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 8.23862576006122,
+     "dose": 64.00000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 64.00000000000001,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 9.857687710525212,
+     "dose": 51.20000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 51.20000000000001,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 9.785085536318796,
+     "dose": 40.96000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 40.96000000000001,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 9.569196197557574,
+     "dose": 32.76800000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 32.76800000000001,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 8.959398946390642,
+     "dose": 26.21440000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 26.21440000000001,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.228033072686916,
+     "dose": 20.97152000000001,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 20.97152000000001,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.31271397541249396,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.5357142857142857,
+   "cum_dose": 416.11392,
+   "dsn_days": 3.75,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.3119947022801259,
+   "tumour_return": 0.3119947022801259,
+   "visits": [
+    {
+     "anc_visit_measured": 4.543734658112259,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.4603178030730914,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 9.023608189806906,
+     "dose": 64.00000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 64.00000000000001,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.896828642233129,
+     "dose": 51.20000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 51.20000000000001,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 5.395828612545897,
+     "dose": 40.96000000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 40.96000000000001,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 9.308335837083,
+     "dose": 32.76800000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 32.76800000000001,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 7.088032012550336,
+     "dose": 26.21440000000001,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 26.21440000000001,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 7.053141356004777,
+     "dose": 20.97152000000001,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 20.97152000000001,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  }
+ ],
+ "tuned_titrate_k10": [
+  {
+   "anc_nadir": 0.3898373776950259,
+   "anc_set": "hansson_2010",
+   "cost_return": 0.4642857142857143,
+   "cum_dose": 560.0,
+   "dsn_days": 3.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.25,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5080124760125968,
+   "tumour_return": 0.5080124760125968,
+   "visits": [
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.366254429917026,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.2609596932549776,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.270308535816551,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 3.25,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.5014954586852833,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.3530069077638194,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.187818619855013,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.184785121747433,
+     "dose": 60.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 1.1652984729330962,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 640.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5319529802276459,
+   "tumour_return": 0.5319529802276459,
+   "visits": [
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 2.96035400054347,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 2.9643459992399266,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 2.964241677795583,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 2.9642337331644235,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 2.964233535587722,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 2.9642335360083427,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 2.964233536221287,
+     "dose": 80.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.44694296187471994,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.25,
+   "cum_dose": 500.0,
+   "dsn_days": 1.75,
+   "forced_holds": 0,
+   "longest_severe_run_days": 1.75,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4080417976828066,
+   "tumour_return": 0.4080417976828066,
+   "visits": [
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 1.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 4.231447386566521,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 4.075022096758525,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.075166338389868,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 4.075229969626092,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 4.075230890546749,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 4.0752308792787675,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 4.075230878737411,
+     "dose": 60.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 1.8845984858062168,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 640.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5319529802276459,
+   "tumour_return": 0.5319529802276459,
+   "visits": [
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.16736162545551,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 6.049069046158384,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 6.036656363501456,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.037815784689586,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 6.037933898857194,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 6.037922451328826,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 6.037921326888363,
+     "dose": 80.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.1381390118087497,
+   "anc_set": "hansson_2010",
+   "cost_return": 1.642857142857143,
+   "cum_dose": 520.0,
+   "dsn_days": 11.5,
+   "forced_holds": 0,
+   "longest_severe_run_days": 4.5,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.2925246379740617,
+   "tumour_return": 0.2925246379740617,
+   "visits": [
+    {
+     "anc_visit_measured": 9.749373650349852,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 2.25,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 9.157345901029306,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 4.5,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 7.869027055448959,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 8.563454651002091,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 2.5,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 7.050297476593558,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 2.25,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 8.121486539438493,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 8.807444031886686,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.74132071712966,
+     "dose": 60.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 1.2541878067450796,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 640.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.3331758682723758,
+   "tumour_return": 0.3331758682723758,
+   "visits": [
+    {
+     "anc_visit_measured": 6.999082715018752,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 11.251703311975565,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 9.792365758675105,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 9.964197167294632,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 10.350783071253586,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 9.119927027426225,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.606076215920267,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.517256169672313,
+     "dose": 80.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.45982843256088896,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.21428571428571427,
+   "cum_dose": 540.0,
+   "dsn_days": 1.5,
+   "forced_holds": 0,
+   "longest_severe_run_days": 1.5,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.3084810114373416,
+   "tumour_return": 0.3084810114373416,
+   "visits": [
+    {
+     "anc_visit_measured": 7.5515066979809315,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 1.5,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.267649411797027,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 8.248341519131577,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 10.237847007626634,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 9.99748758616927,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 10.047219090502974,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.614832275787032,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.990140699793514,
+     "dose": 60.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.5073845641489851,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 640.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.3331758682723758,
+   "tumour_return": 0.3331758682723758,
+   "visits": [
+    {
+     "anc_visit_measured": 4.543734658112259,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.8728363076548185,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 9.23065504242841,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.256658487374418,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.074563677374337,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 10.937948108591513,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 8.642833406344407,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.87310980013175,
+     "dose": 80.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  }
+ ],
+ "tuned_titrate_k15": [
+  {
+   "anc_nadir": 0.3898319134915453,
+   "anc_set": "hansson_2010",
+   "cost_return": 0.7142857142857143,
+   "cum_dose": 600.0,
+   "dsn_days": 5.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.25,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5954715480846097,
+   "tumour_return": 0.5954715480846097,
+   "visits": [
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 1.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.4669114320397547,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.255960460190449,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.270256473809317,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 3.25,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.50150020313953,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.35300685580256,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.187818617014941,
+     "dose": 70.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 70.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.223746353612935,
+     "dose": 70.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 70.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.9473571521681473,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.022518164363206,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.0272107864162305,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.027072881651839,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.0270630796059117,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.0270628423596655,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.0270628429107544,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.0270628431626263,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.27705336193847685,
+   "anc_set": "kloft_2006",
+   "cost_return": 0.7857142857142857,
+   "cum_dose": 540.0,
+   "dsn_days": 5.5,
+   "forced_holds": 0,
+   "longest_severe_run_days": 4.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.5434616647953289,
+   "tumour_return": 0.5434616647953289,
+   "visits": [
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 4.386683862060285,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 1.5,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 4.228424871369286,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.074642518713816,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 4.075161730610468,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 4.075230050462769,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 4.075230893631623,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 4.075230879293905,
+     "dose": 60.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 1.493970910631496,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.477748374150283,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 6.314119376434112,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 6.299026249122521,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.300602403651876,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 6.300735616959509,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 6.30072034545416,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 6.300719174152135,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.14272421476740493,
+   "anc_set": "hansson_2010",
+   "cost_return": 2.5714285714285716,
+   "cum_dose": 600.0,
+   "dsn_days": 18.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 4.25,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 0.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.3392319068309677,
+   "tumour_return": 0.3392319068309677,
+   "visits": [
+    {
+     "anc_visit_measured": 9.749373650349852,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.25,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 9.54221962375115,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 4.25,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 7.872259116343699,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 8.562168621639652,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 2.5,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 7.05031055752257,
+     "dose": 60.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 60.0,
+     "severe_days": 2.25,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 8.121487633605232,
+     "dose": 70.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 70.0,
+     "severe_days": 2.5,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.097664056721026,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.725824988828851,
+     "dose": 90.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 90.0,
+     "severe_days": 2.25,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.8429128619866815,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 6.999082715018752,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 11.771961450789867,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 10.233198098464063,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 10.412333650056697,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 10.816308663499209,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 9.530095065247922,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.858209069322237,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.94529404519116,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.2593503181994432,
+   "anc_set": "kloft_2006",
+   "cost_return": 1.0,
+   "cum_dose": 680.0,
+   "dsn_days": 7.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.3979942650286337,
+   "tumour_return": 0.3979942650286337,
+   "visits": [
+    {
+     "anc_visit_measured": 7.5515066979809315,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.595932069048809,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 8.60277256282834,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 10.225570613861098,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 10.48535728239547,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 10.527394332628152,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 10.07405092366932,
+     "dose": 80.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.419525675365039,
+     "dose": 80.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 80.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.31271397541249396,
+   "anc_set": "ozawa_2007",
+   "cost_return": 3.035714285714286,
+   "cum_dose": 800.0,
+   "dsn_days": 21.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 4.543734658112259,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.4603178030730914,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 9.702702426072758,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.5439844474556095,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.404096106768426,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 11.531488286309498,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.111850691250902,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.354620450551433,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 147.0
+    }
+   ]
+  }
+ ],
+ "two_draw_reduction": [
+  {
+   "anc_nadir": 0.22477588658365388,
+   "anc_set": "hansson_2010",
+   "cost_return": 1.7857142857142856,
+   "cum_dose": 800.0,
+   "dsn_days": 12.5,
+   "forced_holds": 0,
+   "longest_severe_run_days": 5.5,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 2.952361228458702,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 1.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.4669114320397547,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.330352930783068,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.3525880147468374,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.25,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.618043318345972,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.5,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.5774687311125635,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.351514246463462,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.3399439926822154,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.9473571521681473,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 2.713340345169716,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 3.022518164363206,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 3.0272107864162305,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 3.027072881651839,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 3.0270630796059117,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 3.0270628423596655,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 3.0270628429107544,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 3.0270628431626263,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.27705336193847685,
+   "anc_set": "kloft_2006",
+   "cost_return": 4.321428571428571,
+   "cum_dose": 800.0,
+   "dsn_days": 30.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 4.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 3.6064751171206275,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 4.386683862060285,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 4.381885491854387,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 4.381579505478323,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 4.381576399332493,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 4.381576438125113,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 4.381576439533727,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 4.381576439543497,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 1.493970910631496,
+   "anc_set": "ozawa_2007",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "clean",
+   "patient_id": "train-00000",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.7393532981519605,
+   "tumour_return": 0.7393532981519605,
+   "visits": [
+    {
+     "anc_visit_measured": 5.0,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 6.477748374150283,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 6.314119376434112,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 6.299026249122521,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.300602403651876,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 6.300735616959509,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 6.30072034545416,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 6.300719174152135,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.06787387550600742,
+   "anc_set": "hansson_2010",
+   "cost_return": 5.25,
+   "cum_dose": 800.0,
+   "dsn_days": 36.75,
+   "forced_holds": 0,
+   "longest_severe_run_days": 6.5,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 9.749373650349852,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 4.25,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 9.54221962375115,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.5,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 8.38929819894408,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.5,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 8.364723100894787,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.5,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 8.028377639078373,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 6.5,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 7.419522399664926,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 5.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.943642579986204,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 1.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 8.566775847681283,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.5,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.8429128619866815,
+   "anc_set": "friberg_2002",
+   "cost_return": 0.0,
+   "cum_dose": 800.0,
+   "dsn_days": 0.0,
+   "forced_holds": 0,
+   "longest_severe_run_days": 0.0,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 6.999082715018752,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 11.771961450789867,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 10.233198098464063,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 10.412333650056697,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 10.816308663499209,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 9.530095065247922,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 5.858209069322237,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.94529404519116,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 0.0,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.2593503181994432,
+   "anc_set": "kloft_2006",
+   "cost_return": 3.7857142857142865,
+   "cum_dose": 800.0,
+   "dsn_days": 26.5,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 7.5515066979809315,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.595932069048809,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 8.60277256282834,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 10.677991615297433,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 10.936363866049733,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 10.97998140636607,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 10.507151071071572,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.824486780417988,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.25,
+     "visit_day": 147.0
+    }
+   ]
+  },
+  {
+   "anc_nadir": 0.31271397541249396,
+   "anc_set": "ozawa_2007",
+   "cost_return": 3.035714285714286,
+   "cum_dose": 800.0,
+   "dsn_days": 21.25,
+   "forced_holds": 0,
+   "longest_severe_run_days": 3.75,
+   "n_doses": 8,
+   "noise": "medium",
+   "patient_id": "train-00001",
+   "pr_true_any": 1.0,
+   "progression_obs": 0.0,
+   "prolonged_severe": 0.0,
+   "requested_holds": 0,
+   "tumour_control": 0.4385099533357067,
+   "tumour_return": 0.4385099533357067,
+   "visits": [
+    {
+     "anc_visit_measured": 4.543734658112259,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 3.75,
+     "visit_day": 0.0
+    },
+    {
+     "anc_visit_measured": 7.4603178030730914,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 21.0
+    },
+    {
+     "anc_visit_measured": 9.702702426072758,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 42.0
+    },
+    {
+     "anc_visit_measured": 5.5439844474556095,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 63.0
+    },
+    {
+     "anc_visit_measured": 6.404096106768426,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 84.0
+    },
+    {
+     "anc_visit_measured": 11.531488286309498,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 105.0
+    },
+    {
+     "anc_visit_measured": 9.111850691250902,
+     "dose": 100.0,
+     "dt_days": 21.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 126.0
+    },
+    {
+     "anc_visit_measured": 9.354620450551433,
+     "dose": 100.0,
+     "dt_days": 42.0,
+     "held": false,
+     "hold_reason": null,
+     "request": 100.0,
+     "severe_days": 2.5,
+     "visit_day": 147.0
+    }
+   ]
+  }
+ ]
+}
