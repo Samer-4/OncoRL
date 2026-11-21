@@ -15,7 +15,7 @@ CURRENT method (the bounded and structured studies, and the pre-registered audit
 LEGACY method, for historical re-analysis only: the κ10–κ15 straight-line frontier (:mod:`.legacy`; errata E1).
 
 Also: the patient-cluster bootstrap and paired comparisons, with the ``label_reduction`` -> ``two_draw_reduction``
-alias (:mod:`.cluster`; errata N1).
+alias (:mod:`.cluster`; errata N1). Command line: ``python -m oncorl.v2rl.stats --help``.
 """
 
 from .calling import HIGHER, LOWER, NO_DIFFERENCE, call, excludes_zero, intervals_agree
