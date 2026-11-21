@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "oncorl"
 version = "0.1.0"
-description = "Reinforcement-learning baselines (TD3) for chemotherapy dosing in the simulated AhnChemoEnv from DTRGym. Simulation-only research code; not a clinical tool."
+description = "Research simulation: reinforcement learning (TD3, MATD3) for chemotherapy dosing on the DTRGym AhnChemoEnv benchmark and a docetaxel pharmacometric simulator. Not clinically validated; not a clinical tool."
 readme = "README.md"
 # DTRGym 0.1.0 declares python_requires == 3.10.*, so this project is pinned to Python 3.10.
 requires-python = "==3.10.*"

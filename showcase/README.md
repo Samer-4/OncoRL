@@ -3,6 +3,10 @@
 This folder holds the public-facing demo **OncoRL — The Chemotherapy Dosing Race**. It is research simulation
 only: synthetic patients and non-clinically-validated models, and not for medical decisions.
 
+**Research documentation.** The studies behind the displayed strategies, with their full results, uncertainty and
+caveats, are indexed in [`../docs/research/index.md`](../docs/research/index.md) (see S14 and S15). The project
+overview is the root [`README.md`](../README.md).
+
 | path | role | deployed? |
 |---|---|---|
 | `huggingface_space/` | the self-contained Hugging Face Space: `app.py`, `population.py` (Population Overview aggregation), `README.md` (Space frontmatter), `requirements.txt`, `assets/style.css`, `data/`, `tests/` | yes |
