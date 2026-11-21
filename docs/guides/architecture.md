@@ -203,6 +203,8 @@ flowchart LR
 - **Evaluation:** every policy runs on identical patients, ANC models and noise seeds, so comparisons are paired. The
   test cohort is never built. From the coordinated study onward, `scripts/v2rl_coordinated.py evaluate` and `merge` are
   the evaluator. The pilot used `scripts/v2rl_evaluate.py`, and the κ = 10 study used `scripts/v2rl_study.py evaluate`.
+  For new work, `src/oncorl/v2rl/evaluation/` is an exact, tested port of the coordinated evaluator with explicit plans
+  ([`evaluation.md`](evaluation.md)).
 - **Statistics:** `scripts/v2rl_bounded_stats.py` (hash-frozen) implements the piecewise frontier, the hierarchical
   bootstrap and seed-level t intervals ([`docs/research/integrity.md`](../research/integrity.md) §5). The
   canonical package `src/oncorl/v2rl/stats/` is an exact, tested port with an explicit study design, for new work

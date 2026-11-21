@@ -40,8 +40,8 @@ uv pip install -r requirements-lock.txt && uv pip install -e . --no-deps
 
 | command | status | result |
 |---|---|---|
-| `python -m pytest -q` (working copy with all 937 artifacts present) | Verified (Phase 2) | after Batch 0 (`a9cab91`): **484 passed**. After Batch 1 (tests as of `d90936e`): **565 passed**. After Batch 2: **754 passed**. |
-| `python -m pytest -q` in a fresh clone (no artifacts) | Verified (Phase 2) | after Batch 0: **474 passed, 10 skipped**. After Batch 1: **555 passed, 10 skipped**. After Batch 2: **741 passed, 13 skipped**. The skips are the `requires_artifacts` tests listed below. |
+| `python -m pytest -q` (working copy with all 937 artifacts present) | Verified (Phase 2) | after Batch 0 (`a9cab91`): **484 passed**. After Batch 1 (tests as of `d90936e`): **565 passed**. After Batch 2: **754 passed**. After Batch 3: **854 passed**. |
+| `python -m pytest -q` in a fresh clone (no artifacts) | Verified (Phase 2) | after Batch 0: **474 passed, 10 skipped**. After Batch 1: **555 passed, 10 skipped**. After Batch 2: **741 passed, 13 skipped**. After Batch 3: **838 passed, 16 skipped**. The skips are the `requires_artifacts` tests listed below. |
 | `python -m pytest -q` at tag `v2rl-snapshot-2026-11-20` | Verified | 344 passed with artifacts. In a fresh clone, 337 passed and 7 **failed** with `FileNotFoundError`; Phase 2 Batch 0 made them skip instead. |
 | `python -m pytest -q tests/test_pmx_*.py` (simulator only) | Inferred | subset of the verified run |
 | `cd showcase/huggingface_space && ../.venv/bin/python -m pytest -q tests` | Verified | 32 passed (showcase environment) |
@@ -67,7 +67,9 @@ The last two carry the marker without paths and check availability themselves. T
 present, then skip only if some are absent. These three tests and the seven below make up the ten skips of a fresh
 clone before Batch 2. Batch 2 adds three more, which compare the canonical statistics with saved report tables and need
 the gitignored evaluation tables of the bounded, structured and pilot studies
-(`tests/test_v2rl_stats_saved_outputs.py`; [statistics guide](statistics.md) §3).
+(`tests/test_v2rl_stats_saved_outputs.py`; [statistics guide](statistics.md) §3). Batch 3 adds three more, which
+reproduce saved evaluation rows from the gitignored checkpoints and tables (`tests/test_v2rl_evaluation_saved.py`;
+[evaluation guide](evaluation.md) §3).
 
 The seven research tests that need unavailable artifacts load `results/v2rl/pilot/td3_clean_k10/seed_0/best.pt` or
 `results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt`:
@@ -112,6 +114,7 @@ hash-frozen `src/oncorl/v2rl/learners.py` ([`docs/research/integrity.md`](../res
 | `python scripts/run_baselines.py --config configs/ahn_setting3.yaml --output-dir <scratch>` | Verified with `--smoke` (7 s) | v1 baselines on held-out patients; the full run takes about 1 minute per setting (`docs/v1_ahn_benchmark.md` §4) |
 | `python scripts/v2rl_evaluate.py --config configs/v2rl/pilot.yaml --out <scratch> --workers 8` | Verified with `configs/v2rl/smoke.yaml` (12 s); full command inferred | with no `--runs` it evaluates only the reference baselines (fixed doses, `two_draw_reduction`, `nadir_guided`) on validation patients 100–199 × 4 ANC models, clean and medium noise |
 | `python scripts/v2rl_coordinated.py evaluate --part rules --runs placeholder/seed_0 --out <scratch> --limit 1` | Verified (6 s) | evaluates the 12 tuned rules plus 4 references. **`--runs` is required even with `--part rules`**: a placeholder works, and omitting it exits with an error. Remove `--limit` for the full patient sets. |
+| `python -m oncorl.v2rl.evaluation run --config configs/v2rl/pilot.yaml --tuned-rules results/v2rl/study_k10/tuned_baselines.json --reference-rules --limit 1 --out <scratch>` | Verified (Phase 2, 15 s with `--workers 4`) | canonical evaluator (Batch 3): the same rule evaluation with no placeholder; its `episodes.csv` is byte-identical to the historical command's ([evaluation guide](evaluation.md)) |
 
 ## 5. Smoke and full training runs
 
@@ -235,7 +238,8 @@ shasum -a 256 -c --quiet ARTIFACTS.sha256     # equivalent manual check
 ## 7. Pitfalls checklist
 
 - Use a scratch output directory for every command that writes results (§3–§5).
-- `scripts/v2rl_coordinated.py evaluate` needs `--runs` even for rules only.
+- `scripts/v2rl_coordinated.py evaluate` needs `--runs` even for rules only (the canonical
+  `python -m oncorl.v2rl.evaluation run` does not).
 - Run nothing that rewrites the hash-frozen files ([`integrity.md`](../research/integrity.md) §4), including
   `ruff format`.
 - Pre-audit reports use bootstrap-only intervals, and some values were later corrected
