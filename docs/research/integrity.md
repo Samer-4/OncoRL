@@ -68,6 +68,15 @@ makes the recorded verification impossible to replay.
   `config.py`; `configs/v2rl/structured_td3_k10.yaml`, `structured_matd3_k10.yaml`, `structured_td3_canary.yaml`,
   `structured_matd3_canary.yaml`.
 - **Bounded canary registration:** `configs/v2rl/bounded_k10.yaml`.
+- **Pinned by plan hashes** (`script_sha256` fields written when each study's plan was registered; added to this list
+  on 2026-11-20):
+  - `scripts/v2rl_structured_critic.py`, pinned by `results/v2rl/structured_critic/structured_plan.json`;
+  - `scripts/v2rl_offline_critic_diff.py`, pinned by `results/v2rl/offline_critic_diff/plan.json`;
+  - `scripts/v2rl_offline_critic.py`, pinned by the same plan's `base_script_sha256`.
+
+  These hashes are recorded rather than re-checked at runtime by a gate, but changing the scripts would break the
+  recorded match. The earlier plans of the offline-critic benchmark and the critic-fix study record script hashes that
+  no longer match; that is documented, not corrected ([errata P1](errata.md#p1-scripts-modified-after-their-registered-plans)).
 - **Pinned by `results/v2rl/structured_critic/structured_plan.json`:** the ten A1/C1 `best.pt` checkpoints (gitignored)
   and three cached critic datasets (`results/v2rl/offline_critic/dataset_rows.csv.gz`,
   `results/v2rl/offline_critic_diff/dataset_rows.csv.gz`, `results/v2rl/critic_fix/offline/confirmation_rows.csv.gz`).
@@ -76,8 +85,20 @@ makes the recorded verification impossible to replay.
 
 ### Re-checking the hashes
 
-Run this from the repository root. On a fresh clone without the gitignored artifacts, the 779-file manifest and the ten
-checkpoints cannot be checked (they are reported as missing). The tracked frozen files can still be checked.
+**These checks run automatically** in `tests/test_frozen_files.py`, which is part of `python -m pytest`. It reads the
+expected hashes from the registration records and covers:
+
+- every file listed above;
+- the 779-file baseline manifest;
+- every present file in `ARTIFACTS.sha256`;
+- the two documented mismatches, which must stay exactly as documented.
+
+Tests that need gitignored artifacts are marked `requires_artifacts`. They are skipped when the files are absent, and
+fail when a present file does not match its listed hash.
+
+For a manual check, run this from the repository root. On a fresh clone without the gitignored artifacts, the 779-file
+manifest and the ten checkpoints cannot be checked (they are reported as missing). The tracked frozen files can still
+be checked.
 
 ```bash
 python - <<'EOF'
@@ -92,6 +113,9 @@ pairs = {"scripts/v2rl_bounded_stats.py": a["analysis"]["stats_module_sha256"],
 pairs.update(J("results/v2rl/structured_critic/online/canary_preregistration.json")["sha256"])
 c = J("results/v2rl/bounded_k10/canary/canary_preregistration.json"); pairs[c["config"]] = c["config_sha256"]
 pairs.update(J("results/v2rl/structured_critic/structured_plan.json")["checkpoint_sha256"])
+pairs["scripts/v2rl_structured_critic.py"] = J("results/v2rl/structured_critic/structured_plan.json")["script_sha256"]
+d = J("results/v2rl/offline_critic_diff/plan.json")
+pairs["scripts/v2rl_offline_critic_diff.py"], pairs["scripts/v2rl_offline_critic.py"] = d["script_sha256"], d["base_script_sha256"]
 missing = [p for p in pairs if not pathlib.Path(p).exists()]
 bad = [p for p, h in pairs.items() if p not in missing and sha(p) != h]
 print(f"{len(pairs)} frozen/pinned files: {len(bad)} mismatched, {len(missing)} missing (gitignored artifacts)")

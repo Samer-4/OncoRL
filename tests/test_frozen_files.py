@@ -161,3 +161,11 @@ def test_artifact_list_contains_no_tracked_file():
     tracked = set(out.splitlines())
     overlap = sorted(set(listed_artifacts()) & tracked)
     assert not overlap, f"ARTIFACTS.sha256 lists tracked files: {overlap[:5]}"
+
+
+def test_integrity_record_lists_every_frozen_file():
+    """docs/research/integrity.md (section 4) names every hash-frozen file covered here, by path or file name."""
+    text = (ROOT / "docs" / "research" / "integrity.md").read_text()
+    paths = [p for p, _, _ in REGISTERED] + list(CACHED_DATASETS)
+    unlisted = [p for p in paths if p not in text and Path(p).name not in text]
+    assert not unlisted, f"hash-frozen files missing from docs/research/integrity.md: {unlisted}"
