@@ -127,12 +127,17 @@ and toxicity features. TD3 and all critics see the union. Measurement noise has 
 `high`). Only the medium scan residual (log-SD 0.205, Krishnan 2021) is published; the other levels are PROPOSED
 (`src/oncorl/v2rl/noise.py`).
 
-**How this is enforced.** Tests check four things:
+**How this is enforced.** Tests check five things:
 
 - observations do not depend on future actions (`tests/test_v2rl_env.py`);
 - history features do not read hidden state (`tests/test_v2rl_history.py`);
 - the mandatory hold uses the *measured* visit count (`tests/test_v2rl_env.py`);
-- agent, environment and training sources contain no analysis-only labels (`tests/test_v2rl_integrity.py`).
+- agent, environment and training sources contain no analysis-only labels (`tests/test_v2rl_integrity.py`);
+- rule policies decide from a `MeasuredView` (`src/oncorl/v2rl/observation.py`, Phase 2 Batch 4). That is an
+  immutable snapshot of the measured records dated on or before the visit, with no reference to the environment.
+  The tests walk its object graph to check that no simulator, noise realization, patient draw or true value is
+  reachable (`tests/test_v2rl_observation.py`, `tests/test_v2rl_policies_measured.py`). Learned agents
+  (`AgentPolicy`) are unchanged and read only `env.observation()`.
 
 Rule-based policies, however, receive the whole environment object and read its measured records by convention. The
 interface itself does not prevent access to hidden state.
@@ -231,8 +236,10 @@ The model equations are in `docs/mathematical_model.md`, and the upstream proven
   `AGENT_TYPES` in `src/oncorl/v2rl/config.py`. Both files are hash-frozen by the structured-critic registration, so add
   new code in new modules instead of editing them. A checkpoint records the learner's class name as its `kind`, so
   existing classes must never be renamed.
-- **New baseline.** Subclass `oncorl.v2rl.policies.Policy` (`act(env)` → `(dose, ceiling or None, diagnostics)`) and
-  read only measured records.
+- **New baseline.** Subclass `oncorl.v2rl.policies.ObservedPolicy` and implement `act_observed(view)` →
+  `(dose, ceiling or None, diagnostics)`. The `MeasuredView` holds only measured labs, observed scans, the dosing
+  record, the visit day, protocol constants and the measured-only features. The inherited `act(env)` adapter keeps
+  the policy usable by `run_episode` and every evaluator.
 - **New drug, toxicity model or population.** The simulator and environment are docetaxel-specific: q3w cycles, label
   hold rule and feature scalings. Extending them means new modules with their own validation; the frozen files must not
   be edited.

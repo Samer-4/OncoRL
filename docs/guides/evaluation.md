@@ -19,7 +19,8 @@ where the two overlap.
   same noise draws, and results do not depend on task order, worker count or process.
 - **Policies.** Learned agents act deterministically (no exploration noise) through the historical interface,
   `act(env)`. The recorder reads only `env.observation(...)`, the measured observation the agent uses anyway.
-  Rule policies are those of `oncorl.v2rl.policies.make_policy`. The environment enforces mandatory holds.
+  Rule policies are those of `oncorl.v2rl.policies.make_policy`. Since Batch 4 they decide from a read-only
+  `MeasuredView` (see the architecture guide §4). The environment enforces mandatory holds.
 - **Patient sets** (the `source` column), as defined historically:
 
 | source | patients | noise replicate | historical use |
@@ -128,8 +129,9 @@ None changes a scientific value. All are documented here, not corrected in the h
 
 ## 6. Limitations
 
-- Policies still receive the environment object through the historical `act(env)` interface. The policy classes
-  read only measured records, but the interface does not enforce it. A read-only measured view is Batch 4.
+- Learned agents (`AgentPolicy`, `AblatedAgentPolicy`) still receive the environment object through the historical
+  `act(env)` interface and read only `env.observation()`. They were left unchanged on purpose, because they are on
+  the historical training path. Rule policies are bounded by the `MeasuredView` (Batch 4).
 - Diagnostic evaluations (intervention, ablation, resistance sensitivity, critic probes) and the audit cohort remain
   in their scripts.
 - Summary tables of the pilot evaluator (`summary.csv`, `noise_degradation.csv`, `matd3_actions.csv`) and the

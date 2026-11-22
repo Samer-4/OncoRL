@@ -165,7 +165,8 @@ The full index, with configs, scripts, results and caveats for every study, is
   artifact present, and **474 passed with 10 expected skips** in a fresh clone. After Batch 1, which added provenance
   and artifact tests: 565 passed, and 555 passed with 10 skips. After Batch 2, which added the canonical statistics
   tests: 754 passed, and 741 passed with 13 skips. After Batch 3 (canonical evaluation, calling modes): 854 passed,
-  and 838 passed with 16 skips. These are observed counts, not permanent guarantees.
+  and 838 passed with 16 skips. After Batch 4 (measured-only policy interface): 908 passed, and 892 passed with 16
+  skips. These are observed counts, not permanent guarantees.
   They change as tests are added, and other platforms skip some exact-only golden comparisons
   ([details](docs/guides/reproducibility.md#2-tests)).
 - **Safeguards.** Pre-registered gates, a one-shot audit cohort, a test cohort never used by the RL pipeline,

@@ -24,6 +24,11 @@ Defined in `src/oncorl/policies/baselines.py` and listed in each `configs/ahn_se
 Every policy reads only measured labs, observed scans and its own dosing record. The environment applies the mandatory
 hold (measured pre-dose ANC < 1.5 ×10⁹/L) and treats requests below 5 mg/m² as holds, identically for every policy.
 
+Since Phase 2 Batch 4, the rule policies below (all except the agent-based rows) are `ObservedPolicy` subclasses.
+They decide in `act_observed(view)` from an immutable `MeasuredView`, which cannot reach the environment or hidden
+state, and the historical `act(env)` entry point is an adapter. Their decisions are identical to the original
+implementations: a verbatim copy is kept in `tests/data/legacy_v2rl_policies.py` and compared episode by episode.
+
 | name | class | rule | status |
 |---|---|---|---|
 | `no_treatment`, `fixed_55`, `fixed_75`, `fixed_100` (and other fixed doses) | `FixedDose` | the same dose at every visit | reference |
