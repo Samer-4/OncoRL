@@ -1,11 +1,18 @@
 """Policies for the v2 dosing environment: learned agents and reference baselines.
 
-Every policy sees only what a deployed actor would see: the measured labs and scans and its own dosing history,
-taken from ``env.features()`` or the env's observed-lab records. No policy reads hidden patient parameters,
-true ANC or true SLD.
+Every policy sees only what a deployed actor would see: the measured labs and scans and its own dosing history.
+No policy reads hidden patient parameters, true ANC or true SLD.
 
 ``act(env)`` returns ``(oncology_dose, ceiling_or_None, diagnostics)`` in mg/m². A single-dose policy returns
 ``ceiling=None``.
+
+**Measured-only interface (Phase 2 Batch 4).** Rule policies derive from :class:`ObservedPolicy` and decide in
+``act_observed(view)`` from an immutable :class:`~oncorl.v2rl.observation.MeasuredView`. That view holds only
+measured and observed records dated on or before the visit, and no reference to the environment, so the boundary
+is enforced, not just a naming convention. The historical entry point ``act(env)`` is kept as a compatibility
+adapter: it builds the view at the decision and calls ``act_observed``, so every caller and every decision is
+unchanged. :class:`AgentPolicy` and :class:`AblatedAgentPolicy` are deliberately unchanged. They lie on the
+historical training and evaluation path, and they read only ``env.observation()``.
 """
 
 from __future__ import annotations
@@ -13,6 +20,7 @@ from __future__ import annotations
 import numpy as np
 
 from oncorl.v2rl.env import DosingEnv
+from oncorl.v2rl.observation import MeasuredView
 
 LEVELS = (100.0, 75.0, 55.0)
 
@@ -28,18 +36,32 @@ class Policy:
         raise NotImplementedError
 
 
-class FixedDose(Policy):
+class ObservedPolicy(Policy):
+    """A policy that decides from a :class:`MeasuredView` only. Subclasses implement :meth:`act_observed`.
+
+    ``act(env)`` is the compatibility adapter for every existing caller (``run_episode``, the evaluators, the study
+    scripts). It snapshots the measured records at the decision and never passes the environment on.
+    """
+
+    def act(self, env: DosingEnv) -> tuple[float, float | None, dict]:
+        return self.act_observed(MeasuredView.from_env(env))
+
+    def act_observed(self, view: MeasuredView) -> tuple[float, float | None, dict]:
+        raise NotImplementedError
+
+
+class FixedDose(ObservedPolicy):
     status = "reference"
 
     def __init__(self, dose: float):
         self.dose = float(dose)
         self.name = "no_treatment" if dose == 0 else f"fixed_{dose:g}"
 
-    def act(self, env):
+    def act_observed(self, view):
         return self.dose, None, {}
 
 
-class _CourseRule(Policy):
+class _CourseRule(ObservedPolicy):
     """Dose-level rules evaluated once per completed course, from measured ANC draws since the last dose."""
 
     def __init__(self):
@@ -51,10 +73,10 @@ class _CourseRule(Policy):
     def _trigger(self, measured: list[float]) -> int:  # -1 down, +1 up, 0 stay
         raise NotImplementedError
 
-    def act(self, env):
-        n = len(env.doses)
+    def act_observed(self, view):
+        n = view.n_doses
         if n > 0 and self.evaluated_for < n:
-            change = self._trigger(env.course.measured())
+            change = self._trigger(list(view.course_measured))
             self.evaluated_for = n
             if change < 0:
                 if self.level == len(LEVELS) - 1 and self.stop_below_floor:
@@ -110,7 +132,7 @@ def baseline_policies() -> list[Policy]:
 
 
 # ------------------------------------------------------------------------------------------- tuned families
-class TimeTaper(Policy):
+class TimeTaper(ObservedPolicy):
     """Time-only (open-loop) schedule: dose(t) = start · ratio^(t / 21 d), clipped to [0, 100]. It uses no patient
     measurement. Mandatory holds still apply, because the environment enforces them."""
 
@@ -120,11 +142,11 @@ class TimeTaper(Policy):
         self.start, self.ratio = float(start), float(ratio)
         self.name = f"taper_{start:g}_{ratio:g}"
 
-    def act(self, env):
-        return float(min(100.0, max(0.0, self.start * self.ratio ** (env.t / env.spec.cycle_days)))), None, {}
+    def act_observed(self, view):
+        return float(min(100.0, max(0.0, self.start * self.ratio ** (view.t / view.protocol.cycle_days)))), None, {}
 
 
-class ANCTitrate(Policy):
+class ANCTitrate(ObservedPolicy):
     """ANC-guided titration (PROPOSED family): start at ``start``. After each course: any measured draw < 0.5 → down
     by ``down``; all measured draws ≥ 1.0 → up by ``up``; the dose stays in [floor, 100]."""
 
@@ -138,10 +160,10 @@ class ANCTitrate(Policy):
     def reset(self):
         self.dose, self.evaluated_for = self.start, 0
 
-    def act(self, env):
-        n = len(env.doses)
+    def act_observed(self, view):
+        n = view.n_doses
         if n > 0 and self.evaluated_for < n:
-            meas = env.course.measured()
+            meas = list(view.course_measured)
             if any(v < 0.5 for v in meas):
                 self.dose = max(self.floor, self.dose - self.down)
             elif meas and all(v >= 1.0 for v in meas):
@@ -150,7 +172,7 @@ class ANCTitrate(Policy):
         return self.dose, None, {}
 
 
-class ScheduleByDay(Policy):
+class ScheduleByDay(ObservedPolicy):
     """Open-loop projection of a policy: the dose requested on a visit day is the mean dose that the source policy
     requested on that visit day (before mandatory holds, which the environment re-applies), over a reference set of
     training patients (nearest recorded day if unseen)."""
@@ -162,8 +184,8 @@ class ScheduleByDay(Policy):
         self.days = np.asarray(days, float)
         self.doses = np.asarray(doses, float)
 
-    def act(self, env):
-        return float(self.doses[int(np.argmin(np.abs(self.days - env.t)))]), None, {}
+    def act_observed(self, view):
+        return float(self.doses[int(np.argmin(np.abs(self.days - view.t)))]), None, {}
 
 
 class AblatedAgentPolicy(AgentPolicy):
