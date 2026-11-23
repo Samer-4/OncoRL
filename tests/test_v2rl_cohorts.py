@@ -180,7 +180,9 @@ def test_research_cohorts_equal_the_defining_scripts():
     canon = [(off + i, idx, name, i) for (idx, name, n), off in ((sc.DEV, 0), (sc.CONF, 100))
              for i, _ in C.draw_validated(idx, name, n).draws]
     assert canon == spec and ex == [] and len(spec) == 92
-    assert C.draw_validated(*pt.COHORT[:2], pt.COHORT[2]).excluded == ()
+    spec9, ex9 = sc.cohort_spec([(pt.COHORT, 0)])  # the post-training script draws through cohort_spec
+    assert [(i, 9, "structured_posttrain", i) for i, _ in C.draw_validated(9, "structured_posttrain", 24).draws] == \
+        spec9 and ex9 == [] and len(spec9) == 24
 
 
 def test_showcase_pool_equals_the_first_60_valid_draws():
