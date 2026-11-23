@@ -63,6 +63,8 @@ flowchart LR
 | `oncorl.v2rl.data` | train/validation cohorts, episode sampler, selection/report keys. It refuses to build the test cohort. |
 | `oncorl.v2rl.learners`, `combiner`, `buffer`, `counterfactual` | TD3 / MATD3 learners, action combiners, component replay (1-step and n-step), counterfactual store |
 | `oncorl.v2rl.policies`, `rollout`, `train`, `analysis`, `config` | baselines and agent wrapper, episode runner, training loop, paired statistics, typed config |
+| `oncorl.v2rl.cohorts` | machine-readable cohort ledger, `next_free_index()`, validated drawing that refuses index collisions (Phase 2 Batch 5) |
+| `oncorl.v2rl.diagnostics` | critic probes, single-visit interventions, counterfactual dose comparisons, replay and manifest integrity, extracted from the scripts with exact parity ([`diagnostics.md`](diagnostics.md)) |
 
 ## 3. Biological simulation and dose response
 
@@ -204,7 +206,9 @@ flowchart LR
   episodes. `best.pt` is the best *feasible* checkpoint by mean tumour control on validation patients 0–24. A resumed
   run is bit-identical to an uninterrupted one (`tests/test_v2rl_train.py`).
 - **Seed streams:** patients (cohort master seed), training randomness (run seed) and observation noise (noise master
-  seed) are independent ([`docs/research/cohort_ledger.md`](../research/cohort_ledger.md)).
+  seed) are independent ([`docs/research/cohort_ledger.md`](../research/cohort_ledger.md)). New cohorts are drawn
+  through `oncorl.v2rl.cohorts.draw_validated`, which refuses an index registered under another name
+  ([`diagnostics.md`](diagnostics.md) §1).
 - **Evaluation:** every policy runs on identical patients, ANC models and noise seeds, so comparisons are paired. The
   test cohort is never built. From the coordinated study onward, `scripts/v2rl_coordinated.py evaluate` and `merge` are
   the evaluator. The pilot used `scripts/v2rl_evaluate.py`, and the κ = 10 study used `scripts/v2rl_study.py evaluate`.

@@ -22,6 +22,7 @@
 | [`guides/reproducibility.md`](guides/reproducibility.md) | install, tests, verified and inferred commands, artifacts |
 | [`guides/evaluation.md`](guides/evaluation.md) | canonical evaluation package: plans, patient sets, exact parity with the historical evaluators, `python -m oncorl.v2rl.evaluation` |
 | [`guides/statistics.md`](guides/statistics.md) | canonical statistics package: current vs legacy methods, exact parity, edge cases, `python -m oncorl.v2rl.stats` |
+| [`guides/diagnostics.md`](guides/diagnostics.md) | cohort ledger and validated drawing; critic probes, interventions, counterfactual comparisons and integrity checks extracted from the scripts; deferred components |
 | [`limitations.md`](limitations.md) | clinical, simulator, RL, statistical and reproducibility limitations |
 
 ## Research record

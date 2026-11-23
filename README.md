@@ -166,7 +166,7 @@ The full index, with configs, scripts, results and caveats for every study, is
   and artifact tests: 565 passed, and 555 passed with 10 skips. After Batch 2, which added the canonical statistics
   tests: 754 passed, and 741 passed with 13 skips. After Batch 3 (canonical evaluation, calling modes): 854 passed,
   and 838 passed with 16 skips. After Batch 4 (measured-only policy interface): 908 passed, and 892 passed with 16
-  skips. These are observed counts, not permanent guarantees.
+  skips. After Batch 5 (cohort ledger and research diagnostics): 1018 passed, and 1000 passed with 18 skips. These are observed counts, not permanent guarantees.
   They change as tests are added, and other platforms skip some exact-only golden comparisons
   ([details](docs/guides/reproducibility.md#2-tests)).
 - **Safeguards.** Pre-registered gates, a one-shot audit cohort, a test cohort never used by the RL pipeline,
@@ -191,7 +191,7 @@ Full list: [docs/limitations.md](docs/limitations.md).
 |---|---|
 | [docs/index.md](docs/index.md) | documentation map by audience |
 | [Architecture](docs/guides/architecture.md) · [Algorithms](docs/guides/rl_algorithms.md) · [Baselines](docs/guides/baselines.md) | how the system works |
-| [Reproducibility](docs/guides/reproducibility.md) · [Evaluation](docs/guides/evaluation.md) · [Statistics](docs/guides/statistics.md) · [Limitations](docs/limitations.md) | running it, evaluating and analysing it, and what it cannot show |
+| [Reproducibility](docs/guides/reproducibility.md) · [Evaluation](docs/guides/evaluation.md) · [Statistics](docs/guides/statistics.md) · [Diagnostics](docs/guides/diagnostics.md) · [Limitations](docs/limitations.md) | running it, evaluating and analysing it, and what it cannot show |
 | [Research index](docs/research/index.md) · [Errata](docs/research/errata.md) · [Integrity](docs/research/integrity.md) · [Cohort ledger](docs/research/cohort_ledger.md) | the research record |
 | [Pharmacometric simulator](docs/pharmacometric_v2.md) · [v1 benchmark](docs/v1_ahn_benchmark.md) | model and benchmark references |
 | [showcase/README.md](showcase/README.md) | showcase developer notes |

@@ -40,8 +40,8 @@ uv pip install -r requirements-lock.txt && uv pip install -e . --no-deps
 
 | command | status | result |
 |---|---|---|
-| `python -m pytest -q` (working copy with all 937 artifacts present) | Verified (Phase 2) | after Batch 0 (`a9cab91`): **484 passed**. After Batch 1 (tests as of `d90936e`): **565 passed**. After Batch 2: **754 passed**. After Batch 3: **854 passed**. After Batch 4: **908 passed**. |
-| `python -m pytest -q` in a fresh clone (no artifacts) | Verified (Phase 2) | after Batch 0: **474 passed, 10 skipped**. After Batch 1: **555 passed, 10 skipped**. After Batch 2: **741 passed, 13 skipped**. After Batch 3: **838 passed, 16 skipped**. After Batch 4: **892 passed, 16 skipped**. The skips are the `requires_artifacts` tests listed below. |
+| `python -m pytest -q` (working copy with all 937 artifacts present) | Verified (Phase 2) | after Batch 0 (`a9cab91`): **484 passed**. After Batch 1 (tests as of `d90936e`): **565 passed**. After Batch 2: **754 passed**. After Batch 3: **854 passed**. After Batch 4: **908 passed**. After Batch 5: **1018 passed**. |
+| `python -m pytest -q` in a fresh clone (no artifacts) | Verified (Phase 2) | after Batch 0: **474 passed, 10 skipped**. After Batch 1: **555 passed, 10 skipped**. After Batch 2: **741 passed, 13 skipped**. After Batch 3: **838 passed, 16 skipped**. After Batch 4: **892 passed, 16 skipped**. After Batch 5: **1000 passed, 18 skipped**. The skips are the `requires_artifacts` tests listed below. |
 | `python -m pytest -q` at tag `v2rl-snapshot-2026-11-20` | Verified | 344 passed with artifacts. In a fresh clone, 337 passed and 7 **failed** with `FileNotFoundError`; Phase 2 Batch 0 made them skip instead. |
 | `python -m pytest -q tests/test_pmx_*.py` (simulator only) | Inferred | subset of the verified run |
 | `cd showcase/huggingface_space && ../.venv/bin/python -m pytest -q tests` | Verified | 32 passed (showcase environment) |
@@ -69,7 +69,9 @@ clone before Batch 2. Batch 2 adds three more, which compare the canonical stati
 the gitignored evaluation tables of the bounded, structured and pilot studies
 (`tests/test_v2rl_stats_saved_outputs.py`; [statistics guide](statistics.md) §3). Batch 3 adds three more, which
 reproduce saved evaluation rows from the gitignored checkpoints and tables (`tests/test_v2rl_evaluation_saved.py`;
-[evaluation guide](evaluation.md) §3).
+[evaluation guide](evaluation.md) §3). Batch 5 adds two more, which compare the canonical diagnostics with the scripts
+on trained research checkpoints (`tests/test_v2rl_diagnostics_critic_probe.py`,
+`tests/test_v2rl_diagnostics_counterfactual.py`; [diagnostics guide](diagnostics.md)).
 
 The seven research tests that need unavailable artifacts load `results/v2rl/pilot/td3_clean_k10/seed_0/best.pt` or
 `results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt`:
