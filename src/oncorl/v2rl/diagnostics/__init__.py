@@ -2,6 +2,8 @@
 
 * :mod:`~oncorl.v2rl.diagnostics.critic_probe`: critic values at a requested dose, and the action-direction metrics
   that compare a critic's predicted change with the realised change.
+* :mod:`~oncorl.v2rl.diagnostics.intervention`: the single-visit dose override, its paired episodes and the
+  coordinated study's intervention rows.
 
 Every function reproduces the historical script it came from (the scripts themselves are unchanged); the tests
 compare them directly. Nothing here changes a learner, a policy, the simulator or the environment.
