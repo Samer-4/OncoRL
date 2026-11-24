@@ -1,0 +1,66 @@
+# ILLUSTRATIVE EXAMPLE (status: example). Simulation only; no clinical claims.
+#
+# Two EXISTING learned arms and the tuned titrate-kappa10 rule, declared as one study: coordinated (sequential) MATD3
+# (C1, results/v2rl/coordinated_k10) and TD3 with the structured dose-effect critic (A2, results/v2rl/structured_critic/
+# online). The A2 - C1 contrast below was NOT a registered contrast of any historical design (structured_k10 compares
+# A2 with A1 and C2 with C1). This file therefore claims no result. It shows how heterogeneous learner classes (a
+# two-actor MATD3 and a single-actor TD3 with a structured critic, each with its own training configuration) are
+# compared under one evaluation protocol and one statistical design. Nothing has been run from it.
+schema: oncorl.study/1
+id: example_matd3_vs_structured_td3_k10
+title: Coordinated MATD3 versus TD3 with a structured critic at kappa 10 (illustrative example)
+status: example
+description: >
+  Illustrative study file over existing materials. C1 is coordinated MATD3 (agent type matd3_seq, five seeds);
+  A2 is TD3 with the structured dose-effect critic (agent td3_struct, written here with its alias td3s, five seeds).
+  D is the tuned titration rule for kappa = 10 days. The two learned arms come from different seed families, so
+  the seed-level interval of A2 - C1 is a Welch t interval.
+environment:
+  config: configs/v2rl/pilot.yaml
+cohorts:
+  - {role: training, cohort: train, index: 0}
+  - {role: tuning, cohort: train, index: 0, patients: [0, 100]}
+  - {role: selection, cohort: validation, index: 1, patients: [0, 25]}
+  - {role: evaluation, cohort: validation, index: 1, patients: [100, 200]}
+arms:
+  - id: C1
+    kind: agent
+    agent: matd3_seq
+    group: matd3_seq-adj20_clean_k10
+    observation_layout: base
+    training: {config: configs/v2rl/coordinated_k10.yaml}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10, checkpoint: best}
+  - id: A2
+    kind: agent
+    agent: td3s
+    group: td3s_clean_k10
+    observation_layout: base
+    training: {config: configs/v2rl/structured_td3_k10.yaml}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/v2rl/structured_critic/online/td3s_clean_k10, checkpoint: best}
+  - id: D
+    kind: rule
+    rule: tuned_titrate_k10
+    group: tuned_titrate_k10
+    parameters_from: results/v2rl/study_k10/tuned_baselines.json
+evaluation:
+  protocol: canonical
+  sources: [report]
+  noise_levels: [clean, medium]
+  tuned_rules: results/v2rl/study_k10/tuned_baselines.json
+  last_checkpoint_sources: []
+  keep_observation_sources: []
+statistics:
+  design:
+    name: example_matd3_vs_structured_td3_k10
+    arms: {C1: matd3_seq-adj20_clean_k10, A2: td3s_clean_k10}
+    families: {C1: C, A2: A}
+    contrasts: [[A2, C1], [A2, D], [C1, D]]
+    names: {C1: "coordinated MATD3, n=1", A2: "TD3 + structured critic", D: "titrate-kappa10 rule"}
+    kappa: 10
+    description: Illustrative only; A2 - C1 was not a registered contrast of any historical design.
+  calling_rule: historical_both_intervals
+outputs:
+  dir: results/studies/example_matd3_vs_structured_td3_k10
+  provenance: [checkpoint_sha256, evaluation_plan, evaluation_provenance, study_fingerprint]

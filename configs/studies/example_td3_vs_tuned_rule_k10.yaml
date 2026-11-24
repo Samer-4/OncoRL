@@ -1,0 +1,59 @@
+# ILLUSTRATIVE EXAMPLE (status: example). Simulation only; no clinical claims.
+#
+# This file restates, as a study file, the A1 - D contrast (TD3 versus the tuned titrate-kappa10 rule) that belongs to
+# the built-in statistical designs bounded_k10 and structured_k10, over EXISTING checkpoints and EXISTING tuned rules.
+# Validating, describing or planning it runs nothing. It records no result and claims none; the historical results
+# are reported in docs/research/. Executing its plan (python -m oncorl.v2rl.studies plan ...) would re-evaluate the
+# existing checkpoints into results/studies/example_td3_vs_tuned_rule_k10/; nobody has done so.
+schema: oncorl.study/1
+id: example_td3_vs_tuned_rule_k10
+title: TD3 versus the tuned ANC-titration rule at kappa 10 (illustrative example)
+status: example
+description: >
+  Illustrative study file over existing materials. Arm A1 is the pilot TD3 agent (five trained seeds in
+  results/v2rl/pilot/td3_clean_k10). Arm D is the tuned titration rule for kappa = 10 days, read from the tuned
+  baselines without re-tuning. The design compares A1 with D by matched-toxicity tumour control.
+hypothesis: >
+  None registered. This example illustrates the study schema; it is not a pre-registration.
+environment:
+  config: configs/v2rl/pilot.yaml
+  sha256: c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859
+cohorts:
+  - {role: training, cohort: train, index: 0}
+  - {role: tuning, cohort: train, index: 0, patients: [0, 100]}
+  - {role: selection, cohort: validation, index: 1, patients: [0, 25]}
+  - {role: evaluation, cohort: validation, index: 1, patients: [100, 200]}
+arms:
+  - id: A1
+    kind: agent
+    agent: td3
+    group: td3_clean_k10
+    observation_layout: base
+    training: {config: configs/v2rl/pilot.yaml}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/v2rl/pilot/td3_clean_k10, checkpoint: best}
+  - id: D
+    kind: rule
+    rule: tuned_titrate_k10
+    group: tuned_titrate_k10
+    parameters_from: results/v2rl/study_k10/tuned_baselines.json
+evaluation:
+  protocol: canonical
+  sources: [report]
+  noise_levels: [clean]
+  tuned_rules: results/v2rl/study_k10/tuned_baselines.json
+  last_checkpoint_sources: []
+  keep_observation_sources: []
+statistics:
+  design:
+    name: example_td3_vs_rule_k10
+    arms: {A1: td3_clean_k10}
+    families: {A1: A}
+    contrasts: [[A1, D]]
+    names: {A1: "TD3, n=1", D: "titrate-kappa10 rule"}
+    kappa: 10
+    description: The A1 - D contrast of the built-in designs bounded_k10 and structured_k10.
+  calling_rule: historical_both_intervals
+outputs:
+  dir: results/studies/example_td3_vs_tuned_rule_k10
+  provenance: [checkpoint_sha256, evaluation_plan, evaluation_provenance, study_fingerprint]

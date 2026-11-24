@@ -1,0 +1,68 @@
+# TEMPLATE (status: template): illustrative only, NOT an experiment. Simulation only; no clinical claims.
+#
+# The agent 'comm_marl' does not exist in this repository. Its implementation, configuration, training entry point,
+# evaluation adapter, checkpoints and results are all placeholders: none of them exists, nothing has been run, and
+# this file claims nothing. Copy it under a new id (status: draft), register the agent (docs/guides/agents.md), and
+# replace every placeholder. Validation reports each missing piece as "pending" instead of inventing it.
+schema: oncorl.study/1
+id: template_custom_multiagent
+title: TEMPLATE - a future multi-agent algorithm versus existing arms (not an experiment)
+status: template
+description: >
+  TEMPLATE ONLY. Shows how a contributor's new multi-agent algorithm (placeholder id comm_marl, with its own
+  configuration schema, training loop, checkpoint format and evaluation adapter) is declared next to an existing
+  learned arm (coordinated MATD3, C1, existing checkpoints) and the tuned titration rule (D), on the approved
+  cohorts and under the shared evaluation protocol and statistical design.
+hypothesis: >
+  Placeholder. A real study states its hypothesis, primary contrast and calling rule before any evaluation.
+environment:
+  config: configs/v2rl/pilot.yaml
+cohorts:
+  - {role: training, cohort: train, index: 0}
+  - {role: tuning, cohort: train, index: 0, patients: [0, 100]}
+  - {role: selection, cohort: validation, index: 1, patients: [0, 25]}
+  - {role: evaluation, cohort: validation, index: 1, patients: [100, 200]}
+arms:
+  - id: X1
+    kind: agent
+    agent: comm_marl
+    implementation: contrib.comm_marl:CommMARLAgent
+    description: Placeholder for a new multi-agent algorithm; it does not exist yet.
+    group: comm_marl_clean_k10
+    observation_layout: base
+    agent_config: {n_agents: 3, hidden_sizes: [256, 256]}
+    training: {config: contrib/comm_marl/train.yaml, entry_point: contrib.comm_marl:train}
+    seeds: [0, 1, 2, 3, 4]
+    evaluation_adapter: contrib.comm_marl:make_policy
+  - id: C1
+    kind: agent
+    agent: matd3_seq
+    group: matd3_seq-adj20_clean_k10
+    observation_layout: base
+    training: {config: configs/v2rl/coordinated_k10.yaml}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10, checkpoint: best}
+  - id: D
+    kind: rule
+    rule: tuned_titrate_k10
+    group: tuned_titrate_k10
+    parameters_from: results/v2rl/study_k10/tuned_baselines.json
+evaluation:
+  protocol: canonical
+  sources: [report]
+  noise_levels: [clean]
+  tuned_rules: results/v2rl/study_k10/tuned_baselines.json
+  last_checkpoint_sources: []
+  keep_observation_sources: []
+statistics:
+  design:
+    name: template_custom_multiagent
+    arms: {X1: comm_marl_clean_k10, C1: matd3_seq-adj20_clean_k10}
+    families: {X1: X, C1: C}
+    contrasts: [[X1, C1], [X1, D], [C1, D]]
+    kappa: 10
+    description: Template only.
+  calling_rule: historical_both_intervals
+outputs:
+  dir: results/studies/template_custom_multiagent
+  provenance: [run_metadata, checkpoint_sha256, evaluation_plan, evaluation_provenance, study_fingerprint]
