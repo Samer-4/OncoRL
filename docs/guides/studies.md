@@ -54,8 +54,10 @@ Arms do not have to share a learner class, training loop, checkpoint format or a
 - `note`: information only.
 
 A study is **valid** with no errors, and **executable** when it is also free of pending items and not a template. In
-a `template`, a missing agent, configuration, checkpoint or evaluation interface is reported as pending; every other
-check applies unchanged.
+a `template`, five kinds of problem are reported as pending instead of errors: an unregistered agent, a missing agent
+configuration, a missing referenced file, a missing checkpoint and a missing evaluation interface (codes
+`unknown_agent`, `agent_config_missing`, `reference_missing`, `checkpoint_missing`, `evaluation_interface`). Every
+other check applies unchanged: schema, cohorts, statistics, outputs and provenance.
 
 | area | what is checked |
 |---|---|
