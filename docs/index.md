@@ -10,7 +10,7 @@
 | an **AI/ML engineer** evaluating the technical work | [`guides/architecture.md`](guides/architecture.md) → [`guides/rl_algorithms.md`](guides/rl_algorithms.md) → [`research/index.md`](research/index.md) |
 | a **researcher** reproducing experiments | [`guides/reproducibility.md`](guides/reproducibility.md) → [`research/index.md`](research/index.md) → [`research/integrity.md`](research/integrity.md) → [`research/errata.md`](research/errata.md) |
 | a **healthcare-AI reviewer** | [`limitations.md`](limitations.md) → [`research/integrity.md`](research/integrity.md) → [`research/index.md`](research/index.md) (verdicts and caveats) → `pharmacometric_v2.md` |
-| a **developer** extending the simulator or algorithms | [`guides/architecture.md`](guides/architecture.md) §8 → [`guides/baselines.md`](guides/baselines.md) → [`research/cohort_ledger.md`](research/cohort_ledger.md) → [`research/integrity.md`](research/integrity.md) §4 (files that must not change) |
+| a **developer** extending the simulator or algorithms | [`guides/architecture.md`](guides/architecture.md) §8 → [`guides/agents.md`](guides/agents.md) → [`guides/baselines.md`](guides/baselines.md) → [`research/cohort_ledger.md`](research/cohort_ledger.md) → [`research/integrity.md`](research/integrity.md) §4 (files that must not change) |
 
 ## Current guides (maintained)
 
@@ -22,6 +22,7 @@
 | [`guides/reproducibility.md`](guides/reproducibility.md) | install, tests, verified and inferred commands, artifacts |
 | [`guides/evaluation.md`](guides/evaluation.md) | canonical evaluation package: plans, patient sets, exact parity with the historical evaluators, `python -m oncorl.v2rl.evaluation` |
 | [`guides/statistics.md`](guides/statistics.md) | canonical statistics package: current vs legacy methods, exact parity, edge cases, `python -m oncorl.v2rl.stats` |
+| [`guides/agents.md`](guides/agents.md) | agent registry: identifiers, aliases, metadata, validated construction and checkpoint loading; registering new agents; contribution checklist; `python -m oncorl.v2rl.agents` |
 | [`guides/diagnostics.md`](guides/diagnostics.md) | cohort ledger and validated drawing; critic probes, interventions, counterfactual comparisons and integrity checks extracted from the scripts; deferred components |
 | [`limitations.md`](limitations.md) | clinical, simulator, RL, statistical and reproducibility limitations |
 

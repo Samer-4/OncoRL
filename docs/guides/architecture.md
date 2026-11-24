@@ -65,6 +65,7 @@ flowchart LR
 | `oncorl.v2rl.policies`, `rollout`, `train`, `analysis`, `config` | baselines and agent wrapper, episode runner, training loop, paired statistics, typed config |
 | `oncorl.v2rl.cohorts` | machine-readable cohort ledger, `next_free_index()`, validated drawing that refuses index collisions (Phase 2 Batch 5) |
 | `oncorl.v2rl.diagnostics` | critic probes, single-visit interventions, counterfactual dose comparisons, replay and manifest integrity, extracted from the scripts with exact parity ([`diagnostics.md`](diagnostics.md)) |
+| `oncorl.v2rl.agents` | agent registry: stable identifiers, metadata, validated construction and checkpoint loading for the six historical learners (re-exported from the frozen `learners.py`) and for agents registered later ([`agents.md`](agents.md); Phase 2 Batch 6A) |
 
 ## 3. Biological simulation and dose response
 
@@ -236,10 +237,12 @@ The model equations are in `docs/mathematical_model.md`, and the upstream proven
   v1 environment owns (`tests/test_pmx_sensitivity_and_isolation.py`, `tests/test_pmx_observation_safety.py`).
   `oncorl.v2rl` imports three helpers from v1: `oncorl.agents.networks.mlp`, and `soft_update` and `_frozen` from
   `oncorl.agents.td3`, plus `oncorl.seeding.configure_torch`. No import cycles exist in `src/oncorl`.
-- **New learner.** Subclass `_Learner` in `src/oncorl/v2rl/learners.py`, register it in `_LEARNERS`, and add the type to
-  `AGENT_TYPES` in `src/oncorl/v2rl/config.py`. Both files are hash-frozen by the structured-critic registration, so add
-  new code in new modules instead of editing them. A checkpoint records the learner's class name as its `kind`, so
-  existing classes must never be renamed.
+- **New learner.** Write it in a new module and register it with `oncorl.v2rl.agents.register_agent`
+  ([`agents.md`](agents.md) §5, with a contribution checklist). Do not edit `src/oncorl/v2rl/learners.py`,
+  `_LEARNERS` or `AGENT_TYPES` in `src/oncorl/v2rl/config.py`: both files are hash-frozen by the structured-critic
+  registration. Registration does not make a new agent trainable by `oncorl.v2rl.train` or evaluable by the canonical
+  runner; those need the agent's own entry point or an adapter. A checkpoint records the learner's class name as its
+  `kind`, so existing classes must never be renamed.
 - **New baseline.** Subclass `oncorl.v2rl.policies.ObservedPolicy` and implement `act_observed(view)` →
   `(dose, ceiling or None, diagnostics)`. The `MeasuredView` holds only measured labs, observed scans, the dosing
   record, the visit day, protocol constants and the measured-only features. The inherited `act(env)` adapter keeps
