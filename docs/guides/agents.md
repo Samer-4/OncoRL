@@ -139,7 +139,7 @@ Registration runs when the registering module is imported. For the command lines
 **What registration does not do.** It does not make an agent trainable by `oncorl.v2rl.train` (frozen; it builds
 only the six historical types), loadable by `learners.load_learner`, or evaluable by the canonical evaluation runner,
 which loads `oncorl.v2rl-learner/1` checkpoints from run directories. A new agent declares what it supports. The
-study registry (`oncorl.v2rl.studies`, Batch 7) checks those declarations and reports an arm that needs an adapter instead
+study registry ([studies.md](studies.md)) checks those declarations and reports an arm that needs an adapter instead
 of assuming compatibility. Subclassing `_Learner` is possible but not required. A subclass still records its own
 class name as the checkpoint `kind`, and `AgentSpec` accepts only the six historical `type` values, so such an agent
 needs its own configuration type and loader.
@@ -158,7 +158,7 @@ needs its own configuration type and loader.
    declared action and dose mapping.
 6. Train into a new directory under `results/studies/<study id>/` with run provenance (`run_metadata.json`, or the
    equivalent from `python -m oncorl.provenance`), and only on cohorts the study registry permits.
-7. Compare against existing arms through a study file (`oncorl.v2rl.studies`, Batch 7) and the canonical statistics.
+7. Compare against existing arms through a study file ([studies.md](studies.md)) and the canonical statistics.
    Report the comparison without clinical claims.
 
 ## 6. Command line

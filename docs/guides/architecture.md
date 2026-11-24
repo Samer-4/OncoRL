@@ -66,6 +66,7 @@ flowchart LR
 | `oncorl.v2rl.cohorts` | machine-readable cohort ledger, `next_free_index()`, validated drawing that refuses index collisions (Phase 2 Batch 5) |
 | `oncorl.v2rl.diagnostics` | critic probes, single-visit interventions, counterfactual dose comparisons, replay and manifest integrity, extracted from the scripts with exact parity ([`diagnostics.md`](diagnostics.md)) |
 | `oncorl.v2rl.agents` | agent registry: stable identifiers, metadata, validated construction and checkpoint loading for the six historical learners (re-exported from the frozen `learners.py`) and for agents registered later ([`agents.md`](agents.md); Phase 2 Batch 6A) |
+| `oncorl.v2rl.studies` | study registry: versioned study files (`configs/studies/`) with heterogeneous arms, validated against the agent registry, cohort ledger, evaluation plan and statistics; deterministic fingerprints; reads only ([`studies.md`](studies.md); Phase 2 Batch 7) |
 
 ## 3. Biological simulation and dose response
 
@@ -243,6 +244,9 @@ The model equations are in `docs/mathematical_model.md`, and the upstream proven
   registration. Registration does not make a new agent trainable by `oncorl.v2rl.train` or evaluable by the canonical
   runner; those need the agent's own entry point or an adapter. A checkpoint records the learner's class name as its
   `kind`, so existing classes must never be renamed.
+- **New comparison.** Declare it as a study file in `configs/studies/` and validate it with
+  `python -m oncorl.v2rl.studies validate` ([`studies.md`](studies.md)); only approved cohorts and output directories
+  under `results/studies/` are accepted.
 - **New baseline.** Subclass `oncorl.v2rl.policies.ObservedPolicy` and implement `act_observed(view)` →
   `(dose, ceiling or None, diagnostics)`. The `MeasuredView` holds only measured labs, observed scans, the dosing
   record, the visit day, protocol constants and the measured-only features. The inherited `act(env)` adapter keeps
