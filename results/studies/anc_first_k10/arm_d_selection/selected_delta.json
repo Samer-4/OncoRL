@@ -1,0 +1,7 @@
+{
+  "selected_delta_up_mg": 0.0,
+  "criterion": "max mean over seeds of adj on train patients 0-99 x 4 ANC models (clean); tie -> larger delta",
+  "base_runs": "results/v2rl/pilot/td3_clean_k10",
+  "source": "tune",
+  "noise": "clean"
+}

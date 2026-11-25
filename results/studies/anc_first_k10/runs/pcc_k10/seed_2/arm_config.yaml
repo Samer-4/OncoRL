@@ -1,0 +1,40 @@
+arm: pcc
+group: pcc_k10
+base_config: configs/v2rl/pilot.yaml
+base_overrides: {}
+budget_days: 10.0
+violation_eps_days: 0.5
+dual_init: 0.2
+dual_lr: 0.05
+dual_every_episodes: 20
+dual_max: 5.0
+hidden_sizes:
+- 256
+- 256
+actor_lr: 0.0003
+critic_lr: 0.0003
+tau: 0.005
+policy_noise: 0.2
+noise_clip: 0.5
+policy_delay: 2
+exploration_noise: 0.15
+batch_size: 256
+buffer_size: 200000
+grad_clip: 10.0
+preact_bound: 0.0
+preact_weight: 1.0
+phat_hidden:
+- 64
+- 64
+phat_lr: 0.001
+lex_scale_rate: 0.01
+shield_members: 5
+shield_hidden:
+- 64
+- 64
+shield_lr: 0.001
+shield_steps: 1500
+shield_batch: 256
+shield_z: 1.0
+shield_grid_step: 2.5
+shield_refit_every: 250

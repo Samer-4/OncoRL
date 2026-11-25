@@ -1,0 +1,127 @@
+{
+  "shield": {
+    "visits": 18810,
+    "dosed_visits": 14794,
+    "intervention_share_ceiling_lt100": 0.5839447102604998,
+    "shield_hold_share": 0.19914938862307283,
+    "mean_ceiling": 65.56937799043062,
+    "request_over_ceiling_share": 0.0,
+    "false_safe_share": 0.17006894687035284,
+    "realised_over_allowance_share": 0.2116398539948628,
+    "calibration_max_decile_abs_err": 1.1360160858108108,
+    "calibration_within_1day_all_deciles": false,
+    "upper_covers_realised_share": 0.7515208868460187,
+    "phat_mae_days": 1.6609164985880112,
+    "phat_bias_days": 0.18354589354324768
+  },
+  "lex": {
+    "pred_final_dsn_first_visit": 5.9740675857,
+    "realised_dsn": 4.130125,
+    "gate_infeasible_share_all_visits": 0.1285705584992996,
+    "corr_pred_realised_first_visit": 0.07528265398431205
+  },
+  "posthoc_frontier": {
+    "intermediate_kappa_rules": {
+      "4.0": "titrate_50_d20_u0",
+      "5.0": "titrate_50_d10_u0",
+      "6.0": "titrate_50_d20_u10",
+      "7.0": "titrate_70_d20_u0",
+      "8.0": "titrate_60_d10_u10",
+      "9.0": "titrate_70_d20_u10",
+      "10.0": "titrate_80_d20_u0",
+      "15.0": "titrate_100_d20_u10",
+      "20.0": "titrate_100_d10_u10"
+    },
+    "grid_reproduces_tuned_rules": {
+      "tuned_titrate_k5": {
+        "rows": 1400,
+        "max_abs_diff": 0.0
+      },
+      "tuned_titrate_k10": {
+        "rows": 1400,
+        "max_abs_diff": 0.0
+      },
+      "tuned_titrate_k15": {
+        "rows": 1400,
+        "max_abs_diff": 0.0
+      },
+      "tuned_titrate_k20": {
+        "rows": 1400,
+        "max_abs_diff": 0.0
+      }
+    }
+  },
+  "trajectory_selection": {
+    "typical sensitive": [
+      [
+        "validation-00146",
+        "hansson_2010",
+        184
+      ]
+    ],
+    "typical tolerant": [
+      [
+        "validation-00166",
+        "hansson_2010",
+        264
+      ]
+    ],
+    "LX worst toxicity": [
+      [
+        "validation-00105",
+        "kloft_2006",
+        22
+      ]
+    ],
+    "LX worst under-treatment (tolerant)": [
+      [
+        "validation-00109",
+        "kloft_2006",
+        38
+      ]
+    ],
+    "PC worst toxicity": [
+      [
+        "validation-00174",
+        "ozawa_2007",
+        299
+      ]
+    ],
+    "PC worst under-treatment (tolerant)": [
+      [
+        "validation-00171",
+        "ozawa_2007",
+        287
+      ]
+    ],
+    "SC worst toxicity": [
+      [
+        "validation-00177",
+        "kloft_2006",
+        310
+      ]
+    ],
+    "SC worst under-treatment (tolerant)": [
+      [
+        "validation-00180",
+        "friberg_2002",
+        321
+      ]
+    ],
+    "SH worst toxicity": [
+      [
+        "validation-00187",
+        "ozawa_2007",
+        351
+      ]
+    ],
+    "SH worst under-treatment (tolerant)": [
+      [
+        "validation-00171",
+        "ozawa_2007",
+        287
+      ]
+    ]
+  },
+  "delta_up": 0.0
+}

@@ -1,0 +1,10 @@
+{
+  "run_dir": "results/studies/anc_first_k10/runs/sep_k10/seed_3",
+  "episode": 3000,
+  "best_score": -0.5897198487394637,
+  "best_episode": 2999,
+  "phat_pretrained": true,
+  "dual": 0.0,
+  "wall_s": 2368.8919858932495,
+  "torch_version": "2.1.2"
+}
