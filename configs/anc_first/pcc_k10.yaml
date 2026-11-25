@@ -1,0 +1,7 @@
+# ANC-first study (docs/anc_first_k10_specification.md), arm "pcc". Research only; simulated patients.
+# Environment, reward components, noise, training schedule and evaluation sets come from the base config, which is
+# content-identical to the saved config of the original TD3 runs (results/v2rl/pilot/td3_clean_k10). Every other
+# field keeps the ArmConfig default (historical TD3 hyper-parameters; patient budget B = 10 days).
+arm: pcc
+group: pcc_k10
+base_config: configs/v2rl/pilot.yaml

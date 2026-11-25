@@ -59,3 +59,15 @@ results/v2rl/nstep_k10/report_rerun.log
 !results/v2rl/bounded_k10/audit_cohort/episodes.csv
 !results/v2rl/bounded_k10/canary/seed_0/episodes.csv
 !results/v2rl/structured_critic/online/canary/*/seed_0/episodes.csv
+
+# Study outputs under results/studies/ (ANC-first study onward): checkpoints, replay buffers, raw per-episode/update
+# logs and raw evaluation rows are regenerable and large. Each study lists their SHA-256 in its own manifest
+# (results/studies/<id>/ARTIFACTS.sha256); summaries, configs, provenance and figures stay tracked.
+results/studies/**/*.pt
+results/studies/**/*.pt.tmp
+results/studies/**/last_buffer.npz
+results/studies/**/visits.csv.gz
+results/studies/**/episodes.csv
+results/studies/**/updates.csv
+results/studies/**/logs/
+results/studies/**/trainer_state.json
