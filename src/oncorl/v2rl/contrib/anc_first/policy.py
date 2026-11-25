@@ -14,12 +14,26 @@ Both keep the historical ``Policy`` interface (``act(env) -> (dose, ceiling_or_N
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 
 import numpy as np
 
 from oncorl.v2rl.policies import Policy
 
 from .learner import AncFirstLearner
+
+
+@dataclass(frozen=True)
+class RateLimitConfig:
+    """Arm D configuration: the wrapped historical runs and where the pre-registered Δ_up selection is recorded."""
+
+    base_runs: str
+    delta_up_from: str
+    checkpoint: str = "best"
+
+    def __post_init__(self) -> None:
+        if not self.base_runs or not self.delta_up_from or self.checkpoint not in ("best", "last"):
+            raise ValueError("RateLimitConfig needs base_runs, delta_up_from and checkpoint 'best' or 'last'")
 
 
 class AncFirstPolicy(Policy):

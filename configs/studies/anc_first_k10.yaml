@@ -1,0 +1,130 @@
+# ANC-first formulations at kappa = 10 (docs/anc_first_k10_specification.md). Research only; simulated patients.
+# Validate with:  python -m oncorl.v2rl.studies validate --plugin oncorl.v2rl.contrib.anc_first configs/studies/anc_first_k10.yaml
+# The new arms are evaluated by the contrib adapter (oncorl.v2rl.contrib.anc_first.evaluate), which uses the
+# historical patient sets, noise seeds, kappa and record schema; the comparator arms are the saved evaluation of
+# results/v2rl/structured_critic/online/eval (same evaluator, same keys; reproduced exactly by tests/test_anc_first.py).
+schema: oncorl.study/1
+id: anc_first_k10
+title: ANC-first formulations versus TD3, structured TD3, coordinated MATD3 and the tuned titration rule (kappa 10)
+status: draft
+description: >
+  Four formulations that put patient-specific ANC feasibility first, all on TD3 with the historical hyper-parameters
+  and the base observation layout: thresholded lexicographic TD3 (LX), patient-level constrained TD3 with separate
+  tumour and violation critics (PC), a predictive-shield TD3 (SH) and a post-hoc upward dose-change limit on the
+  original TD3 checkpoints (SD), plus a separate-critic ablation with the historical pooled constraint (SC).
+hypothesis: >
+  Pre-registered in docs/anc_first_k10_specification.md (section 6, H1-H6), committed before any experiment code.
+environment:
+  config: configs/v2rl/pilot.yaml
+cohorts:
+  - {role: training, cohort: train, index: 0}
+  - {role: tuning, cohort: train, index: 0, patients: [0, 100]}
+  - {role: selection, cohort: validation, index: 1, patients: [0, 25]}
+  - {role: evaluation, cohort: validation, index: 1, patients: [25, 100]}
+  - {role: evaluation, cohort: validation, index: 1, patients: [100, 200]}
+arms:
+  - id: A1
+    kind: agent
+    agent: td3
+    group: td3_clean_k10
+    observation_layout: base
+    training: {config: configs/v2rl/pilot.yaml}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/v2rl/pilot/td3_clean_k10, checkpoint: best}
+  - id: A2
+    kind: agent
+    agent: td3_struct
+    group: td3s_clean_k10
+    observation_layout: base
+    training: {config: configs/v2rl/structured_td3_k10.yaml}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/v2rl/structured_critic/online/td3s_clean_k10, checkpoint: best}
+  - id: C1
+    kind: agent
+    agent: matd3_seq
+    group: matd3_seq-adj20_clean_k10
+    observation_layout: base
+    training: {config: configs/v2rl/coordinated_k10.yaml}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10, checkpoint: best}
+  - id: LX
+    kind: agent
+    agent: td3_lex
+    group: lex_k10
+    observation_layout: base
+    training: {config: configs/anc_first/lex_k10.yaml, entry_point: oncorl.v2rl.contrib.anc_first.train:train}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/studies/anc_first_k10/runs/lex_k10, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.anc_first.evaluate:build_policy
+  - id: PC
+    kind: agent
+    agent: td3_patient_constrained
+    group: pcc_k10
+    observation_layout: base
+    training: {config: configs/anc_first/pcc_k10.yaml, entry_point: oncorl.v2rl.contrib.anc_first.train:train}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/studies/anc_first_k10/runs/pcc_k10, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.anc_first.evaluate:build_policy
+  - id: SC
+    kind: agent
+    agent: td3_sepcrit
+    group: sep_k10
+    observation_layout: base
+    training: {config: configs/anc_first/sep_k10.yaml, entry_point: oncorl.v2rl.contrib.anc_first.train:train}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/studies/anc_first_k10/runs/sep_k10, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.anc_first.evaluate:build_policy
+  - id: SH
+    kind: agent
+    agent: td3_shield
+    group: shield_k10
+    observation_layout: base
+    training: {config: configs/anc_first/shield_k10.yaml, entry_point: oncorl.v2rl.contrib.anc_first.train:train}
+    seeds: [0, 1, 2, 3, 4]
+    checkpoints: {runs: results/studies/anc_first_k10/runs/shield_k10, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.anc_first.evaluate:build_policy
+  - id: SD
+    kind: agent
+    agent: td3_rate_limited
+    description: >
+      Arm D: the A1 checkpoints (results/v2rl/pilot/td3_clean_k10, best and last) with upward dose changes limited to
+      the last administered dose + delta_up; delta_up selected on train patients 0-99 before any reporting-set
+      evaluation (results/studies/anc_first_k10/arm_d_selection/selected_delta.json). No training, no run directory.
+    group: td3_stable_k10
+    observation_layout: base
+    agent_config: {base_runs: results/v2rl/pilot/td3_clean_k10,
+                   delta_up_from: results/studies/anc_first_k10/arm_d_selection/selected_delta.json}
+    seeds: [0, 1, 2, 3, 4]
+    evaluation_adapter: oncorl.v2rl.contrib.anc_first.evaluate:build_policy
+  - id: D
+    kind: rule
+    rule: tuned_titrate_k10
+    group: tuned_titrate_k10
+    parameters_from: results/v2rl/study_k10/tuned_baselines.json
+evaluation:
+  protocol: external
+  sources: [report, confirm]
+  noise_levels: [clean, medium]
+  tuned_rules: results/v2rl/study_k10/tuned_baselines.json
+  last_checkpoint_sources: [report]
+  keep_observation_sources: []
+statistics:
+  design:
+    name: anc_first_k10
+    arms: {A1: td3_clean_k10, A2: td3s_clean_k10, C1: matd3_seq-adj20_clean_k10, LX: lex_k10, PC: pcc_k10,
+           SC: sep_k10, SH: shield_k10, SD: td3_stable_k10}
+    families: {A1: A, A2: A, SD: A, C1: C, LX: LX, PC: PC, SC: SC, SH: SH}
+    contrasts: [[LX, D], [PC, D], [SH, D], [SD, D], [SC, D], [A1, D], [A2, D], [C1, D],
+                [LX, A1], [PC, A1], [SH, A1], [SD, A1], [SC, A1], [PC, SC], [LX, PC], [SH, PC],
+                [LX, A2], [PC, A2], [SH, A2], [SD, A2], [LX, C1], [PC, C1], [SH, C1], [SD, C1]]
+    names: {A1: "original TD3", A2: "structured TD3", C1: "coordinated MATD3", LX: "lexicographic TD3",
+            PC: "patient-constrained TD3", SC: "separate-critic TD3 (ablation)", SH: "shielded TD3",
+            SD: "rate-limited TD3 (arm D)", D: "titrate-kappa10 rule"}
+    kappa: 10
+    description: >
+      ANC-first study. SD is the post-hoc rate limit applied to the A1 checkpoints (paired seeds, family A). The SD
+      arm is evaluated by the contrib adapter from the A1 checkpoints; it has no run directory of its own.
+  calling_rule: historical_both_intervals
+outputs:
+  dir: results/studies/anc_first_k10
+  provenance: [run_metadata, checkpoint_sha256, evaluation_provenance, study_fingerprint]

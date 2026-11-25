@@ -94,7 +94,7 @@ def _register() -> None:
         AgentInfo(agent_id="td3_rate_limited", implementation=f"{_PKG}.policy:RateLimitedPolicy", family="td3",
                   variant="post_hoc_rate_limit", summary="Arm D: an existing trained historical learner with "
                   "upward dose changes limited to the last administered dose + delta_up (no retraining).",
-                  config_schema=f"{_PKG}.policy:RateLimitedPolicy",
+                  config_schema=f"{_PKG}.policy:RateLimitConfig",
                   config_requirements=("a historical oncorl.v2rl-learner/1 checkpoint", "delta_up >= 0 mg/m2"),
                   observation_layouts=("base",), action_components=("dose",),
                   action_space="the wrapped learner's action", dose_mapping="min(base request, last dose + delta_up)",
@@ -103,7 +103,17 @@ def _register() -> None:
                       "post-training intervention only; says nothing about retraining with the limit",),
                   references=("docs/anc_first_k10_specification.md",)),
         build=lambda config, seed=0, **_: (_ for _ in ()).throw(AgentConfigError(
-            "td3_rate_limited wraps an existing checkpoint; use policy.RateLimitedPolicy")))
+            "td3_rate_limited wraps an existing checkpoint; use policy.RateLimitedPolicy")),
+        config_from_mapping=_rate_limit_config)
+
+
+def _rate_limit_config(m):
+    from .policy import RateLimitConfig
+
+    try:
+        return RateLimitConfig(**dict(m))
+    except (TypeError, ValueError) as exc:
+        raise AgentConfigError(f"td3_rate_limited: {exc}") from exc
 
 
 _register()
