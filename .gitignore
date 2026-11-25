@@ -71,3 +71,4 @@ results/studies/**/episodes.csv
 results/studies/**/updates.csv
 results/studies/**/logs/
 results/studies/**/trainer_state.json
+results/studies/**/probe_rows.csv

@@ -6,6 +6,7 @@
 #   scripts/anc_first_k10.sh evaluate   # every arm, validation 25-99 / 100-199, clean / medium, best (+ last on 100-199)
 #   scripts/anc_first_k10.sh probe      # critic dose-direction probe (validation 100-149, clean)
 #   scripts/anc_first_k10.sh report     # statistics, diagnostics, figures, trajectories
+#   scripts/anc_first_k10.sh manifest   # SHA-256 of the gitignored study artifacts
 #
 # PARALLEL (default 6) training processes; WORKERS (default 7) evaluation processes.
 set -euo pipefail
@@ -64,6 +65,11 @@ case "${1:-}" in
   report)
     $CLI report --out $OUT/report
     ;;
+  manifest)  # SHA-256 of every gitignored study artifact (checkpoints, buffers, raw logs and evaluation rows)
+    git ls-files --others --ignored --exclude-standard "$OUT" | grep -v '/logs/' | LC_ALL=C sort \
+      | xargs shasum -a 256 > $OUT/ARTIFACTS.sha256
+    stamp "$(wc -l < $OUT/ARTIFACTS.sha256) artifacts listed in $OUT/ARTIFACTS.sha256"
+    ;;
   *)
-    echo "usage: $0 train|dselect|evaluate|probe|report" >&2; exit 2;;
+    echo "usage: $0 train|dselect|evaluate|probe|report|manifest" >&2; exit 2;;
 esac

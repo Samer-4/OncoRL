@@ -99,6 +99,33 @@ def cmd_evaluate(a) -> int:
     return 0
 
 
+def cmd_rules_grid(a) -> int:
+    """Post-hoc frontier sensitivity: the full historical ANC-titration grid (scripts/v2rl_study.py tuning_grid, 24
+    rules) evaluated on the reporting and confirmation patients, clean and medium. Used to (a) add the rules tuned
+    for intermediate kappa on training patients and (b) build a hindsight upper envelope on the evaluation patients."""
+    import itertools
+
+    from oncorl.provenance import write_json
+
+    from .evaluate import run_tasks, tasks_for, write_tables
+
+    if (Path(a.out) / "episodes.csv").exists():
+        print(f"{a.out} already holds an evaluation", file=sys.stderr)
+        return 1
+    specs = []
+    for st, dn, up in itertools.product((50, 60, 70, 80, 90, 100), (10, 20), (0, 10)):
+        name = f"titrate_{st:g}_d{dn:g}_u{up:g}"
+        specs.append({"kind": "rule", "params": {"kind": "titrate", "start": float(st), "down": float(dn),
+                                                 "up": float(up)}, "name": name, "group": f"grid_{name}"})
+    tasks = tasks_for(a.config, specs, ["report", "confirm"], ["clean", "medium"])
+    print(f"{len(tasks)} episodes ({len(specs)} rules)", flush=True)
+    ep, vis = run_tasks(tasks, a.workers)
+    write_tables(ep, vis, a.out)
+    write_json(_provenance([a.config], None, {"command": "rules-grid", "rules": len(specs)}),
+               Path(a.out) / "run_metadata.json")
+    return 0
+
+
 def main(argv=None) -> int:
     import oncorl.v2rl.contrib.anc_first  # noqa: F401  (registers the agents)
 
@@ -125,7 +152,11 @@ def main(argv=None) -> int:
     e.add_argument("--noise", nargs="+", default=["clean", "medium"])
     e.add_argument("--workers", type=int, default=7)
     e.add_argument("--out", required=True)
-    for name in ("probe", "report"):
+    g = sub.add_parser("rules-grid")
+    g.add_argument("--config", default=BASE_CONFIG)
+    g.add_argument("--workers", type=int, default=7)
+    g.add_argument("--out", required=True)
+    for name in ("probe", "report", "posthoc"):
         q = sub.add_parser(name)
         q.add_argument("--out", required=True)
         q.add_argument("--workers", type=int, default=7)
@@ -136,7 +167,12 @@ def main(argv=None) -> int:
     if a.cmd in ("probe", "report"):
         mod = __import__(f"oncorl.v2rl.contrib.anc_first.{a.cmd}", fromlist=["main"])
         return mod.main(a)
-    return {"train": cmd_train, "select-delta": cmd_select_delta, "evaluate": cmd_evaluate}[a.cmd](a)
+    if a.cmd == "posthoc":
+        from .report import main_posthoc
+
+        return main_posthoc(a)
+    return {"train": cmd_train, "select-delta": cmd_select_delta, "evaluate": cmd_evaluate,
+            "rules-grid": cmd_rules_grid}[a.cmd](a)
 
 
 if __name__ == "__main__":

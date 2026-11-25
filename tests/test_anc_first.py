@@ -379,3 +379,34 @@ def test_preactivation_bound_prevents_exact_zero_actor_gradient():
         grads[bound] = lr.update(random_batch())["actor_grad_norm"]
     assert grads[0.0] == 0.0 and grads[3.0] > 0.0
     assert cfg("shield").preact_bound == 3.0 and cfg("lex").preact_bound == 0.0
+
+
+# ---------------------------------------------------------------------------------------------------- analysis helpers
+def test_intermediate_kappa_rules_reproduce_the_historical_tuned_rules():
+    """The post-hoc frontier picks rules from the saved tuning table with the historical procedure; at kappa 5, 10, 15
+    and 20 it must return exactly the historically tuned titration rules."""
+    import json
+    from pathlib import Path
+
+    from oncorl.v2rl.contrib.anc_first.report import intermediate_kappa_rules
+
+    tuned = json.loads(Path("results/v2rl/study_k10/tuned_baselines.json").read_text())
+    picks = intermediate_kappa_rules()
+    for k in (5, 10, 15, 20):
+        assert picks[float(k)] == tuned[f"tuned_titrate_k{k}"]["name"]
+
+
+def test_upper_hull_is_the_concave_pareto_envelope():
+    from oncorl.v2rl.contrib.anc_first.report import upper_hull
+
+    pts = [("a", 0, 0), ("b", 1, 0.9), ("c", 2, 1.0), ("d", 1.5, 0.5), ("e", 3, 1.05), ("f", 2.5, 0.99)]
+    assert upper_hull(pts) == ["a", "b", "c", "e"]
+
+
+def test_probe_accuracy_is_balanced_and_material():
+    from oncorl.v2rl.contrib.anc_first.probe import accuracy
+
+    dg = pd.Series([1.0, 1.0, 1.0, -1.0, 0.0001])
+    dq = pd.Series([1.0, 1.0, 1.0, 1.0, -1.0])  # always says "higher"; the last pair is immaterial
+    r = accuracy(dq, dg, 0.005)
+    assert r["n"] == 4 and r["acc"] == 0.75 and r["balanced"] == 0.5  # lean, not discrimination

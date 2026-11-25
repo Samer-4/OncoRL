@@ -26,6 +26,14 @@ the class names (each checkpoint's `kind`) and the run labels used in result fol
 resolve; nothing is renamed, and no configuration or checkpoint is rewritten. Full metadata:
 `python -m oncorl.v2rl.agents describe <id>`.
 
+**Contributed agents.** These are not part of the six historical learners and are registered only when their package
+is imported (`--plugin oncorl.v2rl.contrib.anc_first`):
+- `td3_lex`, `td3_patient_constrained`, `td3_sepcrit` and `td3_shield`;
+- the post-hoc wrapper `td3_rate_limited`.
+
+They form a worked example of a new agent family with its own configuration, training loop, checkpoint format and
+evaluation adapter. See [`docs/anc_first_k10_report.md`](../anc_first_k10_report.md).
+
 The original benchmark's `oncorl.agents.td3.TD3Agent` (AhnChemoEnv, v1) is a **separate legacy implementation** and is
 not registered here. It acts on a different environment, and its constructor, update, action conversion and
 checkpoint format (`format_version` 1) all differ.
