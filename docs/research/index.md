@@ -32,6 +32,7 @@ interval exclude zero. Earlier reports used the bootstrap alone ([E2](errata.md#
 | S13 | 2026-11-16 | critic root cause + class-balanced fix | NO-GO: the critic memorises its training patients | [`v2_rl_critic_root_cause_and_fix.md`](../v2_rl_critic_root_cause_and_fix.md) |
 | S14 | 2026-11-16 | structured dose-effect critic, online | TD3 improved vs original TD3, not vs the rule; MATD3 no gain | [`v2_rl_structured_critic.md`](../v2_rl_structured_critic.md) |
 | S15 | 2026-11-16 | Hugging Face showcase | educational display of 12 selected patients; not evidence | [`showcase/README.md`](../../showcase/README.md) |
+| S16 | 2026-11-24 | ANC-first formulations (lexicographic, patient-constrained, shield, rate limit) | exploratory: lexicographic TD3 above the rule on clean observations (+0.121; +0.081 vs a hindsight frontier), not robust to noise | [`anc_first_k10_report.md`](../anc_first_k10_report.md) |
 
 Dates come from the reports where they state one; otherwise from the timestamps of the results files. S0's runs date
 from 2026-11-02 (v1 README), committed in `515e66d`.
@@ -55,6 +56,7 @@ flowchart LR
   S12 --> S13["S13 critic root cause"]
   S13 --> S14["S14 structured critic"]
   S14 --> S15["S15 showcase"]
+  S14 --> S16["S16 ANC-first formulations"]
   S4 -. "reuses TD3 runs (A1)" .-> S7
   S7 -. "reuses coordinated runs (C1)" .-> S14
 ```
@@ -237,6 +239,26 @@ The canonical TD3 arm used by every later study (A1, `results/v2rl/pilot/td3_cle
 - **What it is:** an educational "dosing race" between the tuned titration rule, TD3 with the structured critic and
   coordinated MATD3, on 12 synthetic patients deliberately selected from cohort 10. Its averages are **not** a
   performance estimate (`showcase/huggingface_space/README.md`, Limitations).
+
+### S16 · ANC-first formulations
+
+- **Specification / report:** [`anc_first_k10_specification.md`](../anc_first_k10_specification.md) (pre-registered,
+  commit `1d204c8`); [`anc_first_k10_report.md`](../anc_first_k10_report.md).
+- **Code / config / data:** `src/oncorl/v2rl/contrib/anc_first/`, `configs/anc_first/`,
+  `configs/studies/anc_first_k10.yaml`, `scripts/anc_first_k10.sh`; `results/studies/anc_first_k10/`.
+- **Cohorts:** train 0 and validation 1 only (no new index).
+- **Findings** (validation 100–199, clean, best.pt):
+  - lexicographic TD3 vs the rule: +0.121, called; vs a post-hoc hindsight frontier: +0.081;
+  - patient-constrained TD3 vs the rule: +0.070;
+  - all patient-level arms beat original TD3.
+  - The shield withholds treatment under noise. The post-hoc rate limit removes fluctuations but does not exceed the
+    rule.
+- **Caveats:**
+  - exploratory, on reused validation patients;
+  - the gains shrink under medium noise;
+  - prolonged neutropenia is not reduced;
+  - confounded with a lower operating point (no population-constrained TD3 at κ ≈ 4);
+  - the historical selection rule picks early checkpoints for patient-level arms.
 
 ## Glossary
 

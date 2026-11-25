@@ -33,7 +33,8 @@ Tumour control is −log(SLD₁₈₉ / SLD₀), where SLD is the sum of lesion 
 roughly 5% smaller tumour at day 189 (geometric mean). "Matched toxicity" compares policies at equal days of severe
 neutropenia.
 
-1. **No learned policy outperformed a tuned ANC-guided titration rule at matched toxicity.**
+1. **No learned policy outperformed a tuned ANC-guided titration rule at matched toxicity** (up to the structured-critic
+   study; see item 5 for the exploratory ANC-first study).
    - The best agent, TD3 with a structured critic, was +0.024 relative to the rule: bootstrap 95% [−0.005, +0.057],
      seed-level t [−0.007, +0.056]. That is no detectable difference.
    - Bounded MATD3 was called lower than the rule (−0.030, both intervals exclude zero).
@@ -55,6 +56,15 @@ neutropenia.
    - The structured critic did not help MATD3.
    - Sources: [κ = 10 study](docs/v2_rl_k10_study_report.md), [coordinated MATD3](docs/v2_rl_coordinated_matd3_report.md),
      [errata E2](docs/research/errata.md).
+5. **Exploratory: putting patient-level neutropenia feasibility first beat the rule on clean observations.**
+   - Lexicographic TD3 keeps each patient's predicted severe-neutropenia days within a 10-day budget before optimising
+     tumour control. It reached the rule's tumour control at fewer severe days: +0.121 at matched toxicity, both
+     intervals exclude zero.
+   - It still beat the rule (+0.081) against a hindsight frontier that favours the rules.
+   - It shrank under noisy observations, did not reduce prolonged neutropenia, and lowered tumour control in sensitive
+     patients.
+   - It is confounded with a lower operating point.
+   - [ANC-first report](docs/anc_first_k10_report.md)
 
 <p align="center">
   <img src="results/v2rl/structured_critic/online/report/fig_contrasts.png" width="720"

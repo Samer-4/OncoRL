@@ -72,8 +72,9 @@ def messages(report: S.StudyReport, level: str = "error") -> str:
 # ------------------------------------------------------------------------------------------------ parsing
 def test_examples_parse_and_round_trip():
     listing = S.list_studies(STUDIES)
-    assert [i.id for i in listing] == ["example_matd3_vs_structured_td3_k10", "example_td3_vs_tuned_rule_k10",
-                                       "template_custom_multiagent"]
+    # the three illustrative files must be present; real study files (e.g. anc_first_k10) may sit beside them
+    assert {"example_matd3_vs_structured_td3_k10", "example_td3_vs_tuned_rule_k10",
+            "template_custom_multiagent"} <= {i.id for i in listing}
     assert all(i.error is None for i in listing) and S.duplicate_ids(listing) == {}
     for path in (EX_A, EX_B, TEMPLATE):
         spec = S.load_study(path)
@@ -611,7 +612,8 @@ def _tree(*dirs: Path) -> dict:
 
 def test_import_listing_and_validation_mutate_nothing(tmp_path):
     before = _tree(ROOT / "configs", ROOT / "src", ROOT / "docs", ROOT / "results" / "v2rl" / "pilot")
-    assert not (ROOT / "results" / "studies").exists()
+    studies_out = ROOT / "results" / "studies"  # may hold real study outputs; listing/validation must not touch it
+    studies_before = (studies_out.exists(), _tree(studies_out))
     env = {"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"}
     r = subprocess.run([sys.executable, "-I", "-B", "-c", _PROBE, str(STUDIES), str(EX_B)], cwd=tmp_path,
                        capture_output=True, text=True, env=env, timeout=600)
@@ -622,7 +624,7 @@ def test_import_listing_and_validation_mutate_nothing(tmp_path):
     for path in (EX_A, EX_B, TEMPLATE):
         S.validate_study_file(path)
     assert _tree(ROOT / "configs", ROOT / "src", ROOT / "docs", ROOT / "results" / "v2rl" / "pilot") == before
-    assert not (ROOT / "results" / "studies").exists() and list(tmp_path.iterdir()) == []
+    assert (studies_out.exists(), _tree(studies_out)) == studies_before and list(tmp_path.iterdir()) == []
 
 
 # ------------------------------------------------------------------------------------------------ CLI
@@ -636,7 +638,7 @@ def test_command_line(tmp_path):
     r = _cli("list")
     assert r.returncode == 0 and "template_custom_multiagent" in r.stdout
     assert "example_td3_vs_tuned_rule_k10" in r.stdout
-    assert {s["id"] for s in json.loads(_cli("list", "--json").stdout)["studies"]} == {
+    assert {s["id"] for s in json.loads(_cli("list", "--json").stdout)["studies"]} >= {
         "example_td3_vs_tuned_rule_k10", "example_matd3_vs_structured_td3_k10", "template_custom_multiagent"}
     r = _cli("validate", TEMPLATE, "--no-artifact-check")
     assert r.returncode == 0 and "VALID" in r.stdout and "executable: no" in r.stdout and "PENDING" in r.stdout
