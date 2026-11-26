@@ -1,0 +1,57 @@
+{
+  "created_utc": "2026-11-26T10:56:57+00:00",
+  "extra": {
+    "command": "train-k4",
+    "resume": false,
+    "seed": 3,
+    "trainer": "frozen oncorl.v2rl.train, chunked resume"
+  },
+  "files": {
+    "configs/lexmarl/td3_k4.yaml": {
+      "bytes": 2420,
+      "sha256": "c56c56a9b31919fe8f87ab9aa711f2fdf987063a366d03c3e06a700a3c7166f9"
+    },
+    "src/oncorl/v2rl/learners.py": {
+      "bytes": 43022,
+      "sha256": "91dfcdf75da47a068ce1898111e60ddc4d624f6da3badf3704abd5819a3e2039"
+    },
+    "src/oncorl/v2rl/train.py": {
+      "bytes": 12980,
+      "sha256": "efc5200230c55bc16c8579175ecf13035e3eea019ae0495219bca0f0d7ca844f"
+    }
+  },
+  "git": {
+    "branch": "research/lexicographic-multiagent",
+    "changed_tracked_count": 1,
+    "changed_tracked_paths": [
+      "ocs/guides/agents.md"
+    ],
+    "commit": "844861659d7787cb93142cac2e642e78616854d6",
+    "describe": "v2rl-snapshot-2026-11-20-49-g8448616-dirty",
+    "dirty": true,
+    "untracked_count": 3
+  },
+  "packages": {
+    "DTRGym": "0.1.0",
+    "PyYAML": "6.0.3",
+    "gymnasium": "0.29.1",
+    "matplotlib": "3.7.2",
+    "numpy": "1.25.2",
+    "oncorl": "0.1.0",
+    "pandas": "2.0.3",
+    "scipy": "1.11.1",
+    "torch": "2.1.2"
+  },
+  "platform": {
+    "description": "macOS-14.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "release": "23.3.0",
+    "system": "Darwin"
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": "3.10.20"
+  },
+  "schema": "oncorl.provenance/1",
+  "torch_runtime": null
+}

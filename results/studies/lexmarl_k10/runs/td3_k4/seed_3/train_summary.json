@@ -1,0 +1,15 @@
+{
+  "run_dir": "results/studies/lexmarl_k10/runs/td3_k4/seed_3",
+  "episode": 3000,
+  "best_score": -0.6621239864046637,
+  "best_episode": 999,
+  "lam": [
+    0.3068750000000001,
+    0.3068750000000001,
+    0.3068750000000001,
+    0.3068750000000001
+  ],
+  "wall_s": 76.59336304664612,
+  "torch_version": "2.1.2",
+  "wall_s_this_invocation": 10121.986573934555
+}

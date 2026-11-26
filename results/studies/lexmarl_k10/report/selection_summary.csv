@@ -1,0 +1,31 @@
+run,pls_episode,pls_reason,historical_episode,kappa,alpha,rule_cum_dose_selection,pls_checkpoint,historical_checkpoint,kind,train_noise,label,k4_selection_reproduced_rows,k4_selection_max_abs_diff_tc,k4_selection_max_abs_diff_dsn
+seed_0,2749,feasible: highest TC,2749,10.0,0.1,552.0,snapshots/ep_2749.pt,snapshots/ep_2749.pt,lexmarl,clean,LX,,,
+seed_1,2499,feasible: highest TC,2499,10.0,0.1,552.0,snapshots/ep_2499.pt,snapshots/ep_2499.pt,lexmarl,clean,LX,,,
+seed_2,2499,feasible: highest TC,249,10.0,0.1,552.0,snapshots/ep_2499.pt,snapshots/ep_0249.pt,lexmarl,clean,LX,,,
+seed_3,2749,feasible: highest TC,2749,10.0,0.1,552.0,snapshots/ep_2749.pt,snapshots/ep_2749.pt,lexmarl,clean,LX,,,
+seed_4,1749,feasible: highest TC,1749,10.0,0.1,552.0,snapshots/ep_1749.pt,snapshots/ep_1749.pt,lexmarl,clean,LX,,,
+seed_0,2999,feasible: highest TC,999,10.0,0.1,555.95,snapshots/ep_2999.pt,snapshots/ep_0999.pt,lexmarl,mixture,LXn,,,
+seed_1,2499,feasible: highest TC,1999,10.0,0.1,555.95,snapshots/ep_2499.pt,snapshots/ep_1999.pt,lexmarl,mixture,LXn,,,
+seed_2,2749,feasible: highest TC,249,10.0,0.1,555.95,snapshots/ep_2749.pt,snapshots/ep_0249.pt,lexmarl,mixture,LXn,,,
+seed_3,1499,no feasible checkpoint: smallest violation share,2749,10.0,0.1,555.95,snapshots/ep_1499.pt,snapshots/ep_2749.pt,lexmarl,mixture,LXn,,,
+seed_4,1999,no feasible checkpoint: smallest violation share,1499,10.0,0.1,555.95,snapshots/ep_1999.pt,snapshots/ep_1499.pt,lexmarl,mixture,LXn,,,
+seed_0,2749,feasible: highest TC,2749,10.0,0.1,552.0,snapshots/ep_2749.pt,snapshots/ep_2749.pt,lexmarl,clean,MA,,,
+seed_1,2999,feasible: highest TC,249,10.0,0.1,552.0,snapshots/ep_2999.pt,snapshots/ep_0249.pt,lexmarl,clean,MA,,,
+seed_2,1499,no feasible checkpoint: smallest violation share,249,10.0,0.1,552.0,snapshots/ep_1499.pt,snapshots/ep_0249.pt,lexmarl,clean,MA,,,
+seed_3,2999,feasible: highest TC,2249,10.0,0.1,552.0,snapshots/ep_2999.pt,snapshots/ep_2249.pt,lexmarl,clean,MA,,,
+seed_4,1749,feasible: highest TC,2499,10.0,0.1,552.0,snapshots/ep_1749.pt,snapshots/ep_2499.pt,lexmarl,clean,MA,,,
+seed_0,1249,feasible: highest TC,249,10.0,0.1,555.95,snapshots/ep_1249.pt,snapshots/ep_0249.pt,lexmarl,mixture,MAn,,,
+seed_1,2749,feasible: highest TC,2499,10.0,0.1,555.95,snapshots/ep_2749.pt,snapshots/ep_2499.pt,lexmarl,mixture,MAn,,,
+seed_2,2499,no feasible checkpoint: smallest violation share,499,10.0,0.1,555.95,snapshots/ep_2499.pt,snapshots/ep_0499.pt,lexmarl,mixture,MAn,,,
+seed_3,2249,no feasible checkpoint: smallest violation share,2999,10.0,0.1,555.95,snapshots/ep_2249.pt,snapshots/ep_2999.pt,lexmarl,mixture,MAn,,,
+seed_4,1499,no feasible checkpoint: smallest violation share,2749,10.0,0.1,555.95,snapshots/ep_1499.pt,snapshots/ep_2749.pt,lexmarl,mixture,MAn,,,
+seed_0,1999,no feasible checkpoint: smallest violation share,2749,10.0,0.1,552.0,snapshots/ep_1999.pt,snapshots/ep_2749.pt,lexmarl,clean,SDC,,,
+seed_1,1499,feasible: highest TC,499,10.0,0.1,552.0,snapshots/ep_1499.pt,snapshots/ep_0499.pt,lexmarl,clean,SDC,,,
+seed_2,1249,feasible: highest TC,249,10.0,0.1,552.0,snapshots/ep_1249.pt,snapshots/ep_0249.pt,lexmarl,clean,SDC,,,
+seed_3,2749,feasible: highest TC,2499,10.0,0.1,552.0,snapshots/ep_2749.pt,snapshots/ep_2499.pt,lexmarl,clean,SDC,,,
+seed_4,749,feasible: highest TC,249,10.0,0.1,552.0,snapshots/ep_0749.pt,snapshots/ep_0249.pt,lexmarl,clean,SDC,,,
+seed_0,2749,feasible: highest TC,2499,4.0,0.1,552.0,snapshots/ep_2749.pt,snapshots/ep_2499.pt,k4,clean,K4,12.0,0.0,0.0
+seed_1,1749,no feasible checkpoint: smallest violation share,2249,4.0,0.1,552.0,snapshots/ep_1749.pt,snapshots/ep_2249.pt,k4,clean,K4,12.0,0.0,0.0
+seed_2,2999,feasible: highest TC,2999,4.0,0.1,552.0,snapshots/ep_2999.pt,snapshots/ep_2999.pt,k4,clean,K4,12.0,0.0,0.0
+seed_3,2499,no feasible checkpoint: smallest violation share,999,4.0,0.1,552.0,snapshots/ep_2499.pt,snapshots/ep_0999.pt,k4,clean,K4,12.0,0.0,0.0
+seed_4,2249,feasible: highest TC,2499,4.0,0.1,552.0,snapshots/ep_2249.pt,snapshots/ep_2499.pt,k4,clean,K4,12.0,0.0,0.0

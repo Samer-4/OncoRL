@@ -1,0 +1,14 @@
+{
+ "pls seeds 0,1,3,4 vs LXh best": {
+  "rows": 5600,
+  "max_abs_diff": 0.0
+ },
+ "hist seed 2 vs LXh best": {
+  "rows": 800,
+  "max_abs_diff": 0.0
+ },
+ "last vs LXh last": {
+  "rows": 4000,
+  "max_abs_diff": 0.0
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "pls_episode": 1749,
+  "pls_reason": "no feasible checkpoint: smallest violation share",
+  "historical_episode": 2249,
+  "kappa": 4.0,
+  "alpha": 0.1,
+  "rule_cum_dose_selection": 552.0,
+  "pls_checkpoint": "snapshots/ep_1749.pt",
+  "historical_checkpoint": "snapshots/ep_2249.pt",
+  "kind": "k4",
+  "train_noise": "clean",
+  "k4_selection_reproduced_rows": 12,
+  "k4_selection_max_abs_diff_tc": 0.0,
+  "k4_selection_max_abs_diff_dsn": 0.0
+}

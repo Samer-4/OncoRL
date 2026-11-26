@@ -1,0 +1,32 @@
+{
+ "0": {
+  "selection_log_identical": true,
+  "episodes_identical": true,
+  "best_weights_identical": true,
+  "last_weights_identical": true
+ },
+ "1": {
+  "selection_log_identical": true,
+  "episodes_identical": true,
+  "best_weights_identical": true,
+  "last_weights_identical": true
+ },
+ "2": {
+  "selection_log_identical": true,
+  "episodes_identical": true,
+  "best_weights_identical": true,
+  "last_weights_identical": true
+ },
+ "3": {
+  "selection_log_identical": true,
+  "episodes_identical": true,
+  "best_weights_identical": true,
+  "last_weights_identical": true
+ },
+ "4": {
+  "selection_log_identical": true,
+  "episodes_identical": true,
+  "best_weights_identical": true,
+  "last_weights_identical": true
+ }
+}

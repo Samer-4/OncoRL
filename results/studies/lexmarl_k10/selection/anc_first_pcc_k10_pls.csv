@@ -1,0 +1,6 @@
+run,pls_episode,pls_reason,historical_episode,kind,train_noise,note,pls_checkpoint_available
+seed_0,2999,no feasible checkpoint: smallest violation share,249,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),True
+seed_1,2999,feasible: highest TC,2999,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),True
+seed_2,2499,no feasible checkpoint: smallest violation share,2249,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),False
+seed_3,2999,no feasible checkpoint: smallest violation share,1499,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),True
+seed_4,2749,no feasible checkpoint: smallest violation share,749,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),False

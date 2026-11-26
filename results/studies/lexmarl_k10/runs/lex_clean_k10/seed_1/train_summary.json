@@ -1,0 +1,9 @@
+{
+  "run_dir": "results/studies/lexmarl_k10/runs/lex_clean_k10/seed_1",
+  "episode": 3000,
+  "best_score": -0.5939370268246222,
+  "best_episode": 2499,
+  "phat_pretrained": true,
+  "wall_s": 2295.4860689640045,
+  "torch_version": "2.1.2"
+}

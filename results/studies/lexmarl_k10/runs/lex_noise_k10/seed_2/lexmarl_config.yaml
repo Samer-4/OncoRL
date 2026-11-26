@@ -1,0 +1,36 @@
+arm: lex
+group: lex_noise_k10
+base_config: configs/v2rl/pilot.yaml
+base_overrides: {}
+train_noise: mixture
+noise_levels:
+- clean
+- low
+- medium
+- high
+budget_days: 10.0
+hidden_sizes:
+- 256
+- 256
+sdc_hidden:
+- 362
+- 362
+actor_lr: 0.0003
+critic_lr: 0.0003
+tau: 0.005
+policy_noise: 0.2
+noise_clip: 0.5
+policy_delay: 2
+exploration_noise: 0.15
+batch_size: 256
+buffer_size: 200000
+grad_clip: 10.0
+preact_bound: 0.0
+preact_weight: 1.0
+phat_hidden:
+- 64
+- 64
+phat_lr: 0.001
+scale_rate: 0.01
+noise_split: true
+grid_step: 5.0

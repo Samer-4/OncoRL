@@ -1,0 +1,441 @@
+{
+  "primary": [
+    {
+      "id": "P1",
+      "contrast": "LXh-K4",
+      "view": "hist/report/clean",
+      "point": 0.052138863493765744,
+      "boot_lo": 0.018196979368718155,
+      "boot_hi": 0.09001205742731454,
+      "t_lo": 0.010531710301477863,
+      "t_hi": 0.09374601668605359,
+      "t_kind": "Welch t (seeds)",
+      "called": "higher",
+      "verdict": "higher",
+      "t_lo_check": 0.010531710301477863,
+      "t_hi_check": 0.09374601668605359,
+      "t_lo_bonf": -0.013866767439618455,
+      "t_hi_bonf": 0.11814449442714992,
+      "bonferroni_excludes_0": false,
+      "robust_within_study": false
+    },
+    {
+      "id": "P2",
+      "contrast": "MA-LX",
+      "view": "pls/report/clean",
+      "point": -0.0354038626040622,
+      "boot_lo": -0.06482349285938384,
+      "boot_hi": -0.009695528393678498,
+      "t_lo": -0.06264540625628853,
+      "t_hi": -0.008162318951835803,
+      "t_kind": "Welch t (seeds)",
+      "called": "lower",
+      "verdict": "lower",
+      "t_lo_check": -0.06264540625628853,
+      "t_hi_check": -0.008162318951835803,
+      "t_lo_bonf": -0.07774731879007872,
+      "t_hi_bonf": 0.006939593581954381,
+      "bonferroni_excludes_0": false,
+      "robust_within_study": false
+    },
+    {
+      "id": "P3",
+      "contrast": "LXn-LX",
+      "view": "pls/report/medium",
+      "point": 0.04070333255628732,
+      "boot_lo": 0.02168380310407005,
+      "boot_hi": 0.06334789761448238,
+      "t_lo": 0.02482986882847411,
+      "t_hi": 0.05657679628410055,
+      "t_kind": "paired t (seeds)",
+      "called": "higher",
+      "verdict": "higher",
+      "t_lo_check": 0.02482986882847411,
+      "t_hi_check": 0.05657679628410055,
+      "t_lo_bonf": 0.011731413881264755,
+      "t_hi_bonf": 0.06967525123130991,
+      "bonferroni_excludes_0": true,
+      "robust_within_study": true
+    },
+    {
+      "id": "P4",
+      "contrast": "MAn-LXn",
+      "view": "pls/report/medium",
+      "point": -0.03175323406314724,
+      "boot_lo": -0.05454104685096113,
+      "boot_hi": -0.011093119694567614,
+      "t_lo": -0.05044596611381243,
+      "t_hi": -0.013060502012482041,
+      "t_kind": "Welch t (seeds)",
+      "called": "lower",
+      "verdict": "lower",
+      "t_lo_check": -0.05044596611381243,
+      "t_hi_check": -0.013060502012482041,
+      "t_lo_bonf": -0.06202307542414018,
+      "t_hi_bonf": -0.0014833927021542896,
+      "bonferroni_excludes_0": true,
+      "robust_within_study": true
+    },
+    {
+      "id": "P5",
+      "contrast": "MA-D",
+      "view": "pls/report/clean",
+      "point": 0.08287756454061462,
+      "boot_lo": 0.03432615187422332,
+      "boot_hi": 0.13591651672065058,
+      "t_lo": 0.05959934905090838,
+      "t_hi": 0.10615578003032092,
+      "t_kind": "one-sample t vs rule",
+      "called": "higher",
+      "verdict": "higher",
+      "t_lo_check": 0.059599349050908385,
+      "t_hi_check": 0.10615578003032092,
+      "t_lo_bonf": 0.040390645640505735,
+      "t_hi_bonf": 0.12536448344072357,
+      "bonferroni_excludes_0": true,
+      "robust_within_study": true
+    },
+    {
+      "id": "P6",
+      "contrast": "LXn-D",
+      "view": "pls/report/medium",
+      "point": 0.0786943801039431,
+      "boot_lo": 0.04178155834372845,
+      "boot_hi": 0.12308672183190797,
+      "t_lo": 0.05997606274126169,
+      "t_hi": 0.09741269746662451,
+      "t_kind": "one-sample t vs rule",
+      "called": "higher",
+      "verdict": "higher",
+      "t_lo_check": 0.05997606274126169,
+      "t_hi_check": 0.09741269746662451,
+      "t_lo_bonf": 0.04453009323726194,
+      "t_hi_bonf": 0.11285866697062426,
+      "bonferroni_excludes_0": true,
+      "robust_within_study": true
+    },
+    {
+      "id": "P7",
+      "contrast": "MAn-D",
+      "view": "pls/report/medium",
+      "point": 0.046941146040795856,
+      "boot_lo": 0.005817218323060901,
+      "boot_hi": 0.09022867549012935,
+      "t_lo": 0.03650978615006913,
+      "t_hi": 0.05737250593152259,
+      "t_kind": "one-sample t vs rule",
+      "called": "higher",
+      "verdict": "higher",
+      "t_lo_check": 0.03650978615006913,
+      "t_hi_check": 0.05737250593152259,
+      "t_lo_bonf": 0.027902043069559134,
+      "t_hi_bonf": 0.06598024901203259,
+      "bonferroni_excludes_0": true,
+      "robust_within_study": true
+    }
+  ],
+  "views": {
+    "pls/report/clean": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4",
+      "LX",
+      "LXn",
+      "MA",
+      "MAn",
+      "SDC"
+    ],
+    "pls/report/medium": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4",
+      "LX",
+      "LXn",
+      "MA",
+      "MAn",
+      "SDC"
+    ],
+    "pls/confirm/clean": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4",
+      "LX",
+      "LXn",
+      "MA",
+      "MAn",
+      "SDC"
+    ],
+    "pls/confirm/medium": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4",
+      "LX",
+      "LXn",
+      "MA",
+      "MAn",
+      "SDC"
+    ],
+    "last/report/clean": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4",
+      "LX",
+      "LXn",
+      "MA",
+      "MAn",
+      "SDC"
+    ],
+    "last/report/medium": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4",
+      "LX",
+      "LXn",
+      "MA",
+      "MAn",
+      "SDC"
+    ],
+    "hist/report/clean": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4",
+      "LX",
+      "LXn",
+      "MA",
+      "MAn",
+      "SDC"
+    ],
+    "hist/report/medium": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4",
+      "LX",
+      "LXn",
+      "MA",
+      "MAn",
+      "SDC"
+    ],
+    "hist/confirm/clean": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4"
+    ],
+    "hist/confirm/medium": [
+      "A1",
+      "A2",
+      "C1",
+      "LXh",
+      "K4"
+    ]
+  },
+  "flags": [
+    {
+      "label": "LX",
+      "seed": 0,
+      "flags": ""
+    },
+    {
+      "label": "LX",
+      "seed": 1,
+      "flags": ""
+    },
+    {
+      "label": "LX",
+      "seed": 2,
+      "flags": ""
+    },
+    {
+      "label": "LX",
+      "seed": 3,
+      "flags": ""
+    },
+    {
+      "label": "LX",
+      "seed": 4,
+      "flags": ""
+    },
+    {
+      "label": "LXn",
+      "seed": 0,
+      "flags": ""
+    },
+    {
+      "label": "LXn",
+      "seed": 1,
+      "flags": ""
+    },
+    {
+      "label": "LXn",
+      "seed": 2,
+      "flags": ""
+    },
+    {
+      "label": "LXn",
+      "seed": 3,
+      "flags": ""
+    },
+    {
+      "label": "LXn",
+      "seed": 4,
+      "flags": ""
+    },
+    {
+      "label": "MA",
+      "seed": 0,
+      "flags": "actor saturation (as written); toxicity-specialist collapse"
+    },
+    {
+      "label": "MA",
+      "seed": 1,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "MA",
+      "seed": 2,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "MA",
+      "seed": 3,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "MA",
+      "seed": 4,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "MAn",
+      "seed": 0,
+      "flags": "actor saturation (as written); toxicity-specialist collapse"
+    },
+    {
+      "label": "MAn",
+      "seed": 1,
+      "flags": "actor saturation (as written); toxicity-specialist collapse"
+    },
+    {
+      "label": "MAn",
+      "seed": 2,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "MAn",
+      "seed": 3,
+      "flags": "actor saturation (as written); toxicity-specialist collapse"
+    },
+    {
+      "label": "MAn",
+      "seed": 4,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "SDC",
+      "seed": 0,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "SDC",
+      "seed": 1,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "SDC",
+      "seed": 2,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "SDC",
+      "seed": 3,
+      "flags": "actor saturation (as written)"
+    },
+    {
+      "label": "SDC",
+      "seed": 4,
+      "flags": "actor saturation (as written); toxicity-specialist collapse"
+    },
+    {
+      "label": "K4",
+      "seed": 0,
+      "flags": ""
+    },
+    {
+      "label": "K4",
+      "seed": 1,
+      "flags": ""
+    },
+    {
+      "label": "K4",
+      "seed": 2,
+      "flags": ""
+    },
+    {
+      "label": "K4",
+      "seed": 3,
+      "flags": ""
+    },
+    {
+      "label": "K4",
+      "seed": 4,
+      "flags": ""
+    }
+  ],
+  "disqualified_bound_aware": {
+    "LX": [],
+    "LXn": [],
+    "MA": [
+      "seed 0: toxicity-specialist collapse"
+    ],
+    "MAn": [
+      "seed 0: toxicity-specialist collapse",
+      "seed 1: toxicity-specialist collapse",
+      "seed 3: toxicity-specialist collapse"
+    ],
+    "SDC": [
+      "seed 4: toxicity-specialist collapse"
+    ]
+  },
+  "disqualified_as_written": {
+    "LX": [],
+    "LXn": [],
+    "MA": [
+      "seed 0: actor saturation (as written), toxicity-specialist collapse",
+      "seed 1: actor saturation (as written)",
+      "seed 2: actor saturation (as written)",
+      "seed 3: actor saturation (as written)",
+      "seed 4: actor saturation (as written)"
+    ],
+    "MAn": [
+      "seed 0: actor saturation (as written), toxicity-specialist collapse",
+      "seed 1: actor saturation (as written), toxicity-specialist collapse",
+      "seed 2: actor saturation (as written)",
+      "seed 3: actor saturation (as written), toxicity-specialist collapse",
+      "seed 4: actor saturation (as written)"
+    ],
+    "SDC": [
+      "seed 0: actor saturation (as written)",
+      "seed 1: actor saturation (as written)",
+      "seed 2: actor saturation (as written)",
+      "seed 3: actor saturation (as written)",
+      "seed 4: actor saturation (as written), toxicity-specialist collapse"
+    ]
+  }
+}

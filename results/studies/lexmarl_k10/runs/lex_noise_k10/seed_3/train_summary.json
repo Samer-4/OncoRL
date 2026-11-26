@@ -1,0 +1,9 @@
+{
+  "run_dir": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_3",
+  "episode": 3000,
+  "best_score": -0.5298284111743881,
+  "best_episode": 2749,
+  "phat_pretrained": true,
+  "wall_s": 10318.091214179993,
+  "torch_version": "2.1.2"
+}

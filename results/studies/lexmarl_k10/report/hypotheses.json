@@ -1,0 +1,211 @@
+{
+  "H1": {
+    "verdict": "not explained by lower toxicity",
+    "P1": "higher",
+    "dsn_K4_minus_LXh": -0.5981249999999996,
+    "frontier_dependence_stated": false,
+    "frontier_sensitivity": {
+      "dense_tuned": {
+        "point": 0.05869730014848938,
+        "called": "higher",
+        "verdict": "higher"
+      },
+      "hindsight_envelope": {
+        "point": 0.05487721121652016,
+        "called": "higher",
+        "verdict": "higher"
+      }
+    }
+  },
+  "H2": {
+    "verdict": "refuted",
+    "criteria": {
+      "a_P2_called_positive": false,
+      "b_no_patient_level_deterioration": false,
+      "c_seed_consistency_4_of_5": false,
+      "d_oncology_contributes": false,
+      "d_toxicity_contributes": true,
+      "e_P4_not_called_negative": false
+    },
+    "worse_metrics": [
+      "viol_share"
+    ],
+    "MA_seeds_above_LX_mean": 0,
+    "MA_minus_SDC": [
+      "higher",
+      "higher",
+      0.03292774030905779
+    ],
+    "P2": "lower",
+    "counterfactual_calls": {
+      "MA-MAOc": "no detectable difference",
+      "MA-MAX100": "higher",
+      "MA-MAXrule": "higher",
+      "MA-MAXgrid": "higher"
+    },
+    "MA_minus_X100_viol_share": "lower"
+  },
+  "H3": {
+    "verdict": "restored",
+    "P3": "higher",
+    "P6": "higher",
+    "clean_cost_LXn_minus_LX": [
+      "no detectable difference",
+      "equivalent within \u00b10.05",
+      0.0011495472076164526
+    ]
+  },
+  "H4": {
+    "verdict": "not supported",
+    "P4": "lower"
+  },
+  "H5": {
+    "MA:dQ_t~dG_tumour minus LX:dQ_t~dG_tumour": {
+      "point": 0.0551750080935654,
+      "lo": -0.0606556731984422,
+      "hi": 0.1583326807356934,
+      "verdict": "no detectable difference"
+    },
+    "MA:dQ_x~dG_cost minus LX:dQ_x~dG_cost": {
+      "point": 6.546151805697509e-05,
+      "lo": -0.057000629215522,
+      "hi": 0.0562210872225577,
+      "verdict": "no detectable difference"
+    },
+    "MAn:dQ_t~dG_tumour minus LX:dQ_t~dG_tumour": {
+      "point": 0.0493790942028643,
+      "lo": -0.048486259992093,
+      "hi": 0.1297719656782454,
+      "verdict": "no detectable difference"
+    },
+    "MAn:dQ_x~dG_cost minus LX:dQ_x~dG_cost": {
+      "point": -0.0475303697288975,
+      "lo": -0.102333071424346,
+      "hi": 0.0092699421127489,
+      "verdict": "no detectable difference"
+    },
+    "SDC:dQ_t~dG_tumour minus LX:dQ_t~dG_tumour": {
+      "point": 0.0666538342857482,
+      "lo": -0.0634887306541661,
+      "hi": 0.1894002945442176,
+      "verdict": "no detectable difference"
+    },
+    "SDC:dQ_x~dG_cost minus LX:dQ_x~dG_cost": {
+      "point": -0.0058471486267339,
+      "lo": -0.0678541720422147,
+      "hi": 0.0541214688825866,
+      "verdict": "no detectable difference"
+    },
+    "LXn:dQ_t~dG_tumour minus LX:dQ_t~dG_tumour": {
+      "point": -0.0283020903126945,
+      "lo": -0.1167670164668941,
+      "hi": 0.0440677014475399,
+      "verdict": "no detectable difference"
+    },
+    "LXn:dQ_x~dG_cost minus LX:dQ_x~dG_cost": {
+      "point": 0.1058579818943731,
+      "lo": 0.0297564427955527,
+      "hi": 0.1777263001191663,
+      "verdict": "improved"
+    },
+    "LX:dQ_t~dG_tumour minus K4:dQ_obj~dG_tumour": {
+      "point": -0.0527146222635622,
+      "lo": -0.1317191085441062,
+      "hi": 0.031110043127777,
+      "verdict": "no detectable difference"
+    }
+  },
+  "H6": {
+    "MA-LX (pls/report/clean)": {
+      "prolonged": [
+        "no detectable difference",
+        0.002999999999999989
+      ],
+      "nadir_lt02": [
+        "no detectable difference",
+        0.026500000000000024
+      ],
+      "mean_abs_dchange": [
+        "higher",
+        3.671321316964285
+      ]
+    },
+    "LXn-LX (pls/report/medium)": {
+      "prolonged": [
+        "no detectable difference",
+        -0.015
+      ],
+      "nadir_lt02": [
+        "no detectable difference",
+        -0.04200000000000004
+      ],
+      "mean_abs_dchange": [
+        "lower",
+        -3.4078372070357155
+      ]
+    },
+    "MAn-LXn (pls/report/medium)": {
+      "prolonged": [
+        "no detectable difference",
+        0.008499999999999994
+      ],
+      "nadir_lt02": [
+        "no detectable difference",
+        0.031000000000000028
+      ],
+      "mean_abs_dchange": [
+        "higher",
+        3.8769103432738135
+      ]
+    }
+  },
+  "foundation": {
+    "candidate_before_flags": "LXn",
+    "disqualifying_flags_bound_aware": [],
+    "disqualifying_flags_as_written": [],
+    "recommended": "LXn",
+    "noise_trained_preferred": true,
+    "multi_agent_preferred_clean": false,
+    "multi_agent_preferred_noise": false,
+    "all_disqualifications_bound_aware": {
+      "LX": [],
+      "LXn": [],
+      "MA": [
+        "seed 0: toxicity-specialist collapse"
+      ],
+      "MAn": [
+        "seed 0: toxicity-specialist collapse",
+        "seed 1: toxicity-specialist collapse",
+        "seed 3: toxicity-specialist collapse"
+      ],
+      "SDC": [
+        "seed 4: toxicity-specialist collapse"
+      ]
+    },
+    "all_disqualifications_as_written": {
+      "LX": [],
+      "LXn": [],
+      "MA": [
+        "seed 0: actor saturation (as written), toxicity-specialist collapse",
+        "seed 1: actor saturation (as written)",
+        "seed 2: actor saturation (as written)",
+        "seed 3: actor saturation (as written)",
+        "seed 4: actor saturation (as written)"
+      ],
+      "MAn": [
+        "seed 0: actor saturation (as written), toxicity-specialist collapse",
+        "seed 1: actor saturation (as written), toxicity-specialist collapse",
+        "seed 2: actor saturation (as written)",
+        "seed 3: actor saturation (as written), toxicity-specialist collapse",
+        "seed 4: actor saturation (as written)"
+      ],
+      "SDC": [
+        "seed 0: actor saturation (as written)",
+        "seed 1: actor saturation (as written)",
+        "seed 2: actor saturation (as written)",
+        "seed 3: actor saturation (as written)",
+        "seed 4: actor saturation (as written), toxicity-specialist collapse"
+      ]
+    }
+  }
+}

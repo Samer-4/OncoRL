@@ -1,0 +1,6 @@
+run,pls_episode,pls_reason,historical_episode,kappa,alpha,rule_cum_dose_selection,pls_checkpoint,historical_checkpoint,kind,train_noise
+seed_0,2999,feasible: highest TC,999,10.0,0.1,555.95,snapshots/ep_2999.pt,snapshots/ep_0999.pt,lexmarl,mixture
+seed_1,2499,feasible: highest TC,1999,10.0,0.1,555.95,snapshots/ep_2499.pt,snapshots/ep_1999.pt,lexmarl,mixture
+seed_2,2749,feasible: highest TC,249,10.0,0.1,555.95,snapshots/ep_2749.pt,snapshots/ep_0249.pt,lexmarl,mixture
+seed_3,1499,no feasible checkpoint: smallest violation share,2749,10.0,0.1,555.95,snapshots/ep_1499.pt,snapshots/ep_2749.pt,lexmarl,mixture
+seed_4,1999,no feasible checkpoint: smallest violation share,1499,10.0,0.1,555.95,snapshots/ep_1999.pt,snapshots/ep_1499.pt,lexmarl,mixture

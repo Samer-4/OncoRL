@@ -1,0 +1,12 @@
+{
+  "pls_episode": 2499,
+  "pls_reason": "feasible: highest TC",
+  "historical_episode": 1999,
+  "kappa": 10.0,
+  "alpha": 0.1,
+  "rule_cum_dose_selection": 555.95,
+  "pls_checkpoint": "snapshots/ep_2499.pt",
+  "historical_checkpoint": "snapshots/ep_1999.pt",
+  "kind": "lexmarl",
+  "train_noise": "mixture"
+}

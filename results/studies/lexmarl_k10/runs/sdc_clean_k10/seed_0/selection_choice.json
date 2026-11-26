@@ -1,0 +1,12 @@
+{
+  "pls_episode": 1999,
+  "pls_reason": "no feasible checkpoint: smallest violation share",
+  "historical_episode": 2749,
+  "kappa": 10.0,
+  "alpha": 0.1,
+  "rule_cum_dose_selection": 552.0,
+  "pls_checkpoint": "snapshots/ep_1999.pt",
+  "historical_checkpoint": "snapshots/ep_2749.pt",
+  "kind": "lexmarl",
+  "train_noise": "clean"
+}

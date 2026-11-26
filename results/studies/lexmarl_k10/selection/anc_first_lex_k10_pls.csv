@@ -1,0 +1,6 @@
+run,pls_episode,pls_reason,historical_episode,kind,train_noise,note,pls_checkpoint_available
+seed_0,2749,feasible: highest TC,2749,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),True
+seed_1,2499,feasible: highest TC,2499,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),True
+seed_2,2499,feasible: highest TC,249,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),False
+seed_3,2749,feasible: highest TC,2749,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),True
+seed_4,1749,feasible: highest TC,1749,anc_first_log,clean,requested-hold share approximated by requested / (doses + requested) (upper bound),True

@@ -1,0 +1,16 @@
+{
+  "states_per_seed": 200,
+  "deltas": [
+    -20.0,
+    -10.0,
+    10.0,
+    20.0
+  ],
+  "material": {
+    "tumour": 0.005,
+    "objective": 0.005,
+    "toxicity": 0.03571428571428571
+  },
+  "tasks": 6000,
+  "continuations": 29930
+}

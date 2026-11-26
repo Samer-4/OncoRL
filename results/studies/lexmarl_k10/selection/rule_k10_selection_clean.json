@@ -1,0 +1,13 @@
+{
+  "condition": "clean",
+  "sel_tumour_control": -0.5462349353553,
+  "sel_dsn": 7.5275,
+  "sel_prolonged": 0.08,
+  "sel_cum_dose": 552.0,
+  "sel_requested_holds": 0.0,
+  "sel_n_doses": 8.0,
+  "sel_req_hold_share": 0.0,
+  "sel_viol_share": 0.27,
+  "sel_viol_mean_days": 3.585,
+  "episodes": 100
+}
