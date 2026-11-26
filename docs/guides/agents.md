@@ -34,6 +34,15 @@ is imported (`--plugin oncorl.v2rl.contrib.anc_first`):
 They form a worked example of a new agent family with its own configuration, training loop, checkpoint format and
 evaluation adapter. See [`docs/anc_first_k10_report.md`](../anc_first_k10_report.md).
 
+The lexicographic multi-agent study adds two more (`--plugin oncorl.v2rl.contrib.lexmarl`):
+- `lex_matd3`: lexicographic MATD3, a toxicity specialist that sets a dose ceiling at the patient-level feasibility
+  boundary and an oncology specialist that chooses the fraction of it;
+- `lex_sdc`: the single-agent decomposed control (one network with both heads and the same objectives).
+
+The single-agent arms of that study reuse `td3_lex` unchanged, and the κ = 4 control is the historical `td3` trained
+by the frozen trainer. See [`docs/lexmarl_specification.md`](../lexmarl_specification.md) and
+[`docs/lexmarl_report.md`](../lexmarl_report.md).
+
 The original benchmark's `oncorl.agents.td3.TD3Agent` (AhnChemoEnv, v1) is a **separate legacy implementation** and is
 not registered here. It acts on a different environment, and its constructor, update, action conversion and
 checkpoint format (`format_version` 1) all differ.

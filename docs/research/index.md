@@ -33,6 +33,7 @@ interval exclude zero. Earlier reports used the bootstrap alone ([E2](errata.md#
 | S14 | 2026-11-16 | structured dose-effect critic, online | TD3 improved vs original TD3, not vs the rule; MATD3 no gain | [`v2_rl_structured_critic.md`](../v2_rl_structured_critic.md) |
 | S15 | 2026-11-16 | Hugging Face showcase | educational display of 12 selected patients; not evidence | [`showcase/README.md`](../../showcase/README.md) |
 | S16 | 2026-11-24 | ANC-first formulations (lexicographic, patient-constrained, shield, rate limit) | exploratory: lexicographic TD3 above the rule on clean observations (+0.121; +0.081 vs a hindsight frontier), not robust to noise | [`anc_first_k10_report.md`](../anc_first_k10_report.md) |
+| S17 | 2026-11-25/26 | lexicographic MATD3, κ = 4 TD3 control, noise-aware training | exploratory: MATD3 below lexicographic TD3 (−0.035, called); noise-trained lexicographic TD3 restores robustness (+0.041); LX not explained by a lower operating point | [`lexmarl_report.md`](../lexmarl_report.md) |
 
 Dates come from the reports where they state one; otherwise from the timestamps of the results files. S0's runs date
 from 2026-11-02 (v1 README), committed in `515e66d`.
@@ -57,6 +58,7 @@ flowchart LR
   S13 --> S14["S14 structured critic"]
   S14 --> S15["S15 showcase"]
   S14 --> S16["S16 ANC-first formulations"]
+  S16 --> S17["S17 lexicographic multi-agent"]
   S4 -. "reuses TD3 runs (A1)" .-> S7
   S7 -. "reuses coordinated runs (C1)" .-> S14
 ```
@@ -259,6 +261,25 @@ The canonical TD3 arm used by every later study (A1, `results/v2rl/pilot/td3_cle
   - prolonged neutropenia is not reduced;
   - confounded with a lower operating point (no population-constrained TD3 at κ ≈ 4);
   - the historical selection rule picks early checkpoints for patient-level arms.
+
+### S17 · Lexicographic multi-agent study
+
+- **Specification / report:** [`lexmarl_specification.md`](../lexmarl_specification.md) (pre-registered, commit
+  `6d88ef3`; amendment A1 before full training); [`lexmarl_report.md`](../lexmarl_report.md).
+- **Code / config / data:** `src/oncorl/v2rl/contrib/lexmarl/`, `configs/lexmarl/`, `configs/studies/lexmarl_k10.yaml`,
+  `scripts/lexmarl_k10.sh`; `results/studies/lexmarl_k10/`.
+- **Cohorts:** train 0 and validation 1 only (no new index).
+- **Findings** (validation 100–199, patient-level-rule checkpoints):
+  - lexicographic MATD3 − lexicographic TD3: −0.035, called lower (multi-agent hypothesis refuted). The toxicity
+    specialist is useful; the oncology specialist adds no matched-toxicity value.
+  - noise-trained lexicographic TD3 − lexicographic TD3 under medium noise: +0.041, called, no clean cost;
+  - lexicographic TD3 − population-constrained TD3 at κ = 4: +0.052, called (robust to the frontier choice).
+  - Foundation by the pre-registered rule: noise-trained lexicographic TD3.
+- **Caveats:**
+  - exploratory, on reused validation patients;
+  - tumour critics still at chance;
+  - severity (prolonged neutropenia, nadirs) not improved;
+  - the withholding mechanism is supported by decision-level evidence but was not isolated by a training intervention.
 
 ## Glossary
 

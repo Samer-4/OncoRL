@@ -34,7 +34,7 @@ roughly 5% smaller tumour at day 189 (geometric mean). "Matched toxicity" compar
 neutropenia.
 
 1. **No learned policy outperformed a tuned ANC-guided titration rule at matched toxicity** (up to the structured-critic
-   study; see item 5 for the exploratory ANC-first study).
+   study; see items 5 and 6 for the exploratory ANC-first and lexicographic multi-agent studies).
    - The best agent, TD3 with a structured critic, was +0.024 relative to the rule: bootstrap 95% [−0.005, +0.057],
      seed-level t [−0.007, +0.056]. That is no detectable difference.
    - Bounded MATD3 was called lower than the rule (−0.030, both intervals exclude zero).
@@ -65,6 +65,16 @@ neutropenia.
      patients.
    - It is confounded with a lower operating point.
    - [ANC-first report](docs/anc_first_k10_report.md)
+6. **Exploratory: a two-agent lexicographic MATD3 did not beat single-agent lexicographic TD3; noise-aware training
+   did help.**
+   - A toxicity specialist (dose ceiling) and an oncology specialist (fraction of the ceiling) reached −0.035 relative
+     to lexicographic TD3 at matched toxicity, called lower. The toxicity specialist withheld treatment in 25% of
+     decisions on pessimistic feasibility estimates.
+   - Lexicographic TD3 trained under a mixture of observation-noise levels gained +0.041 under noisy measurements,
+     called, at no cost on clean observations.
+   - Lexicographic TD3 also beat population-constrained TD3 run at similar toxicity (κ = 4) by +0.052, so its earlier
+     gain was not just a lower operating point.
+   - [Lexicographic multi-agent report](docs/lexmarl_report.md)
 
 <p align="center">
   <img src="results/v2rl/structured_critic/online/report/fig_contrasts.png" width="720"
