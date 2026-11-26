@@ -1,0 +1,9 @@
+# Lexicographic multi-agent study (docs/lexmarl_specification.md), arm "lex", noise training. Research only;
+# simulated patients. Environment, reward components, training schedule and evaluation sets come from the base config
+# (content-identical to the saved config of the original TD3 runs). Every other field keeps the LexMarlConfig default
+# (historical TD3 hyper-parameters; patient budget B = 10 days).
+arm: lex
+group: lex_noise_k10
+base_config: configs/v2rl/pilot.yaml
+train_noise: mixture
+preact_bound: 0.0

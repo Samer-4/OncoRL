@@ -389,3 +389,22 @@ Automated tests (`tests/test_lexmarl.py`) and the existing suite:
 
 Defects found by the gates are fixed before full training and listed as deviations. From the start of full training,
 arm definitions, hyper-parameters, selection rules and decision rules are frozen.
+
+## Amendment A1 (pre-launch, 2026-11-26, before any full training)
+
+Found by the §12 pre-launch run (MA and SDC, seed 99, 400 episodes; `results/studies/lexmarl_k10/prelaunch/`).
+
+- **Observation.** No defect in the learners: no exactly-zero actor gradient, no pre-activation beyond 9, both
+  specialists received gradients throughout. But the ceiling actor rested at its pre-activation bound in 47% (upper)
+  and 13% (lower) of late updates, which is the correct optimum where every dose is feasible or none is.
+- **Defect in the flag, not the learner.** The §10 "actor saturation" flag (share of |a| > 0.98) was written for the
+  historical unbounded actors (exact tanh saturation, zero gradient; audit F13). With the bound 3, |a| can reach
+  0.995 with a live gradient, so |a| > 0.98 cannot separate a bounded actor at its optimum from saturation.
+- **Amendment.** Both versions are reported for every arm: (i) the flag as written; (ii) a bound-aware flag, the
+  mean share of pre-activations more than one unit beyond the bound (|z| > 4) above 0.5 in the final 20% of updates,
+  together with the unchanged vanishing-gradient flag. For the bounded actors (MA, MAn, SDC) the foundation rule's
+  disqualification uses (ii); the result under (i) is stated next to it. Nothing else changes: arms,
+  hyper-parameters, selection rules, contrasts and decision rules are as above.
+- Also seen, not changed (training is only 400 of 3000 episodes): the deterministic selection policy held on
+  request at 31% (MA) and 39% (SDC) of visits at episode 399 (LX's episode-249 checkpoints also held heavily before
+  falling to 1–2%). The trivial-safety exclusion of §7 and the hold flags of §10 apply as written.
