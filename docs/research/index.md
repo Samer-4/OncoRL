@@ -36,6 +36,7 @@ interval exclude zero. Earlier reports used the bootstrap alone ([E2](errata.md#
 | S17 | 2026-11-25/26 | lexicographic MATD3, κ = 4 TD3 control, noise-aware training | exploratory: MATD3 below lexicographic TD3 (−0.035, called); noise-trained lexicographic TD3 restores robustness (+0.041); LX not explained by a lower operating point | [`lexmarl_report.md`](../lexmarl_report.md) |
 | S18 | 2026-11-26/27 | isolated architecture screening, Stage 1 (TD3, SAC, PPO, MASAC, MAPPO, MADDPG, MATD3) | triage: all seven pass the gates; MASAC, SAC and TD3 promising; MADDPG unpromising; no superiority established | [`screening_report.md`](../screening_report.md) |
 | S19 | 2026-11-27 | full-scale lexicographic SAC and multi-agent SAC (5 seeds × 3000 episodes) | exploratory: both below noise-trained lexicographic TD3 (MASAC −0.058, SAC −0.056, called, robust); MASAC ≈ SAC; not established against the rule | [`sac_full_scale_report.md`](../sac_full_scale_report.md) |
+| S20 | 2026-11-27 | root-cause investigation (environment audit, fairness, screening reversal, rule frontier, oracle, measured planner, identifiability, decomposition, two corrections) | the oncology decision is redundant (monotone tumour response); the headroom is patient-level toxicity information; the published rule frontier was too weak (several earlier calls removed); both corrections not supported | [`root_cause_report.md`](../root_cause_report.md) |
 
 Dates come from the reports where they state one; otherwise from the timestamps of the results files. S0's runs date
 from 2026-11-02 (v1 README), committed in `515e66d`.
@@ -64,6 +65,7 @@ flowchart LR
   S17 --> S18["S18 architecture screening"]
   S18 --> S19["S19 full-scale SAC / MASAC"]
   S17 -. "reuses LXn runs (Arm A)" .-> S19
+  S19 --> S20["S20 root-cause investigation"]
   S4 -. "reuses TD3 runs (A1)" .-> S7
   S7 -. "reuses coordinated runs (C1)" .-> S14
 ```
@@ -329,6 +331,28 @@ The canonical TD3 arm used by every later study (A1, `results/v2rl/pilot/td3_cle
   - exploratory, on reused validation patients;
   - checkpoint selection is noisy (MASAC seed 2's primary checkpoint is episode 249);
   - the attribution control (capacity- and decomposition-matched single-agent SAC) is specified but was not run.
+
+### S20 · Root-cause investigation
+
+- **Specification / report:** [`root_cause_specification.md`](../root_cause_specification.md) (corrections
+  pre-registered, commit `da3ae95`); [`root_cause_report.md`](../root_cause_report.md).
+- **Code / data:** `src/oncorl/v2rl/contrib/rootcause/` (bit-identical Numba replica of the environment for
+  optimisation, audits, oracle, planner, identifiability, corrections), `scripts/root_cause.sh`,
+  `tests/test_rootcause.py`; `results/studies/root_cause/`.
+- **Cohorts:** training patients (tuning, priors, supervised models), validation 0–24 (selection), 25–99
+  (development). Stored validation 100–199 evaluations are re-scored only. No new index.
+- **Findings:**
+  - the environment is numerically correct and identical across architectures;
+  - tumour control is increasing and concave in dose, so the oncology decision is redundant;
+  - the full-information oracle (greedy maximum feasible dosing) shows large headroom concentrated in tolerant
+    patients;
+  - patient-level toxicity information is the bottleneck: removing the tumour critic did not help, and a measured
+    planner's belief was over-confident;
+  - the published rule frontier is dominated by a tuned escalating rule;
+  - the screening reversal is "TD3 kept improving, MASAC did not";
+  - hierarchical budget allocation recreates the original problem.
+- **Caveats:** exploratory on development patients; the oracle is approximate (not a proven bound); the planner is
+  one simple estimator.
 
 ## Glossary
 

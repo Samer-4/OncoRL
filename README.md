@@ -34,7 +34,7 @@ roughly 5% smaller tumour at day 189 (geometric mean). "Matched toxicity" compar
 neutropenia.
 
 1. **No learned policy outperformed a tuned ANC-guided titration rule at matched toxicity** (up to the structured-critic
-   study; see items 5–8 for the exploratory ANC-first, lexicographic multi-agent, screening and full-scale SAC studies).
+   study; see items 5–9 for the exploratory ANC-first, lexicographic multi-agent, screening, full-scale SAC and root-cause studies; item 9 revises several rule comparisons).
    - The best agent, TD3 with a structured critic, was +0.024 relative to the rule: bootstrap 95% [−0.005, +0.057],
      seed-level t [−0.007, +0.056]. That is no detectable difference.
    - Bounded MATD3 was called lower than the rule (−0.030, both intervals exclude zero).
@@ -92,6 +92,19 @@ neutropenia.
    - The toxicity specialist was useful. The oncology specialist added nothing over always dosing at the ceiling.
      Withholding fell relative to lexicographic MATD3 but stayed well above the single-agent arms.
    - [Full-scale SAC report](docs/sac_full_scale_report.md)
+9. **Root-cause investigation: the oncology decision is redundant by construction, and the published rule frontier
+   was too weak.**
+   - **Tumour response.** Tumour control is an increasing, concave function of the dose vector. A full-information
+     oracle never improved on front-loaded maximum feasible dosing (100 of 100 development pairs). The only real
+     decision is how much toxicity each patient can take, so ceiling × fraction and hierarchical budget allocation are
+     redundant.
+   - **Headroom.** The oracle reaches 0.50 tumour control at 2.8 severe days with no patient over budget, against 0.32
+     at 3.4 days for the best learner. Every policy, the rule included, under-doses patients who tolerate full doses.
+   - **The bottleneck is patient-level toxicity prediction from measured labs, not the tumour critic.** Removing the
+     tumour critic (two pre-registered corrections) did not help.
+   - **Rule frontier.** A properly tuned escalating rule removes several earlier "above the rule" calls. Noise-trained
+     lexicographic TD3 under noisy observations survives (+0.052).
+   - [Root-cause report](docs/root_cause_report.md)
 
 <p align="center">
   <img src="results/v2rl/structured_critic/online/report/fig_contrasts.png" width="720"
