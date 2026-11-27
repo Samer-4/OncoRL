@@ -113,12 +113,12 @@ def cmd_probe(a) -> int:
     return 0
 
 
-STAGE0_SCHEDULE = {"train.episodes": 30, "train.warmup_episodes": 10, "train.eval_every_episodes": 10,
+STAGE0_SCHEDULE = {"train.episodes": 50, "train.warmup_episodes": 10, "train.eval_every_episodes": 10,
                    "train.checkpoint_every_episodes": 10}
 
 
 def cmd_stage0(a) -> int:
-    """Controlled problem for every learner and a 30-episode OncoRL smoke run per sandbox (seed 99)."""
+    """Controlled problem for every learner and a 50-episode OncoRL smoke run per sandbox (seed 99)."""
     import pandas as pd
 
     from .config import load_config

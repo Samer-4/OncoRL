@@ -1,0 +1,115 @@
+# Isolated architecture screening, Stage 1 (docs/screening_specification.md). Research only; simulated patients.
+# Validate with:
+#   python -m oncorl.v2rl.studies --plugin oncorl.v2rl.contrib.screening validate configs/studies/screening_stage1.yaml
+# Registered checkpoint: best.pt (historical rule); the screening uses every checkpoint (episodes 100/200/300) and
+# the patient-level rule's choice per run (runs/<group>/seed_<k>/selection_choice.json), spec sections 9-10.
+schema: oncorl.study/1
+id: screening_stage1
+title: Stage 1 architecture screening of lexicographic TD3, SAC, PPO, multi-agent SAC, MAPPO, MADDPG and MATD3
+status: draft
+description: >
+  Seven sandboxes sharing the problem, the noise-mixture training distribution, the patient budget and (for the
+  multi-agent sandboxes) the ceiling x fraction coordination. Three seeds x 300 episodes each; screening evaluation
+  on validation 25-99 (clean and medium noise). Triage only; no superiority claim.
+hypothesis: >
+  Pre-specified screening rules in docs/screening_specification.md section 10 (PROMISING, INCONCLUSIVE,
+  UNPROMISING, INVALID), committed before any screening code.
+environment:
+  config: configs/v2rl/pilot.yaml
+cohorts:
+  - {role: training, cohort: train, index: 0}
+  - {role: tuning, cohort: train, index: 0, patients: [0, 100]}
+  - {role: selection, cohort: validation, index: 1, patients: [0, 25]}
+  - {role: evaluation, cohort: validation, index: 1, patients: [25, 100]}
+arms:
+  - id: S0
+    kind: agent
+    agent: td3_lex
+    group: s0_lex_td3
+    observation_layout: base
+    training: {config: configs/screening/stage1/s0.yaml, entry_point: oncorl.v2rl.contrib.screening.train:train}
+    seeds: [0, 1, 2]
+    checkpoints: {runs: results/studies/screening_stage1/runs/s0_lex_td3, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.screening.evaluate:build_policy
+  - id: S1
+    kind: agent
+    agent: lex_sac
+    group: s1_lex_sac
+    observation_layout: base
+    training: {config: configs/screening/stage1/s1.yaml, entry_point: oncorl.v2rl.contrib.screening.train:train}
+    seeds: [0, 1, 2]
+    checkpoints: {runs: results/studies/screening_stage1/runs/s1_lex_sac, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.screening.evaluate:build_policy
+  - id: S2
+    kind: agent
+    agent: lex_ppo
+    group: s2_lex_ppo
+    observation_layout: base
+    training: {config: configs/screening/stage1/s2.yaml, entry_point: oncorl.v2rl.contrib.screening.train:train}
+    seeds: [0, 1, 2]
+    checkpoints: {runs: results/studies/screening_stage1/runs/s2_lex_ppo, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.screening.evaluate:build_policy
+  - id: S3
+    kind: agent
+    agent: lex_masac
+    group: s3_lex_masac
+    observation_layout: base
+    training: {config: configs/screening/stage1/s3.yaml, entry_point: oncorl.v2rl.contrib.screening.train:train}
+    seeds: [0, 1, 2]
+    checkpoints: {runs: results/studies/screening_stage1/runs/s3_lex_masac, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.screening.evaluate:build_policy
+  - id: S4
+    kind: agent
+    agent: lex_mappo
+    group: s4_lex_mappo
+    observation_layout: base
+    training: {config: configs/screening/stage1/s4.yaml, entry_point: oncorl.v2rl.contrib.screening.train:train}
+    seeds: [0, 1, 2]
+    checkpoints: {runs: results/studies/screening_stage1/runs/s4_lex_mappo, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.screening.evaluate:build_policy
+  - id: S5
+    kind: agent
+    agent: lex_maddpg
+    group: s5_lex_maddpg
+    observation_layout: base
+    training: {config: configs/screening/stage1/s5.yaml, entry_point: oncorl.v2rl.contrib.screening.train:train}
+    seeds: [0, 1, 2]
+    checkpoints: {runs: results/studies/screening_stage1/runs/s5_lex_maddpg, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.screening.evaluate:build_policy
+  - id: S6
+    kind: agent
+    agent: lex_matd3
+    group: s6_lex_matd3
+    observation_layout: base
+    training: {config: configs/screening/stage1/s6.yaml, entry_point: oncorl.v2rl.contrib.screening.train:train}
+    seeds: [0, 1, 2]
+    checkpoints: {runs: results/studies/screening_stage1/runs/s6_lex_matd3, checkpoint: best}
+    evaluation_adapter: oncorl.v2rl.contrib.screening.evaluate:build_policy
+  - id: D
+    kind: rule
+    rule: tuned_titrate_k10
+    group: tuned_titrate_k10
+    parameters_from: results/v2rl/study_k10/tuned_baselines.json
+evaluation:
+  protocol: external
+  sources: [confirm]
+  noise_levels: [clean, medium]
+  tuned_rules: results/v2rl/study_k10/tuned_baselines.json
+  last_checkpoint_sources: []
+  keep_observation_sources: []
+statistics:
+  design:
+    name: screening_stage1
+    arms: {S0: s0_lex_td3, S1: s1_lex_sac, S2: s2_lex_ppo, S3: s3_lex_masac, S4: s4_lex_mappo, S5: s5_lex_maddpg, S6: s6_lex_matd3}
+    families: {S0: S0, S1: S1, S2: S2, S3: S3, S4: S4, S5: S5, S6: S6}
+    contrasts: [[S1, S0], [S2, S0], [S3, S0], [S4, S0], [S5, S0], [S6, S0], [S3, S1], [S4, S2], [S5, S6],
+                [S3, S6], [S0, D], [S1, D], [S2, D], [S3, D], [S4, D], [S5, D], [S6, D]]
+    names: {S0: lexicographic TD3 (reference), S1: lexicographic SAC, S2: lexicographic PPO,
+            S3: lexicographic multi-agent SAC, S4: lexicographic MAPPO, S5: lexicographic MADDPG,
+            S6: lexicographic MATD3 (reference), D: titrate-kappa10 rule}
+    kappa: 10
+    description: Screening triage, descriptive intervals only (3 seeds).
+  calling_rule: historical_both_intervals
+outputs:
+  dir: results/studies/screening_stage1
+  provenance: [run_metadata, checkpoint_sha256, evaluation_provenance, study_fingerprint]
