@@ -1,0 +1,11 @@
+{
+  "run_dir": "results/studies/screening_stage1/runs/s0_lex_td3/seed_2",
+  "episode": 300,
+  "best_score": -0.5308115041673279,
+  "best_episode": 99,
+  "phat_pretrained": true,
+  "wall_s": 141.68035411834717,
+  "torch_version": "2.1.2",
+  "sandbox": "S0",
+  "wall_s_this_invocation": 142.1871509552002
+}

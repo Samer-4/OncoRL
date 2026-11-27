@@ -1,0 +1,4 @@
+sel_tumour_control,sel_dsn,sel_prolonged,sel_cum_dose,sel_requested_holds,sel_n_doses,sel_req_hold_share,sel_viol_share,sel_viol_mean_days,sel_feasible,sel_score,episode,pls_trivial,pls_feasible
+-0.6263314013854727,4.4225,0.09,413.6687781730434,0.0,8.0,0.0,0.16,0.94,1.0,-0.6263314013854727,99,False,False
+-0.5954069461077363,5.9075,0.11,447.8244323798572,0.01,8.0,0.0011111111111111,0.25,1.5925,1.0,-0.5954069461077363,199,False,False
+-0.6150218521273834,5.3575,0.1,414.3897599730408,0.04,8.0,0.0042222222222222,0.21,1.26,1.0,-0.6150218521273834,299,False,False

@@ -1,0 +1,369 @@
+{
+  "campaigns": [
+    {
+      "finished_utc": "2026-11-27T05:36:43Z",
+      "jobs": [
+        {
+          "name": "train/S0/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 145.87564897537231,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S0/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 150.89141035079956,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S0/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 145.86855101585388,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S1/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 165.77063918113708,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S1/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 165.76972222328186,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S1/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 165.77171730995178,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S2/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 125.60019564628601,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S2/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 125.60038089752197,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S2/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 120.58596968650818,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S3/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 165.80362510681152,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S3/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 165.8005199432373,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S3/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 170.82557797431946,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S4/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 125.5783998966217,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S4/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 130.60093593597412,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S4/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 125.57401895523071,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S5/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 155.80672001838684,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S5/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 155.80414700508118,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S5/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 155.80218505859375,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S6/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 160.83430790901184,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S6/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 165.84270691871643,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/S6/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 165.84137606620789,
+          "paused_s": 0.0
+        }
+      ],
+      "incidents": [],
+      "max_workers": 3,
+      "thresholds": {
+        "start": 20,
+        "pause": 10,
+        "resume": 20
+      }
+    },
+    {
+      "finished_utc": "2026-11-27T06:24:39Z",
+      "jobs": [
+        {
+          "name": "post/S0/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 488.2476317882538,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S0/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 473.14550399780273,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S0/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 493.27773213386536,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S1/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 498.27559900283813,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S1/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 503.4012861251831,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S1/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 543.4589428901672,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S2/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 543.4856698513031,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S2/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 538.4502310752869,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S2/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 538.4477579593658,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S3/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 729.526074886322,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S3/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 689.1932110786438,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S3/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 689.1427209377289,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S4/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 734.50448179245,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S4/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 684.103129863739,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S4/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 699.5628571510315,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S5/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 699.7340054512024,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S5/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 714.9062929153442,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S5/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 719.9313273429871,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S6/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 699.6884698867798,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S6/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 654.0022468566895,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/S6/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 447.2097840309143,
+          "paused_s": 0.0
+        }
+      ],
+      "incidents": [],
+      "max_workers": 5,
+      "thresholds": {
+        "start": 20,
+        "pause": 10,
+        "resume": 20
+      }
+    },
+    {
+      "finished_utc": "2026-11-27T06:28:20Z",
+      "jobs": [
+        {
+          "name": "probe/S0",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/S1",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/S3",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/S5",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/S6",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 205.78093099594116,
+          "paused_s": 0.0
+        }
+      ],
+      "incidents": [],
+      "max_workers": 2,
+      "thresholds": {
+        "start": 20,
+        "pause": 10,
+        "resume": 20
+      }
+    }
+  ]
+}

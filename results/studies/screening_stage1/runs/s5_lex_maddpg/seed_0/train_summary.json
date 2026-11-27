@@ -1,0 +1,21 @@
+{
+  "run_dir": "results/studies/screening_stage1/runs/s5_lex_maddpg/seed_0",
+  "sandbox": "S5",
+  "episode": 300,
+  "best_score": -0.7427504528933764,
+  "best_episode": 99,
+  "phat_pretrained": true,
+  "transitions": 3162,
+  "critic_updates": 5812,
+  "actor_updates": 5812,
+  "wall_s": 148.92327499389648,
+  "torch_version": "2.1.2",
+  "parameter_counts": {
+    "actor_x": 71169,
+    "actor_o": 70401,
+    "qt1": 73473,
+    "qc1": 73473,
+    "phat": 6017
+  },
+  "wall_s_this_invocation": 149.39246225357056
+}

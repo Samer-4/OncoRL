@@ -1,0 +1,49 @@
+sandbox: S5
+group: s5_lex_maddpg
+base_config: configs/v2rl/pilot.yaml
+base_overrides:
+  train.episodes: 50
+  train.warmup_episodes: 10
+  train.eval_every_episodes: 10
+  train.checkpoint_every_episodes: 10
+noise_levels:
+- clean
+- low
+- medium
+- high
+budget_days: 10.0
+coordination: ceiling_fraction
+hidden_sizes:
+- 256
+- 256
+phat_hidden:
+- 64
+- 64
+phat_lr: 0.001
+scale_rate: 0.01
+grad_clip: 10.0
+actor_lr: 0.0003
+critic_lr: 0.0003
+tau: 0.005
+batch_size: 256
+buffer_size: 200000
+exploration_noise: 0.15
+preact_bound: 3.0
+preact_weight: 1.0
+alpha_init: 0.1
+alpha_lr: 0.0003
+target_entropy: -1.0
+log_std_min: -20.0
+log_std_max: 2.0
+ppo_lr: 0.0003
+ppo_adam_eps: 1.0e-05
+rollout_episodes: 10
+ppo_epochs: 10
+minibatch_size: 32
+clip_ratio: 0.2
+gae_lambda: 0.95
+ppo_max_grad_norm: 0.5
+entropy_coef: 0.0
+log_std_init: 0.0
+phat_steps_per_transition: 2
+phat_batch: 256

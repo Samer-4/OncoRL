@@ -1,0 +1,22 @@
+{
+  "run_dir": "results/studies/screening_stage1/runs/s1_lex_sac/seed_2",
+  "sandbox": "S1",
+  "episode": 300,
+  "best_score": -0.5954069461077363,
+  "best_episode": 199,
+  "phat_pretrained": true,
+  "transitions": 2490,
+  "critic_updates": 4470,
+  "actor_updates": 4470,
+  "wall_s": 159.34724807739258,
+  "torch_version": "2.1.2",
+  "parameter_counts": {
+    "pi": 73474,
+    "qt1": 73473,
+    "qt2": 73473,
+    "qc1": 73473,
+    "qc2": 73473,
+    "phat": 6017
+  },
+  "wall_s_this_invocation": 159.8297917842865
+}

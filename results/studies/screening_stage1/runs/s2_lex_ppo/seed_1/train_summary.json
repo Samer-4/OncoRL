@@ -1,0 +1,20 @@
+{
+  "run_dir": "results/studies/screening_stage1/runs/s2_lex_ppo/seed_1",
+  "sandbox": "S2",
+  "episode": 300,
+  "best_score": -0.6598090086305964,
+  "best_episode": 199,
+  "phat_pretrained": false,
+  "transitions": 2678,
+  "critic_updates": 910,
+  "actor_updates": 300,
+  "wall_s": 118.99189901351929,
+  "torch_version": "2.1.2",
+  "parameter_counts": {
+    "pi": 73218,
+    "v_t": 73217,
+    "v_c": 73217,
+    "phat": 6017
+  },
+  "wall_s_this_invocation": 119.46179509162903
+}

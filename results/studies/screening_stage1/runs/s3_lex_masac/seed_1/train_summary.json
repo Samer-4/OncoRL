@@ -1,0 +1,23 @@
+{
+  "run_dir": "results/studies/screening_stage1/runs/s3_lex_masac/seed_1",
+  "sandbox": "S3",
+  "episode": 300,
+  "best_score": -0.6113351213104272,
+  "best_episode": 299,
+  "phat_pretrained": true,
+  "transitions": 2729,
+  "critic_updates": 4948,
+  "actor_updates": 4948,
+  "wall_s": 161.5127398967743,
+  "torch_version": "2.1.2",
+  "parameter_counts": {
+    "pi_x": 71426,
+    "pi_o": 70658,
+    "qt1": 73473,
+    "qt2": 73473,
+    "qc1": 73473,
+    "qc2": 73473,
+    "phat": 6017
+  },
+  "wall_s_this_invocation": 162.02881622314453
+}

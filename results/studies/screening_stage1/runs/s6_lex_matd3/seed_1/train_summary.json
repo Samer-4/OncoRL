@@ -1,0 +1,11 @@
+{
+  "run_dir": "results/studies/screening_stage1/runs/s6_lex_matd3/seed_1",
+  "episode": 300,
+  "best_score": -0.5521097769945298,
+  "best_episode": 99,
+  "phat_pretrained": true,
+  "wall_s": 161.61514806747437,
+  "torch_version": "2.1.2",
+  "sandbox": "S6",
+  "wall_s_this_invocation": 162.11216926574707
+}

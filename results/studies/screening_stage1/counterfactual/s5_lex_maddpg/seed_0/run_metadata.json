@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-11-27T06:17:05+00:00",
+  "extra": {
+    "command": "post-run/counterfactual",
+    "sandbox": "S5",
+    "seed": 0
+  },
+  "files": {},
+  "git": {
+    "branch": "research/architecture-screening",
+    "changed_tracked_count": 1,
+    "changed_tracked_paths": [
+      "rc/oncorl/v2rl/contrib/screening/__main__.py"
+    ],
+    "commit": "1e7a6128f8fe0380d1f074de9a5d8cf98e510a72",
+    "describe": "v2rl-snapshot-2026-11-20-54-g1e7a612-dirty",
+    "dirty": true,
+    "untracked_count": 4
+  },
+  "packages": {
+    "DTRGym": "0.1.0",
+    "PyYAML": "6.0.3",
+    "gymnasium": "0.29.1",
+    "matplotlib": "3.7.2",
+    "numpy": "1.25.2",
+    "oncorl": "0.1.0",
+    "pandas": "2.0.3",
+    "scipy": "1.11.1",
+    "torch": "2.1.2"
+  },
+  "platform": {
+    "description": "macOS-14.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "release": "23.3.0",
+    "system": "Darwin"
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": "3.10.20"
+  },
+  "schema": "oncorl.provenance/1",
+  "torch_runtime": {
+    "deterministic_algorithms": false,
+    "num_threads": 1
+  }
+}

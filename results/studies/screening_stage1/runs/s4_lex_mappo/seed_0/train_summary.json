@@ -1,0 +1,21 @@
+{
+  "run_dir": "results/studies/screening_stage1/runs/s4_lex_mappo/seed_0",
+  "sandbox": "S4",
+  "episode": 300,
+  "best_score": -0.5549703567011443,
+  "best_episode": 199,
+  "phat_pretrained": false,
+  "transitions": 2615,
+  "critic_updates": 910,
+  "actor_updates": 300,
+  "wall_s": 122.13805174827576,
+  "torch_version": "2.1.2",
+  "parameter_counts": {
+    "pi_x": 71170,
+    "pi_o": 70402,
+    "v_t": 73217,
+    "v_c": 73217,
+    "phat": 6017
+  },
+  "wall_s_this_invocation": 122.61025404930115
+}

@@ -1,0 +1,59 @@
+{
+  "config": {
+    "sha256": "b260e9a1a462f4bb506eb15e8d431b52d8d88f36f3e52a4844f26cd50d6d47e2"
+  },
+  "created_utc": "2026-11-27T05:19:04+00:00",
+  "extra": {
+    "command": "train",
+    "resume": false,
+    "sandbox": "S0",
+    "seed": 1
+  },
+  "files": {
+    "configs/screening/stage1/s0.yaml": {
+      "bytes": 621,
+      "sha256": "031591b7b1bd72a60afa9a9cbf33e7027e5bbc2cea1b570f91d850ec396a6969"
+    },
+    "configs/v2rl/pilot.yaml": {
+      "bytes": 2593,
+      "sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859"
+    }
+  },
+  "git": {
+    "branch": "research/architecture-screening",
+    "changed_tracked_count": 1,
+    "changed_tracked_paths": [
+      "rc/oncorl/v2rl/contrib/screening/__main__.py"
+    ],
+    "commit": "1e7a6128f8fe0380d1f074de9a5d8cf98e510a72",
+    "describe": "v2rl-snapshot-2026-11-20-54-g1e7a612-dirty",
+    "dirty": true,
+    "untracked_count": 2
+  },
+  "packages": {
+    "DTRGym": "0.1.0",
+    "PyYAML": "6.0.3",
+    "gymnasium": "0.29.1",
+    "matplotlib": "3.7.2",
+    "numpy": "1.25.2",
+    "oncorl": "0.1.0",
+    "pandas": "2.0.3",
+    "scipy": "1.11.1",
+    "torch": "2.1.2"
+  },
+  "platform": {
+    "description": "macOS-14.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "release": "23.3.0",
+    "system": "Darwin"
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": "3.10.20"
+  },
+  "schema": "oncorl.provenance/1",
+  "torch_runtime": {
+    "deterministic_algorithms": false,
+    "num_threads": 1
+  }
+}

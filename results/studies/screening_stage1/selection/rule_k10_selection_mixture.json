@@ -1,0 +1,13 @@
+{
+  "condition": "mixture",
+  "sel_tumour_control": -0.5435027339528106,
+  "sel_dsn": 8.1325,
+  "sel_prolonged": 0.09,
+  "sel_cum_dose": 555.95,
+  "sel_requested_holds": 0.0,
+  "sel_n_doses": 8.0,
+  "sel_req_hold_share": 0.0,
+  "sel_viol_share": 0.28,
+  "sel_viol_mean_days": 4.125,
+  "episodes": 100
+}
