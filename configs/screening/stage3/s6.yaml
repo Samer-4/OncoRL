@@ -1,0 +1,12 @@
+# Architecture screening (docs/screening_specification.md), sandbox S6: noise-trained lexicographic MATD3 (reference; unchanged lexmarl learner).
+# Stage 3 full experiment: 5 seeds x 3000 episodes (historical schedule). Prepared, NOT run.
+# Research only; simulated patients. Only the schedule overrides the base configuration; every other field keeps the
+# ScreenConfig default (pre-specified hyper-parameters, spec section 5).
+sandbox: S6
+group: s6_lex_matd3_stage3
+base_config: configs/v2rl/pilot.yaml
+base_overrides:
+  train.episodes: 3000
+  train.warmup_episodes: 100
+  train.eval_every_episodes: 250
+  train.checkpoint_every_episodes: 250

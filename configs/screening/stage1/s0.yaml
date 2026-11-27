@@ -1,0 +1,12 @@
+# Architecture screening (docs/screening_specification.md), sandbox S0: noise-trained lexicographic TD3 (reference; unchanged anc_first learner via lexmarl.train).
+# Stage 1 screening: 3 seeds x 300 episodes (spec section 6).
+# Research only; simulated patients. Only the schedule overrides the base configuration; every other field keeps the
+# ScreenConfig default (pre-specified hyper-parameters, spec section 5).
+sandbox: S0
+group: s0_lex_td3
+base_config: configs/v2rl/pilot.yaml
+base_overrides:
+  train.episodes: 300
+  train.warmup_episodes: 30
+  train.eval_every_episodes: 100
+  train.checkpoint_every_episodes: 100
