@@ -1,0 +1,62 @@
+{
+  "config": {
+    "differing_fields": [
+      "base_overrides",
+      "group"
+    ],
+    "effective_experiment_identical": true,
+    "allowed": true
+  },
+  "completion": {
+    "seeds": {
+      "seed_0": {
+        "episodes": 3000,
+        "selection": true
+      },
+      "seed_1": {
+        "episodes": 3000,
+        "selection": true
+      },
+      "seed_2": {
+        "episodes": 3000,
+        "selection": true
+      },
+      "seed_3": {
+        "episodes": 3000,
+        "selection": true
+      },
+      "seed_4": {
+        "episodes": 3000,
+        "selection": true
+      }
+    },
+    "ok": true
+  },
+  "artifacts": {
+    "checked": 93,
+    "mismatched": [],
+    "ok": true
+  },
+  "selection_inputs": {
+    "identical": true,
+    "keys": [
+      "sel_tumour_control",
+      "sel_dsn",
+      "sel_prolonged",
+      "sel_cum_dose",
+      "sel_requested_holds",
+      "sel_n_doses",
+      "sel_req_hold_share",
+      "sel_viol_share",
+      "sel_viol_mean_days"
+    ]
+  },
+  "reproduction": {
+    "episodes": 250,
+    "episodes_0_249_identical": true,
+    "selection_ep249_identical": true,
+    "snapshot_ep249_weights_identical": true,
+    "tensors_compared": 70
+  },
+  "reuse_justified": true
+}

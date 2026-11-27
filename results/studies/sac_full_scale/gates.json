@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-11-27",
+  "commit_base": "130f856",
+  "screening_gates_and_study_tests": {"command": "pytest tests/test_screening.py tests/test_sac_full.py", "passed": 57, "failed": 0},
+  "full_suite": {"command": "pytest -x", "passed": 1368, "failed": 0, "wall_s": 1048},
+  "parity_audit": {"settings": 34, "differing": 11, "path": "results/studies/sac_full_scale/parity/"},
+  "arm_a_reuse": {"reuse_justified": true, "artifacts_checked": 93, "path": "results/studies/sac_full_scale/verification/arm_a_reuse.json"},
+  "smoke": {"arms": ["SAC", "MASAC"], "episodes": 50, "seed": 99, "finite": true, "path": "results/studies/sac_full_scale/smoke/smoke_summary.csv"},
+  "defects_found": []
+}

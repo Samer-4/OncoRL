@@ -1,0 +1,12 @@
+setting,historical coordinated MATD3 (C1),"historical lexicographic MATD3, noise-trained (MAn)","Arm A: lexicographic TD3, noise-trained (LXn, reused)",Arm B: lexicographic SAC,Arm C: lexicographic multi-agent SAC
+training observation noise,clean,"mixture (clean/low/medium/high, uniform per episode)",mixture (same),mixture (same),mixture (same)
+toxicity objective,pooled Lagrangian E[DSN] ≤ κ = 10 (λ dual ascent),patient-level lexicographic: P̂ + max Q_C ≤ B = 10 days,same as MAn (LX gate),same (gate on a sampled action),same (gate on a sampled ceiling)
+tumour objective,tumour − λ·cost (one critic pair),tumour critics Q_T×2 (min),Q_T×2 (min),soft Q_T×2 (min) with entropy,soft Q_T×2 (min) with the oncology entropy only
+agents / coordination,"2: sequential, toxicity reference + oncology adjustment ±20 mg/m²",2: ceiling × fraction,1,1,2: ceiling × fraction
+learning rates (actor / critic),0.0003 / 0.0003,0.0003 / 0.0003,0.0003 / 0.0003,0.0003 / 0.0003 (α 0.0003),0.0003 / 0.0003 (α 0.0003)
+exploration,Gaussian σ 0.15 per actor,Gaussian σ 0.106 on ceiling and fraction,Gaussian σ 0.15,"policy sampling, auto-α (target entropy -1, α₀ 0.1)","policy sampling, auto-α per specialist (target -1, α₀ 0.1)"
+target smoothing / policy delay,0.2 clip 0.5 / 2,0.2/√2 clip 0.5/√2 / 2,0.2 clip 0.5 / 2,none (stochastic target action) / 1,none / 1
+pre-activation bound,none,3,none,"n/a (log σ clipped to [−20, 2])",n/a (log σ clipped)
+checkpoint selection (primary),historical: best TC with mean DSN ≤ 10 (clean selection set),patient-level rule α = 0.10 (mixture selection set),same as MAn,same as MAn,same as MAn
+critics,Q×2 on tumour − λ·cost (min target),"Q_T×2 (min), Q_C×2 (max), P̂","Q_T×2, Q_C×2, P̂","soft Q_T×2, Q_C×2, P̂","soft Q_T×2, Q_C×2, P̂ (centralised)"
+actor parameters,"141,570 (71,169 + 70,401)","141,570 (71,169 + 70,401)","73,217","73,474","142,084 (71,426 + 70,658)"

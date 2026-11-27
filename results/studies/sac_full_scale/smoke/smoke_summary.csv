@@ -1,0 +1,3 @@
+arm,sandbox,episodes,finite,critic_updates,actor_updates,mean_request_last10,requested_hold_share_last10,parameter_counts
+SAC,S1,50,True,348,348,49.51263124785489,0.05333333333333333,"{""pi"": 73474, ""qt1"": 73473, ""qt2"": 73473, ""qc1"": 73473, ""qc2"": 73473, ""phat"": 6017}"
+MASAC,S3,50,True,392,392,54.91183717592926,0.02222222222222222,"{""pi_x"": 71426, ""pi_o"": 70658, ""qt1"": 73473, ""qt2"": 73473, ""qc1"": 73473, ""qc2"": 73473, ""phat"": 6017}"
