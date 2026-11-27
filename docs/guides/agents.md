@@ -48,6 +48,12 @@ The architecture-screening study adds five more (`--plugin oncorl.v2rl.contrib.s
 coordination is a pluggable module (`oncorl.v2rl.contrib.screening.coordination`). See
 [`docs/screening_specification.md`](../screening_specification.md) and [`docs/screening_report.md`](../screening_report.md).
 
+The full-scale study trains `lex_sac` and `lex_masac` for 5 seeds × 3000 episodes with the unchanged screening
+implementations and Stage 3 configurations; `oncorl.v2rl.contrib.sac_full` adds only the parity audit, the reuse
+verification, the campaign, the evaluation plan, the probe and the report. See
+[`docs/sac_full_scale_specification.md`](../sac_full_scale_specification.md) and
+[`docs/sac_full_scale_report.md`](../sac_full_scale_report.md).
+
 The original benchmark's `oncorl.agents.td3.TD3Agent` (AhnChemoEnv, v1) is a **separate legacy implementation** and is
 not registered here. It acts on a different environment, and its constructor, update, action conversion and
 checkpoint format (`format_version` 1) all differ.

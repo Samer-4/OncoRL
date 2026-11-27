@@ -34,7 +34,7 @@ roughly 5% smaller tumour at day 189 (geometric mean). "Matched toxicity" compar
 neutropenia.
 
 1. **No learned policy outperformed a tuned ANC-guided titration rule at matched toxicity** (up to the structured-critic
-   study; see items 5–7 for the exploratory ANC-first, lexicographic multi-agent and screening studies).
+   study; see items 5–8 for the exploratory ANC-first, lexicographic multi-agent, screening and full-scale SAC studies).
    - The best agent, TD3 with a structured critic, was +0.024 relative to the rule: bootstrap 95% [−0.005, +0.057],
      seed-level t [−0.007, +0.056]. That is no detectable difference.
    - Bounded MATD3 was called lower than the rule (−0.030, both intervals exclude zero).
@@ -82,6 +82,16 @@ neutropenia.
    - Multi-agent SAC was the most encouraging (both specialists contributed, no excessive withholding); MADDPG was
      unpromising. No difference from the reference was established with three seeds.
    - [Architecture screening report](docs/screening_report.md)
+8. **Exploratory: at full scale, neither lexicographic SAC nor multi-agent SAC improved on noise-trained
+   lexicographic TD3.**
+   - Five seeds × 3000 episodes under noisy observations. Multi-agent SAC was −0.058 relative to noise-trained
+     lexicographic TD3, and single-agent SAC −0.056. Both differences were called lower, and both survived a
+     Bonferroni correction, two alternative rule frontiers, every checkpoint rule and every ANC model.
+   - Multi-agent SAC versus single-agent SAC: −0.003, within ±0.05. Multi-agent SAC versus the tuned rule: +0.021,
+     not established.
+   - The toxicity specialist was useful. The oncology specialist added nothing over always dosing at the ceiling.
+     Withholding fell relative to lexicographic MATD3 but stayed well above the single-agent arms.
+   - [Full-scale SAC report](docs/sac_full_scale_report.md)
 
 <p align="center">
   <img src="results/v2rl/structured_critic/online/report/fig_contrasts.png" width="720"

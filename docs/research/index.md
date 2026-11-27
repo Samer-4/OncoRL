@@ -35,6 +35,7 @@ interval exclude zero. Earlier reports used the bootstrap alone ([E2](errata.md#
 | S16 | 2026-11-24 | ANC-first formulations (lexicographic, patient-constrained, shield, rate limit) | exploratory: lexicographic TD3 above the rule on clean observations (+0.121; +0.081 vs a hindsight frontier), not robust to noise | [`anc_first_k10_report.md`](../anc_first_k10_report.md) |
 | S17 | 2026-11-25/26 | lexicographic MATD3, κ = 4 TD3 control, noise-aware training | exploratory: MATD3 below lexicographic TD3 (−0.035, called); noise-trained lexicographic TD3 restores robustness (+0.041); LX not explained by a lower operating point | [`lexmarl_report.md`](../lexmarl_report.md) |
 | S18 | 2026-11-26/27 | isolated architecture screening, Stage 1 (TD3, SAC, PPO, MASAC, MAPPO, MADDPG, MATD3) | triage: all seven pass the gates; MASAC, SAC and TD3 promising; MADDPG unpromising; no superiority established | [`screening_report.md`](../screening_report.md) |
+| S19 | 2026-11-27 | full-scale lexicographic SAC and multi-agent SAC (5 seeds × 3000 episodes) | exploratory: both below noise-trained lexicographic TD3 (MASAC −0.058, SAC −0.056, called, robust); MASAC ≈ SAC; not established against the rule | [`sac_full_scale_report.md`](../sac_full_scale_report.md) |
 
 Dates come from the reports where they state one; otherwise from the timestamps of the results files. S0's runs date
 from 2026-11-02 (v1 README), committed in `515e66d`.
@@ -61,6 +62,8 @@ flowchart LR
   S14 --> S16["S16 ANC-first formulations"]
   S16 --> S17["S17 lexicographic multi-agent"]
   S17 --> S18["S18 architecture screening"]
+  S18 --> S19["S19 full-scale SAC / MASAC"]
+  S17 -. "reuses LXn runs (Arm A)" .-> S19
   S4 -. "reuses TD3 runs (A1)" .-> S7
   S7 -. "reuses coordinated runs (C1)" .-> S14
 ```
@@ -299,7 +302,33 @@ The canonical TD3 arm used by every later study (A1, `results/v2rl/pilot/td3_cle
   - screening only; no contrast against the reference is called;
   - the reference itself is far from its 3000-episode level;
   - PPO and MAPPO use a flagged different (state-level) formulation;
-  - Stage 2 and Stage 3 are configured and need review.
+  - Stage 2 was skipped by decision; Stage 3 of S0, S1 and S3 became S19 (S0 by verified reuse).
+
+### S19 · Full-scale lexicographic SAC and multi-agent SAC
+
+- **Specification / report:** [`sac_full_scale_specification.md`](../sac_full_scale_specification.md) (pre-registered,
+  commit `7fc3194`); [`sac_full_scale_report.md`](../sac_full_scale_report.md).
+- **Code / config / data:** `src/oncorl/v2rl/contrib/sac_full/` (parity audit, reuse verification, campaign,
+  evaluation plan, probe, report) with the unchanged screening sandboxes and `configs/screening/stage3/s1.yaml`,
+  `s3.yaml`; `configs/studies/sac_full_scale.yaml`, `scripts/sac_full_scale.sh`; `results/studies/sac_full_scale/`.
+- **Cohorts:** train 0; validation 0–24 (selection), 25–99 (not independent: it chose the shortlist), 100–199
+  (primary). No new index.
+- **Design:**
+  - Arm A (noise-trained lexicographic TD3) reuses the S17 LXn runs. The reuse was verified by configuration
+    equivalence, 93 artifact hashes and a bit-identical 250-episode reproduction.
+  - Arms B (SAC) and C (MASAC) are fresh runs, 5 seeds × 3000 episodes each.
+- **Findings** (medium noise, validation 100–199, patient-level-rule checkpoints):
+  - MASAC − LXn −0.058 and SAC − LXn −0.056: called lower, Bonferroni-robust, robust to the dense and hindsight
+    frontiers, every checkpoint rule and every ANC model;
+  - MASAC − SAC −0.003, within ±0.05; MASAC − rule +0.021 and SAC − rule +0.023, not established;
+  - the toxicity specialist is useful (+0.15 over a fixed 100 ceiling);
+  - the oncology specialist adds no matched-toxicity value beyond dosing at the ceiling;
+  - withholding is lower than lexicographic MATD3's but higher than the single-agent arms';
+  - tumour critics remain at chance for dose direction.
+- **Caveats:**
+  - exploratory, on reused validation patients;
+  - checkpoint selection is noisy (MASAC seed 2's primary checkpoint is episode 249);
+  - the attribution control (capacity- and decomposition-matched single-agent SAC) is specified but was not run.
 
 ## Glossary
 
