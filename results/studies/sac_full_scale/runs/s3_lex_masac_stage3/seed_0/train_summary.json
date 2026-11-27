@@ -1,0 +1,23 @@
+{
+  "run_dir": "results/studies/sac_full_scale/runs/s3_lex_masac_stage3/seed_0",
+  "sandbox": "S3",
+  "episode": 3000,
+  "best_score": -0.6012035407022538,
+  "best_episode": 749,
+  "phat_pretrained": true,
+  "transitions": 26947,
+  "critic_updates": 52192,
+  "actor_updates": 52192,
+  "wall_s": 2162.084405183792,
+  "torch_version": "2.1.2",
+  "parameter_counts": {
+    "pi_x": 71426,
+    "pi_o": 70658,
+    "qt1": 73473,
+    "qt2": 73473,
+    "qc1": 73473,
+    "qc2": 73473,
+    "phat": 6017
+  },
+  "wall_s_this_invocation": 2162.909408092499
+}

@@ -1,0 +1,12 @@
+{
+  "pls_episode": 2999,
+  "pls_reason": "feasible: highest TC",
+  "historical_episode": 2749,
+  "kappa": 10.0,
+  "alpha": 0.1,
+  "rule_cum_dose_selection": 555.95,
+  "pls_checkpoint": "snapshots/ep_2999.pt",
+  "historical_checkpoint": "snapshots/ep_2749.pt",
+  "train_noise": "mixture",
+  "stage": "screening"
+}

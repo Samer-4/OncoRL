@@ -1,0 +1,14 @@
+{
+  "selection": {
+    "pls_episode": 999,
+    "pls_reason": "no feasible checkpoint: smallest violation share",
+    "historical_episode": 2749,
+    "kappa": 10.0,
+    "alpha": 0.1,
+    "rule_cum_dose_selection": 555.95,
+    "pls_checkpoint": "snapshots/ep_0999.pt",
+    "historical_checkpoint": "snapshots/ep_2749.pt",
+    "train_noise": "mixture",
+    "stage": "screening"
+  }
+}

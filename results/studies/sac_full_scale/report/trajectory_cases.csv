@@ -1,0 +1,9 @@
+case,patient_id,anc_set,arm,policy,tumour_control,dsn_days,cum_dose
+sensitive,validation-00146,hansson_2010,D,tuned_titrate_k10,-0.305779,9.0,380.0
+sensitive,validation-00146,hansson_2010,LXn,lex_noise_k10/seed_0,-0.298396,9.0,300.414
+sensitive,validation-00146,hansson_2010,SAC,s1_lex_sac_stage3/seed_0,-0.325402,2.25,282.105
+sensitive,validation-00146,hansson_2010,MASAC,s3_lex_masac_stage3/seed_0,-0.302294,14.5,435.537
+tolerant,validation-00157,ozawa_2007,D,tuned_titrate_k10,-0.202993,0.0,640.0
+tolerant,validation-00157,ozawa_2007,LXn,lex_noise_k10/seed_0,-0.38239,0.0,462.787
+tolerant,validation-00157,ozawa_2007,SAC,s1_lex_sac_stage3/seed_0,-0.336034,0.0,420.263
+tolerant,validation-00157,ozawa_2007,MASAC,s3_lex_masac_stage3/seed_0,-0.266779,0.0,484.357

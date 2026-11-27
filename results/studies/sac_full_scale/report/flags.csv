@@ -1,0 +1,21 @@
+label,seed,flags
+LXn,0,
+LXn,1,
+LXn,2,
+LXn,3,
+LXn,4,
+MAn,0,toxicity-specialist collapse
+MAn,1,toxicity-specialist collapse
+MAn,2,
+MAn,3,toxicity-specialist collapse
+MAn,4,
+SAC,0,
+SAC,1,
+SAC,2,
+SAC,3,
+SAC,4,
+MASAC,0,
+MASAC,1,
+MASAC,2,
+MASAC,3,
+MASAC,4,

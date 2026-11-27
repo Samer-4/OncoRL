@@ -1,0 +1,73 @@
+{
+  "resources_free_level_min": 30.0,
+  "resources_free_level_max": 50.0,
+  "resources_swap_used_mb_min": 6859.12,
+  "resources_swap_used_mb_max": 9047.0,
+  "resources_load1_min": 4.08251953125,
+  "resources_load1_max": 14.32080078125,
+  "resources_active_min": 0.0,
+  "resources_active_max": 4.0,
+  "resources_paused_min": 0.0,
+  "resources_paused_max": 0.0,
+  "resources_samples": 202,
+  "resources_hours": 1.6880739294158087,
+  "resources_post_free_level_min": 30.0,
+  "resources_post_free_level_max": 40.0,
+  "resources_post_swap_used_mb_min": 6859.12,
+  "resources_post_swap_used_mb_max": 8608.69,
+  "resources_post_load1_min": 4.08935546875,
+  "resources_post_load1_max": 47.47705078125,
+  "resources_post_active_min": 0.0,
+  "resources_post_active_max": 4.0,
+  "resources_post_paused_min": 0.0,
+  "resources_post_paused_max": 0.0,
+  "resources_post_samples": 147,
+  "resources_post_hours": 1.0507230746746063,
+  "resources_probe_free_level_min": 31.0,
+  "resources_probe_free_level_max": 37.0,
+  "resources_probe_swap_used_mb_min": 8199.06,
+  "resources_probe_swap_used_mb_max": 8606.69,
+  "resources_probe_load1_min": 6.296875,
+  "resources_probe_load1_max": 47.4384765625,
+  "resources_probe_active_min": 0.0,
+  "resources_probe_active_max": 3.0,
+  "resources_probe_paused_min": 0.0,
+  "resources_probe_paused_max": 0.0,
+  "resources_probe_samples": 36,
+  "resources_probe_hours": 0.29719270937972597,
+  "thermal_samples": 127,
+  "thermal_warnings": 0,
+  "campaigns": [
+    {
+      "finished_utc": "2026-11-27T09:43:45Z",
+      "jobs": 10,
+      "failed": 0,
+      "incidents": 0
+    },
+    {
+      "finished_utc": "2026-11-27T09:55:00Z",
+      "jobs": 8,
+      "failed": 0,
+      "incidents": 0
+    },
+    {
+      "finished_utc": "2026-11-27T10:02:30Z",
+      "jobs": 10,
+      "failed": 0,
+      "incidents": 0
+    },
+    {
+      "finished_utc": "2026-11-27T10:09:35Z",
+      "jobs": 10,
+      "failed": 0,
+      "incidents": 0
+    }
+  ],
+  "new_runs": 10,
+  "new_cpu_hours": 5.472052357594172,
+  "new_paused_hours": 0.0,
+  "new_transitions": 260821,
+  "new_patient_days": 5670000,
+  "new_critic_updates": 504710,
+  "new_actor_updates": 504710
+}

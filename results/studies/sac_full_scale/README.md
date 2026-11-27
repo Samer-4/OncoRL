@@ -17,8 +17,10 @@ Specification: [`docs/sac_full_scale_specification.md`](../../../docs/sac_full_s
 | `counterfactual/s3_lex_masac_stage3/seed_<k>/` | specialist replacements (oncology := ceiling, toxicity := 100), validation 100–199, clean and medium | rows: no |
 | `probe/` | critic dose-direction probe: per-seed rows (no), pairs, summary, paired differences (yes) | partly |
 | `report/` | tables, figures, primary family, claims, `summary.json` | yes |
-| `resources.csv`, `launcher_summary.json` | launcher resource log and job records | yes |
-| `logs/` | stdout logs | no |
+| `resources.csv`, `resources_post.csv`, `resources_probe.csv`, `launcher_summary.json` | launcher resource logs (training; post-processing and probe campaigns) and job records | yes |
+| `thermal.csv` | `pmset -g therm` and the free-memory level every 60 s during the campaigns | yes |
+| `gates.json` | pre-training gate record | yes |
+| `logs/` | stdout logs (`campaign_post.log` and `campaign_post2.log`: the two post-processing campaigns) | no |
 | `ARTIFACTS.sha256` | SHA-256 of every gitignored file above | yes |
 
 Groups: Arm B `s1_lex_sac_stage3`, Arm C `s3_lex_masac_stage3`. Arm A (`lex_noise_k10`) lives in

@@ -1,0 +1,318 @@
+{
+  "campaigns": [
+    {
+      "finished_utc": "2026-11-27T09:43:45Z",
+      "jobs": [
+        {
+          "name": "train/SAC/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1664.980740070343,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/SAC/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1695.14586019516,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/SAC/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1649.8853960037231,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/SAC/seed_3",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1624.7558319568634,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/SAC/seed_4",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 2052.4425082206726,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/MASAC/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 2168.076450109482,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/MASAC/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 2122.8502728939056,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/MASAC/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 2122.8341858386993,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/MASAC/seed_3",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 2294.135549068451,
+          "paused_s": 0.0
+        },
+        {
+          "name": "train/MASAC/seed_4",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 2304.28169298172,
+          "paused_s": 0.0
+        }
+      ],
+      "incidents": [],
+      "max_workers": 4,
+      "thresholds": {
+        "start": 20,
+        "pause": 10,
+        "resume": 20
+      }
+    },
+    {
+      "finished_utc": "2026-11-27T09:55:00Z",
+      "jobs": [
+        {
+          "name": "post/SAC/seed_0",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/SAC/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1079.1930348873138,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/SAC/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1079.1937527656555,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/SAC/seed_3",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1079.1923739910126,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/SAC/seed_4",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1079.1887679100037,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/MASAC/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1828.2959048748016,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/MASAC/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1828.2947170734406,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/MASAC/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1838.3980209827423,
+          "paused_s": 0.0
+        }
+      ],
+      "incidents": [],
+      "max_workers": 4,
+      "thresholds": {
+        "start": 20,
+        "pause": 10,
+        "resume": 20
+      }
+    },
+    {
+      "finished_utc": "2026-11-27T10:02:30Z",
+      "jobs": [
+        {
+          "name": "probe/SAC/seed_0",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/SAC/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 411.4351370334625,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/SAC/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 411.43079924583435,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/SAC/seed_3",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 411.42679619789124,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/SAC/seed_4",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 371.5966200828552,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/MASAC/seed_0",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 361.5296230316162,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/MASAC/seed_1",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 366.56303310394287,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/MASAC/seed_2",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 296.84347200393677,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/MASAC/seed_3",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 286.7820339202881,
+          "paused_s": 0.0
+        },
+        {
+          "name": "probe/MASAC/seed_4",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 291.8144850730896,
+          "paused_s": 0.0
+        }
+      ],
+      "incidents": [],
+      "max_workers": 3,
+      "thresholds": {
+        "start": 20,
+        "pause": 10,
+        "resume": 20
+      }
+    },
+    {
+      "finished_utc": "2026-11-27T10:09:35Z",
+      "jobs": [
+        {
+          "name": "post/SAC/seed_0",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/SAC/seed_1",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/SAC/seed_2",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/SAC/seed_3",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/SAC/seed_4",
+          "status": "done-before",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/MASAC/seed_0",
+          "status": "skipped-duplicate",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/MASAC/seed_1",
+          "status": "skipped-duplicate",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/MASAC/seed_2",
+          "status": "skipped-duplicate",
+          "returncode": null,
+          "wall_s": null,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/MASAC/seed_3",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1498.2485711574554,
+          "paused_s": 0.0
+        },
+        {
+          "name": "post/MASAC/seed_4",
+          "status": "done",
+          "returncode": 0,
+          "wall_s": 1503.2599003314972,
+          "paused_s": 0.0
+        }
+      ],
+      "incidents": [],
+      "max_workers": 2,
+      "thresholds": {
+        "start": 20,
+        "pause": 10,
+        "resume": 20
+      }
+    }
+  ]
+}

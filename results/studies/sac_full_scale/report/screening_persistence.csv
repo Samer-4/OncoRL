@@ -1,0 +1,3 @@
+arm,sandbox,stage1_class,stage1_adj,stage1_minus_S0,stage1_seed_adj,full_confirm_adj,full_confirm_minus_LXn,full_confirm_boot,full_confirm_t,full_confirm_called,full_report_adj,full_report_minus_LXn,full_report_boot,full_report_t,full_report_called
+SAC,S1,PROMISING,0.0049978224123421,0.0040251079405278,+0.013;-0.057;+0.060,0.009654068904890359,-0.054409218096521605,"[-0.087, -0.023]","[-0.086, -0.023]",lower,0.023160164065725252,-0.05553421603821784,"[-0.084, -0.033]","[-0.075, -0.037]",lower
+MASAC,S3,PROMISING,0.0352550028533739,0.0342822883815596,+0.016;+0.051;+0.038,-0.0034872949066354353,-0.0675505819080474,"[-0.100, -0.042]","[-0.097, -0.038]",lower,0.020552662132765298,-0.0581417179711778,"[-0.086, -0.034]","[-0.084, -0.032]",lower

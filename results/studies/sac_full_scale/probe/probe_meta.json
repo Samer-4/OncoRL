@@ -1,0 +1,21 @@
+{
+  "states_per_seed": 200,
+  "deltas": [
+    -20.0,
+    -10.0,
+    10.0,
+    20.0
+  ],
+  "material": {
+    "tumour": 0.005,
+    "objective": 0.005,
+    "toxicity": 0.03571428571428571
+  },
+  "continuations": 14965,
+  "arms": [
+    "LXn",
+    "MASAC",
+    "SAC"
+  ],
+  "lxn_rows_from": "results/studies/lexmarl_k10/probe/probe_rows.csv"
+}

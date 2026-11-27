@@ -1,0 +1,67 @@
+{
+  "created_utc": "2026-11-27T09:24:12+00:00",
+  "extra": {
+    "arm": "B",
+    "command": "sac_full post-run/evaluate",
+    "seed": 4,
+    "selection": {
+      "alpha": 0.1,
+      "historical_checkpoint": "snapshots/ep_2499.pt",
+      "historical_episode": 2499,
+      "kappa": 10.0,
+      "pls_checkpoint": "snapshots/ep_1499.pt",
+      "pls_episode": 1499,
+      "pls_reason": "feasible: highest TC",
+      "rule_cum_dose_selection": 555.95,
+      "stage": "screening",
+      "train_noise": "mixture"
+    },
+    "tasks": 3000
+  },
+  "files": {
+    "configs/v2rl/pilot.yaml": {
+      "bytes": 2593,
+      "sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859"
+    }
+  },
+  "git": {
+    "branch": "research/sac-full-scale",
+    "changed_tracked_count": 4,
+    "changed_tracked_paths": [
+      "ocs/guides/agents.md",
+      "src/oncorl/v2rl/contrib/sac_full/__main__.py",
+      "src/oncorl/v2rl/contrib/sac_full/report.py",
+      "tests/test_sac_full.py"
+    ],
+    "commit": "7fc31940a952411fe5544abd615ab705ddb1f28f",
+    "describe": "v2rl-snapshot-2026-11-20-58-g7fc3194-dirty",
+    "dirty": true,
+    "untracked_count": 5
+  },
+  "packages": {
+    "DTRGym": "0.1.0",
+    "PyYAML": "6.0.3",
+    "gymnasium": "0.29.1",
+    "matplotlib": "3.7.2",
+    "numpy": "1.25.2",
+    "oncorl": "0.1.0",
+    "pandas": "2.0.3",
+    "scipy": "1.11.1",
+    "torch": "2.1.2"
+  },
+  "platform": {
+    "description": "macOS-14.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "release": "23.3.0",
+    "system": "Darwin"
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": "3.10.20"
+  },
+  "schema": "oncorl.provenance/1",
+  "torch_runtime": {
+    "deterministic_algorithms": false,
+    "num_threads": 1
+  }
+}

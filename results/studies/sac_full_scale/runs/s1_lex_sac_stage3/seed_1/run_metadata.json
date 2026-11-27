@@ -1,0 +1,57 @@
+{
+  "config": {
+    "sha256": "dbb42ad34a6bfbf11595692870f69bd0ecfb497058beb5a6238287ee869f2250"
+  },
+  "created_utc": "2026-11-27T08:02:10+00:00",
+  "extra": {
+    "command": "train",
+    "resume": false,
+    "sandbox": "S1",
+    "seed": 1
+  },
+  "files": {
+    "configs/screening/stage3/s1.yaml": {
+      "bytes": 588,
+      "sha256": "f214ec5ac99cc7b658a3682ec1d4893392b6e847c6a569f196fb9be640425f62"
+    },
+    "configs/v2rl/pilot.yaml": {
+      "bytes": 2593,
+      "sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859"
+    }
+  },
+  "git": {
+    "branch": "research/sac-full-scale",
+    "changed_tracked_count": 0,
+    "changed_tracked_paths": [],
+    "commit": "7fc31940a952411fe5544abd615ab705ddb1f28f",
+    "describe": "v2rl-snapshot-2026-11-20-58-g7fc3194",
+    "dirty": false,
+    "untracked_count": 2
+  },
+  "packages": {
+    "DTRGym": "0.1.0",
+    "PyYAML": "6.0.3",
+    "gymnasium": "0.29.1",
+    "matplotlib": "3.7.2",
+    "numpy": "1.25.2",
+    "oncorl": "0.1.0",
+    "pandas": "2.0.3",
+    "scipy": "1.11.1",
+    "torch": "2.1.2"
+  },
+  "platform": {
+    "description": "macOS-14.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "release": "23.3.0",
+    "system": "Darwin"
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": "3.10.20"
+  },
+  "schema": "oncorl.provenance/1",
+  "torch_runtime": {
+    "deterministic_algorithms": false,
+    "num_threads": 1
+  }
+}
