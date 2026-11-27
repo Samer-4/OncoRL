@@ -34,7 +34,7 @@ roughly 5% smaller tumour at day 189 (geometric mean). "Matched toxicity" compar
 neutropenia.
 
 1. **No learned policy outperformed a tuned ANC-guided titration rule at matched toxicity** (up to the structured-critic
-   study; see items 5 and 6 for the exploratory ANC-first and lexicographic multi-agent studies).
+   study; see items 5–7 for the exploratory ANC-first, lexicographic multi-agent and screening studies).
    - The best agent, TD3 with a structured critic, was +0.024 relative to the rule: bootstrap 95% [−0.005, +0.057],
      seed-level t [−0.007, +0.056]. That is no detectable difference.
    - Bounded MATD3 was called lower than the rule (−0.030, both intervals exclude zero).
@@ -75,6 +75,13 @@ neutropenia.
    - Lexicographic TD3 also beat population-constrained TD3 run at similar toxicity (κ = 4) by +0.052, so its earlier
      gain was not just a lower operating point.
    - [Lexicographic multi-agent report](docs/lexmarl_report.md)
+7. **Exploratory: an isolated architecture-screening platform, with a 300-episode screen of seven architectures.**
+   - Lexicographic TD3, SAC, PPO, multi-agent SAC, MAPPO, MADDPG and MATD3 share the problem, the noise-trained
+     lexicographic foundation and one coordination mechanism, in isolated processes. All passed 50 correctness and
+     isolation gates.
+   - Multi-agent SAC was the most encouraging (both specialists contributed, no excessive withholding); MADDPG was
+     unpromising. No difference from the reference was established with three seeds.
+   - [Architecture screening report](docs/screening_report.md)
 
 <p align="center">
   <img src="results/v2rl/structured_critic/online/report/fig_contrasts.png" width="720"

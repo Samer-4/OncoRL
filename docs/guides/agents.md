@@ -43,6 +43,11 @@ The single-agent arms of that study reuse `td3_lex` unchanged, and the κ = 4 co
 by the frozen trainer. See [`docs/lexmarl_specification.md`](../lexmarl_specification.md) and
 [`docs/lexmarl_report.md`](../lexmarl_report.md).
 
+The architecture-screening study adds five more (`--plugin oncorl.v2rl.contrib.screening`): `lex_sac`, `lex_ppo`,
+`lex_masac`, `lex_mappo` and `lex_maddpg` (lexicographic SAC, PPO, multi-agent SAC, MAPPO and MADDPG). Two-specialist
+coordination is a pluggable module (`oncorl.v2rl.contrib.screening.coordination`). See
+[`docs/screening_specification.md`](../screening_specification.md) and [`docs/screening_report.md`](../screening_report.md).
+
 The original benchmark's `oncorl.agents.td3.TD3Agent` (AhnChemoEnv, v1) is a **separate legacy implementation** and is
 not registered here. It acts on a different environment, and its constructor, update, action conversion and
 checkpoint format (`format_version` 1) all differ.

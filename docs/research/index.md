@@ -34,6 +34,7 @@ interval exclude zero. Earlier reports used the bootstrap alone ([E2](errata.md#
 | S15 | 2026-11-16 | Hugging Face showcase | educational display of 12 selected patients; not evidence | [`showcase/README.md`](../../showcase/README.md) |
 | S16 | 2026-11-24 | ANC-first formulations (lexicographic, patient-constrained, shield, rate limit) | exploratory: lexicographic TD3 above the rule on clean observations (+0.121; +0.081 vs a hindsight frontier), not robust to noise | [`anc_first_k10_report.md`](../anc_first_k10_report.md) |
 | S17 | 2026-11-25/26 | lexicographic MATD3, κ = 4 TD3 control, noise-aware training | exploratory: MATD3 below lexicographic TD3 (−0.035, called); noise-trained lexicographic TD3 restores robustness (+0.041); LX not explained by a lower operating point | [`lexmarl_report.md`](../lexmarl_report.md) |
+| S18 | 2026-11-26/27 | isolated architecture screening, Stage 1 (TD3, SAC, PPO, MASAC, MAPPO, MADDPG, MATD3) | triage: all seven pass the gates; MASAC, SAC and TD3 promising; MADDPG unpromising; no superiority established | [`screening_report.md`](../screening_report.md) |
 
 Dates come from the reports where they state one; otherwise from the timestamps of the results files. S0's runs date
 from 2026-11-02 (v1 README), committed in `515e66d`.
@@ -59,6 +60,7 @@ flowchart LR
   S14 --> S15["S15 showcase"]
   S14 --> S16["S16 ANC-first formulations"]
   S16 --> S17["S17 lexicographic multi-agent"]
+  S17 --> S18["S18 architecture screening"]
   S4 -. "reuses TD3 runs (A1)" .-> S7
   S7 -. "reuses coordinated runs (C1)" .-> S14
 ```
@@ -280,6 +282,24 @@ The canonical TD3 arm used by every later study (A1, `results/v2rl/pilot/td3_cle
   - tumour critics still at chance;
   - severity (prolonged neutropenia, nadirs) not improved;
   - the withholding mechanism is supported by decision-level evidence but was not isolated by a training intervention.
+
+### S18 · Isolated architecture screening (Stage 1)
+
+- **Specification / report:** [`screening_specification.md`](../screening_specification.md) (pre-registered, commit
+  `6fc8227`); [`screening_report.md`](../screening_report.md).
+- **Code / config / data:** `src/oncorl/v2rl/contrib/screening/`, `configs/screening/` (Stages 1–3),
+  `configs/studies/screening_stage1.yaml`, `scripts/screening_stage1.sh`; `results/studies/screening_stage1/`.
+- **Cohorts:** train 0; validation 0–24 (selection) and 25–99 (screening); validation 100–199 not used.
+- **Findings** (3 seeds × 300 episodes, medium noise):
+  - all seven sandboxes pass 50 correctness and isolation gates;
+  - PROMISING: TD3 (reference), SAC, multi-agent SAC. INCONCLUSIVE: PPO, MAPPO, MATD3. UNPROMISING: MADDPG.
+  - Under the same ceiling × fraction coordination, withholding depends on the algorithm: deterministic toxicity
+    specialists withhold, the entropy-regularised one does not.
+- **Caveats:**
+  - screening only; no contrast against the reference is called;
+  - the reference itself is far from its 3000-episode level;
+  - PPO and MAPPO use a flagged different (state-level) formulation;
+  - Stage 2 and Stage 3 are configured and need review.
 
 ## Glossary
 
