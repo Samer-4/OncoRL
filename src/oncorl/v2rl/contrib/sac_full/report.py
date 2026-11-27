@@ -70,7 +70,7 @@ PRIMARY_VIEW = "pls/report/medium"
 COLORS = {"LXn": "#eb6834", "SAC": "#2a78d6", "MASAC": "#1baf7a", "MAn": "#6250d6", "D": "#333333"}
 FAINT = "#b9b9b4"
 INK, MUTED, GRIDC = "#222222", "#6b6b6b", "#e4e4e0"
-CF = {"o_ceiling": "MASAC·Oc", "x_100": "MASAC·X100"}
+CF = {"o_ceiling": "MASAC_Oc", "x_100": "MASAC_X100"}
 
 
 # ------------------------------------------------------------------------------------------------ loading
@@ -81,6 +81,14 @@ def _parts() -> list[Path]:
     return out
 
 
+VISIT_COLS = {"policy", "group", "source", "noise", "seed", "patient_id", "anc_set", "visit", "visit_day", "dose",
+              "held", "hold_reason", "anc_visit_true", "anc_visit_measured", "severe_days", "dt_days"}
+
+
+def _visit_col(c: str) -> bool:  # the columns the patient-level, specialist and trajectory analyses read
+    return c in VISIT_COLS or c.startswith(("sc_", "mx_", "af_"))
+
+
 def load(visits: bool = True) -> tuple[pd.DataFrame, pd.DataFrame | None]:
     keep = {GROUPS[k] for k in COMP_ARMS}
     keep |= {g + "@last" for g in keep} | set(RULES)
@@ -88,14 +96,14 @@ def load(visits: bool = True) -> tuple[pd.DataFrame, pd.DataFrame | None]:
     ep = ep[ep.group.isin(keep) & ep.source.isin(["report", "confirm"])]
     eps, viss = [ep], []
     if visits:
-        v = pd.read_csv(COMP / "visits.csv.gz", low_memory=False)
+        v = pd.read_csv(COMP / "visits.csv.gz", low_memory=False, usecols=_visit_col)
         viss.append(v[v.group.isin(keep) & v.source.isin(["report", "confirm"])])
     for part in _parts():
         if not (part / "episodes.csv").exists():
             continue
         eps.append(pd.read_csv(part / "episodes.csv"))
         if visits:
-            viss.append(pd.read_csv(part / "visits.csv.gz", low_memory=False))
+            viss.append(pd.read_csv(part / "visits.csv.gz", low_memory=False, usecols=_visit_col))
     ep = pd.concat(eps, ignore_index=True)
     vis = None
     if visits:
@@ -279,7 +287,10 @@ def per_anc_model(store: dict, tags=(PRIMARY_VIEW, "pls/report/clean")) -> pd.Da
         if tag not in store:
             continue
         rows, present, *_ = store[tag]
-        de = make_design(present, [(x, y) for _, x, y in PRIMARY])
+        cons = [(x, y) for _, x, y in PRIMARY] + [("LXn", "D"), ("MAn", "D")]
+        if not any(x in present and (y == "D" or y in present) for x, y in cons):
+            continue
+        de = make_design(present, cons)
         for anc in sorted(rows.anc_set.unique()):
             ct, at, _ = stats(rows[rows.anc_set == anc], de, tag)
             out.append(ct[ct.metric.isin(["adj", "tc", "dsn"])].assign(anc_set=anc))
@@ -298,7 +309,7 @@ METRICS = {"viol_share": ("viol", None), "excess_days": ("excess", None), "prolo
 def metric_contrasts(v: pd.DataFrame, present: list[str], tag: str) -> pd.DataFrame:
     """Patient-level safety metrics with both intervals for the primary pairs (the metric replaces tumour control
     in a Panel; subgroup metrics restrict every arm and rule to the same patient × ANC pairs)."""
-    dd = make_design(present, [(x, y) for _, x, y in PRIMARY] + [("LXn", "D"), ("MAn", "D")],
+    dd = make_design(present, [(x, y) for _, x, y in PRIMARY] + [("LXn", "D"), ("MAn", "D"), ("MASAC", "MAn")],
                      name="sac_full_patient_metrics")
     base = v[v.group != "fixed_100"]
     out = []
@@ -348,6 +359,35 @@ def masac_specialists(vis: pd.DataFrame, rows: pd.DataFrame, ep_all: pd.DataFram
     return pd.DataFrame(out)
 
 
+CRITIC_COLS = {"sc": ("sc_qt", "sc_qc"), "af": ("af_qt", "af_qx"), "mx": ("mx_qt", "mx_qc")}
+
+
+def critic_errors(vis: pd.DataFrame, rows: pd.DataFrame, tag: str) -> pd.DataFrame:
+    """First-visit critic values against the realised episode returns (γ = 1 per cycle, so both are undiscounted
+    sums of the same reward components): tumour critic Q_T1 − tumour return and toxicity critic Q_C1 − cost return,
+    with their correlations across patient-episodes, per arm and seed."""
+    out = []
+    for lab in sorted(set(rows.label.dropna())):
+        r = rows[rows.label == lab]
+        x = vis[vis.policy.isin(set(r.policy)) & (vis.visit == 0) & vis.source.isin(set(r.source)) &
+                vis.noise.isin(set(r.noise))]
+        cols = next((c for c in CRITIC_COLS.values() if c[0] in x and x[c[0]].notna().any()), None)
+        if cols is None:
+            continue
+        m = x[["policy", "patient_id", "anc_set", *cols]].merge(
+            r[["policy", "patient_id", "anc_set", "tumour_return", "cost_return", "seed"]],
+            on=["policy", "patient_id", "anc_set"])
+        for s, g in m.groupby("seed"):
+            out.append({"view": tag, "label": lab, "seed": int(s), "episodes": len(g),
+                        "qt_minus_tumour_return": float((g[cols[0]] - g.tumour_return).mean()),
+                        "qt_abs_error": float((g[cols[0]] - g.tumour_return).abs().mean()),
+                        "qt_corr": float(np.corrcoef(g[cols[0]], g.tumour_return)[0, 1]),
+                        "qc_minus_cost_return": float((g[cols[1]] - g.cost_return).mean()),
+                        "qc_abs_error": float((g[cols[1]] - g.cost_return).abs().mean()),
+                        "qc_corr": float(np.corrcoef(g[cols[1]], g.cost_return)[0, 1])})
+    return pd.DataFrame(out)
+
+
 def interventions(ep: pd.DataFrame, vis: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """MASAC against its two paired specialist replacements (oncology := ceiling, toxicity := 100)."""
     g = GROUPS["MASAC"]
@@ -377,6 +417,36 @@ def interventions(ep: pd.DataFrame, vis: pd.DataFrame) -> tuple[pd.DataFrame, pd
         pms.append(agg.assign(view=f"pls/report/{noise}"))
     return (pd.concat(cts, ignore_index=True) if cts else pd.DataFrame(),
             pd.concat(pms) if pms else pd.DataFrame())
+
+
+SCREEN = Path("results/studies/screening_stage1/report")
+
+
+def screening_persistence(ct_all: pd.DataFrame, at_all: pd.DataFrame) -> pd.DataFrame:
+    """Stage 1 screening (3 seeds x 300 episodes; validation 25-99, medium, patient-level rule; reference S0) against
+    the full-scale arms on the same partition and noise (not independent: it chose the shortlist) and on the primary
+    reporting set."""
+    f = SCREEN / "classification.csv"
+    if not f.exists():
+        return pd.DataFrame()
+    c = pd.read_csv(f).set_index("sandbox")
+    out = []
+    for lab, sb in (("SAC", "S1"), ("MASAC", "S3")):
+        rec = {"arm": lab, "sandbox": sb, "stage1_class": c.loc[sb, "class"],
+               "stage1_adj": float(c.loc[sb, "adj_medium_pls"]), "stage1_minus_S0": float(c.loc[sb, "adj_minus_S0"]),
+               "stage1_seed_adj": c.loc[sb, "seed_adj"]}
+        for view in ("pls/confirm/medium", "pls/report/medium"):
+            a = at_all[(at_all.view == view) & (at_all.arm == lab)]
+            r = ct_all[(ct_all.view == view) & (ct_all.contrast == f"{lab}-LXn") & (ct_all.metric == "adj")]
+            key = view.split("/")[1]
+            rec[f"full_{key}_adj"] = float(a.adj.iloc[0]) if len(a) else np.nan
+            if len(r):
+                r = r.iloc[0]
+                rec.update({f"full_{key}_minus_LXn": float(r.point), f"full_{key}_boot": f"[{r.boot_lo:+.3f}, "
+                            f"{r.boot_hi:+.3f}]", f"full_{key}_t": f"[{r.t_lo:+.3f}, {r.t_hi:+.3f}]",
+                            f"full_{key}_called": r.called})
+        out.append(rec)
+    return pd.DataFrame(out)
 
 
 # ------------------------------------------------------------------------------------------------ training, compute
@@ -489,13 +559,19 @@ def seed_consistency(ps: pd.DataFrame, tag: str) -> pd.DataFrame:
 
 def resource_summary(tr: pd.DataFrame) -> dict:
     out = {}
-    f = STUDY / "resources.csv"
-    if f.exists():
+    for f in sorted(STUDY.glob("resources*.csv")):  # training log, then one per post/probe campaign
         r = pd.read_csv(f)
+        tag = f.stem
         for col in ("free_level", "swap_used_mb", "load1", "active", "paused"):
             if col in r:
-                out[f"{col}_min"], out[f"{col}_max"] = float(r[col].min()), float(r[col].max())
-        out["resource_samples"] = int(len(r))
+                out[f"{tag}_{col}_min"], out[f"{tag}_{col}_max"] = float(r[col].min()), float(r[col].max())
+        out[f"{tag}_samples"] = int(len(r))
+        out[f"{tag}_hours"] = float((r.t.max() - r.t.min()) / 3600.0) if "t" in r and len(r) > 1 else 0.0
+    th = STUDY / "thermal.csv"
+    if th.exists():
+        x = pd.read_csv(th)
+        out["thermal_samples"] = int(len(x))
+        out["thermal_warnings"] = int((~x.pmset_therm.astype(str).str.contains("No thermal warning level")).sum())
     s = STUDY / "launcher_summary.json"
     if s.exists():
         camps = json.loads(s.read_text()).get("campaigns", [])
@@ -590,8 +666,8 @@ def fig_forest(prim: pd.DataFrame, fs: pd.DataFrame, out: Path) -> None:
     ax.set_yticks(y)
     ax.set_yticklabels([f"{r.id} {r.contrast}" for _, r in prim.iterrows()], fontsize=8)
     ax.set_xlabel("difference in matched-toxicity tumour control (adj)", fontsize=9, color=INK)
-    ax.set_title("Primary contrasts (validation 100–199, medium noise). Thick: patient bootstrap 95%; "
-                 "thin: seed t 95%; dotted: seed t 99% (Bonferroni);\n▲ dense and ▼ hindsight frontier points",
+    ax.set_title("Primary contrasts (validation 100–199, medium noise)\nthick: patient bootstrap 95%; thin: seed t "
+                 "95%; dotted: seed t 99% (Bonferroni); ▲ dense, ▼ hindsight frontier",
                  fontsize=7.5, color=INK, loc="left")
     fig.tight_layout()
     fig.savefig(out, dpi=160)
@@ -666,7 +742,7 @@ def fig_specialists(sd: pd.DataFrame, cf: pd.DataFrame, out: Path) -> None:
     _style(ax)
     c = cf[(cf.metric == "adj") & cf.contrast.str.startswith("MASAC-")] if len(cf) else cf
     if len(c):
-        lab = [f"{r.contrast.replace('MASAC-', 'MASAC − ')} ({r.view.split('/')[-1]})" for _, r in c.iterrows()]
+        lab = [f"{r.contrast.replace('MASAC-', 'MASAC − ')} ({r['view'].split('/')[-1]})" for _, r in c.iterrows()]
         y = np.arange(len(c))[::-1]
         for yi, (_, r) in zip(y, c.iterrows()):
             ax.plot([r.boot_lo, r.boot_hi], [yi, yi], color=INK, lw=2)
@@ -681,7 +757,7 @@ def fig_specialists(sd: pd.DataFrame, cf: pd.DataFrame, out: Path) -> None:
     plt.close(fig)
 
 
-def select_cases(ep: pd.DataFrame) -> dict[str, tuple[int, str]]:
+def select_cases(ep: pd.DataFrame) -> dict[str, tuple[str, str]]:
     """Documented, non-cherry-picked cases (validation 100–199, medium noise): the median sensitive and the median
     tolerant patient × ANC pair by fixed-100 DSN (ties: lower patient id)."""
     s = sensitivity_groups(ep)
@@ -691,7 +767,7 @@ def select_cases(ep: pd.DataFrame) -> dict[str, tuple[int, str]]:
         g = s[s.sensitivity == grp].sort_values(["dsn_fixed100", "patient_id", "anc_set"])
         if len(g):
             r = g.iloc[(len(g) - 1) // 2]
-            out[grp] = (int(r.patient_id), str(r.anc_set))
+            out[grp] = (str(r.patient_id), str(r.anc_set))
     return out
 
 
@@ -725,7 +801,7 @@ def fig_trajectories(vis: pd.DataFrame, rows: pd.DataFrame, cases: dict, out_dir
             ax = axes[0, j]
             _style(ax)
             ax.bar(v.visit_day, v.dose, width=3, color=c, label="dose given")
-            if "sc_ceiling" in v and v.sc_ceiling.notna().any():
+            if lab == "MASAC" and "sc_ceiling" in v and v.sc_ceiling.notna().any():  # toxicity-specialist ceiling
                 ax.step(v.visit_day, v.sc_ceiling, where="post", color=INK, lw=0.8, ls="--", label="ceiling")
                 ax.legend(fontsize=6.5, frameon=False)
             ax.set_title(f"{lab}: TC {e.tumour_control:.2f}, DSN {e.dsn_days:.1f} d", fontsize=8, color=INK,
@@ -739,13 +815,14 @@ def fig_trajectories(vis: pd.DataFrame, rows: pd.DataFrame, cases: dict, out_dir
                 ax.legend(fontsize=6.5, frameon=False)
             ax = axes[2, j]
             _style(ax)
-            ax.plot(v.visit_day, v.severe_days.cumsum(), color=c, lw=1.5)
+            # severe days accrue over the interval after each visit: plot at the interval's end, from (0, 0)
+            ax.plot(np.r_[0.0, v.visit_day + v.dt_days], np.r_[0.0, v.severe_days.cumsum()], color=c, lw=1.5)
             ax.axhline(BUDGET, color=MUTED, lw=0.7, ls="--")
             ax.set_xlabel("day", fontsize=8)
         axes[0, 0].set_ylabel("dose (mg/m²)", fontsize=8)
         axes[1, 0].set_ylabel("ANC at visit (10⁹/L)", fontsize=8)
         axes[2, 0].set_ylabel("cumulative severe days", fontsize=8)
-        fig.suptitle(f"Median {name} case: validation patient {pid}, ANC model {anc}, medium noise, seed 0",
+        fig.suptitle(f"Median {name} case: patient {pid}, ANC model {anc}, medium noise, seed 0",
                      fontsize=9, color=INK, x=0.01, ha="left")
         fig.tight_layout()
         fig.savefig(out_dir / f"fig_trajectory_{name}.png", dpi=150)
@@ -790,7 +867,7 @@ def main(a) -> int:
                    ignore_index=True)
     sc.to_csv(out / "seed_consistency.csv", index=False)
 
-    pm_tabs, pm_seed_tabs, mc_tabs, sd_tabs = [], [], [], []
+    pm_tabs, pm_seed_tabs, mc_tabs, sd_tabs, ce_tabs = [], [], [], [], []
     for tag in (PRIMARY_VIEW, "pls/report/clean"):
         if tag not in store:
             continue
@@ -804,6 +881,7 @@ def main(a) -> int:
         sd_tabs.append(specialist_diagnostics(vis, lab_rows[lab_rows.label.isin(["MA", "MAn"])], ep, tag))
         if "MASAC" in present:
             sd_tabs.append(masac_specialists(vis, lab_rows, ep, tag))
+        ce_tabs.append(critic_errors(vis, lab_rows[lab_rows.label.isin(["LXn", "MAn", "SAC", "MASAC"])], tag))
     pm = pd.concat(pm_tabs)
     pm.to_csv(out / "patient_level.csv")
     pm_seed = pd.concat(pm_seed_tabs, ignore_index=True)
@@ -812,6 +890,8 @@ def main(a) -> int:
     mc.to_csv(out / "patient_metric_contrasts.csv", index=False)
     sd = pd.concat(sd_tabs, ignore_index=True)
     sd.to_csv(out / "specialist_diagnostics.csv", index=False)
+    ce = pd.concat(ce_tabs, ignore_index=True)
+    ce.to_csv(out / "critic_errors.csv", index=False)
 
     cf, cf_pm = interventions(ep, vis)
     cf.to_csv(out / "intervention_contrasts.csv", index=False)
@@ -821,6 +901,7 @@ def main(a) -> int:
         h = pd.read_csv(hist_cf)
         h[h.arm.isin(["MA", "MAn"])].to_csv(out / "historical_matd3_interventions.csv", index=False)
 
+    screening_persistence(ct_all, at_all).to_csv(out / "screening_persistence.csv", index=False)
     tr = training_table()
     tr.to_csv(out / "training_diagnostics.csv", index=False)
     flags = flags_for(tr, sd[sd.view == PRIMARY_VIEW] if len(sd) else sd,

@@ -140,3 +140,44 @@ def test_campaign_launches_only_arms_b_and_c():
     outs = {j.cmd[j.cmd.index("--out") + 1] for j in jobs}
     assert outs == {str(plan.STUDY / "runs" / "s1_lex_sac_stage3"), str(plan.STUDY / "runs" / "s3_lex_masac_stage3")}
     assert len(jobs_for("post", sys.executable)) == 10 and len(jobs_for("probe", sys.executable)) == 10
+
+
+def test_primary_family_and_claim_levels_match_the_specification():
+    from oncorl.v2rl.contrib.sac_full import report as R
+
+    assert R.PRIMARY == (("P1", "MASAC", "D"), ("P2", "MASAC", "LXn"), ("P3", "MASAC", "SAC"),
+                         ("P4", "SAC", "LXn"), ("P5", "SAC", "D"))
+    assert R.K_PRIMARY == 5 and R.PRIMARY_VIEW == "pls/report/medium"
+    assert R.ACHIEVEMENTS == {"A": "P1", "B": "P2", "C": "P3"}
+    assert len({R.FAMILIES[x] for x in ("LXn", "SAC", "MASAC")}) == 3  # independent seed families (Welch)
+    base = {"called": "higher", "verdict": "higher", "bonf_direction": "higher", "dense_tuned_called": "higher",
+            "hindsight_envelope_called": "higher"}
+    assert R.claim_level(base)[0] == "established"
+    assert R.claim_level({**base, "bonf_direction": "none"})[0] == "supported but sensitive"
+    lvl, why = R.claim_level({**base, "hindsight_envelope_called": "no difference"})
+    assert lvl == "supported but sensitive" and "hindsight" in why
+    assert R.claim_level({**base, "called": "lower", "verdict": "lower"})[0] == "contradicted"
+    lvl, why = R.claim_level({**base, "called": "no difference", "verdict": "inconclusive"})
+    assert lvl == "not established" and "not equivalence" in why
+    assert "equivalent" in R.claim_level({**base, "called": "no difference",
+                                          "verdict": "equivalent within ±0.05"})[1]
+
+
+def test_seed_interval_matches_welch_and_one_sample_constructions():
+    import numpy as np
+    import pandas as pd
+    from scipy import stats as sps
+
+    from oncorl.v2rl.contrib.sac_full.report import seed_interval
+
+    ps = pd.DataFrame({"arm": ["SAC"] * 5 + ["MASAC"] * 5, "seed": list(range(5)) * 2,
+                       "adj": [0.01, 0.03, 0.02, 0.05, 0.00, 0.06, 0.02, 0.09, 0.04, 0.05]})
+    m, lo, hi, kind = seed_interval(ps, "MASAC", "SAC", 0.95)
+    a, b = ps[ps.arm == "MASAC"].adj.to_numpy(), ps[ps.arm == "SAC"].adj.to_numpy()
+    t = sps.ttest_ind(a, b, equal_var=False)
+    ci = t.confidence_interval(0.95)
+    assert kind == "Welch t (seeds)" and np.isclose(m, a.mean() - b.mean())
+    assert np.isclose(lo, ci.low) and np.isclose(hi, ci.high)
+    m, lo, hi, kind = seed_interval(ps, "SAC", "D", 0.99)
+    ci = sps.ttest_1samp(b, 0.0).confidence_interval(0.99)
+    assert kind == "one-sample t vs rule" and np.isclose(lo, ci.low) and np.isclose(hi, ci.high)

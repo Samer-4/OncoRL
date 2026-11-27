@@ -141,7 +141,12 @@ def cmd_probe_summary(a) -> int:
     return 0
 
 
-def jobs_for(phase: str, py: str) -> list:
+def _trained(rd: Path) -> bool:
+    f = rd / "train_summary.json"
+    return f.exists() and json.loads(f.read_text()).get("episode") == 3000
+
+
+def jobs_for(phase: str, py: str, ready_only: bool = False) -> list:
     from oncorl.v2rl.contrib.screening.launcher import Job
 
     from .plan import ARMS, SEEDS, STUDY
@@ -150,6 +155,8 @@ def jobs_for(phase: str, py: str) -> list:
     for arm in ARMS.values():
         for s in SEEDS:
             rd = arm.run_dir(s)
+            if phase != "train" and ready_only and not _trained(rd):
+                continue  # post/probe jobs of runs still training are left for a later campaign
             if phase == "train":
                 jobs.append(Job(f"train/{arm.label}/seed_{s}",
                                 [py, "-m", "oncorl.v2rl.contrib.screening", "train", "--config", arm.config,
@@ -175,8 +182,10 @@ def cmd_campaign(a) -> int:
 
     from .plan import STUDY
 
-    res = Launcher(jobs_for(a.phase, sys.executable), max_workers=a.workers, start_level=a.start_level,
-                   pause_level=a.pause_level, resume_level=a.start_level, resource_log=STUDY / "resources.csv",
+    # post/probe campaigns keep their own resource log so they can overlap the end of training
+    log = STUDY / ("resources.csv" if a.phase == "train" else f"resources_{a.phase}.csv")
+    res = Launcher(jobs_for(a.phase, sys.executable, a.ready_only), max_workers=a.workers,
+                   start_level=a.start_level, pause_level=a.pause_level, resume_level=a.start_level, resource_log=log,
                    summary=STUDY / "launcher_summary.json", log=lambda m: print(m, flush=True)).run()
     failed = [j for j in res["jobs"] if j["status"] in ("failed", "interrupted")]
     print(json.dumps({"jobs": len(res["jobs"]), "failed": failed, "incidents": len(res["incidents"])}, indent=1))
@@ -206,6 +215,7 @@ def main(argv=None) -> int:
     c.add_argument("--workers", type=int, default=4)
     c.add_argument("--start-level", type=int, default=20)
     c.add_argument("--pause-level", type=int, default=10)
+    c.add_argument("--ready-only", action="store_true", help="post/probe: only runs that finished training")
     rp = sub.add_parser("report")
     rp.add_argument("--out", default="results/studies/sac_full_scale/report")
     a = p.parse_args(argv)
