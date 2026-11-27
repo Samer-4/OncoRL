@@ -160,3 +160,17 @@ def run(out: Path = OUT, evaluate: bool = True) -> dict:
         v.to_csv(out / f"{k}.csv", index=False)
     (out / "notes.json").write_text(json.dumps({"stage1_warmup": 30, "stage3_warmup": 100}, indent=1))
     return res
+
+
+def adj_rich(ep: pd.DataFrame, noise: str = "medium") -> pd.DataFrame:
+    """The checkpoint curve re-scored against the richer rule frontier (``rules/``, tuned on training patients)."""
+    from oncorl.v2rl.stats.frontier import polyline
+
+    rules = pd.read_csv("results/studies/root_cause/rules/rule_episodes.csv")
+    sel = pd.read_csv("results/studies/root_cause/rules/selected_rules.csv")
+    rich = set(sel[sel.family == "TN"].group)
+    r = rules[(rules.source == "confirm") & (rules.noise == noise) & rules.group.isin(rich)]
+    pts = [(float(g.tumour_control.mean()), float(g.dsn_days.mean())) for _, g in r.groupby("group")]
+    t = adj_table(ep, noise)
+    t["adj_rich"] = [row.tc - polyline(row.dsn, pts)[0] for row in t.itertuples()]
+    return t

@@ -88,3 +88,44 @@ def planner_vs_policies(planner_csv: Path) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "planner" / "planner_vs_policies.csv", index=False)
     return df
+
+
+def planner_bootstrap(planner_csv: Path, n_boot: int = 2000, seed: int = 0) -> pd.DataFrame:
+    """Patient-pair bootstrap (pairs resampled jointly for every policy and the frontier rules) of adj against the
+    published titration frontier and of the difference to LXn, on the planner's pairs."""
+    import numpy as np
+
+    p = pd.read_csv(planner_csv)
+    pairs = sorted(set(zip(p.patient_id, p.anc_set)))
+    e = stored_policy_rows(set(pairs))
+    rng = np.random.default_rng(seed)
+    out = []
+    for noise in ("clean", "medium"):
+        tabs = {f"planner {v}": x.groupby(["patient_id", "anc_set"])[["tumour_control", "dsn_days"]].mean()
+                for v, x in p[p.noise == noise].groupby("variant")}
+        for g in ("lex_noise_k10", "s1_lex_sac_stage3", "s3_lex_masac_stage3", "tuned_titrate_k5", "tuned_titrate_k10",
+                  "tuned_titrate_k15", "tuned_titrate_k20"):
+            x = e[(e.noise == noise) & (e.group == g)]
+            tabs[g] = x.groupby(["patient_id", "anc_set"])[["tumour_control", "dsn_days"]].mean()
+        idx = pd.MultiIndex.from_tuples(pairs, names=["patient_id", "anc_set"])
+        tabs = {k: v.reindex(idx) for k, v in tabs.items()}
+        rules = [k for k in tabs if k.startswith("tuned_titrate")]
+
+        def adj(sample, tabs=tabs, rules=rules):
+            pts = [(float(tabs[r].tumour_control.iloc[sample].mean()), float(tabs[r].dsn_days.iloc[sample].mean()))
+                   for r in rules]
+            return {k: float(v.tumour_control.iloc[sample].mean()) - polyline(float(v.dsn_days.iloc[sample].mean()),
+                                                                            pts)[0]
+                    for k, v in tabs.items() if not k.startswith("tuned_titrate")}
+
+        point = adj(np.arange(len(pairs)))
+        boots = [adj(rng.integers(0, len(pairs), len(pairs))) for _ in range(n_boot)]
+        for k in point:
+            b = np.array([x[k] for x in boots])
+            d = np.array([x[k] - x["lex_noise_k10"] for x in boots])
+            out.append({"noise": noise, "policy": k, "adj": point[k], "adj_lo": float(np.percentile(b, 2.5)),
+                        "adj_hi": float(np.percentile(b, 97.5)), "minus_LXn": point[k] - point["lex_noise_k10"],
+                        "minus_LXn_lo": float(np.percentile(d, 2.5)), "minus_LXn_hi": float(np.percentile(d, 97.5))})
+    df = pd.DataFrame(out)
+    df.to_csv(OUT / "planner" / "planner_bootstrap.csv", index=False)
+    return df
