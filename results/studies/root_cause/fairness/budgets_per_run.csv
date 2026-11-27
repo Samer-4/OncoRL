@@ -1,0 +1,21 @@
+arm,seed,episodes,patient_days,transitions,transitions_after_warmup,critic_updates,actor_network_updates,critic_updates_per_transition,actor_updates_per_transition
+"LXn (lexicographic TD3, noise)",0,3000,567000,25445,24594,49188,24594,2.0,1.0
+"LXn (lexicographic TD3, noise)",1,3000,567000,25335,24492,48984,24492,2.0,1.0
+"LXn (lexicographic TD3, noise)",2,3000,567000,25703,24859,49718,24859,2.0,1.0
+"LXn (lexicographic TD3, noise)",3,3000,567000,25402,24554,49108,24554,2.0,1.0
+"LXn (lexicographic TD3, noise)",4,3000,567000,24868,24021,48042,24021,2.0,1.0
+"MAn (lexicographic MATD3, noise)",0,3000,567000,28157,27306,54612,54612,2.0,1.0
+"MAn (lexicographic MATD3, noise)",1,3000,567000,28192,27349,54698,54698,2.0,1.0
+"MAn (lexicographic MATD3, noise)",2,3000,567000,28643,27799,55598,55598,2.0,1.0
+"MAn (lexicographic MATD3, noise)",3,3000,567000,28413,27565,55130,55130,2.0,1.0
+"MAn (lexicographic MATD3, noise)",4,3000,567000,26962,26115,52230,52230,2.0,1.0
+SAC (lexicographic SAC),0,3000,567000,24680,23829,47658,47658,2.0,2.0
+SAC (lexicographic SAC),1,3000,567000,25154,24311,48622,48622,2.0,2.0
+SAC (lexicographic SAC),2,3000,567000,24925,24081,48162,48162,2.0,2.0
+SAC (lexicographic SAC),3,3000,567000,25293,24445,48890,48890,2.0,2.0
+SAC (lexicographic SAC),4,3000,567000,25035,24188,48376,48376,2.0,2.0
+MASAC (lexicographic multi-agent SAC),0,3000,567000,26947,26096,52192,104384,2.0,2.0
+MASAC (lexicographic multi-agent SAC),1,3000,567000,27289,26446,52892,105784,2.0,2.0
+MASAC (lexicographic multi-agent SAC),2,3000,567000,27355,26511,53022,106044,2.0,2.0
+MASAC (lexicographic multi-agent SAC),3,3000,567000,27208,26360,52720,105440,2.0,2.0
+MASAC (lexicographic multi-agent SAC),4,3000,567000,26935,26088,52176,104352,2.0,2.0

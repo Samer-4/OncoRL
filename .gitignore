@@ -72,3 +72,8 @@ results/studies/**/updates.csv
 results/studies/**/logs/
 results/studies/**/trainer_state.json
 results/studies/**/probe_rows.csv
+# Root-cause investigation: raw per-episode / per-candidate rows (regenerable; SHA-256 in
+# results/studies/root_cause/ARTIFACTS.sha256)
+results/studies/root_cause/**/*_episodes.csv
+results/studies/root_cause/**/candidates_*.csv
+results/studies/root_cause/**/checkpoint_eval_*.csv

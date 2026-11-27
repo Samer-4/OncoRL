@@ -125,7 +125,7 @@ def adj_table(ep: pd.DataFrame, noise="medium") -> pd.DataFrame:
 
     comp = pd.read_csv("results/v2rl/structured_critic/online/eval/episodes.csv")
     rules = comp[(comp.source == "confirm") & (comp.noise == noise) & comp.group.str.startswith("tuned_titrate")]
-    pts = sorted((float(g.dsn_days.mean()), float(g.tumour_control.mean())) for _, g in rules.groupby("group"))
+    pts = [(float(g.tumour_control.mean()), float(g.dsn_days.mean())) for _, g in rules.groupby("group")]
     rows = []
     ep = ep.copy()
     ep["arm"], ep["ckpt_ep"] = ep.group.str.split("@").str[0], ep.group.str.split("@").str[1].astype(int) + 1

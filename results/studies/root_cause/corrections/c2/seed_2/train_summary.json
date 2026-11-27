@@ -1,0 +1,7 @@
+{
+  "seed": 2,
+  "episodes": 1000,
+  "transitions": 8687,
+  "critic_updates": 15686,
+  "wall_s": 1658.972058057785
+}

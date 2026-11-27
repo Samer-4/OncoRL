@@ -147,3 +147,66 @@ def run(source="confirm", start=0, n_pairs=100, budgets=(10.0, 5.0, 15.0, 20.0),
     df = pd.DataFrame([r for rs in res for r in rs])
     df.to_csv(out / f"oracle_{source}_{start}_{start + n_pairs}.csv", index=False)
     return df
+
+
+# ------------------------------------------------------------------------------------------------ hierarchical
+def hierarchical_plan(fp, B: float, fracs) -> np.ndarray:
+    """Strategic allocation + oncology inverse. At visit k the remaining budget is R_k = B - DSN(prefix, no further
+    doses); the allocation is b_k = fracs[k] * R_k; the oncology specialist takes the largest dose (bisection on a
+    0.5 mg/m2 grid) whose incremental DSN over the WHOLE remaining horizon, DSN(prefix + d) - DSN(prefix), is <= b_k
+    (no double counting of future toxicity: the increment includes the dose's delayed effect on later courses)."""
+    plan = np.zeros(F.MAX_VISITS)
+    for k in range(len(fracs)):
+        base = _sim(fp, plan[:k]).dsn
+        b = fracs[k] * max(0.0, B - base)
+        lo, hi = 0, len(GRID) - 1  # GRID descending: index 0 = 100
+        plan[k] = GRID[0]
+        if _sim(fp, plan[: k + 1]).dsn - base <= b + 1e-9:
+            continue
+        plan[k] = GRID[-1]
+        if _sim(fp, plan[: k + 1]).dsn - base > b + 1e-9:
+            plan[k] = 0.0
+            continue
+        while hi - lo > 1:  # invariant: GRID[lo] infeasible, GRID[hi] feasible
+            mid = (lo + hi) // 2
+            plan[k] = GRID[mid]
+            if _sim(fp, plan[: k + 1]).dsn - base <= b + 1e-9:
+                hi = mid
+            else:
+                lo = mid
+        plan[k] = GRID[hi]
+    return plan
+
+
+def solve_hierarchical(task) -> dict:
+    source, idx, B = task
+    exp = load_experiment(BASE)
+    key = historical_patient_set(source, exp).keys(exp, "clean")[idx]
+    fp = F.fast_patient(key.draw, key.anc_set, exp.env.ozawa_circ0)
+    nvis = 10
+
+    def obj(fr):
+        r = _sim(fp, hierarchical_plan(fp, B, fr))
+        return -r.tc + 5.0 * max(0.0, r.dsn - B)
+
+    init = np.vstack([np.ones(nvis), np.full(nvis, 0.5), 1.0 / np.arange(8, 8 - nvis, -1).clip(1),
+                      np.random.default_rng(idx).uniform(0, 1, (12, nvis))])
+    res = differential_evolution(obj, [(0.0, 1.0)] * nvis, init=init, maxiter=8, seed=idx, polish=False, tol=1e-8)
+    plan = hierarchical_plan(fp, B, res.x)
+    out = verify(key, exp, plan)
+    g = verify(key, exp, greedy(fp, B))
+    return {"idx": idx, "patient_id": key.draw.patient_id, "anc_set": key.anc_set, "budget": B,
+            "hier_tc": out["tumour_control"], "hier_dsn": out["dsn_days"], "greedy_tc": g["tumour_control"],
+            "greedy_dsn": g["dsn_days"], "fracs": json.dumps([round(float(x), 3) for x in res.x]),
+            "nfev": int(res.nfev)}
+
+
+def run_hierarchical(n_pairs=20, B=10.0, workers=6, out: Path = OUT) -> pd.DataFrame:
+    import multiprocessing as mp
+
+    with mp.get_context("spawn").Pool(workers) as pool:
+        rows = pool.map(solve_hierarchical, [("confirm", i * 5, B) for i in range(n_pairs)], chunksize=1)
+    df = pd.DataFrame(rows)
+    out.mkdir(parents=True, exist_ok=True)
+    df.to_csv(out / "hierarchical_oracle.csv", index=False)
+    return df
