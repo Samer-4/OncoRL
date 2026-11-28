@@ -308,7 +308,7 @@ def _cohort_study(*uses) -> dict:
     ({"role": "evaluation", "cohort": "showcase_demo", "index": 10}, "cohort_forbidden", "showcase"),
     ({"role": "evaluation", "cohort": "train", "index": 0}, "cohort_forbidden", "training-cohort patients"),
     ({"role": "training", "cohort": "validation", "index": 1}, "cohort_forbidden", "not training"),
-    ({"role": "evaluation", "cohort": "new_cohort", "index": 11}, "cohort_unregistered", "never allocates one"),
+    ({"role": "evaluation", "cohort": "new_cohort", "index": 12}, "cohort_unregistered", "never allocates one"),
     ({"role": "evaluation", "cohort": "train", "index": 1}, "cohort_collision", "registered as 'validation'"),
     ({"role": "evaluation", "cohort": "validation", "index": 1, "patients": [150, 250]}, "cohort_extent", "extent"),
     ({"role": "selection", "cohort": "validation", "index": 1, "patients": [0, 150]}, "cohort_overlap", "leakage"),
@@ -319,7 +319,7 @@ def test_cohort_restrictions(root, use, code, match):
     r = check(_cohort_study(use), root)
     assert code in codes(r), r.findings
     assert match in messages(r)
-    assert C.next_free_index() == 11 and 11 not in C.LEDGER  # nothing is ever allocated
+    assert C.next_free_index() == 12 and 12 not in C.LEDGER  # nothing is ever allocated
 
 
 @pytest.mark.parametrize("sources,code,match", [

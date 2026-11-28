@@ -1,0 +1,18 @@
+# Arms of the external literature benchmark (spec §3). Research only; simulated patients.
+# Values marked TBD-stage2 are fixed by the pre-registered Stage 2 rules before any validation evaluation and frozen
+# in results/studies/external_benchmark/heldout/preregistration.json before the held-out cohort is drawn.
+champion:
+  LXn: {kind: anc_first, runs: results/studies/lexmarl_k10/runs/lex_noise_k10, checkpoint: selection_choice.json:pls_checkpoint, seeds: [0, 1, 2, 3, 4]}
+baselines:
+  TD3: {kind: historical, runs: results/v2rl/pilot/td3_clean_k10, checkpoint: best, seeds: [0, 1, 2, 3, 4]}
+  RULE: {kind: titrate, group: T_s90_d30_u20_th1.5, source: results/studies/root_cause/rules/selected_rules.csv}
+literature:
+  RTD3: {kind: rtd3, config: configs/extbench/rtd3.yaml, stage2_winner: TBD-stage2, seeds: [0, 1, 2, 3, 4], checkpoint: best}
+  FF: {kind: rtd3, config: configs/extbench/rtd3.yaml, override: {rnn: none}, seeds: [0, 1, 2, 3, 4], checkpoint: best}
+  MCTS-G: {kind: mcts, params: {objective: grade, n_sim: 400, offline_episodes: 100000, c_mult: 30, eps: 0.1}, seed: 0}
+  MCTS-T: {kind: mcts, params: {objective: tc, mu: TBD-stage2, budget: 10.0, n_sim: 400, offline_episodes: 100000, c_mult: 30, eps: 0.1}, seed: 0}
+  OC-N: {kind: ocmpc, params: {variant: nominal, budget: 10.0}}
+  OC-NN: {kind: ocmpc, params: {variant: ntnoc, start: 200, n_patients: 250, budget: 10.0, k: 1}}
+reference:
+  ORACLE: {kind: oracle, budget: 10.0}
+frontier: {family: TN, source: results/studies/root_cause/rules/selected_rules.csv}

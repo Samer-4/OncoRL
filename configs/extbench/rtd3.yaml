@@ -1,0 +1,27 @@
+# Recurrent TD3 (faithful adaptation of Kiram et al. 2026, architecture of Ni et al. 2022), pre-registered starting
+# configuration C0 (docs/research/external_benchmark_specification.md §4B). Research only; simulated patients.
+# Stage 2 variants override one key each: C1 actor_lr = critic_lr = 1e-3; C2 rnn = gru; C3 exploration_noise = 0.15.
+base_config: configs/v2rl/pilot.yaml
+train_noise: mixture          # the champion's training observation-noise mixture (clean/low/medium/high per episode)
+rnn: lstm
+rnn_hidden: 128
+obs_embed: 32
+act_embed: 16
+actor_layers: [256, 256]
+critic_layers: [256, 256]
+shortcut: true
+actor_lr: 3.0e-4
+critic_lr: 3.0e-4
+tau: 0.005
+policy_noise: 0.2
+noise_clip: 0.5
+policy_delay: 2
+exploration_noise: 0.1
+batch_episodes: 64
+buffer_episodes: 25000
+grad_clip: 10.0
+episodes: 3000
+warmup_episodes: 100
+updates_per_step: 2
+eval_every: 250
+tag: rtd3

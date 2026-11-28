@@ -77,3 +77,10 @@ results/studies/**/probe_rows.csv
 results/studies/root_cause/**/*_episodes.csv
 results/studies/root_cause/**/candidates_*.csv
 results/studies/root_cause/**/checkpoint_eval_*.csv
+# External literature benchmark: raw chunks, buffer RNG states, planner tables and the NTNOC library are hashed in
+# results/studies/external_benchmark/ARTIFACTS.sha256
+results/studies/external_benchmark/**/chunk_*
+results/studies/external_benchmark/**/.chunk_*
+results/studies/external_benchmark/**/*.rng.json
+results/studies/external_benchmark/mcts/*.pkl
+results/studies/external_benchmark/optctrl/ntnoc_library_*.csv

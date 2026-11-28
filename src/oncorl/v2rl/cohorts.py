@@ -103,6 +103,9 @@ LEDGER: Mapping[int, CohortEntry] = MappingProxyType(dict([
        "critic decision quality after online training", "consumed"),
     _e(10, "showcase_demo", 60, "60 screened, 12 exported", "showcase/export_demo_data.py",
        "Hugging Face showcase demo patients", "showcase only; not research evidence"),
+    _e(11, "external_benchmark_test", 200, "200", "src/oncorl/v2rl/contrib/extbench/patients.py",
+       "external literature benchmark: pre-registered one-shot held-out test cohort",
+       "registered 2026-11-28; evaluated once after the freeze manifest"),
 ]))
 
 
