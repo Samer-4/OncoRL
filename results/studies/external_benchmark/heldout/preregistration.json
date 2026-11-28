@@ -1,0 +1,438 @@
+{
+  "created": "2026-11-28T08:19:17",
+  "commit": "954ea32357b63a56373009010bae11a6404b62ef",
+  "cohort": {
+    "index": 11,
+    "name": "external_benchmark_test",
+    "master_seed": 20261112,
+    "patients_drawn": 200,
+    "patients_included": 200,
+    "excluded": [],
+    "sha256_patient_deviates": "3278219180ffc61ea12b80bb34a9cf295bb32f67b5bf7dcf5b50ca2a57492cd6"
+  },
+  "noise": {
+    "primary": "medium",
+    "secondary": [
+      "clean"
+    ],
+    "robustness": [
+      "low",
+      "high"
+    ]
+  },
+  "confirmatory_family": [
+    "LXn-RULE",
+    "LXn-TD3",
+    "LXn-RTD3",
+    "LXn-MCTS_G",
+    "LXn-MCTS_T",
+    "LXn-OC_N",
+    "LXn-OC_NN"
+  ],
+  "metric": "adj vs TN frontier",
+  "decision": "Bonferroni m=7; both intervals; TOST +-0.05",
+  "arms": {
+    "LXn/seed_0": {
+      "arm": "LXn",
+      "kind": "anc_first",
+      "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_0",
+      "ckpt": "ep_2999",
+      "seed": 0,
+      "group": "lex_noise_k10",
+      "checkpoint_sha256": "24970a2c08fe2b1c6fa5bac4ce0857401b05a44cfe836191314a9e0860b0bb8a"
+    },
+    "LXn/seed_1": {
+      "arm": "LXn",
+      "kind": "anc_first",
+      "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_1",
+      "ckpt": "ep_2499",
+      "seed": 1,
+      "group": "lex_noise_k10",
+      "checkpoint_sha256": "8c8196443f82d00a018ed16ce59e6c182df92fafc5efe1c007f73c0d20c496d3"
+    },
+    "LXn/seed_2": {
+      "arm": "LXn",
+      "kind": "anc_first",
+      "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_2",
+      "ckpt": "ep_2749",
+      "seed": 2,
+      "group": "lex_noise_k10",
+      "checkpoint_sha256": "3305b4706048c62036c24d9f7ad952fd9d08f3228ac11fed4b0fb3fa4c383f23"
+    },
+    "LXn/seed_3": {
+      "arm": "LXn",
+      "kind": "anc_first",
+      "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_3",
+      "ckpt": "ep_1499",
+      "seed": 3,
+      "group": "lex_noise_k10",
+      "checkpoint_sha256": "ba83812bcfcd808ae78acd14f6a8578dd52464884bdef0372c238b53eff4035c"
+    },
+    "LXn/seed_4": {
+      "arm": "LXn",
+      "kind": "anc_first",
+      "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_4",
+      "ckpt": "ep_1999",
+      "seed": 4,
+      "group": "lex_noise_k10",
+      "checkpoint_sha256": "d66cf24ffa794fbcf9fd08ec1addd5e4b9ae0e628d054d51a0d454e17fdcab66"
+    },
+    "TD3/seed_0": {
+      "arm": "TD3",
+      "kind": "historical",
+      "run": "results/v2rl/pilot/td3_clean_k10/seed_0",
+      "ckpt": "best",
+      "seed": 0,
+      "group": "td3_clean_k10",
+      "checkpoint_sha256": "d4db9027908e20dfa3cc0c42e7fbb7ec32acc7f52bdc06a9b778d0c206988873"
+    },
+    "TD3/seed_1": {
+      "arm": "TD3",
+      "kind": "historical",
+      "run": "results/v2rl/pilot/td3_clean_k10/seed_1",
+      "ckpt": "best",
+      "seed": 1,
+      "group": "td3_clean_k10",
+      "checkpoint_sha256": "0e5ccad8c92e1c39cafe8000e4afbf0694a626e3e99d4817f6a090f95a57dba3"
+    },
+    "TD3/seed_2": {
+      "arm": "TD3",
+      "kind": "historical",
+      "run": "results/v2rl/pilot/td3_clean_k10/seed_2",
+      "ckpt": "best",
+      "seed": 2,
+      "group": "td3_clean_k10",
+      "checkpoint_sha256": "91046636dd986850b30e27b0dc644e53bcfa7341eb9db2312c9a4e898b5ecf2b"
+    },
+    "TD3/seed_3": {
+      "arm": "TD3",
+      "kind": "historical",
+      "run": "results/v2rl/pilot/td3_clean_k10/seed_3",
+      "ckpt": "best",
+      "seed": 3,
+      "group": "td3_clean_k10",
+      "checkpoint_sha256": "1ad5e2179e774c43b5955cfd484e11646e97f1f3b9ef3ca508ebd52e820b5317"
+    },
+    "TD3/seed_4": {
+      "arm": "TD3",
+      "kind": "historical",
+      "run": "results/v2rl/pilot/td3_clean_k10/seed_4",
+      "ckpt": "best",
+      "seed": 4,
+      "group": "td3_clean_k10",
+      "checkpoint_sha256": "caa38b42f5f9d320756ff56ed1401b0275a60e21ae1d8bd5909352dfad116de1"
+    },
+    "MCTS_G/seed_0": {
+      "arm": "MCTS_G",
+      "kind": "mcts",
+      "params": {
+        "n_sim": 400,
+        "offline_episodes": 100000,
+        "c_mult": 30.0,
+        "eps": 0.1,
+        "budget": 10.0,
+        "objective": "grade"
+      },
+      "seed": 0,
+      "group": "MCTS_G"
+    },
+    "MCTS_T/seed_0": {
+      "arm": "MCTS_T",
+      "kind": "mcts",
+      "params": {
+        "n_sim": 400,
+        "offline_episodes": 100000,
+        "c_mult": 30.0,
+        "eps": 0.1,
+        "budget": 10.0,
+        "objective": "tc",
+        "mu": 0.05
+      },
+      "seed": 0,
+      "group": "MCTS_T"
+    },
+    "OC_N/seed_-1": {
+      "arm": "OC_N",
+      "kind": "ocmpc",
+      "params": {
+        "variant": "nominal",
+        "budget": 10.0
+      },
+      "seed": -1,
+      "group": "OC_N"
+    },
+    "OC_NN/seed_-1": {
+      "arm": "OC_NN",
+      "kind": "ocmpc",
+      "params": {
+        "variant": "ntnoc",
+        "start": 200,
+        "n_patients": 250,
+        "budget": 10.0,
+        "k": 1
+      },
+      "seed": -1,
+      "group": "OC_NN"
+    },
+    "ORACLE/seed_-1": {
+      "arm": "ORACLE",
+      "kind": "oracle",
+      "budget": 10.0,
+      "seed": -1,
+      "group": "ORACLE"
+    },
+    "FIXED100/seed_-1": {
+      "arm": "FIXED100",
+      "kind": "titrate",
+      "group": "FIXED100",
+      "seed": -1,
+      "params": {
+        "start": 100.0,
+        "down": 0.0,
+        "up": 0.0,
+        "floor": 100.0,
+        "theta": 1.0
+      }
+    },
+    "tuned_titrate_k5/seed_-1": {
+      "arm": "tuned_titrate_k5",
+      "kind": "titrate",
+      "group": "tuned_titrate_k5",
+      "seed": -1,
+      "params": {
+        "start": 50.0,
+        "down": 10.0,
+        "up": 0.0,
+        "floor": 25.0,
+        "theta": 1.0
+      }
+    },
+    "tuned_titrate_k10/seed_-1": {
+      "arm": "tuned_titrate_k10",
+      "kind": "titrate",
+      "group": "tuned_titrate_k10",
+      "seed": -1,
+      "params": {
+        "start": 80.0,
+        "down": 20.0,
+        "up": 0.0,
+        "floor": 25.0,
+        "theta": 1.0
+      }
+    },
+    "tuned_titrate_k15/seed_-1": {
+      "arm": "tuned_titrate_k15",
+      "kind": "titrate",
+      "group": "tuned_titrate_k15",
+      "seed": -1,
+      "params": {
+        "start": 100.0,
+        "down": 20.0,
+        "up": 10.0,
+        "floor": 25.0,
+        "theta": 1.0
+      }
+    },
+    "tuned_titrate_k20/seed_-1": {
+      "arm": "tuned_titrate_k20",
+      "kind": "titrate",
+      "group": "tuned_titrate_k20",
+      "seed": -1,
+      "params": {
+        "start": 100.0,
+        "down": 10.0,
+        "up": 10.0,
+        "floor": 25.0,
+        "theta": 1.0
+      }
+    },
+    "T_s50_d20_u20_th1.5/seed_-1": {
+      "arm": "T_s50_d20_u20_th1.5",
+      "kind": "titrate",
+      "group": "T_s50_d20_u20_th1.5",
+      "params": {
+        "start": 50.0,
+        "down": 20.0,
+        "up": 20.0,
+        "theta": 1.5,
+        "floor": 25.0
+      },
+      "seed": -1
+    },
+    "T_s60_d30_u20_th1.5/seed_-1": {
+      "arm": "T_s60_d30_u20_th1.5",
+      "kind": "titrate",
+      "group": "T_s60_d30_u20_th1.5",
+      "params": {
+        "start": 60.0,
+        "down": 30.0,
+        "up": 20.0,
+        "theta": 1.5,
+        "floor": 25.0
+      },
+      "seed": -1
+    },
+    "T_s70_d30_u20_th2/seed_-1": {
+      "arm": "T_s70_d30_u20_th2",
+      "kind": "titrate",
+      "group": "T_s70_d30_u20_th2",
+      "params": {
+        "start": 70.0,
+        "down": 30.0,
+        "up": 20.0,
+        "theta": 2.0,
+        "floor": 25.0
+      },
+      "seed": -1
+    },
+    "T_s70_d20_u10_th1.5/seed_-1": {
+      "arm": "T_s70_d20_u10_th1.5",
+      "kind": "titrate",
+      "group": "T_s70_d20_u10_th1.5",
+      "params": {
+        "start": 70.0,
+        "down": 20.0,
+        "up": 10.0,
+        "theta": 1.5,
+        "floor": 25.0
+      },
+      "seed": -1
+    },
+    "T_s80_d30_u20_th1.5/seed_-1": {
+      "arm": "T_s80_d30_u20_th1.5",
+      "kind": "titrate",
+      "group": "T_s80_d30_u20_th1.5",
+      "params": {
+        "start": 80.0,
+        "down": 30.0,
+        "up": 20.0,
+        "theta": 1.5,
+        "floor": 25.0
+      },
+      "seed": -1
+    },
+    "T_s80_d30_u10_th1/seed_-1": {
+      "arm": "T_s80_d30_u10_th1",
+      "kind": "titrate",
+      "group": "T_s80_d30_u10_th1",
+      "params": {
+        "start": 80.0,
+        "down": 30.0,
+        "up": 10.0,
+        "theta": 1.0,
+        "floor": 25.0
+      },
+      "seed": -1
+    },
+    "T_s90_d30_u20_th1.5/seed_-1": {
+      "arm": "T_s90_d30_u20_th1.5",
+      "kind": "titrate",
+      "group": "T_s90_d30_u20_th1.5",
+      "params": {
+        "start": 90.0,
+        "down": 30.0,
+        "up": 20.0,
+        "theta": 1.5,
+        "floor": 25.0
+      },
+      "seed": -1
+    },
+    "T_s100_d30_u10_th1/seed_-1": {
+      "arm": "T_s100_d30_u10_th1",
+      "kind": "titrate",
+      "group": "T_s100_d30_u10_th1",
+      "params": {
+        "start": 100.0,
+        "down": 30.0,
+        "up": 10.0,
+        "theta": 1.0,
+        "floor": 25.0
+      },
+      "seed": -1
+    },
+    "T_s100_d20_u10_th0.75/seed_-1": {
+      "arm": "T_s100_d20_u10_th0.75",
+      "kind": "titrate",
+      "group": "T_s100_d20_u10_th0.75",
+      "params": {
+        "start": 100.0,
+        "down": 20.0,
+        "up": 10.0,
+        "theta": 0.75,
+        "floor": 25.0
+      },
+      "seed": -1
+    },
+    "T_s100_d10_u20_th0.75/seed_-1": {
+      "arm": "T_s100_d10_u20_th0.75",
+      "kind": "titrate",
+      "group": "T_s100_d10_u20_th0.75",
+      "params": {
+        "start": 100.0,
+        "down": 10.0,
+        "up": 20.0,
+        "theta": 0.75,
+        "floor": 25.0
+      },
+      "seed": -1
+    }
+  },
+  "artefacts": {
+    "results/studies/external_benchmark/mcts/offline_grade_100000.pkl": "11f68b68a12e4d075d1e9bb3e418ab41e12ec64a245cb8985de553965db67d2b",
+    "results/studies/external_benchmark/mcts/offline_tc_mu0.05_100000.pkl": "9fee42a3f6a8d43d00ba8f32a331129c97c0969590a80717369469f2cd012d1a",
+    "results/studies/external_benchmark/optctrl/ntnoc_library_train200_250_B10.csv": "6e085740427433ddb9b4ab396ea447d1c35759a632b3be345dabeddbef31d199",
+    "results/studies/external_benchmark/optctrl/nominal_plan_B10.npy": "c395362d2fcc26735d28c5118dce00ea0a79e624294ec7f5e24823cc9fcbe860",
+    "results/studies/root_cause/rules/selected_rules.csv": "1980189a483fb7c212c241cc7f2ca03066174d3d3f1f47f9256974568313ae33",
+    "results/studies/external_benchmark/stage2/choices.json": "a55bd438f249dba3a4cdb8032070e73909bd35f9da51762b6e78f03ccd3b9c54"
+  },
+  "code_sha256": {
+    "src/oncorl/v2rl/contrib/extbench/__init__.py": "214384084b7623b0984022fa0273a928d74998bd04d266b94392354afa21eb15",
+    "src/oncorl/v2rl/contrib/extbench/__main__.py": "27df8d88126ed964eb324be95ae5ba68ab7a85daa5d6f2e6cbd5cb9ebd24761b",
+    "src/oncorl/v2rl/contrib/extbench/analysis.py": "e361530f9e716dfb10440434c5914f99ab37860298dc0342ab76cf4bd57a24c3",
+    "src/oncorl/v2rl/contrib/extbench/arms.py": "2017cdf3f91a64419b9daa4a225931e19a45d76359713e10554a582903c26ad3",
+    "src/oncorl/v2rl/contrib/extbench/diagnostics.py": "b01be6923d9d8a51d36c3de7ae88ccbfca1a14deefc0c861ff5df35f11d52216",
+    "src/oncorl/v2rl/contrib/extbench/evaluate.py": "d43b46b395c056b2d13382e8190049230c0ad58dff968a94aef483340ef3bf7a",
+    "src/oncorl/v2rl/contrib/extbench/mcts.py": "ef8aacdf9ce05c6f754133e5bb8ec5a2008f9c2f7492c7745f974183e3ec4428",
+    "src/oncorl/v2rl/contrib/extbench/optctrl.py": "d2e8432fa45731098b261ed5750b2b76265f140ad6961f4c0ee40544afd74c07",
+    "src/oncorl/v2rl/contrib/extbench/oracle.py": "02f43364e7f08c9be099accc122e69fadfb0796cb7d71b33bd8599924b4ee2ad",
+    "src/oncorl/v2rl/contrib/extbench/patients.py": "f51a8ec01513cc118940f92cbd1041edf10972318326a464de0b104f66ad56a6",
+    "src/oncorl/v2rl/contrib/extbench/rtd3.py": "f89c44934dfb929e7c1a505e235da5ab53bf8b1a45e32e78789fb2622b440c5d",
+    "src/oncorl/v2rl/contrib/extbench/rules.py": "0d10303ca886a802409a6d8f747eb3b796363b8dbc722e1b8bd4232b53290b18",
+    "src/oncorl/v2rl/contrib/extbench/stage2.py": "2cc8930b3aafb95a865016e6e14c0a60e92e409188d217b8a0945a5eb71adedf",
+    "src/oncorl/v2rl/contrib/extbench/stats.py": "a21b84422bbdb900ad38856de8b00a7eaa4d44f79aaff6a63fed820b0426d44f",
+    "src/oncorl/v2rl/contrib/extbench/trackb.py": "b336e1f369c0c54247695f44e85d88f90922f4aef2fe415b480c4b4d2d55adbc",
+    "src/oncorl/v2rl/stats/__init__.py": "93dff0f4458ca0f04c0f03d2bc77303a3daf1c0e1d6bd79e57d5e2371f40dbe3",
+    "src/oncorl/v2rl/stats/__main__.py": "da5b8c20531166ab9deecc1269d12eadc7a3491b38b33ef7becb3020c5113f0e",
+    "src/oncorl/v2rl/stats/calling.py": "ff78d4e2a627931ef9a58c28ae3db307564b5ee962eb7de2bca02bfafcc22b6d",
+    "src/oncorl/v2rl/stats/cluster.py": "2c0a2fcc7c7590ccfce01e499e41b53d8b0bedcba39eda5109a947d2774dfa08",
+    "src/oncorl/v2rl/stats/design.py": "2060c0aa9c0026a6cd211d5f04ce3d7adae0a15451e6c9395431d85f4fbfb8dc",
+    "src/oncorl/v2rl/stats/frontier.py": "9ec13ed33bd95540bf2d12238f81b659e044c617449e4e9d55bcd23fd4c27e40",
+    "src/oncorl/v2rl/stats/intervals.py": "160199de0b84997dad8c16a0112d12a0739fcc6f0f6c55589034807cd07576b8",
+    "src/oncorl/v2rl/stats/legacy.py": "367622389c95dd5a6581b6c0b013838d878337be2fd14d58ca81a3b8709dcea8",
+    "src/oncorl/v2rl/stats/panel.py": "ca3cce3ec78864d452c7036f325a70517031472af45b5c1e693a241d779ccb50",
+    "src/oncorl/v2rl/stats/tables.py": "c8683df3d4b6895056d4574aaea3463b987cfb2f35a32bfe7a62e93d6384b82f"
+  },
+  "choices": {
+    "rtd3_winner": "C3",
+    "mcts_t_mu": 0.05,
+    "created": "2026-11-28T08:18:19",
+    "rule": "spec \u00a74A/\u00a74B"
+  },
+  "pending": {
+    "RTD3": {
+      "config_sha256": "8469680700d3badc94235779f3dc9caaf2d1753288f774e63446b194d778e224",
+      "override": null,
+      "checkpoint_rule": "best.pt (historical rule, spec \u00a73); patient-level rule as sensitivity",
+      "addendum": "results/studies/external_benchmark/heldout/preregistration_addendum.json"
+    },
+    "FF": {
+      "config_sha256": "8469680700d3badc94235779f3dc9caaf2d1753288f774e63446b194d778e224",
+      "override": {
+        "rnn": "none"
+      },
+      "checkpoint_rule": "best.pt (historical rule, spec \u00a73); patient-level rule as sensitivity",
+      "addendum": "results/studies/external_benchmark/heldout/preregistration_addendum.json"
+    }
+  },
+  "staged_freeze_note": "pending arms train under fixed configuration and selection rule; no held-out output is inspected before the addendum (deviation D-staged)"
+}
