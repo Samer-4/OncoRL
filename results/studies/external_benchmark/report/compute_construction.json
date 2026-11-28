@@ -1,0 +1,29 @@
+{
+  "offline_grade_100000.pkl.json": {
+    "objective": "grade",
+    "mu": 0.1,
+    "episodes": 100000,
+    "seed": 0,
+    "nodes": 48992,
+    "wall_s": 1670.4671349525452,
+    "simulator_episodes": 100000
+  },
+  "offline_tc_mu0.05_100000.pkl.json": {
+    "objective": "tc",
+    "mu": 0.05,
+    "episodes": 100000,
+    "seed": 0,
+    "nodes": 48685,
+    "wall_s": 1669.013288974762,
+    "simulator_episodes": 100000
+  },
+  "offline_tc_mu0.2_100000.pkl.json": {
+    "objective": "tc",
+    "mu": 0.2,
+    "episodes": 100000,
+    "seed": 0,
+    "nodes": 47573,
+    "wall_s": 1659.797955751419,
+    "simulator_episodes": 100000
+  }
+}

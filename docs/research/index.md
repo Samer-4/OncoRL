@@ -37,6 +37,7 @@ interval exclude zero. Earlier reports used the bootstrap alone ([E2](errata.md#
 | S18 | 2026-11-26/27 | isolated architecture screening, Stage 1 (TD3, SAC, PPO, MASAC, MAPPO, MADDPG, MATD3) | triage: all seven pass the gates; MASAC, SAC and TD3 promising; MADDPG unpromising; no superiority established | [`screening_report.md`](../screening_report.md) |
 | S19 | 2026-11-27 | full-scale lexicographic SAC and multi-agent SAC (5 seeds × 3000 episodes) | exploratory: both below noise-trained lexicographic TD3 (MASAC −0.058, SAC −0.056, called, robust); MASAC ≈ SAC; not established against the rule | [`sac_full_scale_report.md`](../sac_full_scale_report.md) |
 | S20 | 2026-11-27 | root-cause investigation (environment audit, fairness, screening reversal, rule frontier, oracle, measured planner, identifiability, decomposition, two corrections) | the oncology decision is redundant (monotone tumour response); the headroom is patient-level toxicity information; the published rule frontier was too weak (several earlier calls removed); both corrections not supported | [`root_cause_report.md`](../root_cause_report.md) |
+| S21 | 2026-11-28 | external literature benchmark (Maier DA-MCTS, Kiram recurrent TD3, Eastman optimal control; new one-shot held-out cohort 11) | champion outside the pre-registered frontier's support (claims withheld); on a post hoc extended frontier above recurrent / standard TD3 and optimal control, not established vs the rule or Bayesian MCTS; no competitor above the champion | [`external_benchmark_report.md`](external_benchmark_report.md) |
 
 Dates come from the reports where they state one; otherwise from the timestamps of the results files. S0's runs date
 from 2026-11-02 (v1 README), committed in `515e66d`.
@@ -66,6 +67,7 @@ flowchart LR
   S18 --> S19["S19 full-scale SAC / MASAC"]
   S17 -. "reuses LXn runs (Arm A)" .-> S19
   S19 --> S20["S20 root-cause investigation"]
+  S20 --> S21["S21 external literature benchmark"]
   S4 -. "reuses TD3 runs (A1)" .-> S7
   S7 -. "reuses coordinated runs (C1)" .-> S14
 ```
@@ -353,6 +355,27 @@ The canonical TD3 arm used by every later study (A1, `results/v2rl/pilot/td3_cle
   - hierarchical budget allocation recreates the original problem.
 - **Caveats:** exploratory on development patients; the oracle is approximate (not a proven bound); the planner is
   one simple estimator.
+
+### S21 · External literature benchmark
+
+- **Specification / literature / report:** [`external_benchmark_specification.md`](external_benchmark_specification.md)
+  (pre-registered, commit `77ca78d`); [`external_benchmark_literature.md`](external_benchmark_literature.md);
+  [`external_benchmark_report.md`](external_benchmark_report.md).
+- **Code / data:** `src/oncorl/v2rl/contrib/extbench/`, `configs/extbench/`, `scripts/external_benchmark.sh`,
+  `tests/test_extbench.py`; `results/studies/external_benchmark/`.
+- **Cohorts:** training patients (training, tuning, priors, NTNOC library), validation 0–24 (selection), 25–99
+  (screening), 100–199 (secondary), **new index 11** `external_benchmark_test` (one-shot held-out, freeze manifest
+  `07ea924` + addendum `48a6707`).
+- **Findings** (held-out, medium noise):
+  - The frozen champion (LXn, DSN 3.76) operates below the pre-registered frontier, so its matched-toxicity claims are
+    withheld.
+  - On a post hoc extended frontier: LXn − RTD3 +0.158, − TD3 +0.144, − nominal OC +0.077, − NTNOC +0.065 (all called
+    with Bonferroni m = 7). LXn − rule +0.041 and LXn − MCTS-T +0.066 are not established.
+  - No competitor above LXn. Bayesian MCTS (common objective) sits on the rule frontier. The published grade objective
+    is ultra-conservative (DSN 2.1, no tumour control).
+  - Bayesian filtering halves next-course nadir prediction error. Recurrence adds nothing (RTD3 ≈ FF).
+- **Caveats:** adaptations, not reproductions; MCTS on 100 held-out patients at a reduced planning budget; the support
+  analysis is post hoc; Track B unfinished.
 
 ## Glossary
 

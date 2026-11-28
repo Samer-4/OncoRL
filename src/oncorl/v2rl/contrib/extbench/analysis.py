@@ -51,11 +51,23 @@ def subset(ep: pd.DataFrame, max_patient: int | None) -> pd.DataFrame:
     return ep if max_patient is None else ep[_pidx(ep.patient_id) < max_patient]
 
 
+_CUR_FRONTIER: dict = {}
+PARTIAL_FRONTIER_VIEWS = {("heldout", "clean")}  # D12: the kappa-20 rule's clean shard was not completed
+
+
+def frontier_for(ep: pd.DataFrame, set_name: str, noise: str) -> list[str]:
+    fr = RU.frontier_groups()
+    if (set_name, noise) in PARTIAL_FRONTIER_VIEWS:
+        have = set(ep[(ep.set == set_name) & (ep.noise == noise)].arm)
+        fr = [g for g in fr if g in have]
+    return fr
+
+
 def view(ep: pd.DataFrame, set_name: str, noise: str, max_patient: int | None = None):
     """(panel rows, present arm labels, completion table) for one set x noise (patients < max_patient if given;
     arms evaluated on exactly that patient subset count as complete)."""
     d = subset(ep[(ep.set == set_name) & (ep.noise == noise)], max_patient).copy()
-    fr = RU.frontier_groups()
+    fr = frontier_for(ep, set_name, noise)
     comp = RU.comparator_group()
     rules = d[d.arm.isin(fr)].assign(group=lambda x: x.arm, seed=-1)
     present_fr = set(rules.arm)
@@ -86,6 +98,7 @@ def view(ep: pd.DataFrame, set_name: str, noise: str, max_patient: int | None = 
 
 
 def _design(present, contrasts, frontier=None, rule=None):
+    frontier = frontier if frontier is not None else _CUR_FRONTIER.get("fr")
     fam = {lab: lab.lower() for lab in present}
     cons = [(x, y) for x, y in contrasts if x in present and y in present]
     return ST.design({lab: f"arm_{lab}" for lab in present}, fam, cons or [(present[0], "D")],
@@ -224,7 +237,22 @@ def _style(ax):
     ax.set_axisbelow(True)
 
 
-def fig_forest(ct: pd.DataFrame, tag: str) -> None:
+def add_claims(ct: pd.DataFrame, at: pd.DataFrame, col: str = "supported") -> pd.DataFrame:
+    """Pre-registered rule (spec §8): no claim from extrapolation. claim = decision when both arms' mean DSN lies
+    inside the frontier's DSN range, otherwise 'withheld (outside common toxicity support)'."""
+    if ct.empty or col not in at:
+        return ct
+    sup = dict(zip(at.arm, at[col].astype(bool)))
+    ct = ct.copy()
+    ok = ct.x.map(sup).fillna(False) & ct.y.map(sup).fillna(False)
+    ct["both_supported"] = ok
+    if "decision" in ct:
+        ct["claim"] = np.where(ct.metric != "adj", "", np.where(ok, ct.decision.fillna(""),
+                                                             "withheld (outside common toxicity support)"))
+    return ct
+
+
+def fig_forest(ct: pd.DataFrame, tag: str, suffix: str = "", note: str = "") -> None:
     import matplotlib.pyplot as plt
 
     c = ct[(ct.metric == "adj") & (ct.x == "LXn") & ct.y.isin(AR.CONFIRMATORY)].copy()
@@ -241,14 +269,18 @@ def fig_forest(ct: pd.DataFrame, tag: str) -> None:
     ax.hlines(y, c.boot_lo95, c.boot_hi95, color=COLORS["LXn"], lw=5, alpha=0.35)
     ax.plot(c.point, y, "o", color=COLORS["LXn"], ms=6, mec="white", mew=1.2)
     for yi, (_, r) in zip(y, c.iterrows()):
-        ax.text(1.02, yi, r.decision, transform=ax.get_yaxis_transform(), va="center", fontsize=8, color=INK)
+        lab = r.claim if "claim" in c and isinstance(r.claim, str) and r.claim else r.decision
+        lab = "withheld (extrapolated)" if lab.startswith("withheld") else lab
+        ax.text(1.02, yi, lab, transform=ax.get_yaxis_transform(), va="center", fontsize=7.5, color=INK)
     ax.set_yticks(y, [f"LXn − {v}" for v in c.y], fontsize=8)
-    ax.set_xlabel("difference in matched-toxicity tumour control (adj)", fontsize=8, color=INK)
-    ax.set_title(f"LXn versus each competitor ({tag}); thin: Bonferroni m = 7, thick: 95 % bootstrap",
-                 fontsize=8.5, color=INK, loc="left")
+    ax.set_xlabel("difference in matched-toxicity tumour control (adj)" + (f" — {note}" if note else ""),
+                  fontsize=8, color=INK)
+    ax.set_title(f"LXn minus competitor, {tag}{suffix}\nthin: Bonferroni-adjusted (m = 7, both intervals), "
+                 "thick: 95 % bootstrap", fontsize=8, color=INK, loc="left")
     _style(ax)
     fig.tight_layout()
-    fig.savefig(FIG / f"forest_{tag}.png", dpi=200)
+    fig.subplots_adjust(right=0.78)
+    fig.savefig(FIG / f"forest_{tag}{suffix}.png", dpi=200)
     plt.close(fig)
 
 
@@ -261,6 +293,12 @@ def fig_tradeoff(ep, rows_panel, present, set_name, noise, tag, max_patient=None
     fig, ax = plt.subplots(figsize=(6.2, 4.2))
     ax.plot(fr.dsn_days, fr.tumour_control, "-", color=COLORS["RULE"], lw=1.2, label="TN rule frontier (κ 4–20)")
     ax.plot(fr.dsn_days, fr.tumour_control, "o", color=COLORS["RULE"], ms=3)
+    xr = d[d.arm.isin(AR.EXTENSION_RULES)].groupby("arm")[["dsn_days", "tumour_control"]].mean()
+    if len(xr) == len(AR.EXTENSION_RULES):
+        pts = pd.concat([xr, fr.iloc[:1]]).sort_values("dsn_days")
+        ax.plot(pts.dsn_days, pts.tumour_control, "--", color=MUTED, lw=1.0,
+                label="post hoc extension (κ 3, 3.5; training patients)")
+        ax.plot(xr.dsn_days, xr.tumour_control, "o", mfc="white", mec=MUTED, ms=4)
     for lab in present:
         if lab == "RULE":
             continue
@@ -377,7 +415,7 @@ def fig_subgroups(sg: pd.DataFrame, tag: str) -> None:
 def fig_compute(at: pd.DataFrame, sec: pd.DataFrame, tag: str) -> None:
     import matplotlib.pyplot as plt
 
-    m = at.merge(sec[["arm", "decision_ms_mean"]], on="arm")
+    m = at if "decision_ms_mean" in at else at.merge(sec[["arm", "decision_ms_mean"]], on="arm")
     m = m[np.isfinite(m.decision_ms_mean) & (m.decision_ms_mean > 0)]
     if m.empty:
         return
@@ -449,8 +487,9 @@ def run(log=print, sets=("validation", "heldout"), noises=("medium", "clean", "l
     arm_tabs, compl_all, out = {}, [], {}
     views = [(s, nz, None) for s in sets for nz in noises] + [("heldout", nz, 100) for nz in ("medium", "clean")]
     for s, nz, mp in views:
+        _CUR_FRONTIER["fr"] = frontier_for(ep, s, nz)
         rows, present, compl = view(ep, s, nz, mp)
-        compl_all.append(compl.assign(max_patient=mp))
+        compl_all.append(compl.assign(max_patient=mp, frontier_rules=len(_CUR_FRONTIER["fr"])))
         if rows is None or len(present) < 1:
             continue
         tag = f"{s}{'' if mp is None else mp}_{nz}"
@@ -473,7 +512,7 @@ def run(log=print, sets=("validation", "heldout"), noises=("medium", "clean", "l
         at = at.merge(sec, on="arm", how="left")
         if not pub.empty:
             at = at.merge(pub, on="arm", how="left")
-        fr = subset(ep[(ep.set == s) & (ep.noise == nz) & ep.arm.isin(RU.frontier_groups())], mp)
+        fr = subset(ep[(ep.set == s) & (ep.noise == nz) & ep.arm.isin(_CUR_FRONTIER["fr"])], mp)
         fr_d = fr.groupby("arm").dsn_days.mean()
         at["frontier_dsn_min"], at["frontier_dsn_max"] = float(fr_d.min()), float(fr_d.max())
         # POST HOC sensitivity: frontier extended below LXn's operating point (deviation D-ext)
@@ -483,16 +522,19 @@ def run(log=print, sets=("validation", "heldout"), noises=("medium", "clean", "l
         if set(AR.EXTENSION_RULES) <= set(xr.arm) and all((xr.arm == r).sum() == n_ref for r in AR.EXTENSION_RULES):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
-                de2 = _design(present, cons, list(RU.frontier_groups()) + list(AR.EXTENSION_RULES))
+                de2 = _design(present, cons, list(_CUR_FRONTIER["fr"]) + list(AR.EXTENSION_RULES))
                 p2 = Panel(pd.concat([rows, xr], ignore_index=True), de2)
                 at2 = ST.arm_report(p2, N_BOOT)[["arm", "adj", "adj_lo", "adj_hi", "supported"]]
                 ct2 = ST.contrast_report(p2, conf, N_BOOT, family_size=len(AR.CONFIRMATORY)) if conf \
                     else pd.DataFrame()
             at = at.merge(at2.rename(columns={"adj": "adj_ext", "adj_lo": "adj_ext_lo", "adj_hi": "adj_ext_hi",
                                               "supported": "supported_ext"}), on="arm", how="left")
+            ct2 = add_claims(ct2, at2, "supported")
             ct2.to_csv(REPORT / f"contrasts_ext_{tag}.csv", index=False)
+            fig_forest(ct2, tag, "_extended", "post hoc extended frontier")
         at.insert(0, "name", at.arm.map(AR.NAMES))
         at.to_csv(REPORT / f"arms_{tag}.csv", index=False)
+        ct = add_claims(ct, at)
         ct.to_csv(REPORT / f"contrasts_{tag}.csv", index=False)
         seeds.to_csv(REPORT / f"seeds_{tag}.csv", index=False)
         sg = subgroups(ep, s, nz, present, mp)

@@ -105,6 +105,20 @@ neutropenia.
    - **Rule frontier.** A properly tuned escalating rule removes several earlier "above the rule" calls. Noise-trained
      lexicographic TD3 under noisy observations survives (+0.052).
    - [Root-cause report](docs/root_cause_report.md)
+10. **External literature benchmark: no published competitor beat noise-trained lexicographic TD3, but its advantage
+   is confined to low-toxicity efficiency and is not confirmed against the optimised rule.**
+   - **Competitors.** Faithful adaptations, none exact: Bayesian data assimilation + MCTS (Maier et al. 2021),
+     recurrent TD3 (Kiram et al. 2026), and nominal / nearest-neighbour optimal control (Eastman et al. 2021). They
+     were evaluated with the frozen champion, standard TD3 and the optimised rule on a new pre-registered one-shot
+     held-out cohort.
+   - **Support.** The champion operates below the pre-registered frontier's toxicity range (DSN 3.8 days), so the
+     primary endpoint withholds its claims.
+   - **Supported comparison.** On a post hoc extended frontier it beats recurrent TD3 (+0.158), standard TD3 (+0.144)
+     and both optimal-control adaptations (+0.077, +0.065). It is not significantly above the rule (+0.041) or the
+     Bayesian planner (+0.066).
+   - **Mechanisms.** Bayesian filtering halves the toxicity-prediction error, but its planner only reaches the rule
+     frontier. Recurrence adds nothing.
+   - [External benchmark report](docs/research/external_benchmark_report.md)
 
 <p align="center">
   <img src="results/v2rl/structured_critic/online/report/fig_contrasts.png" width="720"
