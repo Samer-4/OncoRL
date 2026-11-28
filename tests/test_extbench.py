@@ -301,3 +301,18 @@ def test_oracle_reference_respects_its_budget_on_clean_episodes():
     spec = {"arm": "ORACLE", "kind": "oracle", "seed": -1}
     row, _ = E.run_task((spec, "dev", "clean", 0, None))
     assert row["dsn_days"] <= 10.0 + 1e-9
+
+
+def test_observation_noise_is_coupled_across_policies_with_different_schedules():
+    """Common random numbers: on a calendar day measured under both schedules, the multiplicative noise factor
+    (measured / true ANC) is identical, whatever the doses."""
+    exp = _exp()
+    key = historical_patient_set("confirm", exp).keys(exp, "high")[3]
+    env = DosingEnv(exp.env, exp.reward)
+    _, va = run_episode(env, RU.TitrateTheta(100, 10, 0, 1.0), key, exp.noise.master_seed)
+    _, vb = run_episode(env, RU.TitrateTheta(50, 20, 20, 2.0), key, exp.noise.master_seed)
+    fa = {v["visit_day"]: v["anc_visit_measured"] / v["anc_visit_true"] for v in va}
+    fb = {v["visit_day"]: v["anc_visit_measured"] / v["anc_visit_true"] for v in vb}
+    common = sorted(set(fa) & set(fb))
+    assert len(common) >= 2 and all(abs(fa[d] - fb[d]) < 1e-12 for d in common)
+    assert any(abs(fa[d] - 1.0) > 1e-3 for d in common)  # noise is actually present at the 'high' level

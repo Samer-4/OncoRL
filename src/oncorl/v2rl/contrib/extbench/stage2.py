@@ -116,7 +116,14 @@ def rtd3_pls(arm: str) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------------------------ freeze
-def register_heldout(arms=AR.DEPLOYABLE + ("ORACLE",)) -> dict:
+ADDENDUM = P.FREEZE.parent / "preregistration_addendum.json"
+STAGED = ("RTD3", "FF")
+
+
+def register_heldout(arms=AR.DEPLOYABLE + ("ORACLE", "FIXED100") + AR.PUBLISHED_FRONTIER, pending=STAGED) -> dict:
+    """Part A of the freeze. ``pending`` arms (still training) are frozen as configuration + pre-registered checkpoint
+    rule; their checkpoint hashes go into the addendum (:func:`register_addendum`) before any of their held-out
+    episodes is simulated."""
     if P.FREEZE.exists():
         raise FileExistsError(f"{P.FREEZE} exists: the held-out protocol is frozen once")
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -126,7 +133,7 @@ def register_heldout(arms=AR.DEPLOYABLE + ("ORACLE",)) -> dict:
         raise RuntimeError("commit the benchmark code before freezing (src/oncorl/v2rl/contrib/extbench is dirty)")
     specs = {}
     for a in list(arms) + AR.frontier_arms():
-        if a == "RULE":
+        if a == "RULE" or a in pending:
             continue
         for sp in AR.specs(a):
             entry = dict(sp)
@@ -153,7 +160,34 @@ def register_heldout(arms=AR.DEPLOYABLE + ("ORACLE",)) -> dict:
            "noise": {"primary": "medium", "secondary": ["clean"], "robustness": ["low", "high"]},
            "confirmatory_family": [f"LXn-{x}" for x in AR.CONFIRMATORY], "metric": "adj vs TN frontier",
            "decision": "Bonferroni m=7; both intervals; TOST +-0.05", "arms": specs, "artefacts": artefacts,
-           "code_sha256": code, "choices": AR.choices()}
+           "code_sha256": code, "choices": AR.choices(),
+           "pending": {a: {"config_sha256": _sha(STAGE2 / "rtd3_winner.yaml"),
+                           "override": {"FF": {"rnn": "none"}}.get(a),
+                           "checkpoint_rule": "best.pt (historical rule, spec §3); patient-level rule as sensitivity",
+                           "addendum": str(ADDENDUM)} for a in pending},
+           "staged_freeze_note": "pending arms train under fixed configuration and selection rule; no held-out "
+                                 "output is inspected before the addendum (deviation D-staged)"}
     P.FREEZE.parent.mkdir(parents=True, exist_ok=True)
     P.FREEZE.write_text(json.dumps(reg, indent=2, default=str))
     return reg
+
+
+def register_addendum(arms=STAGED) -> dict:
+    """Checkpoint hashes of the staged arms (after their training and checkpoint selection ended)."""
+    if ADDENDUM.exists():
+        raise FileExistsError(f"{ADDENDUM} exists")
+    if not P.FREEZE.exists():
+        raise FileNotFoundError("part A of the freeze does not exist")
+    for a in arms:
+        if any((STUDY / "eval" / a).glob("heldout_*")):
+            raise RuntimeError(f"held-out shards of {a} exist before the addendum")
+    specs = {}
+    for a in list(arms) + [x + "pls" for x in arms]:
+        for sp in AR.specs(a):
+            ck = Path(sp["run"]) / (f"{sp['ckpt']}.pt" if sp["ckpt"] in ("best", "last")
+                                    else f"snapshots/{sp['ckpt']}.pt")
+            specs[f"{sp['arm']}/seed_{sp['seed']}"] = {**sp, "checkpoint_sha256": _sha(ck)}
+    add = {"created": time.strftime("%Y-%m-%dT%H:%M:%S"), "part_a_sha256": _sha(P.FREEZE), "arms": specs,
+           "train_summaries": {str(p): _sha(p) for p in sorted((STUDY / "runs").glob("*/seed_*/train_summary.json"))}}
+    ADDENDUM.write_text(json.dumps(add, indent=2, default=str))
+    return add

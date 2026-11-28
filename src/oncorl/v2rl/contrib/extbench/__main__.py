@@ -56,6 +56,7 @@ def main(argv=None) -> int:
     sub.add_parser("stage2-select")
     sub.add_parser("rtd3-select")
     sub.add_parser("heldout-register")
+    sub.add_parser("heldout-addendum")
     sub.add_parser("analyze")
     a = ap.parse_args(argv)
 
@@ -105,6 +106,12 @@ def main(argv=None) -> int:
             else:
                 names.append(x)
         over = {kv.split("=", 1)[0]: json.loads(kv.split("=", 1)[1]) for kv in a.over}
+        if a.set == "heldout":
+            from .stage2 import ADDENDUM, STAGED
+
+            staged = [n for n in names if n.replace("pls", "") in STAGED]
+            if staged and not ADDENDUM.exists():
+                raise SystemExit(f"held-out evaluation of {staged} needs the freeze addendum (heldout-addendum)")
         for arm in names:
             for spec in AR.specs(arm, **dict(over)):
                 if a.suffix:
@@ -149,6 +156,11 @@ def main(argv=None) -> int:
         reg = register_heldout()
         _log(f"frozen: commit {reg['commit']}, cohort hash {reg['cohort']['sha256_patient_deviates'][:16]}, "
              f"{len(reg['arms'])} specs")
+    elif a.cmd == "heldout-addendum":
+        from .stage2 import register_addendum
+
+        add = register_addendum()
+        _log(f"addendum: {len(add['arms'])} specs")
     elif a.cmd == "analyze":
         from .analysis import run
 
