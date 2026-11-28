@@ -1,0 +1,20 @@
+{
+  "run_dir": "results/studies/external_benchmark/stage2/rtd3_tune/C1/seed_0",
+  "episode": 1000,
+  "best_score": -0.550310958563816,
+  "best_episode": 999,
+  "transitions": 8494,
+  "wall_s": 2469.4969630241394,
+  "lam": [
+    0.014874999999999979,
+    0.014874999999999979,
+    0.014874999999999979,
+    0.014874999999999979
+  ],
+  "n_parameters": {
+    "actor": 200225,
+    "critic_twin": 315714
+  },
+  "updates": 15294,
+  "torch": "2.1.2"
+}

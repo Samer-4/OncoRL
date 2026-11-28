@@ -1,0 +1,9 @@
+{
+  "objective": "grade",
+  "mu": 0.1,
+  "episodes": 100000,
+  "seed": 0,
+  "nodes": 48992,
+  "wall_s": 1670.4671349525452,
+  "simulator_episodes": 100000
+}

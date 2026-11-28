@@ -38,6 +38,25 @@ def main(argv=None) -> int:
     r.add_argument("--seed", type=int, required=True)
     r.add_argument("--out", required=True)
     r.add_argument("--set", action="append", default=[], help="override key=value (JSON value)")
+    ev = sub.add_parser("evaluate")
+    ev.add_argument("--arms", required=True, help="comma-separated arm labels (see arms.py); 'frontier' = TN rules")
+    ev.add_argument("--set", required=True, choices=("tune", "selection", "dev", "validation", "heldout"))
+    ev.add_argument("--noise", default="medium")
+    ev.add_argument("--n-patients", type=int, default=None)
+    ev.add_argument("--out", default="results/studies/external_benchmark/eval")
+    ev.add_argument("--workers", type=int, default=6)
+    ev.add_argument("--over", action="append", default=[], help="arm parameter override key=value (JSON value)")
+    ev.add_argument("--suffix", default="", help="label suffix for screening variants (e.g. _n100)")
+    tb = sub.add_parser("trackb-train")
+    tb.add_argument("--reward-input", type=int, choices=(0, 1), required=True)
+    tb.add_argument("--seed", type=int, required=True)
+    tb.add_argument("--total-steps", type=int, default=200000)
+    te = sub.add_parser("trackb-eval")
+    te.add_argument("--ckpt", default="best")
+    sub.add_parser("stage2-select")
+    sub.add_parser("rtd3-select")
+    sub.add_parser("heldout-register")
+    sub.add_parser("analyze")
     a = ap.parse_args(argv)
 
     if a.cmd == "mcts-offline":
@@ -73,6 +92,67 @@ def main(argv=None) -> int:
         cfg = RTD3Config.from_dict(d)
         out = train(cfg, a.seed, a.out, resume=True, log=_log)
         _log(json.dumps({k: v for k, v in out.items() if k != "lam"}, default=str))
+    elif a.cmd == "evaluate":
+        from . import arms as AR
+        from .evaluate import evaluate_shard
+
+        names = []
+        for x in a.arms.split(","):
+            if x == "frontier":
+                names += AR.frontier_arms()
+            elif x == "pubfrontier":
+                names += list(AR.PUBLISHED_FRONTIER)
+            else:
+                names.append(x)
+        over = {kv.split("=", 1)[0]: json.loads(kv.split("=", 1)[1]) for kv in a.over}
+        for arm in names:
+            for spec in AR.specs(arm, **dict(over)):
+                if a.suffix:
+                    spec = {**spec, "arm": spec["arm"] + a.suffix, "group": spec.get("group", arm) + a.suffix}
+                for nz in a.noise.split(","):
+                    t0 = time.time()
+                    ep = evaluate_shard(spec, a.set, nz, Path(a.out), a.workers, a.n_patients, log=_log)
+                    _log(f"{spec['arm']} s{spec.get('seed', -1)} {a.set}/{nz}: n={len(ep)} "
+                         f"TC {ep.tumour_control.mean():.3f} DSN {ep.dsn_days.mean():.2f} "
+                         f"viol {(ep.dsn_days > 10).mean():.2f} ({time.time() - t0:.0f}s)")
+    elif a.cmd == "trackb-train":
+        from . import trackb as TB
+
+        c = TB.AhnRTD3Config(reward_input=bool(a.reward_input), total_steps=a.total_steps)
+        out = TB.train(c, a.seed, TB.OUT / f"rtd3_ri{a.reward_input}" / f"seed_{a.seed}", log=_log)
+        _log(json.dumps({k: v for k, v in out.items() if k != "cfg"}))
+    elif a.cmd == "trackb-eval":
+        import pandas as pd
+
+        from . import trackb as TB
+
+        rows = []
+        for d in sorted(TB.OUT.glob("rtd3_ri*/seed_*")):
+            if (d / f"{a.ckpt}.pt").exists():
+                rows.append(TB.evaluate(d, ckpt=a.ckpt).assign(variant=d.parent.name, train_seed=d.name))
+        if rows:
+            df = pd.concat(rows, ignore_index=True)
+            df.to_csv(TB.OUT / f"test_episodes_{a.ckpt}.csv", index=False)
+            _log(df.groupby(["variant", "train_seed"])[["return", "died", "mean_dose"]].mean().to_string())
+    elif a.cmd == "stage2-select":
+        from .stage2 import write_choices
+
+        _log(json.dumps(write_choices()))
+    elif a.cmd == "rtd3-select":
+        from .stage2 import rtd3_pls
+
+        for arm in ("rtd3", "ff"):
+            _log(rtd3_pls(arm).to_string(index=False))
+    elif a.cmd == "heldout-register":
+        from .stage2 import register_heldout
+
+        reg = register_heldout()
+        _log(f"frozen: commit {reg['commit']}, cohort hash {reg['cohort']['sha256_patient_deviates'][:16]}, "
+             f"{len(reg['arms'])} specs")
+    elif a.cmd == "analyze":
+        from .analysis import run
+
+        run(log=_log)
     return 0
 
 

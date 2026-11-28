@@ -1,0 +1,7 @@
+{
+  "finite_metrics": true,
+  "requests_in_range": true,
+  "doses_valid": true,
+  "mandatory_hold_respected": true,
+  "horizon_respected": true
+}

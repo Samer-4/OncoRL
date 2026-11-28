@@ -1,0 +1,9 @@
+{
+  "objective": "tc",
+  "mu": 0.05,
+  "episodes": 100000,
+  "seed": 0,
+  "nodes": 48685,
+  "wall_s": 1669.013288974762,
+  "simulator_episodes": 100000
+}

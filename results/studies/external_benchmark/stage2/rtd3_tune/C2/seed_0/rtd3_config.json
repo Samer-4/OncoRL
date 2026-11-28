@@ -1,0 +1,32 @@
+{
+  "base_config": "configs/v2rl/pilot.yaml",
+  "train_noise": "mixture",
+  "rnn": "gru",
+  "rnn_hidden": 128,
+  "obs_embed": 32,
+  "act_embed": 16,
+  "actor_layers": [
+    256,
+    256
+  ],
+  "critic_layers": [
+    256,
+    256
+  ],
+  "shortcut": true,
+  "actor_lr": 0.0003,
+  "critic_lr": 0.0003,
+  "tau": 0.005,
+  "policy_noise": 0.2,
+  "noise_clip": 0.5,
+  "policy_delay": 2,
+  "exploration_noise": 0.1,
+  "batch_episodes": 64,
+  "buffer_episodes": 25000,
+  "grad_clip": 10.0,
+  "episodes": 1000,
+  "warmup_episodes": 100,
+  "updates_per_step": 2,
+  "eval_every": 250,
+  "tag": "C2"
+}
