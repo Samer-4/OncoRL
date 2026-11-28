@@ -103,6 +103,8 @@ def main(argv=None) -> int:
                 names += AR.frontier_arms()
             elif x == "pubfrontier":
                 names += list(AR.PUBLISHED_FRONTIER)
+            elif x == "extfrontier":
+                names += list(AR.EXTENSION_RULES)
             else:
                 names.append(x)
         over = {kv.split("=", 1)[0]: json.loads(kv.split("=", 1)[1]) for kv in a.over}

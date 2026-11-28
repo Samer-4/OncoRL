@@ -1,0 +1,12 @@
+{
+  "pls_episode": 749,
+  "pls_reason": "no feasible checkpoint: smallest violation share",
+  "historical_episode": 2499,
+  "kappa": 10.0,
+  "alpha": 0.1,
+  "rule_cum_dose_selection": 555.95,
+  "pls_checkpoint": "snapshots/ep_0749.pt",
+  "historical_checkpoint": "snapshots/ep_2499.pt",
+  "arm": "ff",
+  "rule_reference": "results/studies/lexmarl_k10/selection/rule_k10_selection_mixture.json"
+}

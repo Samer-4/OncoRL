@@ -43,9 +43,18 @@ def _n_expected(set_name: str) -> int:
     return {"validation": 400, "dev": 300, "heldout": None}.get(set_name)
 
 
-def view(ep: pd.DataFrame, set_name: str, noise: str):
-    """(panel rows, present arm labels, completion table) for one set x noise."""
-    d = ep[(ep.set == set_name) & (ep.noise == noise)].copy()
+def _pidx(ids: pd.Series) -> pd.Series:
+    return ids.str.rsplit("-", n=1).str[-1].astype(int)
+
+
+def subset(ep: pd.DataFrame, max_patient: int | None) -> pd.DataFrame:
+    return ep if max_patient is None else ep[_pidx(ep.patient_id) < max_patient]
+
+
+def view(ep: pd.DataFrame, set_name: str, noise: str, max_patient: int | None = None):
+    """(panel rows, present arm labels, completion table) for one set x noise (patients < max_patient if given;
+    arms evaluated on exactly that patient subset count as complete)."""
+    d = subset(ep[(ep.set == set_name) & (ep.noise == noise)], max_patient).copy()
     fr = RU.frontier_groups()
     comp = RU.comparator_group()
     rules = d[d.arm.isin(fr)].assign(group=lambda x: x.arm, seed=-1)
@@ -83,8 +92,8 @@ def _design(present, contrasts, frontier=None, rule=None):
                      frontier or RU.frontier_groups(), rule or RU.comparator_group())
 
 
-def secondary_metrics(ep: pd.DataFrame, set_name: str, noise: str, present) -> pd.DataFrame:
-    d = ep[(ep.set == set_name) & (ep.noise == noise)]
+def secondary_metrics(ep: pd.DataFrame, set_name: str, noise: str, present, max_patient=None) -> pd.DataFrame:
+    d = subset(ep[(ep.set == set_name) & (ep.noise == noise)], max_patient)
     comp = RU.comparator_group()
     rows = []
     for lab in present:
@@ -104,9 +113,9 @@ def secondary_metrics(ep: pd.DataFrame, set_name: str, noise: str, present) -> p
     return pd.DataFrame(rows)
 
 
-def published_adj(ep, set_name, noise, rows, present) -> pd.DataFrame:
+def published_adj(ep, set_name, noise, rows, present, max_patient=None) -> pd.DataFrame:
     """adj against the published titration frontier (secondary), point estimates per arm."""
-    d = ep[(ep.set == set_name) & (ep.noise == noise)]
+    d = subset(ep[(ep.set == set_name) & (ep.noise == noise)], max_patient)
     pub = d[d.arm.isin(AR.PUBLISHED_FRONTIER)].assign(group=lambda x: x.arm, seed=-1)
     if set(AR.PUBLISHED_FRONTIER) - set(pub.arm):
         return pd.DataFrame()
@@ -143,8 +152,8 @@ def tumour_sensitivity(keys: pd.DataFrame, set_name: str) -> pd.Series:
     return pd.Series([out.get((a, b), np.nan) for a, b in zip(keys.patient_id, keys.anc_set)], index=keys.index)
 
 
-def subgroups(ep, set_name, noise, present) -> pd.DataFrame:
-    d = ep[(ep.set == set_name) & (ep.noise == noise)]
+def subgroups(ep, set_name, noise, present, max_patient=None) -> pd.DataFrame:
+    d = subset(ep[(ep.set == set_name) & (ep.noise == noise)], max_patient)
     fx = d[d.arm == "FIXED100"]
     if fx.empty:
         return pd.DataFrame()
@@ -243,10 +252,10 @@ def fig_forest(ct: pd.DataFrame, tag: str) -> None:
     plt.close(fig)
 
 
-def fig_tradeoff(ep, rows_panel, present, set_name, noise, tag) -> None:
+def fig_tradeoff(ep, rows_panel, present, set_name, noise, tag, max_patient=None) -> None:
     import matplotlib.pyplot as plt
 
-    d = ep[(ep.set == set_name) & (ep.noise == noise)]
+    d = subset(ep[(ep.set == set_name) & (ep.noise == noise)], max_patient)
     fr = d[d.arm.isin(RU.frontier_groups())].groupby("arm")[["dsn_days", "tumour_control"]].mean()
     fr = fr.sort_values("dsn_days")
     fig, ax = plt.subplots(figsize=(6.2, 4.2))
@@ -438,53 +447,70 @@ def run(log=print, sets=("validation", "heldout"), noises=("medium", "clean", "l
         log("no evaluations")
         return {}
     arm_tabs, compl_all, out = {}, [], {}
-    for s in sets:
-        for nz in noises:
-            rows, present, compl = view(ep, s, nz)
-            compl_all.append(compl)
-            if rows is None or len(present) < 1:
-                continue
-            tag = f"{s}_{nz}"
-            cons = [("LXn", y) for y in AR.CONFIRMATORY] + SECONDARY
-            de = _design(present, cons)
+    views = [(s, nz, None) for s in sets for nz in noises] + [("heldout", nz, 100) for nz in ("medium", "clean")]
+    for s, nz, mp in views:
+        rows, present, compl = view(ep, s, nz, mp)
+        compl_all.append(compl.assign(max_patient=mp))
+        if rows is None or len(present) < 1:
+            continue
+        tag = f"{s}{'' if mp is None else mp}_{nz}"
+        cons = [("LXn", y) for y in AR.CONFIRMATORY] + SECONDARY
+        de = _design(present, cons)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            p = Panel(rows, de)
+            at = ST.arm_report(p, N_BOOT)
+            conf = [(x, y) for x, y in de.contrasts if x == "LXn" and y in AR.CONFIRMATORY]
+            sec_c = [(x, y) for x, y in de.contrasts if (x, y) not in conf]
+            ct = pd.concat([ST.contrast_report(p, conf, N_BOOT, family_size=len(AR.CONFIRMATORY))
+                            .assign(family="confirmatory") if conf else pd.DataFrame(),
+                            ST.contrast_report(p, sec_c, N_BOOT, family_size=1).assign(family="secondary")
+                            if sec_c else pd.DataFrame()], ignore_index=True)
+            ps = p.per_seed()
+        seeds = pd.concat([v.assign(arm=k) for k, v in ps.items()], ignore_index=True)
+        sec = secondary_metrics(ep, s, nz, present, mp)
+        pub = published_adj(ep, s, nz, rows, present, mp)
+        at = at.merge(sec, on="arm", how="left")
+        if not pub.empty:
+            at = at.merge(pub, on="arm", how="left")
+        fr = subset(ep[(ep.set == s) & (ep.noise == nz) & ep.arm.isin(RU.frontier_groups())], mp)
+        fr_d = fr.groupby("arm").dsn_days.mean()
+        at["frontier_dsn_min"], at["frontier_dsn_max"] = float(fr_d.min()), float(fr_d.max())
+        # POST HOC sensitivity: frontier extended below LXn's operating point (deviation D-ext)
+        dv = subset(ep[(ep.set == s) & (ep.noise == nz)], mp)
+        xr = dv[dv.arm.isin(AR.EXTENSION_RULES)].assign(group=lambda x: x.arm, seed=-1)
+        n_ref = int((rows.group == RU.comparator_group()).sum())
+        if set(AR.EXTENSION_RULES) <= set(xr.arm) and all((xr.arm == r).sum() == n_ref for r in AR.EXTENSION_RULES):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
-                p = Panel(rows, de)
-                at = ST.arm_report(p, N_BOOT)
-                conf = [(x, y) for x, y in de.contrasts if x == "LXn" and y in AR.CONFIRMATORY]
-                sec_c = [(x, y) for x, y in de.contrasts if (x, y) not in conf]
-                ct = pd.concat([ST.contrast_report(p, conf, N_BOOT, family_size=len(AR.CONFIRMATORY))
-                                .assign(family="confirmatory") if conf else pd.DataFrame(),
-                                ST.contrast_report(p, sec_c, N_BOOT, family_size=1).assign(family="secondary")
-                                if sec_c else pd.DataFrame()], ignore_index=True)
-                ps = p.per_seed()
-            seeds = pd.concat([v.assign(arm=k) for k, v in ps.items()], ignore_index=True)
-            sec = secondary_metrics(ep, s, nz, present)
-            pub = published_adj(ep, s, nz, rows, present)
-            at = at.merge(sec, on="arm", how="left")
-            if not pub.empty:
-                at = at.merge(pub, on="arm", how="left")
-            fr = ep[(ep.set == s) & (ep.noise == nz) & ep.arm.isin(RU.frontier_groups())]
-            fr_d = fr.groupby("arm").dsn_days.mean()
-            at["frontier_dsn_min"], at["frontier_dsn_max"] = float(fr_d.min()), float(fr_d.max())
-            at.insert(0, "name", at.arm.map(AR.NAMES))
-            at.to_csv(REPORT / f"arms_{tag}.csv", index=False)
-            ct.to_csv(REPORT / f"contrasts_{tag}.csv", index=False)
-            seeds.to_csv(REPORT / f"seeds_{tag}.csv", index=False)
-            sg = subgroups(ep, s, nz, present)
-            if not sg.empty:
-                sg.to_csv(REPORT / f"subgroups_{tag}.csv", index=False)
+                de2 = _design(present, cons, list(RU.frontier_groups()) + list(AR.EXTENSION_RULES))
+                p2 = Panel(pd.concat([rows, xr], ignore_index=True), de2)
+                at2 = ST.arm_report(p2, N_BOOT)[["arm", "adj", "adj_lo", "adj_hi", "supported"]]
+                ct2 = ST.contrast_report(p2, conf, N_BOOT, family_size=len(AR.CONFIRMATORY)) if conf \
+                    else pd.DataFrame()
+            at = at.merge(at2.rename(columns={"adj": "adj_ext", "adj_lo": "adj_ext_lo", "adj_hi": "adj_ext_hi",
+                                              "supported": "supported_ext"}), on="arm", how="left")
+            ct2.to_csv(REPORT / f"contrasts_ext_{tag}.csv", index=False)
+        at.insert(0, "name", at.arm.map(AR.NAMES))
+        at.to_csv(REPORT / f"arms_{tag}.csv", index=False)
+        ct.to_csv(REPORT / f"contrasts_{tag}.csv", index=False)
+        seeds.to_csv(REPORT / f"seeds_{tag}.csv", index=False)
+        sg = subgroups(ep, s, nz, present, mp)
+        if not sg.empty:
+            sg.to_csv(REPORT / f"subgroups_{tag}.csv", index=False)
+        if mp is None:
             arm_tabs[(s, nz)] = at
-            out[tag] = {"arms": at, "contrasts": ct}
-            fig_forest(ct, tag)
-            fig_tradeoff(ep, rows, present, s, nz, tag)
-            fig_bars(sec, "viol_share", "share of patients with DSN > 10 days", tag)
-            fig_seeds(seeds, tag)
-            fig_subgroups(sg, tag)
-            fig_compute(at, sec, tag)
-            if nz == "medium":
-                fig_trajectories(s, nz, tag)
-            log(f"{tag}: {len(present)} arms; " + ", ".join(f"{r.arm} adj {r.adj:+.3f}" for r in at.itertuples()))
+        out[tag] = {"arms": at, "contrasts": ct}
+        fig_forest(ct, tag)
+        fig_tradeoff(ep, rows, present, s, nz, tag, mp)
+        fig_bars(sec, "viol_share", "share of patients with DSN > 10 days", tag)
+        fig_seeds(seeds, tag)
+        fig_subgroups(sg, tag)
+        fig_compute(at, sec, tag)
+        if nz == "medium" and mp is None:
+            fig_trajectories(s, nz, tag)
+        log(f"{tag}: {len(present)} arms; " + ", ".join(f"{r.arm} adj {r.adj:+.3f}" for r in at.itertuples()))
+    for s in sets:
         fig_noise(arm_tabs, s)
     pd.concat(compl_all, ignore_index=True).to_csv(REPORT / "completion.csv", index=False)
     tr, plan = compute_table(ep)
@@ -495,3 +521,55 @@ def run(log=print, sets=("validation", "heldout"), noises=("medium", "clean", "l
         meta[f.name] = json.loads(f.read_text())
     (REPORT / "compute_construction.json").write_text(json.dumps(meta, indent=2))
     return out
+
+
+# ------------------------------------------------------------------------------------------------ reuse
+def import_validation(out: Path = EVAL) -> pd.DataFrame:
+    """Write validation (100-199) shards for LXn, TD3, the TN frontier, the published frontier and FIXED100 from
+    the stored historical evaluations (identical episode keys, noise streams and checkpoints; the harness reproduces
+    stored LXn rows to CSV rounding and the TN rules to 1e-16, tests/test_extbench.py). Spec §10 allows reuse after
+    a bit-identity spot check; see :func:`spot_check_td3` for TD3."""
+    from oncorl.v2rl.contrib.sac_full import report as SR
+
+    comp = pd.read_csv(SR.COMP / "episodes.csv")
+    lx = pd.read_csv("results/studies/lexmarl_k10/eval_parts/lex_noise/episodes.csv")
+    tn = pd.read_csv("results/studies/root_cause/rules/rule_episodes.csv")
+    sources = [("LXn", lx[lx.group == "lex_noise_k10"]), ("TD3", comp[comp.group == "td3_clean_k10"]),
+               ("FIXED100", comp[comp.group == "fixed_100"])]
+    sources += [(g, comp[comp.group == g]) for g in AR.PUBLISHED_FRONTIER]
+    sources += [(g, tn[tn.group == g]) for g in RU.frontier_groups()]
+    rows = []
+    for arm, d in sources:
+        d = d[d.source == "report"]
+        for nz in ("medium", "clean"):
+            x = d[d.noise == nz]
+            for seed, g in x.groupby("seed"):
+                s = int(seed) if arm in ("LXn", "TD3") else -1
+                dd = out / arm / f"validation_{nz}" / f"seed_{s}"
+                if (dd / "episodes.csv").exists():
+                    continue
+                dd.mkdir(parents=True, exist_ok=True)
+                g = g.copy()
+                g["arm"], g["seed"], g["set"], g["source"] = arm, s, "validation", "validation"
+                g["episode_index"] = range(len(g))
+                g["decision_ms_mean"] = np.nan
+                g["decision_ms_max"] = np.nan
+                g["imported_from"] = "stored historical evaluation (report source)"
+                g.to_csv(dd / "episodes.csv", index=False)
+                rows.append({"arm": arm, "noise": nz, "seed": s, "n": len(g)})
+    return pd.DataFrame(rows)
+
+
+def spot_check_td3(n: int = 8) -> dict:
+    """Re-simulate n stored TD3 validation episodes with the harness and compare (bit-identity spot check)."""
+    from oncorl.v2rl.contrib.sac_full import report as SR
+
+    from .evaluate import run_task
+
+    comp = pd.read_csv(SR.COMP / "episodes.csv")
+    s = comp[(comp.group == "td3_clean_k10") & (comp.seed == 2) & (comp.source == "report") & (comp.noise == "medium")]
+    sp = AR.specs("TD3")[2]
+    new = pd.DataFrame([run_task((sp, "validation", "medium", i, None))[0] for i in range(n)])
+    m = new.merge(s, on=["patient_id", "anc_set"], suffixes=("", "_s"))
+    return {"n": len(m), "max_abs_dtc": float((m.tumour_control - m.tumour_control_s).abs().max()),
+            "max_abs_ddsn": float((m.dsn_days - m.dsn_days_s).abs().max())}

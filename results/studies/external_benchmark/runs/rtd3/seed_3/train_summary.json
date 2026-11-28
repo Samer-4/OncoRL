@@ -1,0 +1,20 @@
+{
+  "run_dir": "results/studies/external_benchmark/runs/rtd3/seed_3",
+  "episode": 3000,
+  "best_score": -0.5729232634022029,
+  "best_episode": 1749,
+  "transitions": 26032,
+  "wall_s": 12145.187907934189,
+  "lam": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "n_parameters": {
+    "actor": 200225,
+    "critic_twin": 315714
+  },
+  "updates": 50366,
+  "torch": "2.1.2"
+}

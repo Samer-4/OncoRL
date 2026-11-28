@@ -4,7 +4,8 @@ Research only; simulated patients. The optimised rule (deterministic, measured-o
 shadow Maier particle filter (the MCTS arms' belief, unchanged) assimilates the same measured record at every visit.
 Before each executed dose it predicts the interval-minimum ANC (the course nadir) of that dose:
 
-* **prior predictive:** the 1000 particles propagated under the executed doses with uniform weights (no updating);
+* **prior predictive:** a SEPARATE copy of the 1000 prior particles, propagated under the executed doses and never
+  reweighted or resampled (uniform weights);
 * **posterior predictive:** the same particles with their assimilated weights.
 
 The realised course nadir comes from the replica of the TRUE patient (privileged; used for scoring only, never by a
@@ -77,19 +78,28 @@ def _episode(task) -> list[dict]:
     pol.p, pol.consts = {"mode": "darl"}, M.env_consts()
     pol.rng = np.random.default_rng(0)
     pol.belief = M.ParticleBelief(pol.rng)
+    prior = M.ParticleBelief(np.random.default_rng(1))  # never assimilates: the population prior under the doses
+    prev_day = 0.0
     pol.last_visit, pol.last_dose = None, 0.0
     rows, done = [], False
     while not done:
         view = MeasuredView.from_env(env)
         pol._assimilate(view)
+        if pol.last_visit is not None:  # propagate the prior copy through the same executed interval, no weights
+            executed = next((x for d, x in view.doses if abs(d - prev_day) < 1e-9), 0.0)
+            for i in range(prior.M):
+                r = prior.idx[i]
+                _forced_step(prior.S[i], prior.PA[r], prior.PHI[r], prior.GAM[r], prior.OK[r], prior.OS[r],
+                             executed, pol.consts)
+        prev_day = view.t
         pol.last_visit = view.t
         dose_req, _, _ = rule.act_observed(view)
         b = pol.belief
         meas = view.visit_anc
         dose_exec = 0.0 if (meas is not None and meas < exp.env.anc_hold_threshold) or dose_req < 5.0 else dose_req
         if dose_exec > 0:
-            uni = np.full(b.M, 1.0 / b.M)
-            prior_mu, prior_p4 = _predict(b, dose_exec, pol.consts, uni)
+            uni = np.full(prior.M, 1.0 / prior.M)
+            prior_mu, prior_p4 = _predict(prior, dose_exec, pol.consts, uni)
             post_mu, post_p4 = _predict(b, dose_exec, pol.consts, b.weights())
         _, _, done, info = env.step(dose_req)
         m = _forced_step(Strue, fp.p, fp.phi, fp.gam, fp.occ_ktr, fp.occ_slope, info["dose"],
@@ -114,6 +124,7 @@ def run(set_name: str = "dev", noise: str = "medium", n_patients: int = 25, work
     with mp.get_context("spawn").Pool(workers) as pool:
         res = pool.map(_episode, [(set_name, noise, i, n_patients) for i in range(n)], chunksize=1)
     df = pd.DataFrame([r for rs in res for r in rs])
+    OUT.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT / f"da_prediction_{set_name}_{noise}.csv", index=False)
     summ = []
     for k, g in [("all", df)] + [(f"course {c + 1}", df[df.n_doses_before == c]) for c in range(0, 8, 2)]:

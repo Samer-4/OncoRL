@@ -97,3 +97,6 @@ def frontier_arms() -> list[str]:
 
 
 PUBLISHED_FRONTIER = ("tuned_titrate_k5", "tuned_titrate_k10", "tuned_titrate_k15", "tuned_titrate_k20")
+#: POST HOC sensitivity (report deviation D-ext): the rules the root-cause T grid selects (training patients 0-99,
+#: same rule: best TC with tune DSN <= kappa) for kappa = 3 and 3.5, extending the frontier below LXn's operating point
+EXTENSION_RULES = ("T_s50_d30_u20_th2", "T_s50_d30_u20_th1.5")

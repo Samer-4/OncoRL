@@ -1,0 +1,20 @@
+{
+  "run_dir": "results/studies/external_benchmark/runs/ff/seed_1",
+  "episode": 3000,
+  "best_score": -0.5154799486032255,
+  "best_episode": 1999,
+  "transitions": 25114,
+  "wall_s": 5919.343026161194,
+  "lam": [
+    0.005437500000000015,
+    0.005437500000000015,
+    0.005437500000000015,
+    0.005437500000000015
+  ],
+  "n_parameters": {
+    "actor": 75393,
+    "critic_twin": 158114
+  },
+  "updates": 48530,
+  "torch": "2.1.2"
+}

@@ -1,0 +1,6 @@
+seed,pls_episode,pls_reason,historical_episode,kappa,alpha,rule_cum_dose_selection,pls_checkpoint,historical_checkpoint,arm,rule_reference
+0,249,no feasible checkpoint: smallest violation share,249,10.0,0.1,555.95,snapshots/ep_0249.pt,snapshots/ep_0249.pt,rtd3,results/studies/lexmarl_k10/selection/rule_k10_selection_mixture.json
+1,1999,no feasible checkpoint: smallest violation share,499,10.0,0.1,555.95,snapshots/ep_1999.pt,snapshots/ep_0499.pt,rtd3,results/studies/lexmarl_k10/selection/rule_k10_selection_mixture.json
+2,499,no feasible checkpoint: smallest violation share,2499,10.0,0.1,555.95,snapshots/ep_0499.pt,snapshots/ep_2499.pt,rtd3,results/studies/lexmarl_k10/selection/rule_k10_selection_mixture.json
+3,749,no feasible checkpoint: smallest violation share,1749,10.0,0.1,555.95,snapshots/ep_0749.pt,snapshots/ep_1749.pt,rtd3,results/studies/lexmarl_k10/selection/rule_k10_selection_mixture.json
+4,749,no feasible checkpoint: smallest violation share,2749,10.0,0.1,555.95,snapshots/ep_0749.pt,snapshots/ep_2749.pt,rtd3,results/studies/lexmarl_k10/selection/rule_k10_selection_mixture.json
