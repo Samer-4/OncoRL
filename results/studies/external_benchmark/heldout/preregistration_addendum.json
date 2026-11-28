@@ -1,0 +1,198 @@
+{
+  "created": "2026-11-28T10:55:33",
+  "part_a_sha256": "34212653ee227491e03fc4ec50e94dc89bcd47fc0caa913c9e99f8ac170c7c7e",
+  "arms": {
+    "RTD3/seed_0": {
+      "arm": "RTD3",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_0",
+      "ckpt": "best",
+      "seed": 0,
+      "group": "RTD3",
+      "checkpoint_sha256": "697c724517db23dc8ff609a4adef0d014f518370b0cb5e6cc0246e148ffe0d90"
+    },
+    "RTD3/seed_1": {
+      "arm": "RTD3",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_1",
+      "ckpt": "best",
+      "seed": 1,
+      "group": "RTD3",
+      "checkpoint_sha256": "5cf9fe9ea9762151efea0aa8f312f4fed83fa9785b2b15bc669554e61fc70b40"
+    },
+    "RTD3/seed_2": {
+      "arm": "RTD3",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_2",
+      "ckpt": "best",
+      "seed": 2,
+      "group": "RTD3",
+      "checkpoint_sha256": "d749051d2fd746918db2b0eabd5c0c55c2ed825a06cfc86dca571d41e5d51d6e"
+    },
+    "RTD3/seed_3": {
+      "arm": "RTD3",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_3",
+      "ckpt": "best",
+      "seed": 3,
+      "group": "RTD3",
+      "checkpoint_sha256": "5792aee6b609cc46d85f5453c63c5468ecf09c55c59a889bbe3d186f4473614d"
+    },
+    "RTD3/seed_4": {
+      "arm": "RTD3",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_4",
+      "ckpt": "best",
+      "seed": 4,
+      "group": "RTD3",
+      "checkpoint_sha256": "26c4fed78ca4e0198891351cf86336427ce382f34bd672eb75962bc53c53f723"
+    },
+    "FF/seed_0": {
+      "arm": "FF",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_0",
+      "ckpt": "best",
+      "seed": 0,
+      "group": "FF",
+      "checkpoint_sha256": "3042783c403095b93489b27b61fbcb61596268ac51ceee1ed689b56f0a54b79c"
+    },
+    "FF/seed_1": {
+      "arm": "FF",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_1",
+      "ckpt": "best",
+      "seed": 1,
+      "group": "FF",
+      "checkpoint_sha256": "24cb9ef5c65bc679d0f780ee76c130d2b319167781d15859620d561232bcf4ae"
+    },
+    "FF/seed_2": {
+      "arm": "FF",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_2",
+      "ckpt": "best",
+      "seed": 2,
+      "group": "FF",
+      "checkpoint_sha256": "008c48c10f69b28e1d0709e61d087721961dc5fba5d69c1b674969d7846fa72d"
+    },
+    "FF/seed_3": {
+      "arm": "FF",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_3",
+      "ckpt": "best",
+      "seed": 3,
+      "group": "FF",
+      "checkpoint_sha256": "b16d8a02a19023c45f4d2f5278d1dfa13bf2a94970e17850c3d6e48f2b4cc298"
+    },
+    "FF/seed_4": {
+      "arm": "FF",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_4",
+      "ckpt": "best",
+      "seed": 4,
+      "group": "FF",
+      "checkpoint_sha256": "12bbdc568698d7c35227d209fd2dd4c1cbb7547ad6e4e461104b21de255b4e88"
+    },
+    "RTD3pls/seed_0": {
+      "arm": "RTD3pls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_0",
+      "ckpt": "ep_0249",
+      "seed": 0,
+      "group": "RTD3pls",
+      "checkpoint_sha256": "581292e97b96d00ec4447649d6c94816c7495683fd766305865f861c4f24774d"
+    },
+    "RTD3pls/seed_1": {
+      "arm": "RTD3pls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_1",
+      "ckpt": "ep_1999",
+      "seed": 1,
+      "group": "RTD3pls",
+      "checkpoint_sha256": "e9fb806956cc6ef5b70f6af9adcbc088fe92515a0e666bfec61577aac602c3e0"
+    },
+    "RTD3pls/seed_2": {
+      "arm": "RTD3pls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_2",
+      "ckpt": "ep_0499",
+      "seed": 2,
+      "group": "RTD3pls",
+      "checkpoint_sha256": "329079c6e358cab34e353e37f6c709047018aa8fcdb97583cfbc2f18f67231db"
+    },
+    "RTD3pls/seed_3": {
+      "arm": "RTD3pls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_3",
+      "ckpt": "ep_0749",
+      "seed": 3,
+      "group": "RTD3pls",
+      "checkpoint_sha256": "fa3db6582db363116f12508819525c3d6bbc7a54c4d12c5e293ba9f0ce17618d"
+    },
+    "RTD3pls/seed_4": {
+      "arm": "RTD3pls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/rtd3/seed_4",
+      "ckpt": "ep_0749",
+      "seed": 4,
+      "group": "RTD3pls",
+      "checkpoint_sha256": "e571c995b5fcd10c88eb67bf4543eb5234c36f7bdf6d8818e1e600ff0e047287"
+    },
+    "FFpls/seed_0": {
+      "arm": "FFpls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_0",
+      "ckpt": "ep_0499",
+      "seed": 0,
+      "group": "FFpls",
+      "checkpoint_sha256": "6458aa46e077d50304d9aacd6b17e73734a151a70eaa589fdbff9adb9779206e"
+    },
+    "FFpls/seed_1": {
+      "arm": "FFpls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_1",
+      "ckpt": "ep_0499",
+      "seed": 1,
+      "group": "FFpls",
+      "checkpoint_sha256": "d4b4e0fe7393d4e97b307df5763f908a86ae558bf8953c4958ba4f872519b844"
+    },
+    "FFpls/seed_2": {
+      "arm": "FFpls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_2",
+      "ckpt": "ep_0749",
+      "seed": 2,
+      "group": "FFpls",
+      "checkpoint_sha256": "4f781ab664e3997574cfb74ee39dd3641767cdde13a242635e60dbafafd8ed2a"
+    },
+    "FFpls/seed_3": {
+      "arm": "FFpls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_3",
+      "ckpt": "ep_0249",
+      "seed": 3,
+      "group": "FFpls",
+      "checkpoint_sha256": "ab0b0cb896eaa611492d736cc5274f1bc1bc838ef0ff9253aeec07eb67b3c0af"
+    },
+    "FFpls/seed_4": {
+      "arm": "FFpls",
+      "kind": "rtd3",
+      "run": "results/studies/external_benchmark/runs/ff/seed_4",
+      "ckpt": "ep_1749",
+      "seed": 4,
+      "group": "FFpls",
+      "checkpoint_sha256": "88db054e7ba5038faf1f25853284f2f6acdcef057c8d0a40b20927429694fd70"
+    }
+  },
+  "train_summaries": {
+    "results/studies/external_benchmark/runs/ff/seed_0/train_summary.json": "865596b7e2378a4c44d6390373d515b2e7ce88fc4d4622e5951f845cbf2559af",
+    "results/studies/external_benchmark/runs/ff/seed_1/train_summary.json": "d25f30b802e8a8a5b72fbc704d5c7c2a26d18b3d6a17f91be0a02fe9ca320da6",
+    "results/studies/external_benchmark/runs/ff/seed_2/train_summary.json": "e60b76e04261858d624e75053480fa9098201ca23b451563a924113875e13d52",
+    "results/studies/external_benchmark/runs/ff/seed_3/train_summary.json": "0512a1c8b0db14dc689dfa7fd36c871d9cd318930ab7085c51b75aedec3616aa",
+    "results/studies/external_benchmark/runs/ff/seed_4/train_summary.json": "04162035481dd971ccce93ca7b9d59763a616eb581958ee40c83e51641b8c956",
+    "results/studies/external_benchmark/runs/rtd3/seed_0/train_summary.json": "d00361c3e906a9bc46d82f741bfff8a1ff0ebaed210f04f2a141df9ff918d9ad",
+    "results/studies/external_benchmark/runs/rtd3/seed_1/train_summary.json": "42fd094614bdf4bbc085964db8481bfac13dd95def5f0a56955e916b5fa9dd58",
+    "results/studies/external_benchmark/runs/rtd3/seed_2/train_summary.json": "93bad325cfcc801f6a4532bf9dddbf7915ca1506b49045db20f7ad647abe1587",
+    "results/studies/external_benchmark/runs/rtd3/seed_3/train_summary.json": "a691040ed8ebd1eb23d1c4d2fadda0ea6342a57e63c523a8c45c3cbb26b914a3",
+    "results/studies/external_benchmark/runs/rtd3/seed_4/train_summary.json": "5b7db4b91bca55c11e990eb29c716ca150ac7ca6975bb1f2e2f5c93f96b205c0"
+  }
+}
