@@ -73,7 +73,8 @@ def cmd_evaluate(a) -> int:
 
     for noise in a.noise.split(","):
         for arm in _arm_list(a.arms, noise):
-            for sp in AR.specs(arm):
+            seeds = AR.SEEDS if a.seeds is None else tuple(int(x) for x in a.seeds.split(","))
+            for sp in AR.specs(arm, seeds):
                 E.evaluate_shard(sp, a.set, noise, E.OUT, a.workers, a.n_patients, log=lambda m: print(m, flush=True))
             print(f"{arm} {a.set}/{noise} done", flush=True)
     return 0
@@ -121,6 +122,7 @@ def main(argv=None) -> int:
     e.add_argument("--noise", default="medium")
     e.add_argument("--workers", type=int, default=4)
     e.add_argument("--n-patients", type=int, default=None)
+    e.add_argument("--seeds", default=None, help="comma-separated seed subset (learned arms)")
     e.set_defaults(fn=cmd_evaluate)
     sub.add_parser("select").set_defaults(fn=cmd_select)
     sub.add_parser("test-register").set_defaults(fn=cmd_register)

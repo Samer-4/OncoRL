@@ -37,11 +37,11 @@ def native_rule(family: str) -> str:
     return "pls" if family == "lex" else "historical"
 
 
-def specs(arm: str) -> list[dict]:
+def specs(arm: str, seeds=SEEDS) -> list[dict]:
     if arm == "LXn":
-        return [{**s, "arm": "LXn"} for s in XA.specs("LXn")]
+        return [{**s, "arm": "LXn"} for s in XA.specs("LXn") if s["seed"] in seeds]
     if arm == "TD3c":
-        return [{**s, "arm": "TD3c", "group": "td3_clean_k10"} for s in XA.specs("TD3")]
+        return [{**s, "arm": "TD3c", "group": "td3_clean_k10"} for s in XA.specs("TD3") if s["seed"] in seeds]
     base = arm[:-4] if arm.endswith("_alt") else arm
     if base in NEW:
         group, family = NEW[base]
@@ -49,7 +49,7 @@ def specs(arm: str) -> list[dict]:
         if arm.endswith("_alt"):
             rule = "historical" if rule == "pls" else "pls"
         out = []
-        for s in SEEDS:
+        for s in seeds:
             run = RUNS / group / f"seed_{s}"
             out.append({"arm": arm, "kind": "bayeslex", "config": f"configs/bayeslex/{group}.yaml", "run": str(run),
                         "ckpt": checkpoint(run, rule), "seed": s, "group": arm, "rule": rule})

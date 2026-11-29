@@ -445,3 +445,44 @@ def figures(allres: dict) -> None:
         fig_subgroups(res, OUT / f"fig_subgroups_{tag}.png", f"subgroups ({tag.replace('_', ', ')})")
     if "test_medium" in allres:
         fig_prediction(allres["test_medium"].get("prediction_error"), OUT / "fig_prediction_error.png")
+
+
+# ------------------------------------------------------------------------------------------------ training diagnostics
+def training_summary() -> pd.DataFrame:
+    """Per run: wall time, late-training episode outcomes (last 500 episodes), gradient / critic statistics,
+    filter cost and posterior statistics, checkpoint choices (spec §5 monitoring)."""
+    runs = [(lab, g, s, AR.RUNS / g / f"seed_{s}") for lab, (g, _) in AR.NEW.items() for s in SEEDS]
+    runs += [("LXn", "lex_noise_k10", s, AR.XA.LXN_RUNS / f"seed_{s}") for s in SEEDS]
+    rows = []
+    for lab, _, s, run in runs:
+        if not (run / "train_summary.json").exists():
+            rows.append({"arm": lab, "seed": s, "finished": False})
+            continue
+        summ = json.loads((run / "train_summary.json").read_text())
+        ep = pd.read_csv(run / "episodes.csv")
+        up = pd.read_csv(run / "updates.csv")
+        late, lu = ep[ep.episode >= ep.episode.max() - 499], up[up.episode >= up.episode.max() - 499]
+        r = {"arm": lab, "seed": s, "finished": True, "episodes": int(summ["episode"]),
+             "wall_h": summ.get("wall_s", float("nan")) / 3600, "late_tc": late.tumour_control.mean(),
+             "late_dsn": late.dsn_days.mean(), "late_viol_share": float((late.dsn_days > 10).mean()),
+             "late_cum_dose": late.cum_dose.mean()}
+        grad = [c for c in lu.columns if "actor_grad_norm" in c]
+        crit = [c for c in lu.columns if c in ("qt1_grad_norm", "critic1_grad_norm")]
+        r.update(actor_grad_norm=lu[grad[0]].mean() if grad else np.nan,
+                 critic_grad_norm=lu[crit[0]].mean() if crit else np.nan,
+                 act_sat_high=lu[[c for c in lu.columns if c.startswith("act_sat_high")][0]].mean(),
+                 feasible_frac=lu.feasible_frac.mean() if "feasible_frac" in lu else np.nan,
+                 nonfinite=bool(~np.isfinite(lu.select_dtypes("number").to_numpy()).all()))
+        if "bel_filter_s" in ep:
+            r.update(filter_s_per_episode=ep.bel_filter_s.mean(), resamples=ep.bel_n_resample.mean(),
+                     distinct_final=ep.bel_distinct_final.mean(), ess_frac_final=ep.bel_ess_frac_final.mean(),
+                     loo_share=float((ep.bel_excluded > 0).mean()))
+        ch = run / "selection_choice.json"
+        if ch.exists():
+            c = json.loads(ch.read_text())
+            r.update(pls_episode=c["pls_episode"], historical_episode=c["historical_episode"],
+                     pls_reason=c["pls_reason"])
+        if "lam" in summ:
+            r["final_lambda"] = float(np.mean(summ["lam"]))
+        rows.append(r)
+    return pd.DataFrame(rows)
