@@ -45,6 +45,63 @@ def cmd_train(a) -> int:
     return 0
 
 
+def cmd_frontier(a) -> int:
+    from . import frontier as FR
+
+    for level in a.levels.split(","):
+        FR.build(level, a.workers, log=lambda m: print(m, flush=True))
+    return 0
+
+
+def _arm_list(names: str, noise: str) -> list[str]:
+    from oncorl.v2rl.contrib.extbench import rules as XR
+
+    from . import frontier as FR
+
+    out = []
+    for a in names.split(","):
+        if a == "frontier":  # every rule the analyses need at this noise level
+            out += FR.frontier_rules(noise) + FR.viol_rules(noise) + XR.frontier_groups() + ["FIXED100"]
+        else:
+            out.append(a)
+    return list(dict.fromkeys(out))
+
+
+def cmd_evaluate(a) -> int:
+    from . import arms as AR
+    from . import evaluate as E
+
+    for noise in a.noise.split(","):
+        for arm in _arm_list(a.arms, noise):
+            for sp in AR.specs(arm):
+                E.evaluate_shard(sp, a.set, noise, E.OUT, a.workers, a.n_patients, log=lambda m: print(m, flush=True))
+            print(f"{arm} {a.set}/{noise} done", flush=True)
+    return 0
+
+
+def cmd_select(a) -> int:
+    from . import stage as S
+
+    print(S.select_all().to_string())
+    return 0
+
+
+def cmd_register(a) -> int:
+    from . import stage as S
+
+    reg = S.register_test()
+    print(json.dumps({k: reg[k] for k in ("created", "commit", "cohort")}, indent=2))
+    return 0
+
+
+def cmd_analyze(a) -> int:
+    from . import analysis as A
+
+    res = A.run(log=lambda m: print(m, flush=True))
+    A.figures(res)
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m oncorl.v2rl.contrib.bayeslex")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -54,6 +111,20 @@ def main(argv=None) -> int:
     t.add_argument("--out", default=None)
     t.add_argument("--resume", action="store_true")
     t.set_defaults(fn=cmd_train)
+    f = sub.add_parser("frontier-tune")
+    f.add_argument("--levels", default="medium,clean,high,low")
+    f.add_argument("--workers", type=int, default=2)
+    f.set_defaults(fn=cmd_frontier)
+    e = sub.add_parser("evaluate")
+    e.add_argument("--arms", required=True)
+    e.add_argument("--set", required=True)
+    e.add_argument("--noise", default="medium")
+    e.add_argument("--workers", type=int, default=4)
+    e.add_argument("--n-patients", type=int, default=None)
+    e.set_defaults(fn=cmd_evaluate)
+    sub.add_parser("select").set_defaults(fn=cmd_select)
+    sub.add_parser("test-register").set_defaults(fn=cmd_register)
+    sub.add_parser("analyze").set_defaults(fn=cmd_analyze)
     a = p.parse_args(argv)
     return a.fn(a)
 
