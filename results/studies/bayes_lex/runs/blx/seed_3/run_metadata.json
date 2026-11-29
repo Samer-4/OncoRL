@@ -1,0 +1,65 @@
+{
+  "config": {
+    "sha256": "fd08e890790019a7b5b7022985caea9d61c411b558df521b2cadbb3008dade53"
+  },
+  "created_utc": "2026-11-29T13:28:27+00:00",
+  "extra": {
+    "arm": "lex",
+    "bayes": true,
+    "command": "train",
+    "resume": true,
+    "seed": 3
+  },
+  "files": {
+    "configs/bayeslex/blx.yaml": {
+      "bytes": 652,
+      "sha256": "de89a70e53740fddb11b3d83d8d60a70461b261da436af751e7742ef28f2eb3c"
+    },
+    "configs/lexmarl/lex_noise_k10.yaml": {
+      "bytes": 516,
+      "sha256": "cafe32b796c6139958be939a471231e156257bcab81f1ad6af8a2e171713301f"
+    },
+    "configs/v2rl/pilot.yaml": {
+      "bytes": 2593,
+      "sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859"
+    }
+  },
+  "git": {
+    "branch": "research/bayesian-lexicographic-td3",
+    "changed_tracked_count": 2,
+    "changed_tracked_paths": [
+      "rc/oncorl/v2rl/contrib/bayeslex/__main__.py",
+      "src/oncorl/v2rl/contrib/bayeslex/arms.py"
+    ],
+    "commit": "46c762b62e5132c0f2e5f7c179a59526fba10d39",
+    "describe": "v2rl-snapshot-2026-11-20-77-g46c762b-dirty",
+    "dirty": true,
+    "untracked_count": 9
+  },
+  "packages": {
+    "DTRGym": "0.1.0",
+    "PyYAML": "6.0.3",
+    "gymnasium": "0.29.1",
+    "matplotlib": "3.7.2",
+    "numpy": "1.25.2",
+    "oncorl": "0.1.0",
+    "pandas": "2.0.3",
+    "scipy": "1.11.1",
+    "torch": "2.1.2"
+  },
+  "platform": {
+    "description": "macOS-14.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "release": "23.3.0",
+    "system": "Darwin"
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": "3.10.20"
+  },
+  "schema": "oncorl.provenance/1",
+  "torch_runtime": {
+    "deterministic_algorithms": false,
+    "num_threads": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "run_dir": "results/studies/bayes_lex/runs/blx/seed_1",
+  "episode": 3000,
+  "best_score": -0.5569634234230856,
+  "best_episode": 749,
+  "phat_pretrained": true,
+  "wall_s": 15708.05638718605,
+  "torch_version": "2.1.2"
+}

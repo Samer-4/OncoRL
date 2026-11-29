@@ -1,0 +1,13 @@
+{
+  "pls_episode": 499,
+  "pls_reason": "no feasible checkpoint: smallest violation share",
+  "historical_episode": 2999,
+  "kappa": 10.0,
+  "alpha": 0.1,
+  "rule_cum_dose_selection": 555.95,
+  "pls_checkpoint": "snapshots/ep_0499.pt",
+  "historical_checkpoint": "snapshots/ep_2999.pt",
+  "kind": "bayeslex",
+  "family": "td3",
+  "native_rule": "historical"
+}

@@ -1,0 +1,14 @@
+{
+  "run_dir": "results/studies/bayes_lex/runs/btd3/seed_0",
+  "episode": 3000,
+  "best_score": -0.5921215451887762,
+  "best_episode": 2999,
+  "lam": [
+    0.063,
+    0.063,
+    0.063,
+    0.063
+  ],
+  "wall_s": 17161.225246191025,
+  "torch_version": "2.1.2"
+}

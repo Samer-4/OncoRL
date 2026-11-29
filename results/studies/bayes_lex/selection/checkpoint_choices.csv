@@ -1,0 +1,16 @@
+arm,seed,pls_episode,pls_reason,historical_episode,native
+TD3n,0,499,no feasible checkpoint: smallest violation share,2999,historical
+TD3n,1,249,no feasible checkpoint: smallest violation share,999,historical
+TD3n,2,749,no feasible checkpoint: smallest violation share,249,historical
+TD3n,3,1249,no feasible checkpoint: smallest violation share,1749,historical
+TD3n,4,249,no feasible checkpoint: smallest violation share,2499,historical
+BTD3,0,499,no feasible checkpoint: smallest violation share,2999,historical
+BTD3,1,999,no feasible checkpoint: smallest violation share,249,historical
+BTD3,2,249,no feasible checkpoint: smallest violation share,249,historical
+BTD3,3,249,no feasible checkpoint: smallest violation share,1249,historical
+BTD3,4,249,no feasible checkpoint: smallest violation share,2749,historical
+BLX,0,1249,feasible: highest TC,1499,pls
+BLX,1,999,feasible: highest TC,749,pls
+BLX,2,2999,feasible: highest TC,1249,pls
+BLX,3,1499,feasible: highest TC,2499,pls
+BLX,4,2499,feasible: highest TC,249,pls

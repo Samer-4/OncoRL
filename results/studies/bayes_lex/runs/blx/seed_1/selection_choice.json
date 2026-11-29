@@ -1,0 +1,13 @@
+{
+  "pls_episode": 999,
+  "pls_reason": "feasible: highest TC",
+  "historical_episode": 749,
+  "kappa": 10.0,
+  "alpha": 0.1,
+  "rule_cum_dose_selection": 555.95,
+  "pls_checkpoint": "snapshots/ep_0999.pt",
+  "historical_checkpoint": "snapshots/ep_0749.pt",
+  "kind": "bayeslex",
+  "family": "lex",
+  "native_rule": "pls"
+}
