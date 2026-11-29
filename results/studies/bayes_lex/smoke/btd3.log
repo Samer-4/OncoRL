@@ -1,0 +1,30 @@
+[smoke_btd3 s0 ep 20] sel TC 0.160 DSN 23.78d viol>B 0.50 lam 0.182 (84s)
+[smoke_btd3 s0 ep 40] sel TC 0.295 DSN 6.34d viol>B 0.25 lam 0.182 (142s)
+wall 142.2 {'run_dir': 'results/studies/bayes_lex/smoke/btd3', 'episode': 40, 'best_score': 0.2950154803251545, 'best_episode': 39, 'lam': [0.18200000000000002, 0.18200000000000002, 0.18200000000000002, 0.18200000000000002], 'wall_s': 141.70217895507812, 'torch_version': '2.1.2'}
+    episode noise_level  tumour_control  dsn_days    cum_dose  bel_filter_s  bel_n_resample  bel_distinct_final  bel_excluded   elapsed_s
+32       32       clean        1.515048      7.00  482.151900      1.324027               4                   2             0  113.345381
+33       33      medium        1.711919     54.50  374.093012      0.772653               1                   1             0  114.354791
+34       34       clean        0.171548      0.00  653.545441      2.927360               2                  48             4  117.522274
+35       35        high        0.997646      9.50  532.292929      2.049237               5                   2             0  119.843073
+36       36         low        0.352438      4.00  455.325663      1.801131               3                  13             0  121.864437
+37       37       clean       -1.429011      0.00  549.540449      1.277661               4                   6             0  123.408570
+38       38      medium        0.077744      4.25  218.972424      1.773860               5                  20             0  125.458518
+39       39         low        0.193862      4.25  169.790561      1.364972               2                  12             0  127.079089
+excluded episodes: 4 of 40 mean filter s 2.263685920863645
+                              7          8
+episode               38.000000  39.000000
+critic1_grad_norm      0.038634   0.053828
+critic1_loss           0.004995   0.004826
+q1_mean               -0.113598  -0.118964
+critic2_grad_norm      0.041955   0.045717
+critic2_loss           0.005295   0.005207
+q2_mean               -0.113690  -0.118545
+target_mean           -0.113031  -0.118595
+reward_mean           -0.016221  -0.019854
+dq_da_dose             0.030052   0.029277
+actor_grad_norm_dose   0.012569   0.010210
+actor_loss             0.087494   0.089754
+actor_extra_loss       0.000000   0.000000
+act_mean_dose          0.224230   0.162137
+act_sat_low_dose       0.114746   0.155273
+act_sat_high_dose      0.078613   0.152344

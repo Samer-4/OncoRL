@@ -1,0 +1,10 @@
+# Bayesian-informed lexicographic TD3 study (docs/research/bayes_lex_specification.md), arm "btd3 td3 true". Research only;
+# simulated patients. Learner:  (frozen historical Lagrangian TD3, configs/v2rl/pilot.yaml).
+# Observation: 27 base features (unchanged). Training: champion protocol, noise mixture.
+arm: 
+group: btd3 td3 true
+bayes: 
+lexmarl_config: configs/lexmarl/lex_noise_k10.yaml
+base_config: configs/v2rl/pilot.yaml
+train_noise: mixture
+noise_levels: [clean, low, medium, high]

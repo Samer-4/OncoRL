@@ -1,0 +1,45 @@
+[ep 10] P-hat pre-fit on warm-up data: {'phat_pretrain_mae_days': 0.039929963648319244}
+[smoke_blex s0 ep 20] sel TC 0.160 DSN 23.78d viol>B 0.50 (88s)
+[smoke_blex s0 ep 40] sel TC 0.319 DSN 8.19d viol>B 0.38 (145s)
+wall 146.0 {'run_dir': 'results/studies/bayes_lex/smoke/blex', 'episode': 40, 'best_score': 0.3188615743139851, 'best_episode': 39, 'phat_pretrained': True, 'wall_s': 145.46798419952393, 'torch_version': '2.1.2'}
+    episode noise_level  tumour_control  dsn_days    cum_dose  bel_filter_s  bel_n_resample  bel_distinct_final  bel_excluded   elapsed_s
+32       32       clean        1.786250     19.75  607.310127      1.472567               6                   1             0  118.415261
+33       33      medium        2.170982     71.50  502.059756      0.822230               1                   1             0  119.541694
+34       34       clean        0.181783      0.00  686.511233      2.921302               2                  47             4  122.777128
+35       35        high        0.948445     10.00  493.703580      2.129489               4                   3             0  125.166909
+36       36         low        0.397109      4.75  481.640891      2.046986               3                  12             0  127.516045
+37       37       clean       -1.387822      4.25  658.897663      1.316235               4                   3             0  129.170002
+38       38      medium        0.159059     11.50  481.397834      1.490794               5                   7             0  130.976409
+39       39         low        0.422466      8.00  360.729274      1.130599               3                   6             0  132.464104
+excluded episodes: 4 of 40 mean filter s 2.347564101072203
+                             7          8
+episode              38.000000  39.000000
+qt1_grad_norm         0.040780   0.053443
+qt1_loss              0.005008   0.004775
+qt2_grad_norm         0.035935   0.043342
+qt2_loss              0.005058   0.004812
+qt_mean              -0.078596  -0.077975
+qt_target_mean       -0.078433  -0.079557
+qt_td_abs             0.042508   0.039645
+qt_twin_gap           0.013514   0.013708
+qx1_grad_norm         0.095869   0.080955
+qx1_loss              0.025759   0.025263
+qx2_grad_norm         0.092018   0.087118
+qx2_loss              0.023809   0.023413
+qx_mean               0.226556   0.242022
+qx_target_mean        0.228582   0.241822
+qx_td_abs             0.095200   0.093484
+qx_twin_gap           0.024118   0.023437
+phat_mae_days         0.551296   0.523324
+tumour_mean           0.013852   0.013042
+cost_mean             0.167786   0.171953
+viol_mean             0.095834   0.095956
+dq_da_t               0.050566   0.056197
+dq_da_x               0.298092   0.332531
+feasible_frac         0.805664   0.802246
+pred_final_dsn_mean   6.609733   6.764970
+preact_abs_mean       1.977474   2.028376
+frac_preact_gt9       0.000000   0.000000
+actor_grad_norm       0.815078   0.632051
+actor_loss            1.677709   1.187122
+act_mean              0.566619   0.514251

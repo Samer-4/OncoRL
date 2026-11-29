@@ -1,0 +1,67 @@
+{
+  "config": {
+    "sha256": "4b0e1869792b523001c76ac068e6dd9b123fc2e82613b3ed6f5a84d46fe3afcd"
+  },
+  "created_utc": "2026-11-29T09:21:03+00:00",
+  "extra": {
+    "arm": "td3",
+    "bayes": true,
+    "command": "train",
+    "resume": true,
+    "seed": 0
+  },
+  "files": {
+    "configs/bayeslex/btd3.yaml": {
+      "bytes": 604,
+      "sha256": "feb74fd87bc94af073fb2130cf47b6a393b17c0f80780d181c3802475d087ae4"
+    },
+    "configs/lexmarl/lex_noise_k10.yaml": {
+      "bytes": 516,
+      "sha256": "cafe32b796c6139958be939a471231e156257bcab81f1ad6af8a2e171713301f"
+    },
+    "configs/v2rl/pilot.yaml": {
+      "bytes": 2593,
+      "sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859"
+    }
+  },
+  "git": {
+    "branch": "research/bayesian-lexicographic-td3",
+    "changed_tracked_count": 4,
+    "changed_tracked_paths": [
+      "ocs/research/cohort_ledger.md",
+      "src/oncorl/v2rl/cohorts.py",
+      "tests/test_v2rl_cohorts.py",
+      "tests/test_v2rl_studies.py"
+    ],
+    "commit": "f0d976e3368ff4aa4aac1eadf15885b1933c020d",
+    "describe": "v2rl-snapshot-2026-11-20-74-gf0d976e-dirty",
+    "dirty": true,
+    "untracked_count": 4
+  },
+  "packages": {
+    "DTRGym": "0.1.0",
+    "PyYAML": "6.0.3",
+    "gymnasium": "0.29.1",
+    "matplotlib": "3.7.2",
+    "numpy": "1.25.2",
+    "oncorl": "0.1.0",
+    "pandas": "2.0.3",
+    "scipy": "1.11.1",
+    "torch": "2.1.2"
+  },
+  "platform": {
+    "description": "macOS-14.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "release": "23.3.0",
+    "system": "Darwin"
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": "3.10.20"
+  },
+  "schema": "oncorl.provenance/1",
+  "torch_runtime": {
+    "deterministic_algorithms": false,
+    "num_threads": 1
+  }
+}

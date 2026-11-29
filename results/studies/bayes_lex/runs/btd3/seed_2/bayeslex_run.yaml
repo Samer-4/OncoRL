@@ -1,0 +1,12 @@
+arm: td3
+group: btd3
+bayes: true
+lexmarl_config: configs/lexmarl/lex_noise_k10.yaml
+base_config: configs/v2rl/pilot.yaml
+train_noise: mixture
+noise_levels:
+- clean
+- low
+- medium
+- high
+base_overrides: {}

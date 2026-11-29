@@ -1,0 +1,16 @@
+arm: td3
+group: smoke_btd3
+bayes: true
+lexmarl_config: configs/lexmarl/lex_noise_k10.yaml
+base_config: configs/v2rl/pilot.yaml
+train_noise: mixture
+noise_levels:
+- clean
+- low
+- medium
+- high
+base_overrides:
+  train.warmup_episodes: 10
+  train.eval_every_episodes: 20
+  train.checkpoint_every_episodes: 20
+  train.selection_patients: 2

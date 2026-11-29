@@ -12,7 +12,7 @@ list of indices in use.
   `configs/v2rl/*.yaml`).
 - **Observation-noise master seed:** `7000001` (`noise.master_seed`), an independent stream keyed by cohort, patient,
   ANC model and replicate (`src/oncorl/v2rl/noise.py`).
-- **Next free cohort index: 12.**
+- **Next free cohort index: 13.**
 
 | index | name | patients | defined in | purpose | status |
 |---|---|---|---|---|---|
@@ -28,13 +28,14 @@ list of indices in use.
 | 9 | `structured_posttrain` | 24 | `scripts/v2rl_structured_posttrain.py` | critic decision quality after online training | consumed |
 | 10 | `showcase_demo` | 60 screened, 12 exported | `showcase/export_demo_data.py` | Hugging Face showcase: 4 patients per tumour-sensitivity tertile, selected under a fixed reference schedule | showcase only; not research evidence |
 | 11 | `external_benchmark_test` | 200 | `src/oncorl/v2rl/contrib/extbench/patients.py` | external literature benchmark (`docs/research/external_benchmark_specification.md` §6): pre-registered one-shot held-out test cohort | registered 2026-11-28 before any draw; evaluated once, only after `results/studies/external_benchmark/heldout/preregistration.json` freezes the protocol |
+| 12 | `bayes_lex_test` | 200 | `src/oncorl/v2rl/contrib/bayeslex/patients.py` | Bayesian-informed lexicographic TD3 (`docs/research/bayes_lex_specification.md` §7): pre-registered one-shot test cohort | registered 2026-11-29 before any draw; evaluated once, only after `results/studies/bayes_lex/test/preregistration.json` freezes the protocol |
 
 Sizes come from the defining scripts and their reports. Cohort 5's truncation is described in
 `docs/v2_rl_offline_critic_difference.md` (Design).
 
 ## Rules for new cohorts
 
-1. Take the next free index (12) and add a row here **before** simulating any patient.
+1. Take the next free index (13) and add a row here **before** simulating any patient.
 2. Use a new, descriptive `cohort_name`. Validate draws as `population.build_cohort` does: individualise under every
    ANC parameter set, and record exclusions explicitly without resampling.
 3. Never build the `test` cohort (index 2) in RL code.

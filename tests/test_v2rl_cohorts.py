@@ -54,9 +54,9 @@ def no_drawing(monkeypatch):
 
 
 # ------------------------------------------------------------------------------------------------ the ledger
-def test_next_free_index_is_12_and_the_ledger_matches_its_document():
-    assert C.next_free_index() == 12
-    assert sorted(C.LEDGER) == list(range(12))
+def test_next_free_index_is_13_and_the_ledger_matches_its_document():
+    assert C.next_free_index() == 13
+    assert sorted(C.LEDGER) == list(range(13))
     assert C.ledger_document_differences((ROOT / C.LEDGER_DOCUMENT).read_text()) == []
     assert C.LEDGER_MASTER_SEED == pop.DEFAULT_MASTER_SEED == load_experiment(
         ROOT / "configs/v2rl/pilot.yaml").cohort_master_seed
@@ -69,22 +69,23 @@ def test_next_free_index_is_12_and_the_ledger_matches_its_document():
 def test_document_drift_is_detected():
     text = (ROOT / C.LEDGER_DOCUMENT).read_text()
     assert C.ledger_document_differences(text.replace("`structured_dev`", "`structured_devx`"))
-    assert C.ledger_document_differences(text.replace("Next free cohort index: 12", "Next free cohort index: 13"))
+    assert C.ledger_document_differences(text.replace("Next free cohort index: 13", "Next free cohort index: 14"))
     assert C.ledger_document_differences(text.replace("| 9 | `structured_posttrain`", "| 99 | `structured_posttrain`"))
-    extra = {**C.LEDGER, 12: dataclasses.replace(C.LEDGER[10], index=12, name="new_cohort")}
-    assert any("12" in d for d in C.ledger_document_differences(text, extra))
-    assert C.next_free_index(extra) == 13 and C.next_free_index({}) == 0
+    extra = {**C.LEDGER, 13: dataclasses.replace(C.LEDGER[10], index=13, name="new_cohort")}
+    assert any("13" in d for d in C.ledger_document_differences(text, extra))
+    assert C.next_free_index(extra) == 14 and C.next_free_index({}) == 0
 
 
 def test_ledger_is_read_only():
     with pytest.raises(TypeError):
-        C.LEDGER[12] = C.LEDGER[10]  # type: ignore[index]
+        C.LEDGER[13] = C.LEDGER[10]  # type: ignore[index]
     with pytest.raises(dataclasses.FrozenInstanceError):
         C.LEDGER[3].name = "x"  # type: ignore[misc]
 
 
 def test_ledger_agrees_with_the_defining_scripts():
     """Index, name and drawn extent of every research cohort, as the scripts and their records define them."""
+    from oncorl.v2rl.contrib.bayeslex import patients as bl
     from oncorl.v2rl.contrib.extbench import patients as xb
 
     plan4 = json.loads((ROOT / "results/v2rl/offline_critic/plan.json").read_text())["cohort"]
@@ -95,23 +96,25 @@ def test_ledger_agrees_with_the_defining_scripts():
                6: (cf.COHORT_INDEX, cf.COHORT_NAME, cf.N_CONFIRM),
                7: sc.DEV, 8: sc.CONF, 9: pt.COHORT,
                10: (sh.DEMO_INDEX, sh.DEMO_COHORT, sh.POOL),
-               11: (xb.HELDOUT_INDEX, xb.HELDOUT_NAME, xb.HELDOUT_N)}
+               11: (xb.HELDOUT_INDEX, xb.HELDOUT_NAME, xb.HELDOUT_N),
+               12: (bl.TEST_INDEX, bl.TEST_NAME, bl.TEST_N)}
     for idx, (i, name, n) in defined.items():
         e = C.LEDGER[idx]
         assert (e.index, e.name, e.drawn) == (i, name, n), idx
     assert (plan4["cohort_index"], plan4["cohort_name"], plan4["master_seed"]) == (4, "offline_critic",
                                                                                   C.LEDGER_MASTER_SEED)
-    assert sh.USED_INDICES == set(range(10)) and set(C.LEDGER) - sh.USED_INDICES == {10, 11}
+    assert sh.USED_INDICES == set(range(10)) and set(C.LEDGER) - sh.USED_INDICES == {10, 11, 12}
 
 
 # ------------------------------------------------------------------------------------------------ refusals
 @pytest.mark.parametrize("index,name,error", [
     (3, "offline_critic", C.CohortCollisionError),  # registered index, different name
-    (12, "audit", C.CohortCollisionError),  # registered name, different index
+    (13, "audit", C.CohortCollisionError),  # registered name, different index
     (4, "audit", C.CohortCollisionError),
     (11, "new_cohort", C.CohortCollisionError),  # index 11 is the external benchmark's held-out cohort
-    (12, "new_cohort", C.UnregisteredCohortError),  # never registered: register before drawing
-    (13, "new_cohort", C.UnregisteredCohortError),
+    (12, "new_cohort", C.CohortCollisionError),  # index 12 is the Bayesian lexicographic study's test cohort
+    (13, "new_cohort", C.UnregisteredCohortError),  # never registered: register before drawing
+    (14, "new_cohort", C.UnregisteredCohortError),
 ])
 def test_collisions_and_unregistered_cohorts_are_refused_before_drawing(no_drawing, index, name, error):
     with pytest.raises(error):
@@ -141,7 +144,7 @@ def test_malformed_requests_are_refused(no_drawing, args):
 
 def test_a_new_index_is_drawable_only_once_registered():
     """Registration is a ledger entry. The stub ledger is local to the test and uses index 10000, far from the next
-    free research index (12), so no research cohort index is ever drawn by a test."""
+    free research index (13), so no research cohort index is ever drawn by a test."""
     stub = {**C.LEDGER, 10_000: C.CohortEntry(10_000, "unit_test_stub", 2, "2", "tests", "unit test", "test only")}
     with pytest.raises(C.UnregisteredCohortError):
         C.draw_validated(10_000, "unit_test_stub", 2)
@@ -149,7 +152,7 @@ def test_a_new_index_is_drawable_only_once_registered():
         C.draw_validated(10_000, "audit", 2, ledger=stub)
     c = C.draw_validated(10_000, "unit_test_stub", 2, ledger=stub)
     assert [d.spawn_key for d in c.patients] == [(10_000, 0), (10_000, 1)]
-    assert C.next_free_index() == 12  # the real ledger is unchanged
+    assert C.next_free_index() == 13  # the real ledger is unchanged
 
 
 def test_importing_the_module_draws_nothing():

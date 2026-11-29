@@ -1,0 +1,11 @@
+# Bayesian-informed lexicographic TD3 study (docs/research/bayes_lex_specification.md), arm "blx".
+# Research only; simulated patients. Learner: frozen ANC-first lexicographic TD3 with the champion's hyper-parameters (configs/lexmarl/lex_noise_k10.yaml).
+# Observation: 27 base features + 16 belief features (src/oncorl/v2rl/contrib/bayeslex/belief.py).
+# Training: the frozen champion's protocol (3000 episodes, noise mixture, selection every 250 episodes, snapshots).
+arm: lex
+group: blx
+bayes: true
+lexmarl_config: configs/lexmarl/lex_noise_k10.yaml
+base_config: configs/v2rl/pilot.yaml
+train_noise: mixture
+noise_levels: [clean, low, medium, high]
