@@ -155,7 +155,7 @@ def analyse(ep: pd.DataFrame, set_name: str, noise: str, confirmatory: bool) -> 
     for col, lab in (("viol", "viol_share"), ("cum_dose", "cum_dose")):
         arms = arms.merge(metric_arms(rows, present, fr, col, lab), on="arm", how="left")
     res["arms"] = arms
-    res["frontier_points"] = pd.DataFrame(p.frontier_points(), columns=["dsn", "tc"])
+    res["frontier_points"] = pd.DataFrame(p.frontier_points(), columns=["tc", "dsn"]).sort_values("dsn")
     c1 = ST.contrast_report(p, cons, N_BOOT, family_size=FAMILY) if cons else pd.DataFrame()
     c1 = c1.assign(family="confirmatory" if confirmatory else "confirmatory-family (secondary view)")
     sec = [c for c in SECONDARY if c[0] in present and c[1] in present]
@@ -345,8 +345,10 @@ def fig_tradeoff(res: dict, path: Path, title: str) -> None:
         if r.arm.endswith("_alt"):
             continue
         c = COLORS.get(r.arm, MUTED)
-        ax.errorbar(r.dsn, r.tc, xerr=[[r.dsn - r.dsn_lo], [r.dsn_hi - r.dsn]], yerr=[[r.tc - r.tc_lo],
-                    [r.tc_hi - r.tc]], fmt="o", color=c, ms=7, mec="white", mew=1.2, lw=1.2, label=r.arm)
+        # absolute-TC intervals mostly reflect between-patient heterogeneity shared by all arms (inference uses the
+        # paired contrasts), so only the DSN interval is drawn
+        ax.errorbar(r.dsn, r.tc, xerr=[[r.dsn - r.dsn_lo], [r.dsn_hi - r.dsn]], fmt="o", color=c, ms=7,
+                    mec="white", mew=1.2, lw=1.2, label=r.arm)
     ax.set_xlabel("mean severe-neutropenia days (DSN)", fontsize=9)
     ax.set_ylabel("tumour control (TC)", fontsize=9)
     ax.set_title(title, fontsize=10, color=INK)
