@@ -1,0 +1,7 @@
+set,noise,arm,complete,rows,expected_per_seed
+test,low,TD3n,True,4000,800
+test,low,LXn,True,4000,800
+test,low,BTD3,True,4000,800
+test,low,BLX,True,4000,800
+test,low,RULE,True,800,800
+test,low,TD3c,True,4000,800

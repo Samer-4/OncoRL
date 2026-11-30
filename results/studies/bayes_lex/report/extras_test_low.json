@@ -1,0 +1,59 @@
+{
+  "toxicity_criterion": {
+    "BLX-LXn": {
+      "dsn_upper": 1.0331574773431085,
+      "viol_upper": 0.011040304457098304,
+      "comparable_toxicity": false
+    },
+    "BTD3-TD3n": {
+      "dsn_upper": 0.36810916773109525,
+      "viol_upper": 0.046466028719913996,
+      "comparable_toxicity": true
+    },
+    "BLX-BTD3": {
+      "dsn_upper": -3.2179609375,
+      "viol_upper": -0.18549884435349656,
+      "comparable_toxicity": true
+    }
+  },
+  "interaction": {
+    "contrast": "(BLX-LXn)-(BTD3-TD3n)",
+    "metric": "adj",
+    "point": -0.07725054748452709,
+    "boot_lo95": -0.14352581380425758,
+    "boot_hi95": 0.004321234743681893,
+    "t_lo95": -0.15799870028215948,
+    "t_hi95": 0.025557470865019527
+  },
+  "viol_frontier": [
+    "T_s20_d10_u10_th2_f10",
+    "T_s25_d20_u10_th2_f10",
+    "T_s30_d10_u10_th2_f10",
+    "T_s35_d20_u10_th2_f10",
+    "T_s35_d10_u10_th2_f10",
+    "T_s45_d30_u10_th2_f10",
+    "T_s45_d30_u20_th2_f10",
+    "T_s50_d30_u20_th2_f10",
+    "T_s55_d30_u20_th2",
+    "T_s60_d30_u10_th2_f10",
+    "T_s60_d30_u20_th2_f10",
+    "T_s55_d30_u20_th1.5",
+    "T_s70_d30_u10_th2_f10",
+    "T_s70_d30_u10_th1.5_f10",
+    "T_s70_d30_u10_th1.5",
+    "T_s80_d30_u10_th2_f10",
+    "T_s80_d30_u10_th2",
+    "T_s80_d30_u10_th1.5",
+    "T_s80_d30_u20_th1.5",
+    "T_s90_d30_u0_th1_f10",
+    "T_s90_d30_u10_th1.5_f10",
+    "T_s90_d30_u20_th1.5",
+    "T_s90_d30_u10_th1",
+    "T_s100_d30_u20_th2",
+    "T_s100_d30_u20_th1.5_f10",
+    "T_s100_d30_u10_th1",
+    "T_s100_d20_u10_th1",
+    "T_s100_d20_u20_th0.75",
+    "T_s100_d10_u20_th0.75"
+  ]
+}

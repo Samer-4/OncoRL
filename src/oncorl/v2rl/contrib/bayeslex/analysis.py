@@ -28,7 +28,10 @@ from . import frontier as FR
 
 OUT = Path("results/studies/bayes_lex/report")
 SEEDS = list(AR.SEEDS)
-ORDER = ("TD3n", "LXn", "BTD3", "BLX", "RULE", "TD3c", "TD3n_alt", "BTD3_alt", "BLX_alt")
+# the pre-registered panel (spec §2); the checkpoint-rule sensitivity arms (*_alt) are analysed in their own panel so
+# that they do not change the primary panel's bootstrap random-number sequence
+ORDER = ("TD3n", "LXn", "BTD3", "BLX", "RULE", "TD3c")
+SENSITIVITY = ("TD3n_alt", "BTD3_alt", "BLX_alt")
 SEEDED = ("TD3n", "LXn", "BTD3", "BLX", "TD3c", "TD3n_alt", "BTD3_alt", "BLX_alt")
 FAMILY = 4
 N_BOOT = 2000
@@ -41,7 +44,7 @@ TOX_MARGIN_DSN, TOX_MARGIN_VIOL = 1.0, 0.05
 
 
 # ------------------------------------------------------------------------------------------------ panel rows
-def view(ep: pd.DataFrame, set_name: str, noise: str, frontier: list[str]):
+def view(ep: pd.DataFrame, set_name: str, noise: str, frontier: list[str], order=ORDER):
     """(panel rows, present arm labels, completion table) for one set x noise."""
     d = ep[(ep.set == set_name) & (ep.noise == noise)].copy()
     d["source"] = set_name
@@ -53,7 +56,7 @@ def view(ep: pd.DataFrame, set_name: str, noise: str, frontier: list[str]):
                                         "missing": ",".join(sorted(missing))}])
     n = len(rules[rules.arm == comp])
     out, present, compl = [rules], [], []
-    for lab in ORDER:
+    for lab in order:
         x = rules[rules.arm == comp] if lab == "RULE" else d[d.arm == lab]
         if x.empty:
             continue

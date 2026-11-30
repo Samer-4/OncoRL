@@ -38,6 +38,7 @@ interval exclude zero. Earlier reports used the bootstrap alone ([E2](errata.md#
 | S19 | 2026-11-27 | full-scale lexicographic SAC and multi-agent SAC (5 seeds × 3000 episodes) | exploratory: both below noise-trained lexicographic TD3 (MASAC −0.058, SAC −0.056, called, robust); MASAC ≈ SAC; not established against the rule | [`sac_full_scale_report.md`](../sac_full_scale_report.md) |
 | S20 | 2026-11-27 | root-cause investigation (environment audit, fairness, screening reversal, rule frontier, oracle, measured planner, identifiability, decomposition, two corrections) | the oncology decision is redundant (monotone tumour response); the headroom is patient-level toxicity information; the published rule frontier was too weak (several earlier calls removed); both corrections not supported | [`root_cause_report.md`](../root_cause_report.md) |
 | S21 | 2026-11-28 | external literature benchmark (Maier DA-MCTS, Kiram recurrent TD3, Eastman optimal control; new one-shot held-out cohort 11) | champion outside the pre-registered frontier's support (claims withheld); on a post hoc extended frontier above recurrent / standard TD3 and optimal control, not established vs the rule or Bayesian MCTS; no competitor above the champion | [`external_benchmark_report.md`](external_benchmark_report.md) |
+| S22 | 2026-11-29 | Bayesian-informed lexicographic TD3 (S21 particle-filter belief as observation features; 2 × 2 factorial with noise-aware standard TD3; dense rule frontier; new one-shot test cohort 12) | Bayesian LexTD3 vs LexTD3 +0.014 adj, not established (toxicity comparable); Bayesian information helps standard TD3 more (+0.088, not called); on the dense frontier the champion is equivalent to tuned rules at matched toxicity | [`bayes_lex_report.md`](bayes_lex_report.md) |
 
 Dates come from the reports where they state one; otherwise from the timestamps of the results files. S0's runs date
 from 2026-11-02 (v1 README), committed in `515e66d`.
@@ -68,6 +69,7 @@ flowchart LR
   S17 -. "reuses LXn runs (Arm A)" .-> S19
   S19 --> S20["S20 root-cause investigation"]
   S20 --> S21["S21 external literature benchmark"]
+  S21 --> S22["S22 Bayesian-informed lexicographic TD3"]
   S4 -. "reuses TD3 runs (A1)" .-> S7
   S7 -. "reuses coordinated runs (C1)" .-> S14
 ```
@@ -376,6 +378,26 @@ The canonical TD3 arm used by every later study (A1, `results/v2rl/pilot/td3_cle
   - Bayesian filtering halves next-course nadir prediction error. Recurrence adds nothing (RTD3 ≈ FF).
 - **Caveats:** adaptations, not reproductions; MCTS on 100 held-out patients at a reduced planning budget; the support
   analysis is post hoc; Track B unfinished.
+
+### S22 · Bayesian-informed lexicographic TD3
+
+- **Specification / architecture / report:** [`bayes_lex_specification.md`](bayes_lex_specification.md)
+  (pre-registered, commit `a10a823`); [`bayes_lex_architecture.md`](bayes_lex_architecture.md);
+  [`bayes_lex_report.md`](bayes_lex_report.md).
+- **Code / data:** `src/oncorl/v2rl/contrib/bayeslex/`, `configs/bayeslex/`, `scripts/bayes_lex.sh`,
+  `tests/test_bayeslex.py`; `results/studies/bayes_lex/`.
+- **Cohorts:** training patients (training; filter prior 500–749; rule tuning 0–199), validation 0–24 (selection),
+  25–99 (development, frontier coverage), 100–199 (secondary), **new index 12** `bayes_lex_test` (one-shot test,
+  freeze manifest `f119145`).
+- **Findings** (test, medium noise, dense frontier; every arm inside its support):
+  - Bayesian LexTD3 vs LexTD3: +0.014 adj (inconclusive, Bonferroni m = 4); raw TC +0.030 (not established); toxicity
+    comparable (ΔDSN +0.24 d, ΔP(DSN > 10) −1 point).
+  - More dose for tolerant patients (+45 mg/m², not established), protection of sensitive patients kept; tolerant
+    patients still far below the rule's dosing.
+  - Bayesian information helps standard TD3 more (+0.088 adj, not called; interaction −0.073).
+  - With a frontier that reaches its toxicity, the champion is equivalent to tuned rules at matched toxicity (+0.002).
+- **Caveats:** five seeds; the S21 filter (no rejuvenation, fixed noise sds, prior-level first-course prediction);
+  one simulator; standard TD3 checkpoints under noise are early and low-dose in several seeds.
 
 ## Glossary
 

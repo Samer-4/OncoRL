@@ -119,6 +119,17 @@ neutropenia.
    - **Mechanisms.** Bayesian filtering halves the toxicity-prediction error, but its planner only reaches the rule
      frontier. Recurrence adds nothing.
    - [External benchmark report](docs/research/external_benchmark_report.md)
+11. **Bayesian-informed lexicographic TD3: the Bayesian belief did not measurably improve the champion.**
+   - **Design.** The S21 particle filter's posterior was added as 16 measured-only observation features (nadir and
+     severe-day predictions at reference doses, sensitivity, remaining budget) to noise-aware lexicographic TD3 and to
+     noise-aware standard TD3: a 2 × 2 factorial, 5 seeds × 3000 episodes per new arm. Evaluation used a dense rule
+     frontier and a new pre-registered one-shot test cohort.
+   - **Result.** Matched-toxicity tumour control +0.014 for Bayesian LexTD3 over LexTD3 (not established) at
+     comparable toxicity. Slightly more dose for tolerant patients, protection of sensitive ones kept. The features
+     help standard TD3 more (+0.088, not called).
+   - **Frontier.** With a frontier that reaches the champion's toxicity, the champion is equivalent to tuned rules at
+     matched toxicity.
+   - [Bayesian lexicographic TD3 report](docs/research/bayes_lex_report.md)
 
 <p align="center">
   <img src="results/v2rl/structured_critic/online/report/fig_contrasts.png" width="720"
