@@ -1,0 +1,54 @@
+{
+  "toxicity_criterion": {
+    "BLX-LXn": {
+      "dsn_upper": 0.9954223722306148,
+      "viol_upper": 0.0135125,
+      "comparable_toxicity": true
+    },
+    "BTD3-TD3n": {
+      "dsn_upper": 0.0271656250000008,
+      "viol_upper": 0.02460676597403763,
+      "comparable_toxicity": true
+    },
+    "BLX-BTD3": {
+      "dsn_upper": -3.412878125,
+      "viol_upper": -0.18297500000000003,
+      "comparable_toxicity": true
+    }
+  },
+  "interaction": {
+    "contrast": "(BLX-LXn)-(BTD3-TD3n)",
+    "metric": "adj",
+    "point": -0.05745619333255743,
+    "boot_lo95": -0.12416061299836499,
+    "boot_hi95": 0.021295404018315863,
+    "t_lo95": -0.12856831973469568,
+    "t_hi95": 0.034534262876323385
+  },
+  "viol_frontier": [
+    "T_s20_d20_u10_th2_f10",
+    "T_s35_d30_u10_th2_f10",
+    "T_s50_d30_u0_th1_f10",
+    "T_s40_d20_u10_th2_f10",
+    "T_s45_d20_u10_th2_f10",
+    "T_s50_d30_u10_th2_f10",
+    "T_s55_d30_u10_th2",
+    "T_s60_d30_u10_th2_f10",
+    "T_s60_d30_u10_th2",
+    "T_s60_d30_u10_th1.5",
+    "T_s70_d30_u0_th1",
+    "T_s70_d30_u10_th2_f10",
+    "T_s70_d30_u10_th2",
+    "T_s80_d30_u0_th1",
+    "T_s80_d30_u20_th2",
+    "T_s90_d30_u10_th2_f10",
+    "T_s90_d30_u10_th1.5",
+    "T_s90_d30_u20_th1.5",
+    "T_s100_d30_u0_th1",
+    "T_s100_d30_u20_th2_f10",
+    "T_s100_d30_u10_th1",
+    "T_s100_d20_u20_th2",
+    "T_s100_d20_u20_th1",
+    "T_s100_d10_u20_th1.5"
+  ]
+}

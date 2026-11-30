@@ -1,0 +1,7 @@
+set,noise,arm,complete,rows,expected_per_seed
+validation,medium,TD3n,True,2000,400
+validation,medium,LXn,True,2000,400
+validation,medium,BTD3,True,2000,400
+validation,medium,BLX,True,2000,400
+validation,medium,RULE,True,400,400
+validation,medium,TD3c,True,2000,400

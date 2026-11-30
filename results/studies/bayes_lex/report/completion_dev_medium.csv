@@ -1,0 +1,7 @@
+set,noise,arm,complete,rows,expected_per_seed
+dev,medium,TD3n,True,1500,300
+dev,medium,LXn,True,1500,300
+dev,medium,BTD3,True,1500,300
+dev,medium,BLX,True,1500,300
+dev,medium,RULE,True,300,300
+dev,medium,TD3c,True,1500,300
