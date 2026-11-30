@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="993.78pt" height="616.032pt" viewBox="0 0 993.78 616.032" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.7.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 616.032 
+L 993.78 616.032 
+L 993.78 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 20.358 308.016 
+L 182.457 308.016 
+Q 194.175 308.016 194.175 296.427252 
+L 194.175 87.829781 
+Q 194.175 76.241032 182.457 76.241032 
+L 20.358 76.241032 
+Q 8.64 76.241032 8.64 87.829781 
+L 8.64 296.427252 
+Q 8.64 308.016 20.358 308.016 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #f3f2ef; stroke: #52514e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 20.358 491.504516 
+L 182.457 491.504516 
+Q 194.175 491.504516 194.175 479.915768 
+L 194.175 358.23391 
+Q 194.175 346.645161 182.457 346.645161 
+L 20.358 346.645161 
+Q 8.64 346.645161 8.64 358.23391 
+L 8.64 479.915768 
+Q 8.64 491.504516 20.358 491.504516 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #52514e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 249.8355 216.271742 
+L 372.8745 216.271742 
+Q 384.5925 216.271742 384.5925 204.682994 
+L 384.5925 121.630297 
+Q 384.5925 110.041548 372.8745 110.041548 
+L 249.8355 110.041548 
+Q 238.1175 110.041548 238.1175 121.630297 
+L 238.1175 204.682994 
+Q 238.1175 216.271742 249.8355 216.271742 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #2a78d6; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 430.488 201.785806 
+L 612.117 201.785806 
+Q 623.835 201.785806 623.835 190.197058 
+L 623.835 126.458942 
+Q 623.835 114.870194 612.117 114.870194 
+L 430.488 114.870194 
+Q 418.77 114.870194 418.77 126.458942 
+L 418.77 190.197058 
+Q 418.77 201.785806 430.488 201.785806 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #52514e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 430.488 433.560774 
+L 953.892 433.560774 
+Q 965.61 433.560774 965.61 421.972026 
+L 965.61 256.832361 
+Q 965.61 245.243613 953.892 245.243613 
+L 430.488 245.243613 
+Q 418.77 245.243613 418.77 256.832361 
+L 418.77 421.972026 
+Q 418.77 433.560774 430.488 433.560774 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #fbf3e6; stroke: #c98500; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 455.877 370.788387 
+L 512.514 370.788387 
+Q 520.326 370.788387 520.326 363.062555 
+L 520.326 315.741832 
+Q 520.326 308.016 512.514 308.016 
+L 455.877 308.016 
+Q 448.065 308.016 448.065 315.741832 
+L 448.065 363.062555 
+Q 448.065 370.788387 455.877 370.788387 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #c98500; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 548.6445 370.788387 
+L 605.2815 370.788387 
+Q 613.0935 370.788387 613.0935 363.062555 
+L 613.0935 315.741832 
+Q 613.0935 308.016 605.2815 308.016 
+L 548.6445 308.016 
+Q 540.8325 308.016 540.8325 315.741832 
+L 540.8325 363.062555 
+Q 540.8325 370.788387 548.6445 370.788387 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #c98500; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 641.412 370.788387 
+L 698.049 370.788387 
+Q 705.861 370.788387 705.861 363.062555 
+L 705.861 315.741832 
+Q 705.861 308.016 698.049 308.016 
+L 641.412 308.016 
+Q 633.6 308.016 633.6 315.741832 
+L 633.6 363.062555 
+Q 633.6 370.788387 641.412 370.788387 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #c98500; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 734.1795 370.788387 
+L 790.8165 370.788387 
+Q 798.6285 370.788387 798.6285 363.062555 
+L 798.6285 315.741832 
+Q 798.6285 308.016 790.8165 308.016 
+L 734.1795 308.016 
+Q 726.3675 308.016 726.3675 315.741832 
+L 726.3675 363.062555 
+Q 726.3675 370.788387 734.1795 370.788387 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #c98500; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 826.947 370.788387 
+L 918.738 370.788387 
+Q 926.55 370.788387 926.55 363.062555 
+L 926.55 315.741832 
+Q 926.55 308.016 918.738 308.016 
+L 826.947 308.016 
+Q 819.135 308.016 819.135 315.741832 
+L 819.135 363.062555 
+Q 819.135 370.788387 826.947 370.788387 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #c98500; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 674.613 201.785806 
+L 953.892 201.785806 
+Q 965.61 201.785806 965.61 190.197058 
+L 965.61 126.458942 
+Q 965.61 114.870194 953.892 114.870194 
+L 674.613 114.870194 
+Q 662.895 114.870194 662.895 126.458942 
+L 662.895 190.197058 
+Q 662.895 201.785806 674.613 201.785806 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #52514e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 508.608 583.248774 
+L 953.892 583.248774 
+Q 965.61 583.248774 965.61 571.660026 
+L 965.61 464.464103 
+Q 965.61 452.875355 953.892 452.875355 
+L 508.608 452.875355 
+Q 496.89 452.875355 496.89 464.464103 
+L 496.89 571.660026 
+Q 496.89 583.248774 508.608 583.248774 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #ffffff; stroke: #52514e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 235.188 583.248774 
+L 446.112 583.248774 
+Q 457.83 583.248774 457.83 571.660026 
+L 457.83 464.464103 
+Q 457.83 452.875355 446.112 452.875355 
+L 235.188 452.875355 
+Q 223.47 452.875355 223.47 464.464103 
+L 223.47 571.660026 
+Q 223.47 583.248774 235.188 583.248774 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #e8f1fc; stroke: #2a78d6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 384.5925 158.328 
+Q 401.68125 158.328 416.533932 158.328 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 409.333932 154.728 
+L 416.533932 158.328 
+L 409.333932 161.928 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 520.326 339.402194 
+Q 530.57925 339.402194 539.043646 339.402194 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 533.443646 336.602194 
+L 539.043646 339.402194 
+L 533.443646 342.202194 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 613.0935 339.402194 
+Q 623.34675 339.402194 631.811146 339.402194 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 626.211146 336.602194 
+L 631.811146 339.402194 
+L 626.211146 342.202194 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 705.861 339.402194 
+Q 716.11425 339.402194 724.578646 339.402194 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 718.978646 336.602194 
+L 724.578646 339.402194 
+L 718.978646 342.202194 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 798.6285 339.402194 
+Q 808.88175 339.402194 817.346146 339.402194 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 811.746146 336.602194 
+L 817.346146 339.402194 
+L 811.746146 342.202194 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 872.8425 370.788387 
+Q 678.519 421.312497 485.926794 371.238523 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #c98500; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 490.642025 375.357576 
+L 485.926794 371.238523 
+L 492.051174 369.93777 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #c98500; stroke: #c98500; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 484.1955 201.785806 
+Q 484.1955 254.900903 484.1955 305.779932 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 487.7955 298.579932 
+L 484.1955 305.779932 
+L 480.5955 298.579932 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 311.355 110.041548 
+Q 563.576333 31.992271 812.129456 114.168278 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 806.423449 108.49012 
+L 812.129456 114.168278 
+L 804.163325 115.326189 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 194.175 414.246194 
+Q 306.4725 404.588903 416.542155 395.123202 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 409.06018 392.153344 
+L 416.542155 395.123202 
+L 409.677084 399.326867 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 916.785 370.788387 
+Q 916.785 411.831871 916.785 450.639287 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 920.385 443.439287 
+L 916.785 450.639287 
+L 913.185 443.439287 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 965.61 158.328 
+L 978.3045 158.328 
+L 978.3045 515.647742 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 978.3045 515.647742 
+Q 971.95725 515.647742 967.846068 515.647742 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 975.046068 519.247742 
+L 967.846068 515.647742 
+L 975.046068 512.047742 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 496.89 515.647742 
+Q 477.36 515.647742 460.066068 515.647742 
+" clip-path="url(#pd01c7f5d9d)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 467.266068 519.247742 
+L 460.066068 515.647742 
+L 467.266068 512.047742 
+z
+" clip-path="url(#pd01c7f5d9d)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- TC = −ln(SLD day 189 / SLD baseline) · DSN = days with ANC &lt; 0.5 × 10$^9$/L (6-hour resolution) · per-patient toxicity budget: DSN ≤ 10 days -->
+    <g style="fill: #6b6b66" transform="translate(8.64 604.642)">
+     <text>
+      <tspan style="font: 12.5px 'Arial'" x="0 7.635498 16.662598 20.135498 27.435303 30.908203 38.208008 40.985107 47.937012 52.099609 60.437012 67.388916 76.416016 79.888916 86.84082 93.792725 100.042725 103.515625 110.467529 117.419434 124.371338 127.844238 131.317139 134.790039 143.127441 150.079346 159.106445 162.579346 169.53125 176.483154 182.733154 189.685059 192.462158 195.239258 202.191162 209.143066 213.305664 216.778564 220.941162 224.414062 233.441162 241.778564 250.805664 254.278564 261.578369 265.05127 272.003174 278.955078 285.205078 291.455078 294.927979 303.955078 306.732178 310.205078 317.156982 320.629883 328.967285 337.994385 347.021484 350.494385 357.794189 361.26709 368.218994 371.691895 378.643799 382.116699 389.416504 392.889404 399.841309 412.499604 415.972505 422.924409 426.39731 430.559907 437.511812 441.674409 448.626313 455.578218 462.530122 466.69272 470.16562 474.328218 481.280122 487.530122 494.482026 497.259126 504.21103 507.683931 510.46103 517.412935 524.364839 528.527437 532.000337 536.162935 539.635835 546.587739 553.539644 557.702241 561.864839 568.816743 575.768647 579.241548 582.018647 588.970552 595.922456 599.395356 602.868257 606.341157 613.293062 619.543062 622.320161 628.570161 631.347261 634.820161 641.070161 644.543062 651.494966 658.44687 665.398774 672.350679 679.302583 682.775483 686.248384 689.721284 698.748384 707.085786 716.112886 719.585786 726.446138 729.919038 736.870942 743.822847 747.295747 754.247651 761.199556 767.449556" y="-0.7476562500000021">TC = −ln(SLD day 189 / SLD baseline) · DSN = days with ANC &lt; 0.5 × 10/L (6-hour resolution) · per-patient toxicity budget: DSN ≤ 10 days</tspan>
+      <tspan style="font: 8.75px 'Arial'" x="407.011006" y="-9.459375000000001">9</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="fill: #1f1f1e; font: 700 19px 'Arial'; text-anchor: start" x="8.64" y="26.10276" transform="rotate(-0 8.64 26.10276)">Mechanistic virtual patient: docetaxel pharmacokinetics, neutrophils and tumour growth</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #6b6b66; font: 12.5px 'Arial'; text-anchor: start" x="8.64" y="50.574396" transform="rotate(-0 8.64 50.574396)">Source: src/oncorl/pmx/ (simulator unmodified) and the visit-based environment src/oncorl/v2rl/env.py · published models combined for research; not clinically validated</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #1f1f1e; font: 700 16px 'Arial'; text-anchor: start" x="20.358" y="101.213739" transform="rotate(-0 20.358 101.213739)">Virtual population</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 130.729906)">patient parameters for</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 145.29309)">every model; log-normal</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 160.208422)">random effects (published</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 175.123754)">variances):</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 189.833422)">• PK: CL, V1</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 204.396605)">• neutrophils: baseline,</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 218.959789)">   MTT, slope</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 233.522973)">• tumour: growth, drug</text>
+    <!--    effect, λ, k$_{KPD}$ -->
+    <g style="fill: #52514e" transform="translate(20.358 248.472582)">
+     <text>
+      <tspan style="font: 12.5px 'Arial'" x="0 3.4729 6.945801 10.418701 17.370605 20.843506 24.316406 31.268311 37.518311 40.991211 44.464111 47.937012 54.187012 57.659912 61.132812" y="-0.53125">   effect, λ, k</tspan>
+      <tspan style="font: italic 8.75px 'Arial'" x="67.600605 73.436787 79.272969" y="3.2023437500000007">KPD</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_6">
+    <text style="fill: #1f1f1e; font: 700 15px 'Arial'; text-anchor: start" x="20.358" y="370.946618" transform="rotate(-0 20.358 370.946618)">4 neutrophil models</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 400.053072)">Hansson 2010 · Friberg 2002</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 414.76274)">Kloft 2006 · Ozawa 2007</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 429.531587)">(each patient is simulated</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(20.358 444.446919)">under all four)</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #1f1f1e; font: 700 14.5px 'Arial'; text-anchor: middle" x="311.355" y="134.906312" transform="rotate(-0 311.355 134.906312)">Docetaxel dose</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #52514e; font: 12px 'Arial'" transform="translate(265.3425 162.23498)">0-100 mg/m², 1-h</text>
+    <text style="fill: #52514e; font: 12px 'Arial'" transform="translate(261.328125 176.553699)">infusion, set by the</text>
+    <text style="fill: #52514e; font: 12px 'Arial'" transform="translate(262.66875 190.67498)">policy at each visit</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #1f1f1e; font: 700 14.5px 'Arial'; text-anchor: middle" x="521.3025" y="142.675191" transform="rotate(-0 521.3025 142.675191)">3-compartment PK</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(448.364023 170.332609)">Ozawa 2007 · plasma C(t)</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(482.04957 185.042277)">solved exactly</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #1f1f1e; font: 700 14.5px 'Arial'; text-anchor: start" x="565.245" y="268.353637" transform="rotate(-0 565.245 268.353637)">Myelosuppression (Friberg-type)</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #52514e; font: 12px 'Arial'; text-anchor: start" x="565.245" y="291.64267" transform="rotate(-0 565.245 291.64267)">drug effect E = slope · C(t) on proliferating cells</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #1f1f1e; font: 700 13px 'Arial'; text-anchor: middle" x="484.1955" y="342.772037" transform="rotate(-0 484.1955 342.772037)">Prol</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #1f1f1e; font: 700 13px 'Arial'; text-anchor: middle" x="576.963" y="342.772037" transform="rotate(-0 576.963 342.772037)">Tr1</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #1f1f1e; font: 700 13px 'Arial'; text-anchor: middle" x="669.7305" y="342.772037" transform="rotate(-0 669.7305 342.772037)">Tr2</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #1f1f1e; font: 700 13px 'Arial'; text-anchor: middle" x="762.498" y="342.772037" transform="rotate(-0 762.498 342.772037)">Tr3</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #1f1f1e; font: 700 13px 'Arial'" transform="translate(860.197969 335.016065)">Circ</text>
+    <text style="fill: #1f1f1e; font: 700 13px 'Arial'" transform="translate(854.43125 350.357385)">(ANC)</text>
+   </g>
+   <g id="text_19">
+    <!-- feedback (Circ$_0$ / Circ)$^{γ}$ -->
+    <g style="fill: #52514e" transform="translate(616.899 415.377445)">
+     <text>
+      <tspan style="font: 12px 'Arial'" x="0 3.333984 10.007812 16.681641 23.355469 30.029297 36.703125 42.703125 48.703125 52.037109 56.033203 64.699219 67.365234 71.361328 82.839464 86.173448 89.507433 92.841417 101.507433 104.173448 108.169542 114.169542" y="-0.2836250000000007">feedback (Circ / Circ)</tspan>
+      <tspan style="font: 8.4px 'Arial'" x="77.570409" y="3.300625">0</tspan>
+      <tspan style="font: italic 8.4px 'Arial'" x="118.374717" y="-8.646875">γ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_20">
+    <text style="fill: #1f1f1e; font: 700 14.5px 'Arial'; text-anchor: middle" x="814.2525" y="142.632144" transform="rotate(-0 814.2525 142.632144)">Lesion growth inhibition</text>
+   </g>
+   <g id="text_21">
+    <!-- Krishnan 2021 K-PD: dLD/dt = k$_{grow}$·LD -->
+    <g style="fill: #52514e" transform="translate(709.4925 169.985187)">
+     <text>
+      <tspan style="font: 12px 'Arial'" x="0 8.003906 12 14.666016 20.666016 27.339844 34.013672 40.6875 47.361328 50.695312 57.369141 64.042969 70.716797 77.390625 80.724609 88.728516 92.724609 100.728516 109.394531 112.728516 116.0625 122.736328 129.410156 138.076172 141.410156 148.083984 151.417969 154.751953 161.759766 165.09375 190.107042 194.103136 200.776964" y="-0.265625">Krishnan 2021 K-PD: dLD/dt = k·LD</tspan>
+      <tspan style="font: italic 8.4px 'Arial'" x="171.302831 175.974511 178.771777 183.443456" y="3.318625000000001">grow</tspan>
+     </text>
+    </g>
+    <!-- − k$_{drug}$·A(t)·e$^{−λτ}$·LD -->
+    <g style="fill: #52514e" transform="translate(764.0925 194.825187)">
+     <text>
+      <tspan style="font: 12px 'Arial'" x="0 7.007812 10.341797 33.960558 37.956652 45.960558 49.956652 53.290636 57.28673 61.282823 80.944748 84.940842 91.61467" y="-0.621125000000001">− k·A(t)·e·LD</tspan>
+      <tspan style="font: italic 8.4px 'Arial'" x="16.550878 21.222558 24.019823 28.691503 73.071202 77.205577" y="2.963124999999998 2.963124999999998 2.963124999999998 2.963124999999998 -8.984375 -8.984375">drugλτ</tspan>
+      <tspan style="font: 8.4px 'Arial'" x="68.165733" y="-8.984375">−</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_22">
+    <text style="fill: #1f1f1e; font: 700 14.5px 'Arial'; text-anchor: start" x="508.608" y="475.01965" transform="rotate(-0 508.608 475.01965)">Observation layer (dynamics never perturbed)</text>
+   </g>
+   <g id="text_23">
+    <!-- ANC labs at each visit and days 7, 14: true × exp(σ$_{ANC}$·ε) -->
+    <g style="fill: #52514e" transform="translate(508.608 502.195974)">
+     <text>
+      <tspan style="font: 12px 'Arial'" x="0 8.003906 16.669922 25.335938 28.669922 31.335938 38.009766 44.683594 50.683594 54.017578 60.691406 64.025391 67.359375 74.033203 80.707031 86.707031 93.380859 96.714844 102.714844 105.380859 111.380859 114.046875 117.380859 120.714844 127.388672 134.0625 140.736328 144.070312 150.744141 157.417969 163.417969 169.417969 172.751953 179.425781 182.759766 186.09375 192.767578 199.441406 202.775391 206.109375 209.443359 213.439453 220.113281 226.787109 230.121094 237.128906 240.462891 247.136719 253.136719 259.810547 263.806641 289.754503 293.750597 299.100206" y="-0.265625">ANC labs at each visit and days 7, 14: true × exp(σ·ε)</tspan>
+      <tspan style="font: italic 8.4px 'Arial'" x="271.421972 277.024706 283.090917" y="3.318625000000001">ANC</tspan>
+     </text>
+    </g>
+    <!-- scans at baseline, weeks 9, 18, 27: each lesion × exp(σ$_{scan}$·ε) -->
+    <g style="fill: #52514e" transform="translate(508.608 517.741974)">
+     <text>
+      <tspan style="font: 12px 'Arial'" x="0 6 12 18.673828 25.347656 31.347656 34.681641 41.355469 44.689453 48.023438 54.697266 61.371094 67.371094 74.044922 76.710938 79.376953 86.050781 92.724609 96.058594 99.392578 108.058594 114.732422 121.40625 127.40625 133.40625 136.740234 143.414062 146.748047 150.082031 156.755859 163.429688 166.763672 170.097656 176.771484 183.445312 186.779297 190.113281 196.787109 203.460938 209.460938 216.134766 219.46875 222.134766 228.808594 234.808594 237.474609 244.148438 250.822266 254.15625 261.164062 264.498047 271.171875 277.171875 283.845703 287.841797 313.797863 317.793956 323.143566" y="-0.265625">scans at baseline, weeks 9, 18, 27: each lesion × exp(σ·ε)</tspan>
+      <tspan style="font: italic 8.4px 'Arial'" x="295.457128 299.657128 303.857128 308.528808" y="3.318625000000001">scan</tspan>
+     </text>
+    </g>
+    <!-- medium noise: σ$_{scan}$ 0.205 (published residual), σ$_{ANC}$ 0.20; -->
+    <g style="fill: #52514e" transform="translate(508.608 533.287974)">
+     <text>
+      <tspan style="font: 12px 'Arial'" x="0 9.996094 16.669922 23.34375 26.009766 32.683594 42.679688 46.013672 52.6875 59.361328 62.027344 68.027344 74.701172 78.035156 81.369141 107.325206 110.659191 117.333019 120.667003 127.340831 134.014659 140.688488 144.022472 148.018566 154.692394 161.366222 168.04005 170.706066 173.372081 179.372081 186.045909 192.719738 199.393566 202.72755 206.723644 213.397472 219.397472 222.063488 228.737316 235.411144 242.084972 244.750988 248.747081 252.081066 255.41505 281.362912 284.696897 291.370725 294.704709 301.378537 308.052366" y="-0.265625">medium noise: σ 0.205 (published residual), σ 0.20;</tspan>
+      <tspan style="font: italic 8.4px 'Arial'" x="88.984472 93.184472 97.384472 102.056152 263.030381 268.633116 274.699327" y="3.318625000000001">scanANC</tspan>
+     </text>
+    </g>
+    <text style="fill: #52514e; font: 12px 'Arial'" transform="translate(508.608 548.801068)">10% of interim labs and 5% of scans missing → measured-only view</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #1f1f1e; font: 700 14.5px 'Arial'; text-anchor: start" x="235.188" y="474.842931" transform="rotate(-0 235.188 474.842931)">Clinic rules and outcomes</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #52514e; font: 12px 'Arial'" transform="translate(235.188 502.060974)">dose → next visit in 21 days;</text>
+    <text style="fill: #52514e; font: 12px 'Arial'" transform="translate(235.188 516.182255)">hold → recheck in 7 days</text>
+    <text style="fill: #52514e; font: 12px 'Arial'" transform="translate(235.188 530.500974)">mandatory hold if measured</text>
+    <!-- ANC &lt; 1.5 × 10$^9$/L · outcome -->
+    <g style="fill: #52514e" transform="translate(235.188 549.732849)">
+     <text>
+      <tspan style="font: 12px 'Arial'" x="0 8.003906 16.669922 25.335938 28.669922 35.677734 39.011719 45.685547 49.019531 55.693359 59.027344 66.035156 69.369141 76.042969 88.194933 91.528917 98.202745 101.53673 105.532823 108.866808 115.540636 122.214464 125.548448 131.548448 138.222277 148.21837" y="-0.5992500000000014">ANC &lt; 1.5 × 10/L · outcome</tspan>
+      <tspan style="font: 8.4px 'Arial'" x="82.925878" y="-8.9625">9</tspan>
+     </text>
+    </g>
+    <text style="fill: #52514e; font: 12px 'Arial'" transform="translate(235.188 563.910943)">on day 189: TC, DSN</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd01c7f5d9d">
+   <rect x="8.64" y="8.64" width="976.5" height="598.752"/>
+  </clipPath>
+ </defs>
+</svg>

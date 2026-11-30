@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="993.78pt" height="638.208pt" viewBox="0 0 993.78 638.208" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.7.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 638.208 
+L 993.78 638.208 
+L 993.78 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 94.572 110.2464 
+L 948.033 110.2464 
+Q 955.845 110.2464 955.845 102.72 
+L 955.845 82.0224 
+Q 955.845 74.496 948.033 74.496 
+L 94.572 74.496 
+Q 86.76 74.496 86.76 82.0224 
+L 86.76 102.72 
+Q 86.76 110.2464 94.572 110.2464 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #ffffff; stroke: #52514e; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 20.358 300.288 
+L 162.927 300.288 
+Q 174.645 300.288 174.645 288.9984 
+L 174.645 132.8256 
+Q 174.645 121.536 162.927 121.536 
+L 20.358 121.536 
+Q 8.64 121.536 8.64 132.8256 
+L 8.64 288.9984 
+Q 8.64 300.288 20.358 300.288 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #f3f2ef; stroke: #52514e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 20.358 497.856 
+L 162.927 497.856 
+Q 174.645 497.856 174.645 486.5664 
+L 174.645 353.9136 
+Q 174.645 342.624 162.927 342.624 
+L 20.358 342.624 
+Q 8.64 342.624 8.64 353.9136 
+L 8.64 486.5664 
+Q 8.64 497.856 20.358 497.856 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #ffffff; stroke: #52514e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 235.188 243.84 
+L 475.407 243.84 
+Q 487.125 243.84 487.125 232.5504 
+L 487.125 132.8256 
+Q 487.125 121.536 475.407 121.536 
+L 235.188 121.536 
+Q 223.47 121.536 223.47 132.8256 
+L 223.47 232.5504 
+Q 223.47 243.84 235.188 243.84 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #ffffff; stroke: #52514e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 235.188 601.344 
+L 475.407 601.344 
+Q 487.125 601.344 487.125 590.0544 
+L 487.125 283.3536 
+Q 487.125 272.064 475.407 272.064 
+L 235.188 272.064 
+Q 223.47 272.064 223.47 283.3536 
+L 223.47 590.0544 
+Q 223.47 601.344 235.188 601.344 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #e6f6f0; stroke: #1baf7a; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 606.258 601.344 
+L 973.422 601.344 
+Q 985.14 601.344 985.14 590.0544 
+L 985.14 132.8256 
+Q 985.14 121.536 973.422 121.536 
+L 606.258 121.536 
+Q 594.54 121.536 594.54 132.8256 
+L 594.54 590.0544 
+Q 594.54 601.344 606.258 601.344 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #e8f1fc; stroke: #2a78d6; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 811.323 286.176 
+L 949.0095 286.176 
+Q 960.7275 286.176 960.7275 274.8864 
+L 960.7275 203.3856 
+Q 960.7275 192.096 949.0095 192.096 
+L 811.323 192.096 
+Q 799.605 192.096 799.605 203.3856 
+L 799.605 274.8864 
+Q 799.605 286.176 811.323 286.176 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #ffffff; stroke: #2a78d6; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 630.6705 286.176 
+L 768.357 286.176 
+Q 780.075 286.176 780.075 274.8864 
+L 780.075 203.3856 
+Q 780.075 192.096 768.357 192.096 
+L 630.6705 192.096 
+Q 618.9525 192.096 618.9525 203.3856 
+L 618.9525 274.8864 
+Q 618.9525 286.176 630.6705 286.176 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #ffffff; stroke: #2a78d6; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 630.6705 403.776 
+L 768.357 403.776 
+Q 780.075 403.776 780.075 392.4864 
+L 780.075 320.9856 
+Q 780.075 309.696 768.357 309.696 
+L 630.6705 309.696 
+Q 618.9525 309.696 618.9525 320.9856 
+L 618.9525 392.4864 
+Q 618.9525 403.776 630.6705 403.776 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #ffffff; stroke: #2a78d6; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 811.323 403.776 
+L 949.0095 403.776 
+Q 960.7275 403.776 960.7275 392.4864 
+L 960.7275 320.9856 
+Q 960.7275 309.696 949.0095 309.696 
+L 811.323 309.696 
+Q 799.605 309.696 799.605 320.9856 
+L 799.605 392.4864 
+Q 799.605 403.776 811.323 403.776 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #ffffff; stroke: #2a78d6; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 630.6705 540.192 
+L 949.0095 540.192 
+Q 960.7275 540.192 960.7275 528.9024 
+L 960.7275 438.5856 
+Q 960.7275 427.296 949.0095 427.296 
+L 630.6705 427.296 
+Q 618.9525 427.296 618.9525 438.5856 
+L 618.9525 528.9024 
+Q 618.9525 540.192 630.6705 540.192 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #ffffff; stroke: #52514e; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 91.6425 110.2464 
+Q 91.6425 115.8912 91.6425 119.299932 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 95.2425 112.099932 
+L 91.6425 119.299932 
+L 88.0425 112.099932 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 91.6425 300.288 
+Q 91.6425 321.456 91.6425 340.387932 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 95.2425 333.187932 
+L 91.6425 340.387932 
+L 88.0425 333.187932 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 174.645 422.592 
+Q 199.0575 422.592 221.233932 422.592 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 214.033932 418.992 
+L 221.233932 422.592 
+L 214.033932 426.192 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 174.645 384.96 
+Q 199.0575 290.88 222.90837 198.964387 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 217.615362 205.029374 
+L 222.90837 198.964387 
+L 224.584555 206.837786 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 537.903 343.5648 
+C 544.636242 343.5648 551.094613 340.987456 555.855734 336.400398 
+C 560.616855 331.813339 563.292 325.59108 563.292 319.104 
+C 563.292 312.61692 560.616855 306.394661 555.855734 301.807602 
+C 551.094613 297.220544 544.636242 294.6432 537.903 294.6432 
+C 531.169758 294.6432 524.711387 297.220544 519.950266 301.807602 
+C 515.189145 306.394661 512.514 312.61692 512.514 319.104 
+C 512.514 325.59108 515.189145 331.813339 519.950266 336.400398 
+C 524.711387 340.987456 531.169758 343.5648 537.903 343.5648 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #ffffff; stroke: #52514e; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 487.125 215.616 
+Q 503.7255 258.4224 519.51751 299.144011 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 520.270669 291.129477 
+L 519.51751 299.144011 
+L 513.557778 293.732764 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 487.125 319.104 
+Q 499.8195 319.104 510.277932 319.104 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 503.077932 315.504 
+L 510.277932 319.104 
+L 503.077932 322.704 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 563.292 319.104 
+Q 578.916 319.104 592.303932 319.104 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 585.103932 315.504 
+L 592.303932 319.104 
+L 585.103932 322.704 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 699.51375 403.776 
+Q 699.51375 415.536 699.51375 425.059932 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 703.11375 417.859932 
+L 699.51375 425.059932 
+L 695.91375 417.859932 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 880.16625 403.776 
+Q 880.16625 415.536 880.16625 425.059932 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 883.76625 417.859932 
+L 880.16625 425.059932 
+L 876.56625 417.859932 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 618.9525 239.136 
+L 606.258 239.136 
+L 606.258 483.744 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 606.258 483.744 
+Q 612.60525 483.744 616.716432 483.744 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 609.516432 480.144 
+L 616.716432 483.744 
+L 609.516432 487.344 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 960.7275 483.744 
+L 974.3985 483.744 
+L 974.3985 239.136 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 974.3985 239.136 
+Q 967.563 239.136 962.963568 239.136 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 970.163568 242.736 
+L 962.963568 239.136 
+L 970.163568 235.536 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #2a78d6; stroke: #2a78d6; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 880.16625 192.096 
+Q 880.16625 151.1712 880.16625 112.482468 
+" clip-path="url(#pa9257185dc)" style="fill: none; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 876.56625 119.682468 
+L 880.16625 112.482468 
+L 883.76625 119.682468 
+z
+" clip-path="url(#pa9257185dc)" style="fill: #52514e; stroke: #52514e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #1f1f1e; font: 700 19px 'Arial'; text-anchor: start" x="8.64" y="26.234606" transform="rotate(-0 8.64 26.234606)">Bayesian LexTD3: measured observations + particle-filter belief → lexicographic TD3</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #6b6b66; font: 12.5px 'Arial'; text-anchor: start" x="8.64" y="49.726809" transform="rotate(-0 8.64 49.726809)">Source: src/oncorl/v2rl/contrib/bayeslex/ (belief.py, policy.py, learners.py) and the frozen lexicographic learner src/oncorl/v2rl/contrib/anc_first/learner.py</text>
+   </g>
+   <g id="text_3">
+    <!-- dose sent to the clinic: held if measured ANC &lt; 1.5 × 10$^9$/L or dose &lt; 5 mg/m²; next visit after 21 days (7 after a hold) -->
+    <g style="fill: #1f1f1e" transform="translate(197.9275 98.5587)">
+     <text>
+      <tspan style="font: 12.5px 'Arial'" x="0 6.951904 13.903809 20.153809 27.105713 30.578613 36.828613 43.780518 50.732422 54.205322 57.678223 61.151123 68.103027 71.575928 75.048828 82.000732 88.952637 92.425537 98.675537 101.452637 104.229736 111.181641 113.95874 120.20874 123.681641 127.154541 134.106445 141.05835 143.835449 150.787354 154.260254 157.037354 160.510254 163.983154 174.395752 181.347656 188.299561 194.549561 201.501465 205.664062 212.615967 219.567871 223.040771 231.378174 240.405273 249.432373 252.905273 260.205078 263.677979 270.629883 274.102783 281.054688 284.527588 291.827393 295.300293 302.252197 314.910493 318.383394 325.335298 328.808198 335.760103 339.9227 343.395601 350.347505 357.299409 363.549409 370.501313 373.974214 381.274019 384.746919 391.698823 395.171724 405.584321 412.536226 416.009126 426.421724 430.584321 434.057222 437.530122 444.482026 451.433931 457.683931 461.156831 464.629731 470.879731 473.656831 479.906831 482.683931 486.156831 489.629731 496.581636 500.054536 503.527437 510.479341 514.641938 518.114839 525.066743 532.018647 535.491548 542.443452 549.395356 555.645356 561.895356 565.368257 569.530854 576.482759 579.955659 586.907563 590.380464 593.853364 600.805269 604.967866 608.440767 615.392671 618.865571 625.817476 632.76938 635.546479 642.498384" y="-0.7476562500000021">dose sent to the clinic: held if measured ANC &lt; 1.5 × 10/L or dose &lt; 5 mg/m²; next visit after 21 days (7 after a hold)</tspan>
+      <tspan style="font: 8.75px 'Arial'" x="309.421895" y="-9.459375000000001">9</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <text style="fill: #1f1f1e; font: 700 16px 'Arial'; text-anchor: start" x="20.358" y="146.1597" transform="rotate(-0 20.358 146.1597)">Virtual patient</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(20.358 175.058756)">hidden PK, neutrophil</text>
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(20.358 190.204467)">and tumour state</text>
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(20.358 205.564069)">(never observed by</text>
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(20.358 221.076014)">the agent)</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #6b6b66; font: italic 12px 'Arial'" transform="translate(20.358 256.192575)">mechanistic model:</text>
+    <text style="fill: #6b6b66; font: italic 12px 'Arial'" transform="translate(20.358 270.173231)">see the environment</text>
+    <text style="fill: #6b6b66; font: italic 12px 'Arial'" transform="translate(20.358 284.351325)">figure</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #1f1f1e; font: 700 15.5px 'Arial'; text-anchor: start" x="20.358" y="366.889809" transform="rotate(-0 20.358 366.889809)">Measured-only view</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(20.358 396.305194)">• ANC lab draws (visit,</text>
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(20.358 411.817139)">   days 7 and 14)</text>
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(20.358 427.329084)">• tumour scans (SLD)</text>
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(20.358 442.627139)">• the clinic's dosing</text>
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(20.358 457.925194)">   record</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #6b6b66; font: 11.5px 'Arial'" transform="translate(99.4545 316.045884)">noisy,</text>
+    <text style="fill: #6b6b66; font: 11.5px 'Arial'" transform="translate(99.4545 329.578779)">missing</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #1f1f1e; font: 700 16px 'Arial'; text-anchor: start" x="235.188" y="146.3547" transform="rotate(-0 235.188 146.3547)">Measured features (27)</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(235.188 176.157994)">dosing history (7) · tumour scans (8)</text>
+    <text style="fill: #52514e; font: 13px 'Arial'" transform="translate(235.188 191.669939)">· ANC labs and nadirs (12)</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #6b6b66; font: italic 12.5px 'Arial'; text-anchor: start" x="235.188" y="220.952409" transform="rotate(-0 235.188 220.952409)">unchanged from noise-aware LexTD3</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #1f1f1e; font: 700 16px 'Arial'; text-anchor: start" x="235.188" y="296.8827" transform="rotate(-0 235.188 296.8827)">Bayesian belief (particle filter)</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 325.265975)">• prior: 1,000 particles = 250 training</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 339.975643)">   patients × 4 published neutrophil models</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 354.744491)">• reset for every patient; in training the</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 369.454159)">   patient's own particles are excluded</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 384.017342)">• causal update at each visit: weights</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 398.932674)">   scaled by the likelihood of measured</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 413.848006)">   ANC (σ 0.20) and scans (σ 0.205)</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 428.763338)">• resample when ESS &lt; 500</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #1f1f1e; font: 700 14px 'Arial'; text-anchor: start" x="235.188" y="494.705737" transform="rotate(-0 235.188 494.705737)">16 belief features</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 518.245209)">next-course nadir and severe days if</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 533.160541)">dosed at 25 / 50 / 75 / 100 mg/m² (8)</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 548.075873)">uncertainty · sensitivity · P(tolerant) ·</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 562.785541)">tumour response · accrued severe days ·</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(235.188 577.700873)">budget left · effective sample size (8)</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #1f1f1e; font: 700 20px 'Arial'; text-anchor: middle" x="537.903" y="322.406775" transform="rotate(-0 537.903 322.406775)">+</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(509.414719 360.038466)">43-feature</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(505.59343 374.601649)">observation</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #1f1f1e; font: 700 16px 'Arial'; text-anchor: start" x="608.211" y="144.3256" transform="rotate(-0 608.211 144.3256)">Lexicographic TD3 learner</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #6b6b66; font: 12.5px 'Arial'" transform="translate(608.211 168.267609)">frozen champion design; actor sees o,</text>
+    <text style="fill: #6b6b66; font: 12.5px 'Arial'" transform="translate(608.211 183.182941)">critics see (o, a)</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #1f1f1e; font: 700 14px 'Arial'; text-anchor: start" x="809.37" y="212.636362" transform="rotate(-0 809.37 212.636362)">Actor π(o)</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(809.37 240.556866)">MLP 256-256, tanh</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(809.37 255.325713)">dose = ½(u + 1) × 100</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(809.37 270.241045)">mg/m²</text>
+   </g>
+   <g id="text_23">
+    <!-- Past-toxicity net $\hat{P}$(o) -->
+    <g style="fill: #1f1f1e" transform="translate(628.7175 216.1648)">
+     <text>
+      <tspan style="font: 700 14px 'Arial'" x="0 9.337891 17.124023 24.910156 29.572266 34.234375 38.896484 47.448242 55.234375 59.124023 66.910156 70.799805 75.461914 83.248047 87.137695 95.689453 103.475586 108.137695 121.365234 126.027344 134.579102" y="-0.3125">Past-toxicity net (o)</tspan>
+      <tspan style="font: 14px 'Arial'" x="117.549316" y="-3.921875">̂</tspan>
+      <tspan style="font: italic 14px 'Arial'" x="112.027344" y="-0.3125">P</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_24">
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(628.7175 240.556866)">MLP 64-64: severe</text>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(628.7175 255.120049)">weeks accrued so far</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #1f1f1e; font: 700 14px 'Arial'; text-anchor: start" x="628.7175" y="330.065737" transform="rotate(-0 628.7175 330.065737)">Tumour critics</text>
+   </g>
+   <g id="text_26">
+    <!-- twin Q$_T$(o, a), 256-256 -->
+    <g style="fill: #52514e" transform="translate(628.7175 358.3346)">
+     <text>
+      <tspan style="font: 12.5px 'Arial'" x="0 3.4729 12.5 15.2771 22.229004 25.701904 41.609712 45.77231 52.724214 56.197114 59.670015 66.621919 70.784517 74.257417 77.730317 84.682222 91.634126 98.58603 102.748628 109.700532 116.652437" y="-0.53125">twin Q(o, a), 256-256</tspan>
+      <tspan style="font: italic 8.75px 'Arial'" x="35.642598" y="3.2023437500000007">T</tspan>
+     </text>
+    </g>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(628.7175 374.369073)">target: min of twins</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #1f1f1e; font: 700 14px 'Arial'; text-anchor: start" x="809.37" y="330.065737" transform="rotate(-0 809.37 330.065737)">Toxicity critics</text>
+   </g>
+   <g id="text_28">
+    <!-- twin Q$_C$(o, a), 256-256 -->
+    <g style="fill: #52514e" transform="translate(809.37 358.3346)">
+     <text>
+      <tspan style="font: 12.5px 'Arial'" x="0 3.4729 12.5 15.2771 22.229004 25.701904 42.583833 46.746431 53.698335 57.171235 60.644136 67.59604 71.758638 75.231538 78.704438 85.656343 92.608247 99.560151 103.722749 110.674653 117.626558" y="-0.53125">twin Q(o, a), 256-256</tspan>
+      <tspan style="font: italic 8.75px 'Arial'" x="35.642598" y="3.2023437500000007">C</tspan>
+     </text>
+    </g>
+    <text style="fill: #52514e; font: 12.5px 'Arial'" transform="translate(809.37 374.494073)">target: max of twins</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #1f1f1e; font: 700 14px 'Arial'; text-anchor: start" x="628.7175" y="448.777162" transform="rotate(-0 628.7175 448.777162)">Lexicographic actor update (per state)</text>
+   </g>
+   <g id="text_30">
+    <!-- predicted final severe days  $\hat{D}$ = $\hat{P}$(o) + max Q$_C$(o, π(o)) -->
+    <g style="fill: #52514e" transform="translate(628.7175 480.0004)">
+     <text>
+      <tspan style="font: 12.5px 'Arial'" x="0 6.951904 11.114502 18.066406 25.018311 27.79541 34.04541 37.518311 44.470215 51.422119 54.89502 58.36792 61.14502 68.096924 75.048828 77.825928 81.298828 87.548828 94.500732 100.750732 107.702637 111.865234 118.817139 122.290039 129.241943 136.193848 142.443848 148.693848 152.166748 160.849548 164.666748 168.139648 175.439453 183.949829 187.249756 191.412354 198.364258 202.526855 205.999756 213.299561 216.772461 227.185059 234.136963 240.386963 243.859863 260.741792 264.90439 271.856294 275.329194 278.802095 287.426362 291.58896 298.540864 302.703462" y="-0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -3.640625 -0.34375 -0.34375 -0.34375 -3.640625 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375">predicted final severe days  ̂ = ̂(o) + max Q(o, π(o))</tspan>
+      <tspan style="font: italic 12.5px 'Arial'" x="155.639648 178.912354" y="-0.34375">DP</tspan>
+      <tspan style="font: italic 8.75px 'Arial'" x="253.800557" y="3.3898437500000007">C</tspan>
+     </text>
+    </g>
+    <!-- if $\hat{D}$ &gt; B (10 days): lower toxicity, descend Q$_C$ -->
+    <g style="fill: #52514e" transform="translate(628.7175 500.4129)">
+     <text>
+      <tspan style="font: 12.5px 'Arial'" x="0 2.7771 6.25 14.9328 18.75 22.2229 29.522705 32.995605 41.333008 44.805908 48.968506 55.92041 62.872314 66.345215 73.297119 80.249023 86.499023 92.749023 96.911621 100.384521 103.857422 106.634521 113.586426 122.613525 129.56543 133.728027 137.200928 140.673828 147.625732 153.875732 156.652832 162.902832 165.679932 169.152832 175.402832 178.875732 182.348633 189.300537 196.252441 202.502441 208.752441 215.704346 222.65625 229.608154 233.081055" y="-0.34375 -0.34375 -0.34375 -3.640625 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375 -0.34375">if ̂ &gt; B (10 days): lower toxicity, descend Q</tspan>
+      <tspan style="font: italic 12.5px 'Arial'" x="9.7229" y="-0.34375">D</tspan>
+      <tspan style="font: italic 8.75px 'Arial'" x="243.021748" y="3.3898437500000007">C</tspan>
+     </text>
+    </g>
+    <!-- otherwise: raise tumour control, ascend Q$_T$ -->
+    <g style="fill: #52514e" transform="translate(628.7175 516.60665)">
+     <text>
+      <tspan style="font: 12.5px 'Arial'" x="0 6.951904 10.424805 17.376709 24.328613 28.491211 37.518311 40.29541 46.54541 53.497314 56.970215 60.443115 64.605713 71.557617 74.334717 80.584717 87.536621 91.009521 94.482422 101.434326 111.846924 118.798828 125.750732 129.91333 133.38623 139.63623 146.588135 153.540039 157.012939 161.175537 168.127441 170.904541 174.377441 177.850342 184.802246 191.052246 197.302246 204.25415 211.206055 218.157959 221.630859" y="-0.53125">otherwise: raise tumour control, ascend Q</tspan>
+      <tspan style="font: italic 8.75px 'Arial'" x="231.571553" y="3.2023437500000007">T</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_31">
+    <text style="fill: #6b6b66; font: 12px 'Arial'" transform="translate(628.7175 566.6922)">training: 3,000 episodes × 5 seeds, observation-noise mixture;</text>
+    <text style="fill: #6b6b66; font: 12px 'Arial'" transform="translate(628.7175 581.010919)">checkpoint chosen on validation patients 0-24 (PLS rule)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa9257185dc">
+   <rect x="8.64" y="8.64" width="976.5" height="620.928"/>
+  </clipPath>
+ </defs>
+</svg>
