@@ -1,0 +1,392 @@
+{
+ "policy": "td3n",
+ "meta": {
+  "tier": "final",
+  "category": "baseline",
+  "study": "S22",
+  "arm": "TD3n",
+  "seeded": true,
+  "bayes": false,
+  "label": "Noise-trained TD3",
+  "tagline": "Standard TD3 trained with noisy measurements.",
+  "kind": "Lagrangian TD3, noise-mixture training (27 measured features)"
+ },
+ "exported_at": "2026-12-03T19:10:42+00:00",
+ "git_head": "030d0a58a4c64063b8e5f1b009c60d654e869f82",
+ "git_branch": "showcase/bayesian-lextd3-demo",
+ "git_dirty": false,
+ "export_script_sha256": "408590c792871787491141a347c53c183832cccec1253b30a02eed8bd0f4ce4a",
+ "patients_sha256": "cbecb850697d55b3df1efe86eae096c4508707cd56b60c4c384977354cab4529",
+ "cohort": {
+  "generator": "oncorl.pmx.population.draw_patient",
+  "master_seed": 20261112,
+  "name": "showcase_demo",
+  "index": 10
+ },
+ "simulator": {
+  "environment": "oncorl.v2rl.env.DosingEnv (unchanged)",
+  "config": "configs/v2rl/pilot.yaml",
+  "config_sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859",
+  "interval_days": 0.25,
+  "evaluation_day": 189.0,
+  "horizon_days": 168.0,
+  "cycle_days": 21.0,
+  "hold_days": 7.0,
+  "max_dose_mg_m2": 100.0,
+  "min_administered_dose_mg_m2": 5.0,
+  "mandatory_hold_anc": 1.5,
+  "severe_anc": 0.5,
+  "kappa_days": 10.0,
+  "lab_days_after_visit": [
+   7.0,
+   14.0
+  ],
+  "ozawa_circ0": 5.0,
+  "anc_models": [
+   "hansson_2010",
+   "friberg_2002",
+   "kloft_2006",
+   "ozawa_2007"
+  ],
+  "noise": {
+   "levels": [
+    "clean",
+    "medium"
+   ],
+   "master_seed": 7000001,
+   "replicate": 0
+  }
+ },
+ "checkpoints": {
+  "0": {
+   "checkpoint": "results/studies/bayes_lex/runs/td3n/seed_0/snapshots/ep_2999.pt",
+   "sha256": "88300afd4e4dd8950b0b9ac1a31832651624cdcf8f38a0b6479590010f4bf271",
+   "spec": {
+    "arm": "TD3n",
+    "kind": "bayeslex",
+    "config": "configs/bayeslex/td3n.yaml",
+    "run": "results/studies/bayes_lex/runs/td3n/seed_0",
+    "ckpt": "snapshots/ep_2999.pt",
+    "seed": 0,
+    "group": "TD3n",
+    "rule": "historical"
+   },
+   "config": "configs/bayeslex/td3n.yaml",
+   "config_sha256": "3eb5029d42f3d43cb833217be79608d3bd8efbbfed843c33c2d840238b3ea0b0",
+   "matches_preregistration": true,
+   "selection_rule": "historical"
+  },
+  "1": {
+   "checkpoint": "results/studies/bayes_lex/runs/td3n/seed_1/snapshots/ep_0999.pt",
+   "sha256": "853e3a62e62c592c9ab90c665cda5af34d8febb1ad885183490895c5ba8181da",
+   "spec": {
+    "arm": "TD3n",
+    "kind": "bayeslex",
+    "config": "configs/bayeslex/td3n.yaml",
+    "run": "results/studies/bayes_lex/runs/td3n/seed_1",
+    "ckpt": "snapshots/ep_0999.pt",
+    "seed": 1,
+    "group": "TD3n",
+    "rule": "historical"
+   },
+   "config": "configs/bayeslex/td3n.yaml",
+   "config_sha256": "3eb5029d42f3d43cb833217be79608d3bd8efbbfed843c33c2d840238b3ea0b0",
+   "matches_preregistration": true,
+   "selection_rule": "historical"
+  },
+  "2": {
+   "checkpoint": "results/studies/bayes_lex/runs/td3n/seed_2/snapshots/ep_0249.pt",
+   "sha256": "98130d4e301a93debf2c7dd995491ecc0cd81c7189ff89cf036a27c3478a657c",
+   "spec": {
+    "arm": "TD3n",
+    "kind": "bayeslex",
+    "config": "configs/bayeslex/td3n.yaml",
+    "run": "results/studies/bayes_lex/runs/td3n/seed_2",
+    "ckpt": "snapshots/ep_0249.pt",
+    "seed": 2,
+    "group": "TD3n",
+    "rule": "historical"
+   },
+   "config": "configs/bayeslex/td3n.yaml",
+   "config_sha256": "3eb5029d42f3d43cb833217be79608d3bd8efbbfed843c33c2d840238b3ea0b0",
+   "matches_preregistration": true,
+   "selection_rule": "historical"
+  },
+  "3": {
+   "checkpoint": "results/studies/bayes_lex/runs/td3n/seed_3/snapshots/ep_1749.pt",
+   "sha256": "da730ee61dd7962a7c6ed9c509f9e799e2f861be11d3c7383318ab2ffbb254ab",
+   "spec": {
+    "arm": "TD3n",
+    "kind": "bayeslex",
+    "config": "configs/bayeslex/td3n.yaml",
+    "run": "results/studies/bayes_lex/runs/td3n/seed_3",
+    "ckpt": "snapshots/ep_1749.pt",
+    "seed": 3,
+    "group": "TD3n",
+    "rule": "historical"
+   },
+   "config": "configs/bayeslex/td3n.yaml",
+   "config_sha256": "3eb5029d42f3d43cb833217be79608d3bd8efbbfed843c33c2d840238b3ea0b0",
+   "matches_preregistration": true,
+   "selection_rule": "historical"
+  },
+  "4": {
+   "checkpoint": "results/studies/bayes_lex/runs/td3n/seed_4/snapshots/ep_2499.pt",
+   "sha256": "f1636e960ed3f6cb728a34d0cb43bc5f5bfbc3bd2a920a9799e42e320d8adceb",
+   "spec": {
+    "arm": "TD3n",
+    "kind": "bayeslex",
+    "config": "configs/bayeslex/td3n.yaml",
+    "run": "results/studies/bayes_lex/runs/td3n/seed_4",
+    "ckpt": "snapshots/ep_2499.pt",
+    "seed": 4,
+    "group": "TD3n",
+    "rule": "historical"
+   },
+   "config": "configs/bayeslex/td3n.yaml",
+   "config_sha256": "3eb5029d42f3d43cb833217be79608d3bd8efbbfed843c33c2d840238b3ea0b0",
+   "matches_preregistration": true,
+   "selection_rule": "historical"
+  }
+ },
+ "verification": {
+  "sources": [
+   "results/studies/bayes_lex/eval/TD3n/validation_clean/seed_0",
+   "results/studies/bayes_lex/eval/TD3n/validation_medium/seed_0"
+  ],
+  "episodes": 24,
+  "outcome_values": 192,
+  "visit_values": 1188
+ },
+ "validation": {
+  "episodes": 480,
+  "errors": 0,
+  "checks": "_validate (outcome re-derivation, doses, holds, spacing, labs, scans, finite trace) + severe-interval sums + identical baselines across strategies"
+ },
+ "shards": {
+  "friberg_2002|clean": {
+   "file": "episodes/td3n/friberg_2002__clean.json.gz",
+   "sha256": "4da89718d27c016b38475547d3a69ed0ea8ac138957bdb38fc116142e09113fa",
+   "bytes": 242007,
+   "raw_bytes": 723389,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "friberg_2002|medium": {
+   "file": "episodes/td3n/friberg_2002__medium.json.gz",
+   "sha256": "d2cd2ff2510ac23cd49d6c11ca53d1af94e4f321af3781aa7e1ac33bd77228d7",
+   "bytes": 239413,
+   "raw_bytes": 723993,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|clean": {
+   "file": "episodes/td3n/hansson_2010__clean.json.gz",
+   "sha256": "ef1851dcdcd7674baa597782a6eccaac5f0beb0be64d150265314eed1ed45ab1",
+   "bytes": 249240,
+   "raw_bytes": 726005,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|medium": {
+   "file": "episodes/td3n/hansson_2010__medium.json.gz",
+   "sha256": "df36907ecd0bdd0df46545774d083b3f098a67ab82b61fa0b569692b37e24f8c",
+   "bytes": 250248,
+   "raw_bytes": 727922,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|clean": {
+   "file": "episodes/td3n/kloft_2006__clean.json.gz",
+   "sha256": "c202eeddff3a3f08785e3a2192dff397d177db889e455481934e05b9a5d413e2",
+   "bytes": 250034,
+   "raw_bytes": 731634,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|medium": {
+   "file": "episodes/td3n/kloft_2006__medium.json.gz",
+   "sha256": "5ccd20ea16fd0c4787db2e18014b12b444bb75d27b0e73c3533f1b3131d889fe",
+   "bytes": 248230,
+   "raw_bytes": 734937,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|clean": {
+   "file": "episodes/td3n/ozawa_2007__clean.json.gz",
+   "sha256": "981d360c32aba6d086fd8a39e0dc7a3f373572f4400e465b2921c842d28ef0e0",
+   "bytes": 253440,
+   "raw_bytes": 726523,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|medium": {
+   "file": "episodes/td3n/ozawa_2007__medium.json.gz",
+   "sha256": "5b48508d22875c474e70707405017b80f66099915a2e833c3cf1d41b90f04163",
+   "bytes": 254970,
+   "raw_bytes": 729262,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  }
+ }
+}

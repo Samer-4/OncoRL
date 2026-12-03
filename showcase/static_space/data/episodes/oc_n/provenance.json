@@ -1,0 +1,289 @@
+{
+ "policy": "oc_n",
+ "meta": {
+  "tier": "external",
+  "category": "literature",
+  "study": "S21",
+  "arm": "OC_N",
+  "seeded": false,
+  "bayes": false,
+  "label": "Nominal optimal control",
+  "tagline": "Adapted from Eastman et al. 2021.",
+  "kind": "open-loop optimal control for a nominal patient (adapted)"
+ },
+ "exported_at": "2026-12-03T19:10:44+00:00",
+ "git_head": "030d0a58a4c64063b8e5f1b009c60d654e869f82",
+ "git_branch": "showcase/bayesian-lextd3-demo",
+ "git_dirty": false,
+ "export_script_sha256": "408590c792871787491141a347c53c183832cccec1253b30a02eed8bd0f4ce4a",
+ "patients_sha256": "cbecb850697d55b3df1efe86eae096c4508707cd56b60c4c384977354cab4529",
+ "cohort": {
+  "generator": "oncorl.pmx.population.draw_patient",
+  "master_seed": 20261112,
+  "name": "showcase_demo",
+  "index": 10
+ },
+ "simulator": {
+  "environment": "oncorl.v2rl.env.DosingEnv (unchanged)",
+  "config": "configs/v2rl/pilot.yaml",
+  "config_sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859",
+  "interval_days": 0.25,
+  "evaluation_day": 189.0,
+  "horizon_days": 168.0,
+  "cycle_days": 21.0,
+  "hold_days": 7.0,
+  "max_dose_mg_m2": 100.0,
+  "min_administered_dose_mg_m2": 5.0,
+  "mandatory_hold_anc": 1.5,
+  "severe_anc": 0.5,
+  "kappa_days": 10.0,
+  "lab_days_after_visit": [
+   7.0,
+   14.0
+  ],
+  "ozawa_circ0": 5.0,
+  "anc_models": [
+   "hansson_2010",
+   "friberg_2002",
+   "kloft_2006",
+   "ozawa_2007"
+  ],
+  "noise": {
+   "levels": [
+    "clean",
+    "medium"
+   ],
+   "master_seed": 7000001,
+   "replicate": 0
+  }
+ },
+ "checkpoints": {
+  "-": {
+   "spec": {
+    "arm": "OC_N",
+    "kind": "ocmpc",
+    "params": {
+     "variant": "nominal",
+     "budget": 10.0
+    },
+    "seed": -1,
+    "group": "OC_N"
+   },
+   "artifacts": {
+    "results/studies/external_benchmark/optctrl/nominal_plan_B10.npy": "c395362d2fcc26735d28c5118dce00ea0a79e624294ec7f5e24823cc9fcbe860"
+   }
+  },
+  "_choices": {
+   "path": "results/studies/external_benchmark/stage2/choices.json",
+   "sha256": "a55bd438f249dba3a4cdb8032070e73909bd35f9da51762b6e78f03ccd3b9c54"
+  }
+ },
+ "verification": {
+  "sources": [
+   "results/studies/external_benchmark/eval/OC_N/validation_clean/seed_-1",
+   "results/studies/external_benchmark/eval/OC_N/validation_medium/seed_-1"
+  ],
+  "episodes": 24,
+  "outcome_values": 192,
+  "visit_values": 1152
+ },
+ "validation": {
+  "episodes": 96,
+  "errors": 0,
+  "checks": "_validate (outcome re-derivation, doses, holds, spacing, labs, scans, finite trace) + severe-interval sums + identical baselines across strategies"
+ },
+ "shards": {
+  "friberg_2002|clean": {
+   "file": "episodes/oc_n/friberg_2002__clean.json.gz",
+   "sha256": "ef6df179fffc538b9e34637ca15019cf915ac11bc5dc470b07f012ddd0f54574",
+   "bytes": 45791,
+   "raw_bytes": 143643,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "friberg_2002|medium": {
+   "file": "episodes/oc_n/friberg_2002__medium.json.gz",
+   "sha256": "f54d7663db8d521723ddd07394514820e4b8c907c727ce1ca02586f896e8aa22",
+   "bytes": 46228,
+   "raw_bytes": 143615,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|clean": {
+   "file": "episodes/oc_n/hansson_2010__clean.json.gz",
+   "sha256": "2f8961b1058423df26078ff9e2954ec135c76353333ca2d37bd5a4fa69afec1a",
+   "bytes": 51655,
+   "raw_bytes": 144362,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|medium": {
+   "file": "episodes/oc_n/hansson_2010__medium.json.gz",
+   "sha256": "4429338af1edc6b4707980502ea7c850eb03f1bf93838ced9f2c56af4e47bb55",
+   "bytes": 52036,
+   "raw_bytes": 144349,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|clean": {
+   "file": "episodes/oc_n/kloft_2006__clean.json.gz",
+   "sha256": "ea98d325b488c4077c8ff90b1698e51899b8d54efefbcaf299f9a8094b8e3069",
+   "bytes": 47167,
+   "raw_bytes": 145435,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|medium": {
+   "file": "episodes/oc_n/kloft_2006__medium.json.gz",
+   "sha256": "db4d6f26207c0dadd28d70168e1c1ed24bfd909eeb2e8e47d5b4f36d9d5732cc",
+   "bytes": 47643,
+   "raw_bytes": 145404,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|clean": {
+   "file": "episodes/oc_n/ozawa_2007__clean.json.gz",
+   "sha256": "0e420bf123ce83bbb61c843972cf34f227e56fa990897e71ba21b35ef7c76a79",
+   "bytes": 48317,
+   "raw_bytes": 144509,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|medium": {
+   "file": "episodes/oc_n/ozawa_2007__medium.json.gz",
+   "sha256": "9d0c5ca971260f8e977ffc1af3897d9776f84cf140c1065a32a988ec437daee9",
+   "bytes": 48943,
+   "raw_bytes": 144700,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  }
+ }
+}

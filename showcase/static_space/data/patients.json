@@ -1,0 +1,2100 @@
+{
+ "cohort": {
+  "generator": "oncorl.pmx.population.draw_patient",
+  "master_seed": 20261112,
+  "name": "showcase_demo",
+  "index": 10,
+  "ledger": "docs/research/cohort_ledger.md (10)",
+  "pool": 60,
+  "per_stratum": 4,
+  "research_test_cohorts_used": "none (indices 2, 11 and 12 are never built here)",
+  "selection": "stratified by tumour drug sensitivity under a fixed 100 mg/m2 reference schedule (policy-independent): the first 4 draws by index in each validation tertile, from the first 60 valid draws; no strategy outcome is used"
+ },
+ "patients_sha256": "cbecb850697d55b3df1efe86eae096c4508707cd56b60c4c384977354cab4529",
+ "patients": [
+  {
+   "id": "P01",
+   "patient_id": "showcase_demo-00000",
+   "index": 0,
+   "spawn_key": [
+    10,
+    0
+   ],
+   "tumour_response": "intermediate",
+   "mean_ref_tumour_control_clean": 0.07275896910826239,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 5.75,
+     "ref_tumour_control": 0.07275896910826239,
+     "ref_pct_change_d189": -7.017508045202236,
+     "ref_longest_severe_run_days": 2.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 5.75,
+     "ref_tumour_control": 0.07275896910826239,
+     "ref_pct_change_d189": -7.017508045202236,
+     "ref_longest_severe_run_days": 2.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07275896910826239,
+     "ref_pct_change_d189": -7.017508045202236,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07275896910826239,
+     "ref_pct_change_d189": -7.017508045202236,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 24.5,
+     "ref_tumour_control": 0.07275896910826239,
+     "ref_pct_change_d189": -7.017508045202236,
+     "ref_longest_severe_run_days": 3.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 24.5,
+     "ref_tumour_control": 0.07275896910826239,
+     "ref_pct_change_d189": -7.017508045202236,
+     "ref_longest_severe_run_days": 3.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07275896910826239,
+     "ref_pct_change_d189": -7.017508045202236,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07275896910826239,
+     "ref_pct_change_d189": -7.017508045202236,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 5.75,
+     "fixed100_tumour_control": 0.07275896910826239,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "intermediate"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 0.07275896910826239,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "intermediate"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 24.5,
+     "fixed100_tumour_control": 0.07275896910826239,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "intermediate"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 0.07275896910826239,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "intermediate"
+    }
+   }
+  },
+  {
+   "id": "P02",
+   "patient_id": "showcase_demo-00001",
+   "index": 1,
+   "spawn_key": [
+    10,
+    1
+   ],
+   "tumour_response": "high",
+   "mean_ref_tumour_control_clean": 2.4780962583584896,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 41.0,
+     "ref_tumour_control": 2.4780962583584896,
+     "ref_pct_change_d189": -91.60971970932559,
+     "ref_longest_severe_run_days": 6.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 41.0,
+     "ref_tumour_control": 2.4780962583584896,
+     "ref_pct_change_d189": -91.60971970932559,
+     "ref_longest_severe_run_days": 6.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 42.25,
+     "ref_tumour_control": 2.4780962583584896,
+     "ref_pct_change_d189": -91.60971970932559,
+     "ref_longest_severe_run_days": 5.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 42.25,
+     "ref_tumour_control": 2.4780962583584896,
+     "ref_pct_change_d189": -91.60971970932559,
+     "ref_longest_severe_run_days": 5.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 58.25,
+     "ref_tumour_control": 2.4780962583584896,
+     "ref_pct_change_d189": -91.60971970932559,
+     "ref_longest_severe_run_days": 7.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 58.25,
+     "ref_tumour_control": 2.4780962583584896,
+     "ref_pct_change_d189": -91.60971970932559,
+     "ref_longest_severe_run_days": 7.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 46.5,
+     "ref_tumour_control": 2.4780962583584896,
+     "ref_pct_change_d189": -91.60971970932559,
+     "ref_longest_severe_run_days": 6.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 46.5,
+     "ref_tumour_control": 2.4780962583584896,
+     "ref_pct_change_d189": -91.60971970932559,
+     "ref_longest_severe_run_days": 6.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 41.0,
+     "fixed100_tumour_control": 2.4780962583584896,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "high"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 42.25,
+     "fixed100_tumour_control": 2.4780962583584896,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "high"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 58.25,
+     "fixed100_tumour_control": 2.4780962583584896,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "high"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 46.5,
+     "fixed100_tumour_control": 2.4780962583584896,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "high"
+    }
+   }
+  },
+  {
+   "id": "P03",
+   "patient_id": "showcase_demo-00002",
+   "index": 2,
+   "spawn_key": [
+    10,
+    2
+   ],
+   "tumour_response": "high",
+   "mean_ref_tumour_control_clean": 0.7753285932322813,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 7.75,
+     "ref_tumour_control": 0.7753285932322813,
+     "ref_pct_change_d189": -53.94475782763782,
+     "ref_longest_severe_run_days": 4.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 7.75,
+     "ref_tumour_control": 0.7753285932322813,
+     "ref_pct_change_d189": -53.94475782763782,
+     "ref_longest_severe_run_days": 4.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.7753285932322813,
+     "ref_pct_change_d189": -53.94475782763782,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.7753285932322813,
+     "ref_pct_change_d189": -53.94475782763782,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 3.5,
+     "ref_tumour_control": 0.7753285932322813,
+     "ref_pct_change_d189": -53.94475782763782,
+     "ref_longest_severe_run_days": 1.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 3.5,
+     "ref_tumour_control": 0.7753285932322813,
+     "ref_pct_change_d189": -53.94475782763782,
+     "ref_longest_severe_run_days": 1.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.7753285932322813,
+     "ref_pct_change_d189": -53.94475782763782,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.7753285932322813,
+     "ref_pct_change_d189": -53.94475782763782,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 7.75,
+     "fixed100_tumour_control": 0.7753285932322813,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "high"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 0.7753285932322813,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "high"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 3.5,
+     "fixed100_tumour_control": 0.7753285932322813,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "high"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 0.7753285932322813,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "high"
+    }
+   }
+  },
+  {
+   "id": "P04",
+   "patient_id": "showcase_demo-00003",
+   "index": 3,
+   "spawn_key": [
+    10,
+    3
+   ],
+   "tumour_response": "intermediate",
+   "mean_ref_tumour_control_clean": 0.36108711359675083,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 40.75,
+     "ref_tumour_control": 0.36108711359675083,
+     "ref_pct_change_d189": -30.308171523601057,
+     "ref_longest_severe_run_days": 6.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 40.75,
+     "ref_tumour_control": 0.36108711359675083,
+     "ref_pct_change_d189": -30.308171523601057,
+     "ref_longest_severe_run_days": 6.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 38.5,
+     "ref_tumour_control": 0.36108711359675083,
+     "ref_pct_change_d189": -30.308171523601057,
+     "ref_longest_severe_run_days": 5.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 38.5,
+     "ref_tumour_control": 0.36108711359675083,
+     "ref_pct_change_d189": -30.308171523601057,
+     "ref_longest_severe_run_days": 5.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 56.5,
+     "ref_tumour_control": 0.36108711359675083,
+     "ref_pct_change_d189": -30.308171523601057,
+     "ref_longest_severe_run_days": 7.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 56.5,
+     "ref_tumour_control": 0.36108711359675083,
+     "ref_pct_change_d189": -30.308171523601057,
+     "ref_longest_severe_run_days": 7.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 51.0,
+     "ref_tumour_control": 0.36108711359675083,
+     "ref_pct_change_d189": -30.308171523601057,
+     "ref_longest_severe_run_days": 7.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 51.0,
+     "ref_tumour_control": 0.36108711359675083,
+     "ref_pct_change_d189": -30.308171523601057,
+     "ref_longest_severe_run_days": 7.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 40.75,
+     "fixed100_tumour_control": 0.36108711359675083,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "intermediate"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 38.5,
+     "fixed100_tumour_control": 0.36108711359675083,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "intermediate"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 56.5,
+     "fixed100_tumour_control": 0.36108711359675083,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "intermediate"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 51.0,
+     "fixed100_tumour_control": 0.36108711359675083,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "intermediate"
+    }
+   }
+  },
+  {
+   "id": "P05",
+   "patient_id": "showcase_demo-00004",
+   "index": 4,
+   "spawn_key": [
+    10,
+    4
+   ],
+   "tumour_response": "high",
+   "mean_ref_tumour_control_clean": 7.169309603409705,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 30.75,
+     "ref_tumour_control": 7.169309603409705,
+     "ref_pct_change_d189": -99.92301459475924,
+     "ref_longest_severe_run_days": 5.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 30.75,
+     "ref_tumour_control": 7.169309603409705,
+     "ref_pct_change_d189": -99.92301459475924,
+     "ref_longest_severe_run_days": 5.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 7.169309603409705,
+     "ref_pct_change_d189": -99.92301459475924,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 7.169309603409705,
+     "ref_pct_change_d189": -99.92301459475924,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 7.169309603409705,
+     "ref_pct_change_d189": -99.92301459475924,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 7.169309603409705,
+     "ref_pct_change_d189": -99.92301459475924,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 7.169309603409705,
+     "ref_pct_change_d189": -99.92301459475924,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 7.169309603409705,
+     "ref_pct_change_d189": -99.92301459475924,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 30.75,
+     "fixed100_tumour_control": 7.169309603409705,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "high"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 7.169309603409705,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "high"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 7.169309603409705,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "high"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 7.169309603409705,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "high"
+    }
+   }
+  },
+  {
+   "id": "P06",
+   "patient_id": "showcase_demo-00005",
+   "index": 5,
+   "spawn_key": [
+    10,
+    5
+   ],
+   "tumour_response": "intermediate",
+   "mean_ref_tumour_control_clean": 0.07818898101822458,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 10.75,
+     "ref_tumour_control": 0.07818898101822458,
+     "ref_pct_change_d189": -7.52103576596419,
+     "ref_longest_severe_run_days": 5.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 10.75,
+     "ref_tumour_control": 0.07818898101822458,
+     "ref_pct_change_d189": -7.52103576596419,
+     "ref_longest_severe_run_days": 5.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07818898101822458,
+     "ref_pct_change_d189": -7.52103576596419,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07818898101822458,
+     "ref_pct_change_d189": -7.52103576596419,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07818898101822458,
+     "ref_pct_change_d189": -7.52103576596419,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07818898101822458,
+     "ref_pct_change_d189": -7.52103576596419,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07818898101822458,
+     "ref_pct_change_d189": -7.52103576596419,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 0.07818898101822458,
+     "ref_pct_change_d189": -7.52103576596419,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 10.75,
+     "fixed100_tumour_control": 0.07818898101822458,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "intermediate"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 0.07818898101822458,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "intermediate"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 0.07818898101822458,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "intermediate"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 0.07818898101822458,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "intermediate"
+    }
+   }
+  },
+  {
+   "id": "P07",
+   "patient_id": "showcase_demo-00006",
+   "index": 6,
+   "spawn_key": [
+    10,
+    6
+   ],
+   "tumour_response": "intermediate",
+   "mean_ref_tumour_control_clean": 0.4053462444879841,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 57.75,
+     "ref_tumour_control": 0.4363047142357462,
+     "ref_pct_change_d189": -35.35792776743122,
+     "ref_longest_severe_run_days": 7.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 57.75,
+     "ref_tumour_control": 0.4363047142357462,
+     "ref_pct_change_d189": -35.35792776743122,
+     "ref_longest_severe_run_days": 7.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 88.0,
+     "ref_tumour_control": 0.4363047142357462,
+     "ref_pct_change_d189": -35.35792776743122,
+     "ref_longest_severe_run_days": 11.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 88.0,
+     "ref_tumour_control": 0.4363047142357462,
+     "ref_pct_change_d189": -35.35792776743122,
+     "ref_longest_severe_run_days": 11.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 101.5,
+     "ref_tumour_control": 0.4363047142357462,
+     "ref_pct_change_d189": -35.35792776743122,
+     "ref_longest_severe_run_days": 12.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 100.25,
+     "ref_tumour_control": 0.4296233125786996,
+     "ref_pct_change_d189": -34.92458205259863,
+     "ref_longest_severe_run_days": 12.75,
+     "ref_forced_holds": 1,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 70.25,
+     "ref_tumour_control": 0.3124708352446979,
+     "ref_pct_change_d189": -26.83630333514119,
+     "ref_longest_severe_run_days": 12.75,
+     "ref_forced_holds": 6,
+     "ref_n_doses": 6,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 70.25,
+     "ref_tumour_control": 0.3124708352446979,
+     "ref_pct_change_d189": -26.83630333514119,
+     "ref_longest_severe_run_days": 12.75,
+     "ref_forced_holds": 6,
+     "ref_n_doses": 6,
+     "toxicity": "sensitive"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 57.75,
+     "fixed100_tumour_control": 0.4363047142357462,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "intermediate"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 88.0,
+     "fixed100_tumour_control": 0.4363047142357462,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "intermediate"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 101.5,
+     "fixed100_tumour_control": 0.4363047142357462,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "intermediate"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 70.25,
+     "fixed100_tumour_control": 0.3124708352446979,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "intermediate"
+    }
+   }
+  },
+  {
+   "id": "P08",
+   "patient_id": "showcase_demo-00008",
+   "index": 8,
+   "spawn_key": [
+    10,
+    8
+   ],
+   "tumour_response": "high",
+   "mean_ref_tumour_control_clean": 3.3138992663650044,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 20.75,
+     "ref_tumour_control": 3.3138992663650044,
+     "ref_pct_change_d189": -96.36259352937863,
+     "ref_longest_severe_run_days": 4.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 20.75,
+     "ref_tumour_control": 3.3138992663650044,
+     "ref_pct_change_d189": -96.36259352937863,
+     "ref_longest_severe_run_days": 4.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 3.3138992663650044,
+     "ref_pct_change_d189": -96.36259352937863,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": 3.3138992663650044,
+     "ref_pct_change_d189": -96.36259352937863,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 40.5,
+     "ref_tumour_control": 3.3138992663650044,
+     "ref_pct_change_d189": -96.36259352937863,
+     "ref_longest_severe_run_days": 5.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 40.5,
+     "ref_tumour_control": 3.3138992663650044,
+     "ref_pct_change_d189": -96.36259352937863,
+     "ref_longest_severe_run_days": 5.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 13.25,
+     "ref_tumour_control": 3.3138992663650044,
+     "ref_pct_change_d189": -96.36259352937863,
+     "ref_longest_severe_run_days": 3.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 13.25,
+     "ref_tumour_control": 3.3138992663650044,
+     "ref_pct_change_d189": -96.36259352937863,
+     "ref_longest_severe_run_days": 3.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 20.75,
+     "fixed100_tumour_control": 3.3138992663650044,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "high"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": 3.3138992663650044,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "high"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 40.5,
+     "fixed100_tumour_control": 3.3138992663650044,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "high"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 13.25,
+     "fixed100_tumour_control": 3.3138992663650044,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "high"
+    }
+   }
+  },
+  {
+   "id": "P09",
+   "patient_id": "showcase_demo-00013",
+   "index": 13,
+   "spawn_key": [
+    10,
+    13
+   ],
+   "tumour_response": "low",
+   "mean_ref_tumour_control_clean": -0.5981440288049268,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 49.5,
+     "ref_tumour_control": -0.5964850410002122,
+     "ref_pct_change_d189": 81.57253704190364,
+     "ref_longest_severe_run_days": 8.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 49.5,
+     "ref_tumour_control": -0.5964850410002122,
+     "ref_pct_change_d189": 81.57253704190364,
+     "ref_longest_severe_run_days": 8.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 60.75,
+     "ref_tumour_control": -0.5964850410002122,
+     "ref_pct_change_d189": 81.57253704190364,
+     "ref_longest_severe_run_days": 8.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 60.75,
+     "ref_tumour_control": -0.5964850410002122,
+     "ref_pct_change_d189": 81.57253704190364,
+     "ref_longest_severe_run_days": 8.25,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 78.25,
+     "ref_tumour_control": -0.5964850410002122,
+     "ref_pct_change_d189": 81.57253704190364,
+     "ref_longest_severe_run_days": 10.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 78.25,
+     "ref_tumour_control": -0.5964850410002122,
+     "ref_pct_change_d189": 81.57253704190364,
+     "ref_longest_severe_run_days": 10.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 70.5,
+     "ref_tumour_control": -0.6031209922190705,
+     "ref_pct_change_d189": 82.78145024864195,
+     "ref_longest_severe_run_days": 10.75,
+     "ref_forced_holds": 3,
+     "ref_n_doses": 7,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 71.75,
+     "ref_tumour_control": -0.6026951443968209,
+     "ref_pct_change_d189": 82.70362973712967,
+     "ref_longest_severe_run_days": 11.0,
+     "ref_forced_holds": 3,
+     "ref_n_doses": 7,
+     "toxicity": "sensitive"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 49.5,
+     "fixed100_tumour_control": -0.5964850410002122,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "low"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 60.75,
+     "fixed100_tumour_control": -0.5964850410002122,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "low"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 78.25,
+     "fixed100_tumour_control": -0.5964850410002122,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "low"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 70.5,
+     "fixed100_tumour_control": -0.6031209922190705,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "low"
+    }
+   }
+  },
+  {
+   "id": "P10",
+   "patient_id": "showcase_demo-00014",
+   "index": 14,
+   "spawn_key": [
+    10,
+    14
+   ],
+   "tumour_response": "low",
+   "mean_ref_tumour_control_clean": -0.42302602642580783,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 43.5,
+     "ref_tumour_control": -0.42302602642580783,
+     "ref_pct_change_d189": 52.657402671507626,
+     "ref_longest_severe_run_days": 6.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 43.5,
+     "ref_tumour_control": -0.42302602642580783,
+     "ref_pct_change_d189": 52.657402671507626,
+     "ref_longest_severe_run_days": 6.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 42.5,
+     "ref_tumour_control": -0.42302602642580783,
+     "ref_pct_change_d189": 52.657402671507626,
+     "ref_longest_severe_run_days": 5.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 42.5,
+     "ref_tumour_control": -0.42302602642580783,
+     "ref_pct_change_d189": 52.657402671507626,
+     "ref_longest_severe_run_days": 5.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 56.5,
+     "ref_tumour_control": -0.42302602642580783,
+     "ref_pct_change_d189": 52.657402671507626,
+     "ref_longest_severe_run_days": 7.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 56.5,
+     "ref_tumour_control": -0.42302602642580783,
+     "ref_pct_change_d189": 52.657402671507626,
+     "ref_longest_severe_run_days": 7.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 57.0,
+     "ref_tumour_control": -0.42302602642580783,
+     "ref_pct_change_d189": 52.657402671507626,
+     "ref_longest_severe_run_days": 8.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 57.0,
+     "ref_tumour_control": -0.42302602642580783,
+     "ref_pct_change_d189": 52.657402671507626,
+     "ref_longest_severe_run_days": 8.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 43.5,
+     "fixed100_tumour_control": -0.42302602642580783,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "low"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 42.5,
+     "fixed100_tumour_control": -0.42302602642580783,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "low"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 56.5,
+     "fixed100_tumour_control": -0.42302602642580783,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "low"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 57.0,
+     "fixed100_tumour_control": -0.42302602642580783,
+     "toxicity_susceptibility": "high",
+     "tumour_sensitivity": "low"
+    }
+   }
+  },
+  {
+   "id": "P11",
+   "patient_id": "showcase_demo-00018",
+   "index": 18,
+   "spawn_key": [
+    10,
+    18
+   ],
+   "tumour_response": "low",
+   "mean_ref_tumour_control_clean": -0.7302376931933897,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 22.25,
+     "ref_tumour_control": -0.7302376931933897,
+     "ref_pct_change_d189": 107.55738988339547,
+     "ref_longest_severe_run_days": 4.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 22.25,
+     "ref_tumour_control": -0.7302376931933897,
+     "ref_pct_change_d189": 107.55738988339547,
+     "ref_longest_severe_run_days": 4.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": -0.7302376931933897,
+     "ref_pct_change_d189": 107.55738988339547,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": -0.7302376931933897,
+     "ref_pct_change_d189": 107.55738988339547,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 20.0,
+     "ref_tumour_control": -0.7302376931933897,
+     "ref_pct_change_d189": 107.55738988339547,
+     "ref_longest_severe_run_days": 2.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 20.0,
+     "ref_tumour_control": -0.7302376931933897,
+     "ref_pct_change_d189": 107.55738988339547,
+     "ref_longest_severe_run_days": 2.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "sensitive"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": -0.7302376931933897,
+     "ref_pct_change_d189": 107.55738988339547,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": -0.7302376931933897,
+     "ref_pct_change_d189": 107.55738988339547,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 22.25,
+     "fixed100_tumour_control": -0.7302376931933897,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "low"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": -0.7302376931933897,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "low"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 20.0,
+     "fixed100_tumour_control": -0.7302376931933897,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "low"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": -0.7302376931933897,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "low"
+    }
+   }
+  },
+  {
+   "id": "P12",
+   "patient_id": "showcase_demo-00025",
+   "index": 25,
+   "spawn_key": [
+    10,
+    25
+   ],
+   "tumour_response": "low",
+   "mean_ref_tumour_control_clean": -0.005090094854917556,
+   "scenarios": {
+    "hansson_2010|clean": {
+     "ref_dsn_days": 4.25,
+     "ref_tumour_control": -0.005090094854917556,
+     "ref_pct_change_d189": 0.5103071395665681,
+     "ref_longest_severe_run_days": 2.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "hansson_2010|medium": {
+     "ref_dsn_days": 4.25,
+     "ref_tumour_control": -0.005090094854917556,
+     "ref_pct_change_d189": 0.5103071395665681,
+     "ref_longest_severe_run_days": 2.5,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": -0.005090094854917556,
+     "ref_pct_change_d189": 0.5103071395665681,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "friberg_2002|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": -0.005090094854917556,
+     "ref_pct_change_d189": 0.5103071395665681,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|clean": {
+     "ref_dsn_days": 0.75,
+     "ref_tumour_control": -0.005090094854917556,
+     "ref_pct_change_d189": 0.5103071395665681,
+     "ref_longest_severe_run_days": 0.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "kloft_2006|medium": {
+     "ref_dsn_days": 0.75,
+     "ref_tumour_control": -0.005090094854917556,
+     "ref_pct_change_d189": 0.5103071395665681,
+     "ref_longest_severe_run_days": 0.75,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|clean": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": -0.005090094854917556,
+     "ref_pct_change_d189": 0.5103071395665681,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    },
+    "ozawa_2007|medium": {
+     "ref_dsn_days": 0.0,
+     "ref_tumour_control": -0.005090094854917556,
+     "ref_pct_change_d189": 0.5103071395665681,
+     "ref_longest_severe_run_days": 0.0,
+     "ref_forced_holds": 0,
+     "ref_n_doses": 8,
+     "toxicity": "tolerant"
+    }
+   },
+   "labels": {
+    "hansson_2010": {
+     "fixed100_dsn_days": 4.25,
+     "fixed100_tumour_control": -0.005090094854917556,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "low"
+    },
+    "friberg_2002": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": -0.005090094854917556,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "low"
+    },
+    "kloft_2006": {
+     "fixed100_dsn_days": 0.75,
+     "fixed100_tumour_control": -0.005090094854917556,
+     "toxicity_susceptibility": "intermediate",
+     "tumour_sensitivity": "low"
+    },
+    "ozawa_2007": {
+     "fixed100_dsn_days": 0.0,
+     "fixed100_tumour_control": -0.005090094854917556,
+     "toxicity_susceptibility": "low",
+     "tumour_sensitivity": "low"
+    }
+   }
+  }
+ ],
+ "label_meta": {
+  "definition": "v1 tertile labels: simulated under a fixed 100 mg/m2 dose at every visit (clean labs); tertile cut points of the same quantities on research validation patients 100-199. These are NOT the S22 sensitive/tolerant definition.",
+  "source": "results/v2rl/bounded_k10/eval/episodes.csv",
+  "source_sha256": "63b37a350043e4ef9d1089f294afb2dc0f407db07e21cb1db23a7ef47073adc0",
+  "cut_points": {
+   "dsn": [
+    0.0,
+    34.75
+   ],
+   "tc": [
+    0.070689,
+    0.530282
+   ]
+  },
+  "policy_input": false,
+  "patient_stratum": {
+   "0": {
+    "mean_fixed100_tumour_control": 0.07275896910826239,
+    "tumour_sensitivity": "intermediate"
+   },
+   "1": {
+    "mean_fixed100_tumour_control": 2.4780962583584896,
+    "tumour_sensitivity": "high"
+   },
+   "2": {
+    "mean_fixed100_tumour_control": 0.7753285932322813,
+    "tumour_sensitivity": "high"
+   },
+   "3": {
+    "mean_fixed100_tumour_control": 0.36108711359675083,
+    "tumour_sensitivity": "intermediate"
+   },
+   "4": {
+    "mean_fixed100_tumour_control": 7.169309603409705,
+    "tumour_sensitivity": "high"
+   },
+   "5": {
+    "mean_fixed100_tumour_control": 0.07818898101822458,
+    "tumour_sensitivity": "intermediate"
+   },
+   "6": {
+    "mean_fixed100_tumour_control": 0.4053462444879841,
+    "tumour_sensitivity": "intermediate"
+   },
+   "8": {
+    "mean_fixed100_tumour_control": 3.3138992663650044,
+    "tumour_sensitivity": "high"
+   },
+   "13": {
+    "mean_fixed100_tumour_control": -0.5981440288049268,
+    "tumour_sensitivity": "low"
+   },
+   "14": {
+    "mean_fixed100_tumour_control": -0.42302602642580783,
+    "tumour_sensitivity": "low"
+   },
+   "18": {
+    "mean_fixed100_tumour_control": -0.7302376931933897,
+    "tumour_sensitivity": "low"
+   },
+   "25": {
+    "mean_fixed100_tumour_control": -0.005090094854917556,
+    "tumour_sensitivity": "low"
+   }
+  },
+  "pool": {
+   "draws": 60,
+   "excluded_draws": [],
+   "per_stratum_available": {
+    "low": 12,
+    "intermediate": 24,
+    "high": 24
+   }
+  }
+ },
+ "default_patient": {
+  "id": "P02",
+  "rule": "first patient by draw index who is toxicity-sensitive (S22 definition) under Hansson 2010, medium noise; no strategy outcome is used"
+ },
+ "baselines": {
+  "0|hansson_2010|clean": [
+   4.660704633260515,
+   67.20424019973572,
+   4.660704633260515,
+   67.20424019973572
+  ],
+  "0|hansson_2010|medium": [
+   4.660704633260515,
+   67.20424019973572,
+   3.956435240952659,
+   80.36971324524126
+  ],
+  "0|friberg_2002|clean": [
+   4.851357652925258,
+   67.20424019973572,
+   4.851357652925258,
+   67.20424019973572
+  ],
+  "0|friberg_2002|medium": [
+   4.851357652925258,
+   67.20424019973572,
+   3.440608460601582,
+   61.018084820104406
+  ],
+  "0|kloft_2006|clean": [
+   5.096788859416627,
+   67.20424019973572,
+   5.096788859416627,
+   67.20424019973572
+  ],
+  "0|kloft_2006|medium": [
+   5.096788859416627,
+   67.20424019973572,
+   5.617159460282652,
+   68.33893135596678
+  ],
+  "0|ozawa_2007|clean": [
+   5.0,
+   67.20424019973572,
+   5.0,
+   67.20424019973572
+  ],
+  "0|ozawa_2007|medium": [
+   5.0,
+   67.20424019973572,
+   6.797215612781563,
+   55.363574573083
+  ],
+  "1|hansson_2010|clean": [
+   3.918100190672091,
+   57.045714375174356,
+   3.918100190672091,
+   57.045714375174356
+  ],
+  "1|hansson_2010|medium": [
+   3.918100190672091,
+   57.045714375174356,
+   4.3706656605373535,
+   64.12685539697712
+  ],
+  "1|friberg_2002|clean": [
+   3.889825745977537,
+   57.045714375174356,
+   3.889825745977537,
+   57.045714375174356
+  ],
+  "1|friberg_2002|medium": [
+   3.889825745977537,
+   57.045714375174356,
+   3.199990689340378,
+   57.2464195746065
+  ],
+  "1|kloft_2006|clean": [
+   4.468827381893308,
+   57.045714375174356,
+   4.468827381893308,
+   57.045714375174356
+  ],
+  "1|kloft_2006|medium": [
+   4.468827381893308,
+   57.045714375174356,
+   3.7039871031184544,
+   59.23800090226306
+  ],
+  "1|ozawa_2007|clean": [
+   5.0,
+   57.045714375174356,
+   5.0,
+   57.045714375174356
+  ],
+  "1|ozawa_2007|medium": [
+   5.0,
+   57.045714375174356,
+   4.8672314241901224,
+   51.53531490559908
+  ],
+  "2|hansson_2010|clean": [
+   3.2765777476903,
+   74.47274277603852,
+   3.2765777476903,
+   74.47274277603852
+  ],
+  "2|hansson_2010|medium": [
+   3.2765777476903,
+   74.47274277603852,
+   4.214055382693953,
+   66.94231712462324
+  ],
+  "2|friberg_2002|clean": [
+   3.098107150401193,
+   74.47274277603852,
+   3.098107150401193,
+   74.47274277603852
+  ],
+  "2|friberg_2002|medium": [
+   3.098107150401193,
+   74.47274277603852,
+   3.1539112695050977,
+   76.66087901860891
+  ],
+  "2|kloft_2006|clean": [
+   3.9026893987916447,
+   74.47274277603852,
+   3.9026893987916447,
+   74.47274277603852
+  ],
+  "2|kloft_2006|medium": [
+   3.9026893987916447,
+   74.47274277603852,
+   3.485191979337756,
+   79.61900564192923
+  ],
+  "2|ozawa_2007|clean": [
+   5.0,
+   74.47274277603852,
+   5.0,
+   74.47274277603852
+  ],
+  "2|ozawa_2007|medium": [
+   5.0,
+   74.47274277603852,
+   3.5072501881017955,
+   75.38476239879563
+  ],
+  "3|hansson_2010|clean": [
+   4.9991120236984505,
+   128.04696970179305,
+   4.9991120236984505,
+   128.04696970179305
+  ],
+  "3|hansson_2010|medium": [
+   4.9991120236984505,
+   128.04696970179305,
+   4.265686866975434,
+   152.07181223143786
+  ],
+  "3|friberg_2002|clean": [
+   5.304039508399013,
+   128.04696970179305,
+   5.304039508399013,
+   128.04696970179305
+  ],
+  "3|friberg_2002|medium": [
+   5.304039508399013,
+   128.04696970179305,
+   5.132396042391297,
+   134.80184898663973
+  ],
+  "3|kloft_2006|clean": [
+   5.37474945789777,
+   128.04696970179305,
+   5.37474945789777,
+   128.04696970179305
+  ],
+  "3|kloft_2006|medium": [
+   5.37474945789777,
+   128.04696970179305,
+   4.975920731446445,
+   138.63887684871975
+  ],
+  "3|ozawa_2007|clean": [
+   5.0,
+   128.04696970179305,
+   5.0,
+   128.04696970179305
+  ],
+  "3|ozawa_2007|medium": [
+   5.0,
+   128.04696970179305,
+   5.732021556094282,
+   110.15926878896533
+  ],
+  "4|hansson_2010|clean": [
+   5.5115552104324985,
+   91.98745919052926,
+   5.5115552104324985,
+   91.98745919052926
+  ],
+  "4|hansson_2010|medium": [
+   5.5115552104324985,
+   91.98745919052926,
+   5.942411693911568,
+   115.6164056985834
+  ],
+  "4|friberg_2002|clean": [
+   6.005464142895216,
+   91.98745919052926,
+   6.005464142895216,
+   91.98745919052926
+  ],
+  "4|friberg_2002|medium": [
+   6.005464142895216,
+   91.98745919052926,
+   6.530760675389955,
+   89.22450713407616
+  ],
+  "4|kloft_2006|clean": [
+   5.78715700628205,
+   91.98745919052926,
+   5.78715700628205,
+   91.98745919052926
+  ],
+  "4|kloft_2006|medium": [
+   5.78715700628205,
+   91.98745919052926,
+   6.519288638408313,
+   110.45623472859518
+  ],
+  "4|ozawa_2007|clean": [
+   5.0,
+   91.98745919052926,
+   5.0,
+   91.98745919052926
+  ],
+  "4|ozawa_2007|medium": [
+   5.0,
+   91.98745919052926,
+   3.866312084439789,
+   79.27039841761899
+  ],
+  "5|hansson_2010|clean": [
+   5.414576009820858,
+   76.61564713178396,
+   5.414576009820858,
+   76.61564713178396
+  ],
+  "5|hansson_2010|medium": [
+   5.414576009820858,
+   76.61564713178396,
+   5.350367421649068,
+   73.81188552234487
+  ],
+  "5|friberg_2002|clean": [
+   5.871299346012834,
+   76.61564713178396,
+   5.871299346012834,
+   76.61564713178396
+  ],
+  "5|friberg_2002|medium": [
+   5.871299346012834,
+   76.61564713178396,
+   6.280633275113479,
+   81.54686145363186
+  ],
+  "5|kloft_2006|clean": [
+   5.7098483986006014,
+   76.61564713178396,
+   5.7098483986006014,
+   76.61564713178396
+  ],
+  "5|kloft_2006|medium": [
+   5.7098483986006014,
+   76.61564713178396,
+   6.463824689507387,
+   82.33194061735011
+  ],
+  "5|ozawa_2007|clean": [
+   5.0,
+   76.61564713178396,
+   5.0,
+   76.61564713178396
+  ],
+  "5|ozawa_2007|medium": [
+   5.0,
+   76.61564713178396,
+   5.525459038712284,
+   83.77509656755
+  ],
+  "6|hansson_2010|clean": [
+   3.847396554261757,
+   38.11627020258112,
+   3.847396554261757,
+   38.11627020258112
+  ],
+  "6|hansson_2010|medium": [
+   3.847396554261757,
+   38.11627020258112,
+   4.582683639360292,
+   37.368323308319304
+  ],
+  "6|friberg_2002|clean": [
+   3.8007094788566045,
+   38.11627020258112,
+   3.8007094788566045,
+   38.11627020258112
+  ],
+  "6|friberg_2002|medium": [
+   3.8007094788566045,
+   38.11627020258112,
+   5.3226044577134575,
+   41.65084217501324
+  ],
+  "6|kloft_2006|clean": [
+   4.407600531173757,
+   38.11627020258112,
+   4.407600531173757,
+   38.11627020258112
+  ],
+  "6|kloft_2006|medium": [
+   4.407600531173757,
+   38.11627020258112,
+   6.121650329807981,
+   48.62287921698142
+  ],
+  "6|ozawa_2007|clean": [
+   5.0,
+   38.11627020258112,
+   5.0,
+   38.11627020258112
+  ],
+  "6|ozawa_2007|medium": [
+   5.0,
+   38.11627020258112,
+   4.351483856170508,
+   46.148295177808606
+  ],
+  "8|hansson_2010|clean": [
+   5.683997086531711,
+   51.029847691538635,
+   5.683997086531711,
+   51.029847691538635
+  ],
+  "8|hansson_2010|medium": [
+   5.683997086531711,
+   51.029847691538635,
+   6.059327500879882,
+   53.751596510360656
+  ],
+  "8|friberg_2002|clean": [
+   6.245615836423079,
+   51.029847691538635,
+   6.245615836423079,
+   51.029847691538635
+  ],
+  "8|friberg_2002|medium": [
+   6.245615836423079,
+   51.029847691538635,
+   7.405236990550772,
+   52.91111570606212
+  ],
+  "8|kloft_2006|clean": [
+   5.923813669743802,
+   51.029847691538635,
+   5.923813669743802,
+   51.029847691538635
+  ],
+  "8|kloft_2006|medium": [
+   5.923813669743802,
+   51.029847691538635,
+   5.742756849670071,
+   42.34890290245413
+  ],
+  "8|ozawa_2007|clean": [
+   5.0,
+   51.029847691538635,
+   5.0,
+   51.029847691538635
+  ],
+  "8|ozawa_2007|medium": [
+   5.0,
+   51.029847691538635,
+   5.263648839985255,
+   61.498103397744465
+  ],
+  "13|hansson_2010|clean": [
+   5.055784333942264,
+   82.44489101330102,
+   5.055784333942264,
+   82.44489101330102
+  ],
+  "13|hansson_2010|medium": [
+   5.055784333942264,
+   82.44489101330102,
+   4.901158801538026,
+   67.7237468506406
+  ],
+  "13|friberg_2002|clean": [
+   5.380685450333292,
+   82.44489101330102,
+   5.380685450333292,
+   82.44489101330102
+  ],
+  "13|friberg_2002|medium": [
+   5.380685450333292,
+   82.44489101330102,
+   5.339224745968216,
+   89.25917992547534
+  ],
+  "13|kloft_2006|clean": [
+   5.4208459574116405,
+   82.44489101330102,
+   5.4208459574116405,
+   82.44489101330102
+  ],
+  "13|kloft_2006|medium": [
+   5.4208459574116405,
+   82.44489101330102,
+   4.363338135715784,
+   91.23459796556068
+  ],
+  "13|ozawa_2007|clean": [
+   5.0,
+   82.44489101330102,
+   5.0,
+   82.44489101330102
+  ],
+  "13|ozawa_2007|medium": [
+   5.0,
+   82.44489101330102,
+   4.169742745462655,
+   82.2448778539061
+  ],
+  "14|hansson_2010|clean": [
+   5.2602087587472655,
+   87.85527993350021,
+   5.2602087587472655,
+   87.85527993350021
+  ],
+  "14|hansson_2010|medium": [
+   5.2602087587472655,
+   87.85527993350021,
+   4.930013571773658,
+   79.21067330614848
+  ],
+  "14|friberg_2002|clean": [
+   5.659093792973315,
+   87.85527993350021,
+   5.659093792973315,
+   87.85527993350021
+  ],
+  "14|friberg_2002|medium": [
+   5.659093792973315,
+   87.85527993350021,
+   5.170151650746625,
+   71.19577687304704
+  ],
+  "14|kloft_2006|clean": [
+   5.586094891667542,
+   87.85527993350021,
+   5.586094891667542,
+   87.85527993350021
+  ],
+  "14|kloft_2006|medium": [
+   5.586094891667542,
+   87.85527993350021,
+   6.783418679819207,
+   77.11302464082124
+  ],
+  "14|ozawa_2007|clean": [
+   5.0,
+   87.85527993350021,
+   5.0,
+   87.85527993350021
+  ],
+  "14|ozawa_2007|medium": [
+   5.0,
+   87.85527993350021,
+   4.6805390412095385,
+   95.98143112833533
+  ],
+  "18|hansson_2010|clean": [
+   3.199535611550071,
+   67.65520807070061,
+   3.199535611550071,
+   67.65520807070061
+  ],
+  "18|hansson_2010|medium": [
+   3.199535611550071,
+   67.65520807070061,
+   2.3306486727841023,
+   57.736653961150104
+  ],
+  "18|friberg_2002|clean": [
+   3.005693344683904,
+   67.65520807070061,
+   3.005693344683904,
+   67.65520807070061
+  ],
+  "18|friberg_2002|medium": [
+   3.005693344683904,
+   67.65520807070061,
+   2.0867310601988183,
+   68.71201737344315
+  ],
+  "18|kloft_2006|clean": [
+   3.832971212597307,
+   67.65520807070061,
+   3.832971212597307,
+   67.65520807070061
+  ],
+  "18|kloft_2006|medium": [
+   3.832971212597307,
+   67.65520807070061,
+   2.4819415107954987,
+   84.34763144252496
+  ],
+  "18|ozawa_2007|clean": [
+   5.0,
+   67.65520807070061,
+   5.0,
+   67.65520807070061
+  ],
+  "18|ozawa_2007|medium": [
+   5.0,
+   67.65520807070061,
+   5.774044417704383,
+   60.754058456154276
+  ],
+  "25|hansson_2010|clean": [
+   8.337025816838448,
+   44.9665662294446,
+   8.337025816838448,
+   44.9665662294446
+  ],
+  "25|hansson_2010|medium": [
+   8.337025816838448,
+   44.9665662294446,
+   5.280703046609117,
+   45.117590407968706
+  ],
+  "25|friberg_2002|clean": [
+   10.169573509645662,
+   44.9665662294446,
+   10.169573509645662,
+   44.9665662294446
+  ],
+  "25|friberg_2002|medium": [
+   10.169573509645662,
+   44.9665662294446,
+   11.565376581491218,
+   61.02486979962303
+  ],
+  "25|kloft_2006|clean": [
+   7.918257976254153,
+   44.9665662294446,
+   7.918257976254153,
+   44.9665662294446
+  ],
+  "25|kloft_2006|medium": [
+   7.918257976254153,
+   44.9665662294446,
+   13.568538738418997,
+   48.27512478921653
+  ],
+  "25|ozawa_2007|clean": [
+   5.0,
+   44.9665662294446,
+   5.0,
+   44.9665662294446
+  ],
+  "25|ozawa_2007|medium": [
+   5.0,
+   44.9665662294446,
+   3.7423712903043564,
+   49.55558006490091
+  ]
+ },
+ "source_sha256": {
+  "src/oncorl/pmx/__init__.py": "85ec27e779e5a2058628e9b5a3f10ed34635359a196acfe634bad75ee80b3fb9",
+  "src/oncorl/pmx/anc.py": "84166ba7e498ac7082b1d0968b602860d4b330039927dec73cf9ab1c2681bf87",
+  "src/oncorl/pmx/cycle.py": "f2f85d64e30b5f5271b8092b3cd1017f43fdd688e836400f4ebf9f7e1348b884",
+  "src/oncorl/pmx/parameters.py": "77340b629adbc07738ffa20adbedee825f43f60acd464029552aba3919843762",
+  "src/oncorl/pmx/pk.py": "5c563eca1dc1fab41353e1f24263c4efdef7ef112f1285edf35743b0fa1128d8",
+  "src/oncorl/pmx/population.py": "8f9062e5c0a317de6149edb8a60794852deb0a723c218d0ab12ab33307df48e9",
+  "src/oncorl/pmx/provenance.py": "73063a8e291735be5ff32874820891a809737303b0bdd4d4ca809f0e954174e6",
+  "src/oncorl/pmx/reference.py": "712244fce51aede5d74907b0205a434fbfb53de5ffe503fc1e631c19391e179a",
+  "src/oncorl/pmx/signals.py": "4d873fc46ed664d075bc8dc81dae04fa8f8bdea21e7f70a4b3f8a481dbab550e",
+  "src/oncorl/pmx/simulator.py": "0a88fb21fd2af1b09b2e9f21efe2bd721a116dea4713a66d8a13f8ae9c0a3379",
+  "src/oncorl/pmx/tumor.py": "92f134ae9f0f2b0725f168b94d6875e59a7c5328033ec619baed64fb959e74ca",
+  "src/oncorl/v2rl/__init__.py": "32b050ecfc68936f83be88841af9080582b259ed3c4b4743c27abf18472dbed1",
+  "src/oncorl/v2rl/analysis.py": "d7b4e47f70585e33dbcd07009bfda4f7d96f0d8dae8625dc23b8fba49380e753",
+  "src/oncorl/v2rl/buffer.py": "0ea8060a00aedc3e4d352c3c964ff74638d38a5cae64d053242883d4a41b5f17",
+  "src/oncorl/v2rl/cohorts.py": "685b21df507da43a84e81caeb18f9256e7eb6fdd7e0174bdd2cc5193d409d45a",
+  "src/oncorl/v2rl/combiner.py": "0eb05f0a538bdee5f606cf88b38f069b13743021034000069810d680998ce801",
+  "src/oncorl/v2rl/config.py": "c14c364cfb38aa966acf1d34d9bde3276840f69ff2a5e432e388ae5f2d22dc42",
+  "src/oncorl/v2rl/contrib/anc_first/__init__.py": "87c6d65d8ec5d56c47b85fce64fcf528abc5b8a6c7e2d719ff4a2ac30944c076",
+  "src/oncorl/v2rl/contrib/anc_first/__main__.py": "7c36a8bf1f9ab93f2f821ef14c93aa593fa75030a2e31c3d74022a62a7f9a956",
+  "src/oncorl/v2rl/contrib/anc_first/config.py": "a168233e25d6d26c2d5ca0193674276e76a0b678976fe759b55d781f8a6ea54b",
+  "src/oncorl/v2rl/contrib/anc_first/evaluate.py": "c9c71543c6b2c6d9c1c1d7e3b552f9ebcaf4756d8235512a3c8e1147c9d8982d",
+  "src/oncorl/v2rl/contrib/anc_first/learner.py": "a184102a477d4abb56ac3948bc8a9fd4e04355254c2741ee04360b8a511d50e3",
+  "src/oncorl/v2rl/contrib/anc_first/policy.py": "d35159a5b44e763ad80a8927545f703a1f3f670adf7ed354a1db215d92e36407",
+  "src/oncorl/v2rl/contrib/anc_first/probe.py": "afcaaeae50c0853d38d24f01e1afc2ad3c7f4748d049bdbab1b32ec10523fb94",
+  "src/oncorl/v2rl/contrib/anc_first/replay.py": "86c15979f309055cd45ca616e32d3512fbf1b5109d82ebe616016ce75f218664",
+  "src/oncorl/v2rl/contrib/anc_first/report.py": "397eb3046b26fc261d4bad1e9ec6d5baf4d2670d85ac995a739c38aea85a4653",
+  "src/oncorl/v2rl/contrib/anc_first/shield.py": "1329b261b70e67460d551122063c96d99466274d5bd49739183b667783513ca4",
+  "src/oncorl/v2rl/contrib/anc_first/train.py": "e3e215464b2fcb745503a9b1e8ec0042fde555e43a10d6c471b63bb67ed45678",
+  "src/oncorl/v2rl/contrib/bayeslex/__init__.py": "e16e9d6667be19ccac0671d6f394d3f441260ee78fae5cddc06fa4dc261445e6",
+  "src/oncorl/v2rl/contrib/bayeslex/__main__.py": "3e11241607f73d74ed5832748c688ea2446ebf147eded8872a708558b30ac184",
+  "src/oncorl/v2rl/contrib/bayeslex/analysis.py": "4c638e294f53465091a0e0bce12e5da901b032f252f8584d957a8e11414eabcf",
+  "src/oncorl/v2rl/contrib/bayeslex/arms.py": "dde7109619c3b04fdc3895193fa4cea9489074d547d1e7014add548dc0844b2b",
+  "src/oncorl/v2rl/contrib/bayeslex/belief.py": "ad185f881acb711c3c52df00933d7182aeab642230f19de27af3e11756b898ec",
+  "src/oncorl/v2rl/contrib/bayeslex/evaluate.py": "762ef838456878b530471ee5ab25f52c0df5347fca34bba35aa8c4517b4405a6",
+  "src/oncorl/v2rl/contrib/bayeslex/frontier.py": "9cc0c6ebbd805a4918a36cd918cd6d92e2fa3e11dc92bed6d1045dee866db179",
+  "src/oncorl/v2rl/contrib/bayeslex/learners.py": "16249170368f3566fc91b30a35b65ef08fe8bcdf825f795d72ef76d40d5d9eed",
+  "src/oncorl/v2rl/contrib/bayeslex/patients.py": "bfc5631b4bdd0578cf456f7abc8d9a83eaec290f1d398c585bf5bb9fb83e7748",
+  "src/oncorl/v2rl/contrib/bayeslex/policy.py": "5ecc6c4eef317f2e726ea70a2d2ef455ffa549de1ee175e225ee4d7d63b0516a",
+  "src/oncorl/v2rl/contrib/bayeslex/stage.py": "aeaf325824e105dd85637c19297bca1c50343bd309d558cfa3cf0f7f5562126e",
+  "src/oncorl/v2rl/contrib/bayeslex/train.py": "5982e284d4a09c1bd2d7a427d6ade784f5ffe51003b713e72ff8caa8b2b3d025",
+  "src/oncorl/v2rl/contrib/extbench/__init__.py": "214384084b7623b0984022fa0273a928d74998bd04d266b94392354afa21eb15",
+  "src/oncorl/v2rl/contrib/extbench/__main__.py": "dc3ef330c5d654bfde6e94ec11fcb671e419b8ab3263fcb6447803c833e5429b",
+  "src/oncorl/v2rl/contrib/extbench/analysis.py": "0d948655a924bf2065204b54c0a4552418015b5eb62dd3664c4f7a36fd7ebca0",
+  "src/oncorl/v2rl/contrib/extbench/arms.py": "7e1c04cb1248a84f2cb5ce6bc1a4fb668613dc7dff044287a1baef49929585f3",
+  "src/oncorl/v2rl/contrib/extbench/diagnostics.py": "3b850deb199a974d79c500f0c36779da1ad3873d95471221d949d0b164aa9b76",
+  "src/oncorl/v2rl/contrib/extbench/evaluate.py": "d43b46b395c056b2d13382e8190049230c0ad58dff968a94aef483340ef3bf7a",
+  "src/oncorl/v2rl/contrib/extbench/mcts.py": "ef8aacdf9ce05c6f754133e5bb8ec5a2008f9c2f7492c7745f974183e3ec4428",
+  "src/oncorl/v2rl/contrib/extbench/optctrl.py": "d2e8432fa45731098b261ed5750b2b76265f140ad6961f4c0ee40544afd74c07",
+  "src/oncorl/v2rl/contrib/extbench/oracle.py": "02f43364e7f08c9be099accc122e69fadfb0796cb7d71b33bd8599924b4ee2ad",
+  "src/oncorl/v2rl/contrib/extbench/patients.py": "f51a8ec01513cc118940f92cbd1041edf10972318326a464de0b104f66ad56a6",
+  "src/oncorl/v2rl/contrib/extbench/rtd3.py": "f89c44934dfb929e7c1a505e235da5ab53bf8b1a45e32e78789fb2622b440c5d",
+  "src/oncorl/v2rl/contrib/extbench/rules.py": "0d10303ca886a802409a6d8f747eb3b796363b8dbc722e1b8bd4232b53290b18",
+  "src/oncorl/v2rl/contrib/extbench/stage2.py": "2cc8930b3aafb95a865016e6e14c0a60e92e409188d217b8a0945a5eb71adedf",
+  "src/oncorl/v2rl/contrib/extbench/stats.py": "a21b84422bbdb900ad38856de8b00a7eaa4d44f79aaff6a63fed820b0426d44f",
+  "src/oncorl/v2rl/contrib/extbench/trackb.py": "b336e1f369c0c54247695f44e85d88f90922f4aef2fe415b480c4b4d2d55adbc",
+  "src/oncorl/v2rl/contrib/lexmarl/__init__.py": "61269558001f36016bafd99382d128d0353d47b82f10bbcafdd2b564f8779f0d",
+  "src/oncorl/v2rl/contrib/lexmarl/__main__.py": "94da746e3c0262ee86db460e5b92320c262d7aeb5b9d9a3787c716dd865751dd",
+  "src/oncorl/v2rl/contrib/lexmarl/config.py": "ae859e48c99b7295b75ee5adbad36cef359ec5f2ca1d7861af2161864e0484df",
+  "src/oncorl/v2rl/contrib/lexmarl/evaluate.py": "95c969b764e6df58f55fbb119d3f2a34dda450ab3b395160b70e9595cbb800ce",
+  "src/oncorl/v2rl/contrib/lexmarl/frozen.py": "6bdb7d9e30aab71ee1725a58ff75ef0499204a4bfe795d9c99938585ca8c3ed2",
+  "src/oncorl/v2rl/contrib/lexmarl/learner.py": "dadff425a3d31db077fe7f7e0f0608070bca5dfe94ccd5083497528d341f5f7e",
+  "src/oncorl/v2rl/contrib/lexmarl/plan.py": "f03fa36f7d2fb975e8111d355e4bab30a6e55206c6b7d1a51a2762eb3947124e",
+  "src/oncorl/v2rl/contrib/lexmarl/policy.py": "89865b0e61514b53bb94e5645a1b7364fa8b017db52ff3f235a39e710b451555",
+  "src/oncorl/v2rl/contrib/lexmarl/probe.py": "43338ce9ec0c5c2d1438153a4a77552fe1570137f65e8a91b8870b8e6315e04c",
+  "src/oncorl/v2rl/contrib/lexmarl/report.py": "e6fa61db9ad6ca6041d0c90b8e8407dcb6dddce31d911dba3b17794b13a374e6",
+  "src/oncorl/v2rl/contrib/lexmarl/selection.py": "a97ae1cc719745c0547001a232bc3dfe9b4a5afb566f210472e2da336395fe1b",
+  "src/oncorl/v2rl/contrib/lexmarl/selection_run.py": "7d06110a5a868c645d4000429e864e505b4d4943e7d5565f1bfd0ae7e4edbce1",
+  "src/oncorl/v2rl/contrib/lexmarl/train.py": "19b0b9cbf58fb39558741a2cde75c9a4f18eeb5b0a75c0e3dfc727df3a14558f",
+  "src/oncorl/v2rl/contrib/rootcause/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/oncorl/v2rl/contrib/rootcause/__main__.py": "bf08acc87ebcb93f6a0a065c168f9f4342ffc5104214ea5a20a6768d4601cb6a",
+  "src/oncorl/v2rl/contrib/rootcause/boundary.py": "b1ec83ca55df08a673e6d6e3bfed56d125c1d4fe411360a3480db9f75b606c87",
+  "src/oncorl/v2rl/contrib/rootcause/envaudit.py": "cfaee73c9b9e671dcb57b969bd0e33412161cf71bcf33e2fbd7cab45de586d56",
+  "src/oncorl/v2rl/contrib/rootcause/fairness.py": "886696ab2b1ac3cf066a75da376b775d0cf4c55a53dfa153f37d319e210cc2d1",
+  "src/oncorl/v2rl/contrib/rootcause/fastsim.py": "aef1e7518b3539bba89dd3f206d858e77b177a017019b524855b8daee27ac047",
+  "src/oncorl/v2rl/contrib/rootcause/headroom.py": "74974fe59c47fbe7b84b933a0f4762584a2e3ffca26e71c2fbd9c75c2f81fd60",
+  "src/oncorl/v2rl/contrib/rootcause/identify.py": "d2afd060514405f6c384db37c6084ddc2e63fc3eceb149a77128711db55b7432",
+  "src/oncorl/v2rl/contrib/rootcause/oracle.py": "d03ba1f5056136c3cfd1cf2ceab2b1ddf69713704ff36e970c89d6361e1087bd",
+  "src/oncorl/v2rl/contrib/rootcause/planner.py": "b9c72333ba43a96645e91ee531ec3963acedf295ea0a2ac42319b6662b555b6b",
+  "src/oncorl/v2rl/contrib/rootcause/reversal.py": "836afef22278c862aed75dbf0e827f1f142a91e00623929d95cc491f654ddf40",
+  "src/oncorl/v2rl/contrib/rootcause/ruleaudit.py": "9f33bdd76e41b33466c0f8348b08a668fe004c4c92a8c4c24e75c702b2839cf1",
+  "src/oncorl/v2rl/counterfactual.py": "2ccd385969e839792ef5f711ba359545e91abf3ae4f01d92725d96b7a885e2e3",
+  "src/oncorl/v2rl/data.py": "7c5c0a629dbc694a29d866209cbd2c044436c022493d9310bd6d2f25388fe8e5",
+  "src/oncorl/v2rl/env.py": "f0806bcddd41655a0daa5f8a5b68e447753dac8c430d943296224fd0ced64021",
+  "src/oncorl/v2rl/learners.py": "91dfcdf75da47a068ce1898111e60ddc4d624f6da3badf3704abd5819a3e2039",
+  "src/oncorl/v2rl/noise.py": "f79610f8633e0fd86b61d2db721e9d3408b43bda48dcea458d6d209e8fc91cf3",
+  "src/oncorl/v2rl/observation.py": "a2e3b09cf482fa1f9b6187bb02bd6013c36ef9d454c5069993f503b60d8567ed",
+  "src/oncorl/v2rl/policies.py": "24901a26dd67073885c3b2792d91b77a22447c28a5cbd5c29303dd49bf6daec5",
+  "src/oncorl/v2rl/rollout.py": "80f34e5a1edfbe0962d54c8d66d509445685b234899f64fb14f6a3368a6c573c",
+  "src/oncorl/v2rl/train.py": "efc5200230c55bc16c8579175ecf13035e3eea019ae0495219bca0f0d7ca844f"
+ },
+ "environment": {
+  "python": "3.10.20",
+  "numpy": "1.25.2"
+ }
+}

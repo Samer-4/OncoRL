@@ -1,6 +1,0 @@
-# The app reads cached simulator outputs only: no PyTorch, no simulator, no GPU.
-# Plotly charts are rendered by Gradio's bundled plotly.js from figure JSON built in app.py.
-gradio==6.32.0
-# Population Overview aggregation (population.py). Already installed as a Gradio dependency; listed because it is
-# imported directly. Unpinned so pip keeps the version Gradio resolves.
-numpy

@@ -1,0 +1,587 @@
+{
+ "built_at": "2026-12-03T19:16:48+00:00",
+ "git_head": "62386004df4afce7d70007d184098c8e65a9df0b",
+ "git_branch": "showcase/bayesian-lextd3-demo",
+ "data_manifest_sha256": "62e3814c6d1eac95ad28f73a684f07550e8659f66a1ce9446433566500d92749",
+ "population_sha256": "03ec913e6b41fcfb7b353e847e63bd65c72eb90731bbeaa85f685ef53e48fa25",
+ "policies": [
+  "blx",
+  "btd3",
+  "lxn",
+  "matd3",
+  "mcts_g",
+  "mcts_t",
+  "oc_n",
+  "oc_nn",
+  "rtd3",
+  "rule_anc",
+  "rule_opt",
+  "td3c",
+  "td3n",
+  "td3s"
+ ],
+ "episodes": 4416,
+ "bytes": 18770116,
+ "files": {
+  "LICENSE": {
+   "sha256": "02926e0f3ae7677bdcb40b370709cbd79796f282a08f8bf45c378c2bdaec88d3",
+   "bytes": 1323
+  },
+  "README.md": {
+   "sha256": "a6d62325f153285ed96566ec106d61f325222283595bdb0a7b3fc8783c4966a8",
+   "bytes": 2990
+  },
+  "css/app.css": {
+   "sha256": "855e4f22f3a3704e60ad930d5c4e6b6e9c89801c6477fb07f87526f5e74a6732",
+   "bytes": 22432
+  },
+  "data/episodes/blx/friberg_2002__clean.json.gz": {
+   "sha256": "99a4ed857d237afa13e452a4b140f7f67ddf42988a166da41889e27dfdd4c8b4",
+   "bytes": 270762
+  },
+  "data/episodes/blx/friberg_2002__medium.json.gz": {
+   "sha256": "81d21c1d0b1dfcadddba4b93f1e47144f88b8357a659792dd45308c19a577671",
+   "bytes": 274918
+  },
+  "data/episodes/blx/hansson_2010__clean.json.gz": {
+   "sha256": "f8d12d03eff16cb6a77506c315591be3eb903659c59e7459243024081cd1f620",
+   "bytes": 288551
+  },
+  "data/episodes/blx/hansson_2010__medium.json.gz": {
+   "sha256": "8dbb6ef3cdcf1356740645c774b4ad9602a113628f4ac880d8a422ae9d0ce74b",
+   "bytes": 290879
+  },
+  "data/episodes/blx/kloft_2006__clean.json.gz": {
+   "sha256": "34bd951e9f47a22d053f09b9502d6435487fd1e240a206c131fd952660c950a7",
+   "bytes": 286108
+  },
+  "data/episodes/blx/kloft_2006__medium.json.gz": {
+   "sha256": "0adb8a36d43b1fd8db7d87a872a8c202ccc6c866487561acf4520a6cfcbc8c6d",
+   "bytes": 290774
+  },
+  "data/episodes/blx/ozawa_2007__clean.json.gz": {
+   "sha256": "a50a2d646f1f97e52dde5db0ccb5b5686c50f647d5ad5436600093ba1feecf36",
+   "bytes": 277047
+  },
+  "data/episodes/blx/ozawa_2007__medium.json.gz": {
+   "sha256": "5e247e33dd669588a920c226dbe2936f0f966c903c640252c793477989b0191f",
+   "bytes": 284641
+  },
+  "data/episodes/blx/provenance.json": {
+   "sha256": "ba951a4a6d41d7964029872e3a807cf1a9e699a5754e877fcacc0b83580b048b",
+   "bytes": 8690
+  },
+  "data/episodes/btd3/friberg_2002__clean.json.gz": {
+   "sha256": "f6e3499a814e84c943d554d5d6e7bad4cff51aea1d051bbc87c4842b199c58ea",
+   "bytes": 266636
+  },
+  "data/episodes/btd3/friberg_2002__medium.json.gz": {
+   "sha256": "2f547ecf3c8b4d963bb6d12e512ade68cc5a1177e55265b648b7d39b544cec2f",
+   "bytes": 270027
+  },
+  "data/episodes/btd3/hansson_2010__clean.json.gz": {
+   "sha256": "dab558590cefd5af54e6562e88b06ba1878cfc58c3926fa832e8e818a4d848f4",
+   "bytes": 289519
+  },
+  "data/episodes/btd3/hansson_2010__medium.json.gz": {
+   "sha256": "f6be85a6bdbccf419e5acf990b13c90fce1073ba94af30f97faa9b09b48c517e",
+   "bytes": 300305
+  },
+  "data/episodes/btd3/kloft_2006__clean.json.gz": {
+   "sha256": "8787cae055bdbc95fed302af602169d4a343866196af95439a0093922bf078c0",
+   "bytes": 291184
+  },
+  "data/episodes/btd3/kloft_2006__medium.json.gz": {
+   "sha256": "3d0a2c44cdf8fb4c86aa5067202762434d43115836f21554005116fd5fa7b71b",
+   "bytes": 294711
+  },
+  "data/episodes/btd3/ozawa_2007__clean.json.gz": {
+   "sha256": "408cde74a4795bb6b7f29244fbbc37f059de6a57f43743bd0e5898c4f54567bb",
+   "bytes": 281129
+  },
+  "data/episodes/btd3/ozawa_2007__medium.json.gz": {
+   "sha256": "7e699004f8c2c6e6f5994e7336225d71aaf92bd8379b8f2d1bc56b8f6ef97015",
+   "bytes": 289663
+  },
+  "data/episodes/btd3/provenance.json": {
+   "sha256": "f6c4abb6166cbc91b0f2ae9a1cb6de06328f6e5bc5c6af5f2aed5aefb04921f0",
+   "bytes": 8837
+  },
+  "data/episodes/lxn/friberg_2002__clean.json.gz": {
+   "sha256": "b22b133a7524da3955083e8a85d65ede5addcad39746a5c4db624535d7299dce",
+   "bytes": 235345
+  },
+  "data/episodes/lxn/friberg_2002__medium.json.gz": {
+   "sha256": "c9969a58af6f26e3be80ecd457cdde55400ac719425db3b5f1e34b454278c46c",
+   "bytes": 237762
+  },
+  "data/episodes/lxn/hansson_2010__clean.json.gz": {
+   "sha256": "eb65d0e4c552d69ba43db2914a8eba6a2efc8ade20601885c1d542dda4cea0f2",
+   "bytes": 245320
+  },
+  "data/episodes/lxn/hansson_2010__medium.json.gz": {
+   "sha256": "17fc39dd844f3487b9f6250fa94c069eb61c9363d463561d2ac50b708944fbf7",
+   "bytes": 247251
+  },
+  "data/episodes/lxn/kloft_2006__clean.json.gz": {
+   "sha256": "016c87176b02fd5cb936d6fadda07ff2330be0770ab17393b2d707de9b333c7e",
+   "bytes": 245066
+  },
+  "data/episodes/lxn/kloft_2006__medium.json.gz": {
+   "sha256": "3896cd4777c39fd5cef5336631db57b17dc97020e62547bb9f33641014ba8dad",
+   "bytes": 244547
+  },
+  "data/episodes/lxn/ozawa_2007__clean.json.gz": {
+   "sha256": "e6ebf5067714be0d71e540e6a905ceebcf40baa473bba6439c6ff1df2f77ce93",
+   "bytes": 248897
+  },
+  "data/episodes/lxn/ozawa_2007__medium.json.gz": {
+   "sha256": "6dd301378dfcfad89a417f636c13019c0ec4df7b578923a37f7791662f6475d0",
+   "bytes": 248733
+  },
+  "data/episodes/lxn/provenance.json": {
+   "sha256": "4ba1d409e96030cf05718f5f45f5802f0e98bfe6f61e3ae7c3871fe6068639ef",
+   "bytes": 7914
+  },
+  "data/episodes/matd3/friberg_2002__clean.json.gz": {
+   "sha256": "a95f935e886aaa8da89fea0773469da71dbd3f0f36a8aa2e576756eacc262956",
+   "bytes": 231704
+  },
+  "data/episodes/matd3/friberg_2002__medium.json.gz": {
+   "sha256": "7e80e7c5f0adca214f4a29e4f75431c49d2f392f5de96d592223abc677fa2b0b",
+   "bytes": 230387
+  },
+  "data/episodes/matd3/hansson_2010__clean.json.gz": {
+   "sha256": "13914b6d63d50891c6e4fb1850a7441400b5195b789bc2e25b40169c93be7f3b",
+   "bytes": 244568
+  },
+  "data/episodes/matd3/hansson_2010__medium.json.gz": {
+   "sha256": "4ef18b82a8d663a32eeb26be7580665ee3634f6771b63036442279cec52aedd3",
+   "bytes": 245304
+  },
+  "data/episodes/matd3/kloft_2006__clean.json.gz": {
+   "sha256": "29e6f1c604e60ff25cfd8984410edde4607aa4d615433fd13045565b4d2ff097",
+   "bytes": 244846
+  },
+  "data/episodes/matd3/kloft_2006__medium.json.gz": {
+   "sha256": "196279a8f08740150efa9096796823c4ae129b69b090f514cabf30219427190f",
+   "bytes": 244217
+  },
+  "data/episodes/matd3/ozawa_2007__clean.json.gz": {
+   "sha256": "384611e138b4937129ae52243eabcaa192f1d6726d3cf9d7d9e023df2242c9e9",
+   "bytes": 244043
+  },
+  "data/episodes/matd3/ozawa_2007__medium.json.gz": {
+   "sha256": "5449b36e056c07e4452d6dd007bc347d25cf48eb319b024703f758ea599705c0",
+   "bytes": 248855
+  },
+  "data/episodes/matd3/provenance.json": {
+   "sha256": "0f7984f0457e2c365a5c26278f2d7c968d23355f478d2eb7ad52ed2968c9f1eb",
+   "bytes": 7125
+  },
+  "data/episodes/mcts_g/friberg_2002__clean.json.gz": {
+   "sha256": "e3d5a9b1fff71ae34e0a04c62dc384781981036fd3ad699de1c07bffe587695e",
+   "bytes": 49729
+  },
+  "data/episodes/mcts_g/friberg_2002__medium.json.gz": {
+   "sha256": "1842ce14184e760d8365730177db6d8e4ab6b0fa842f20ac37e323a899a969ed",
+   "bytes": 48539
+  },
+  "data/episodes/mcts_g/hansson_2010__clean.json.gz": {
+   "sha256": "32188ba00fa7f822e304d1b67c08e95415912e1d09166b49a0f8b7bc4d5e6083",
+   "bytes": 50865
+  },
+  "data/episodes/mcts_g/hansson_2010__medium.json.gz": {
+   "sha256": "9d51490d4134950310072e1a6369733a95d743a07b69135039e4e36ab550dfd1",
+   "bytes": 50953
+  },
+  "data/episodes/mcts_g/kloft_2006__clean.json.gz": {
+   "sha256": "77c3ab4dec2f4fb56154439c0b54ec6d59c26538e358cb17de850b545bb44a71",
+   "bytes": 48606
+  },
+  "data/episodes/mcts_g/kloft_2006__medium.json.gz": {
+   "sha256": "119bf2b96bd5c489ad2d6e0213cfabc6a52cef8a6900f0b75a763ad090ede47a",
+   "bytes": 48025
+  },
+  "data/episodes/mcts_g/ozawa_2007__clean.json.gz": {
+   "sha256": "97b1e5b6321552e729b0f060cf1c8afd87d13c7e460fc090524a768d858c4a17",
+   "bytes": 50065
+  },
+  "data/episodes/mcts_g/ozawa_2007__medium.json.gz": {
+   "sha256": "ede2139addcc9b5830492e24dbad360f625aad378d22df8cc8b9889ced371bb5",
+   "bytes": 51471
+  },
+  "data/episodes/mcts_g/provenance.json": {
+   "sha256": "2f539618a0394d0308d911ecc9b190258d120a7eadf3b3e9c3e7859f640a5f7f",
+   "bytes": 6097
+  },
+  "data/episodes/mcts_t/friberg_2002__clean.json.gz": {
+   "sha256": "cd056dde345360c33de42e11b14398fc2b807597ddd73e63ae2825eb1d073661",
+   "bytes": 50491
+  },
+  "data/episodes/mcts_t/friberg_2002__medium.json.gz": {
+   "sha256": "635e4fe4703194a348a7efe936ff9ac4a784a5b9e7eee384c4ec745b72c23d3f",
+   "bytes": 50889
+  },
+  "data/episodes/mcts_t/hansson_2010__clean.json.gz": {
+   "sha256": "f624aeebe332583bb6c8681102e31d70ab3b87b41ebb2572aa88564d4c62d8e5",
+   "bytes": 51974
+  },
+  "data/episodes/mcts_t/hansson_2010__medium.json.gz": {
+   "sha256": "bc0008deddbee47e7e7f3b86c72b8b4e6c93af203cc4fbfc0c822b4bb214081e",
+   "bytes": 51937
+  },
+  "data/episodes/mcts_t/kloft_2006__clean.json.gz": {
+   "sha256": "b9e52260bc592f4a7f570a9c1fd8c66d0f16901bacaa07fbe442f1f20c6ac00a",
+   "bytes": 51072
+  },
+  "data/episodes/mcts_t/kloft_2006__medium.json.gz": {
+   "sha256": "70dc4a6f0071ad96602621f2f5a597ee2e828c8138a11f6d9a8160df05467bf0",
+   "bytes": 51413
+  },
+  "data/episodes/mcts_t/ozawa_2007__clean.json.gz": {
+   "sha256": "1ec942b0e8dcfb5790c5cc5d08dcf0ca3b67521d9a79dc7df5e8eb15766774a4",
+   "bytes": 51759
+  },
+  "data/episodes/mcts_t/ozawa_2007__medium.json.gz": {
+   "sha256": "427e9e348ce47564892035b5a5db430eccb83ab60a93adbb19c41519afe0713b",
+   "bytes": 52850
+  },
+  "data/episodes/mcts_t/provenance.json": {
+   "sha256": "f9a3e715114247df4dbc93f66b85504db3feae50ebd7eab97fd0950b9ce0d230",
+   "bytes": 6103
+  },
+  "data/episodes/oc_n/friberg_2002__clean.json.gz": {
+   "sha256": "ef6df179fffc538b9e34637ca15019cf915ac11bc5dc470b07f012ddd0f54574",
+   "bytes": 45791
+  },
+  "data/episodes/oc_n/friberg_2002__medium.json.gz": {
+   "sha256": "f54d7663db8d521723ddd07394514820e4b8c907c727ce1ca02586f896e8aa22",
+   "bytes": 46228
+  },
+  "data/episodes/oc_n/hansson_2010__clean.json.gz": {
+   "sha256": "2f8961b1058423df26078ff9e2954ec135c76353333ca2d37bd5a4fa69afec1a",
+   "bytes": 51655
+  },
+  "data/episodes/oc_n/hansson_2010__medium.json.gz": {
+   "sha256": "4429338af1edc6b4707980502ea7c850eb03f1bf93838ced9f2c56af4e47bb55",
+   "bytes": 52036
+  },
+  "data/episodes/oc_n/kloft_2006__clean.json.gz": {
+   "sha256": "ea98d325b488c4077c8ff90b1698e51899b8d54efefbcaf299f9a8094b8e3069",
+   "bytes": 47167
+  },
+  "data/episodes/oc_n/kloft_2006__medium.json.gz": {
+   "sha256": "db4d6f26207c0dadd28d70168e1c1ed24bfd909eeb2e8e47d5b4f36d9d5732cc",
+   "bytes": 47643
+  },
+  "data/episodes/oc_n/ozawa_2007__clean.json.gz": {
+   "sha256": "0e420bf123ce83bbb61c843972cf34f227e56fa990897e71ba21b35ef7c76a79",
+   "bytes": 48317
+  },
+  "data/episodes/oc_n/ozawa_2007__medium.json.gz": {
+   "sha256": "9d0c5ca971260f8e977ffc1af3897d9776f84cf140c1065a32a988ec437daee9",
+   "bytes": 48943
+  },
+  "data/episodes/oc_n/provenance.json": {
+   "sha256": "ca3c2e9e19f1d86f952f1a81224935216438c511e260eabab4ee7915495f4da8",
+   "bytes": 5843
+  },
+  "data/episodes/oc_nn/friberg_2002__clean.json.gz": {
+   "sha256": "9a4b51dbd027175035c1a803ca5e4fe811cb8ae077e43ed9b93ef6fd5680f359",
+   "bytes": 43385
+  },
+  "data/episodes/oc_nn/friberg_2002__medium.json.gz": {
+   "sha256": "411906e0241b46fa7aa053dc7f010ef19001c57b0163b3f405225109d99d9234",
+   "bytes": 45410
+  },
+  "data/episodes/oc_nn/hansson_2010__clean.json.gz": {
+   "sha256": "5e28b3e94bb46c8e30f28b5ed6bf1627c2a82edfc0fd57790950dae74b778ac3",
+   "bytes": 51907
+  },
+  "data/episodes/oc_nn/hansson_2010__medium.json.gz": {
+   "sha256": "94425d211523cfd4a5e07e3421bf2bf3e43d3b2b649964fd9a91ddfa6589ad88",
+   "bytes": 52490
+  },
+  "data/episodes/oc_nn/kloft_2006__clean.json.gz": {
+   "sha256": "b90c14308e0e34e9a60199b4e32526c22e8de7f62c4da5ab96b18f27b722064e",
+   "bytes": 47952
+  },
+  "data/episodes/oc_nn/kloft_2006__medium.json.gz": {
+   "sha256": "ebec0fc7ff795d7afcf78e8bf6eea02bd283feb0b76fc6e494a36544320bf1c9",
+   "bytes": 49649
+  },
+  "data/episodes/oc_nn/ozawa_2007__clean.json.gz": {
+   "sha256": "bcd7a54ee647f2828ed128ffac28b7cda0136f40ec638c1a6dc16a6345374f7a",
+   "bytes": 47824
+  },
+  "data/episodes/oc_nn/ozawa_2007__medium.json.gz": {
+   "sha256": "d9d14e5f8286ed4526c32916b3375f301cc29a8b11db8c0f1f9d6987bdd0d7a9",
+   "bytes": 49098
+  },
+  "data/episodes/oc_nn/provenance.json": {
+   "sha256": "b9d88d042a9e1577f7fd8960ae05ff42a608dbc3669aa1c57338ac37d6df083c",
+   "bytes": 5931
+  },
+  "data/episodes/rtd3/friberg_2002__clean.json.gz": {
+   "sha256": "0a16cb331be214924aab04623cf647ae538c7610e86b74ad13cebe503d7e139a",
+   "bytes": 240908
+  },
+  "data/episodes/rtd3/friberg_2002__medium.json.gz": {
+   "sha256": "cf89fbdc887bc19726a5295a228c412b54b2571865b7c06cd0698d8c886329ee",
+   "bytes": 241991
+  },
+  "data/episodes/rtd3/hansson_2010__clean.json.gz": {
+   "sha256": "66cc284a0028e2f5f60a956b1e7c5305e751f2f2965d6fefa21dae2aee27260b",
+   "bytes": 248637
+  },
+  "data/episodes/rtd3/hansson_2010__medium.json.gz": {
+   "sha256": "3697fa3833d9088b5d3ec947287ad219a0f75a8d1ef1b5f785d9a90793abcb23",
+   "bytes": 252125
+  },
+  "data/episodes/rtd3/kloft_2006__clean.json.gz": {
+   "sha256": "43b0bfa69237c0388770ab1406c177818d8936e53d58d8ef647da0c4a6bb8af9",
+   "bytes": 248359
+  },
+  "data/episodes/rtd3/kloft_2006__medium.json.gz": {
+   "sha256": "818db1efb0d1042473ec57c08029c1b550a5adb85a6020d7edf8fbe6266a6cbe",
+   "bytes": 251406
+  },
+  "data/episodes/rtd3/ozawa_2007__clean.json.gz": {
+   "sha256": "38667752102dbcfebebc890e88a4af9373531e08883fdd5dc20e10e4ac00110d",
+   "bytes": 250031
+  },
+  "data/episodes/rtd3/ozawa_2007__medium.json.gz": {
+   "sha256": "d8c5a71135a4fa5be36ee1bc7234beaa2c5cc2f34720f48f9f0106df4cdfff85",
+   "bytes": 252492
+  },
+  "data/episodes/rtd3/provenance.json": {
+   "sha256": "0bb05cffa9138501559cd5b972184cab97b4f9669e552982b4ad74cce699d06f",
+   "bytes": 7534
+  },
+  "data/episodes/rule_anc/friberg_2002__clean.json.gz": {
+   "sha256": "84a64a00da007699e57a6ed2a0c2a4065659bad892aba3dbcb2b24e698770d13",
+   "bytes": 41019
+  },
+  "data/episodes/rule_anc/friberg_2002__medium.json.gz": {
+   "sha256": "b2f4da3489afdd639e8c450315e370a97b812bae4f89276ab57cc9ca1dd46539",
+   "bytes": 42504
+  },
+  "data/episodes/rule_anc/hansson_2010__clean.json.gz": {
+   "sha256": "132a82873cb6010d54f0037fe33ed96717dd175eac5e734058fa52765d48b0d3",
+   "bytes": 51290
+  },
+  "data/episodes/rule_anc/hansson_2010__medium.json.gz": {
+   "sha256": "2a8bee8d748ea3f54844e7b7ead2b1f99093d79c5502f245c699a8638df0836c",
+   "bytes": 51701
+  },
+  "data/episodes/rule_anc/kloft_2006__clean.json.gz": {
+   "sha256": "7623199421333c525973e80a005dbd759cc84c21dbb071f0f8840dd261dce421",
+   "bytes": 42703
+  },
+  "data/episodes/rule_anc/kloft_2006__medium.json.gz": {
+   "sha256": "6bedb63d6f1e0d603d068e9e4607e9dc3df3007b30ab30b9fc95ba95ba84df8f",
+   "bytes": 44693
+  },
+  "data/episodes/rule_anc/ozawa_2007__clean.json.gz": {
+   "sha256": "6d0fe2e9f2035b9651266201911497e904c932d05fbc7b329f379d49a62d60ff",
+   "bytes": 45106
+  },
+  "data/episodes/rule_anc/ozawa_2007__medium.json.gz": {
+   "sha256": "fb52759eeffcf105808cfa66676b7bc40795f1e16c08524a579b58df0529ed9e",
+   "bytes": 46257
+  },
+  "data/episodes/rule_anc/provenance.json": {
+   "sha256": "a73e93d48f655709be0d7237ae8fca8a67ea40836709f88a9528c34e75407558",
+   "bytes": 6041
+  },
+  "data/episodes/rule_opt/friberg_2002__clean.json.gz": {
+   "sha256": "70359771d18a02dbc279e8c9ab0a9d40b66173aaa370c0953b0375edd333dc0f",
+   "bytes": 41277
+  },
+  "data/episodes/rule_opt/friberg_2002__medium.json.gz": {
+   "sha256": "f9d886fe8f9fb59331fca47a1be3d3d6d140123b279285436d0c2e83400a4591",
+   "bytes": 44002
+  },
+  "data/episodes/rule_opt/hansson_2010__clean.json.gz": {
+   "sha256": "a5cdf4e7cbb5d8d596686bf2f56e5f909c53347a6ecdce5daa59d5b58f90fef2",
+   "bytes": 51367
+  },
+  "data/episodes/rule_opt/hansson_2010__medium.json.gz": {
+   "sha256": "c9bf16b45e05f40b0a0abafa55bd1f271d0efc38606b0812642d6c9d7e701a35",
+   "bytes": 51833
+  },
+  "data/episodes/rule_opt/kloft_2006__clean.json.gz": {
+   "sha256": "2e1bbbdf6058a1314904503948510278e3aa7e73dab86be3889a09557b74aa94",
+   "bytes": 41997
+  },
+  "data/episodes/rule_opt/kloft_2006__medium.json.gz": {
+   "sha256": "9374bb835e665fcb3458a9dba6801896bb9f4dc2d5b9eb41bd655512c0d2dd8c",
+   "bytes": 45955
+  },
+  "data/episodes/rule_opt/ozawa_2007__clean.json.gz": {
+   "sha256": "61bebc05bb028e4ec10b02be3c98a5d8c82d0a97bc8ab03f98b0930c103e8176",
+   "bytes": 45690
+  },
+  "data/episodes/rule_opt/ozawa_2007__medium.json.gz": {
+   "sha256": "69549e65eed6be203de8d22184f88c968272577f4dd73e96cd0ebd7412fd58a3",
+   "bytes": 48187
+  },
+  "data/episodes/rule_opt/provenance.json": {
+   "sha256": "55b022d01e39bb0eab0ea5f0e0f4e870990d7136ca7e880b8ff574e82258c29b",
+   "bytes": 5601
+  },
+  "data/episodes/td3c/friberg_2002__clean.json.gz": {
+   "sha256": "9146a450533d580f2edb0c6e6ddd05fb8ff00c720de6107d81f00a2316f4a4e8",
+   "bytes": 237391
+  },
+  "data/episodes/td3c/friberg_2002__medium.json.gz": {
+   "sha256": "81a38642b85d702fe5a42764f87ff0b600c80d77b4026955afd1fc0738514afa",
+   "bytes": 237204
+  },
+  "data/episodes/td3c/hansson_2010__clean.json.gz": {
+   "sha256": "042f6e40d64a928681a9cfc3ee131f7f9c704fe38f5f8cc3e25b3b936bd1970d",
+   "bytes": 245304
+  },
+  "data/episodes/td3c/hansson_2010__medium.json.gz": {
+   "sha256": "ea3f8f9cd12d114a3dcad00855289cde6d12b518f2c41957f2f5cada1a623cba",
+   "bytes": 247498
+  },
+  "data/episodes/td3c/kloft_2006__clean.json.gz": {
+   "sha256": "79636bb6e243b744dcbf427657c954151c2da0ea7f418cd4a76c610d32c3e8fb",
+   "bytes": 247256
+  },
+  "data/episodes/td3c/kloft_2006__medium.json.gz": {
+   "sha256": "dbd4852ec97a822168fc3725027f8f60ab8481d38dabbf229c4fd08a5e68a246",
+   "bytes": 247054
+  },
+  "data/episodes/td3c/ozawa_2007__clean.json.gz": {
+   "sha256": "fabab6118b5bbfa3f7f682ddecc946b902d8953c4728ff9ff494383cef5a7688",
+   "bytes": 249097
+  },
+  "data/episodes/td3c/ozawa_2007__medium.json.gz": {
+   "sha256": "256a98f3f953bb0916d7252fe4cd7e3a95e0b66f4affff531be07d2a65670f1c",
+   "bytes": 252526
+  },
+  "data/episodes/td3c/provenance.json": {
+   "sha256": "92fe415c34730b618dc7b93ae14508a4f6021c7121b998bbf66bd878efd407f5",
+   "bytes": 7731
+  },
+  "data/episodes/td3n/friberg_2002__clean.json.gz": {
+   "sha256": "4da89718d27c016b38475547d3a69ed0ea8ac138957bdb38fc116142e09113fa",
+   "bytes": 242007
+  },
+  "data/episodes/td3n/friberg_2002__medium.json.gz": {
+   "sha256": "d2cd2ff2510ac23cd49d6c11ca53d1af94e4f321af3781aa7e1ac33bd77228d7",
+   "bytes": 239413
+  },
+  "data/episodes/td3n/hansson_2010__clean.json.gz": {
+   "sha256": "ef1851dcdcd7674baa597782a6eccaac5f0beb0be64d150265314eed1ed45ab1",
+   "bytes": 249240
+  },
+  "data/episodes/td3n/hansson_2010__medium.json.gz": {
+   "sha256": "df36907ecd0bdd0df46545774d083b3f098a67ab82b61fa0b569692b37e24f8c",
+   "bytes": 250248
+  },
+  "data/episodes/td3n/kloft_2006__clean.json.gz": {
+   "sha256": "c202eeddff3a3f08785e3a2192dff397d177db889e455481934e05b9a5d413e2",
+   "bytes": 250034
+  },
+  "data/episodes/td3n/kloft_2006__medium.json.gz": {
+   "sha256": "5ccd20ea16fd0c4787db2e18014b12b444bb75d27b0e73c3533f1b3131d889fe",
+   "bytes": 248230
+  },
+  "data/episodes/td3n/ozawa_2007__clean.json.gz": {
+   "sha256": "981d360c32aba6d086fd8a39e0dc7a3f373572f4400e465b2921c842d28ef0e0",
+   "bytes": 253440
+  },
+  "data/episodes/td3n/ozawa_2007__medium.json.gz": {
+   "sha256": "5b48508d22875c474e70707405017b80f66099915a2e833c3cf1d41b90f04163",
+   "bytes": 254970
+  },
+  "data/episodes/td3n/provenance.json": {
+   "sha256": "4da6371dd6e69f1709d28f44baebd81a14bd92f4730c16226979c014660c45dd",
+   "bytes": 8814
+  },
+  "data/episodes/td3s/friberg_2002__clean.json.gz": {
+   "sha256": "cebfb3dbbfccde9e59b111ec4ae47f51d844028263c9402e55ce92ef1c2aeec4",
+   "bytes": 168548
+  },
+  "data/episodes/td3s/friberg_2002__medium.json.gz": {
+   "sha256": "475cab4c18ae7faa47519a8f9c31a9f35bdca6791888a095fdfc36dadda30ff9",
+   "bytes": 173314
+  },
+  "data/episodes/td3s/hansson_2010__clean.json.gz": {
+   "sha256": "ebba23dde31fddb8790fc132924a9d9be6658c36ed5c9800961dc475c3bdf9a1",
+   "bytes": 203423
+  },
+  "data/episodes/td3s/hansson_2010__medium.json.gz": {
+   "sha256": "58fe746b2315250d7e75b231a61824d4232998dce6b335395ebe44f18d24a677",
+   "bytes": 204021
+  },
+  "data/episodes/td3s/kloft_2006__clean.json.gz": {
+   "sha256": "d1f04465fd135146a20d873c253b061d4eb2eabea23b92a9d6d2155170e8b471",
+   "bytes": 196745
+  },
+  "data/episodes/td3s/kloft_2006__medium.json.gz": {
+   "sha256": "4074f38866624e6632a55a9b5fb8bb9a164c3f8d0bdae8493a15ee1e9e67d41e",
+   "bytes": 202103
+  },
+  "data/episodes/td3s/ozawa_2007__clean.json.gz": {
+   "sha256": "7fb46b765503ec1e762c38fc561630260664ad33002a439b9ccf6c659a24fe36",
+   "bytes": 195834
+  },
+  "data/episodes/td3s/ozawa_2007__medium.json.gz": {
+   "sha256": "48c3affd4899cffc90e2e23779689468572c15cabaabb410da642486001084f1",
+   "bytes": 200274
+  },
+  "data/episodes/td3s/provenance.json": {
+   "sha256": "7cbe26eec4fd3d0db49782a050c0b8c0bd256576e7a22a3a8cf1064c4ff9e710",
+   "bytes": 7077
+  },
+  "data/manifest.json": {
+   "sha256": "62e3814c6d1eac95ad28f73a684f07550e8659f66a1ce9446433566500d92749",
+   "bytes": 95398
+  },
+  "data/patients.json": {
+   "sha256": "21ac62a366c2c382988d43cd21bca08214f9e48ece9f918eea76b0805b2a67c9",
+   "bytes": 62825
+  },
+  "data/population.json": {
+   "sha256": "03ec913e6b41fcfb7b353e847e63bd65c72eb90731bbeaa85f685ef53e48fa25",
+   "bytes": 92658
+  },
+  "fonts/AtkinsonHyperlegibleNext-latin.woff2": {
+   "sha256": "1e4cea71d75ec427581d6259fc07148a2e60d60d16cabf4b4f5360487b3f9dc3",
+   "bytes": 34024
+  },
+  "fonts/OFL.txt": {
+   "sha256": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030",
+   "bytes": 4431
+  },
+  "index.html": {
+   "sha256": "923ff4b1f18775c83e7e6238560a6a531d880ee3bee31ba30eba3f7d0115cc14",
+   "bytes": 10764
+  },
+  "js/app.js": {
+   "sha256": "c0a6bb3481ae0503637a375a574296d78b4723f19b80981575050e624242092a",
+   "bytes": 7463
+  },
+  "js/data.js": {
+   "sha256": "1a4700e88a78b810b6a6fe0b4206ac99678435443831fc7657bae8af37876e80",
+   "bytes": 5917
+  },
+  "js/explorer.js": {
+   "sha256": "2c391a92af576aed0c1fbc1898f6cd5e031ff957d5803ab83fb92e1263a5b9c0",
+   "bytes": 43680
+  },
+  "js/population.js": {
+   "sha256": "5a9c9f186a40dbf2d37a484c24480af95e420a84133daae3d2d0e86f85840178",
+   "bytes": 46126
+  },
+  "js/util.js": {
+   "sha256": "5423e5ab8eec0d02fe76288cd0b2fdbd63e8a745ce1d4a23e197b2a03ac7d640",
+   "bytes": 4211
+  }
+ }
+}

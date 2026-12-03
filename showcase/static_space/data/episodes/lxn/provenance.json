@@ -1,0 +1,377 @@
+{
+ "policy": "lxn",
+ "meta": {
+  "tier": "final",
+  "category": "ours",
+  "study": "S22",
+  "arm": "LXn",
+  "seeded": true,
+  "bayes": false,
+  "label": "LexTD3",
+  "tagline": "Our method without Bayesian patient inference.",
+  "kind": "noise-aware lexicographic TD3 (27 measured features)"
+ },
+ "exported_at": "2026-12-03T19:10:41+00:00",
+ "git_head": "030d0a58a4c64063b8e5f1b009c60d654e869f82",
+ "git_branch": "showcase/bayesian-lextd3-demo",
+ "git_dirty": false,
+ "export_script_sha256": "408590c792871787491141a347c53c183832cccec1253b30a02eed8bd0f4ce4a",
+ "patients_sha256": "cbecb850697d55b3df1efe86eae096c4508707cd56b60c4c384977354cab4529",
+ "cohort": {
+  "generator": "oncorl.pmx.population.draw_patient",
+  "master_seed": 20261112,
+  "name": "showcase_demo",
+  "index": 10
+ },
+ "simulator": {
+  "environment": "oncorl.v2rl.env.DosingEnv (unchanged)",
+  "config": "configs/v2rl/pilot.yaml",
+  "config_sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859",
+  "interval_days": 0.25,
+  "evaluation_day": 189.0,
+  "horizon_days": 168.0,
+  "cycle_days": 21.0,
+  "hold_days": 7.0,
+  "max_dose_mg_m2": 100.0,
+  "min_administered_dose_mg_m2": 5.0,
+  "mandatory_hold_anc": 1.5,
+  "severe_anc": 0.5,
+  "kappa_days": 10.0,
+  "lab_days_after_visit": [
+   7.0,
+   14.0
+  ],
+  "ozawa_circ0": 5.0,
+  "anc_models": [
+   "hansson_2010",
+   "friberg_2002",
+   "kloft_2006",
+   "ozawa_2007"
+  ],
+  "noise": {
+   "levels": [
+    "clean",
+    "medium"
+   ],
+   "master_seed": 7000001,
+   "replicate": 0
+  }
+ },
+ "checkpoints": {
+  "0": {
+   "checkpoint": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_0/snapshots/ep_2999.pt",
+   "sha256": "24970a2c08fe2b1c6fa5bac4ce0857401b05a44cfe836191314a9e0860b0bb8a",
+   "spec": {
+    "arm": "LXn",
+    "kind": "anc_first",
+    "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_0",
+    "ckpt": "ep_2999",
+    "seed": 0,
+    "group": "lex_noise_k10"
+   },
+   "config": null,
+   "config_sha256": null,
+   "matches_preregistration": true
+  },
+  "1": {
+   "checkpoint": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_1/snapshots/ep_2499.pt",
+   "sha256": "8c8196443f82d00a018ed16ce59e6c182df92fafc5efe1c007f73c0d20c496d3",
+   "spec": {
+    "arm": "LXn",
+    "kind": "anc_first",
+    "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_1",
+    "ckpt": "ep_2499",
+    "seed": 1,
+    "group": "lex_noise_k10"
+   },
+   "config": null,
+   "config_sha256": null,
+   "matches_preregistration": true
+  },
+  "2": {
+   "checkpoint": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_2/snapshots/ep_2749.pt",
+   "sha256": "3305b4706048c62036c24d9f7ad952fd9d08f3228ac11fed4b0fb3fa4c383f23",
+   "spec": {
+    "arm": "LXn",
+    "kind": "anc_first",
+    "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_2",
+    "ckpt": "ep_2749",
+    "seed": 2,
+    "group": "lex_noise_k10"
+   },
+   "config": null,
+   "config_sha256": null,
+   "matches_preregistration": true
+  },
+  "3": {
+   "checkpoint": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_3/snapshots/ep_1499.pt",
+   "sha256": "ba83812bcfcd808ae78acd14f6a8578dd52464884bdef0372c238b53eff4035c",
+   "spec": {
+    "arm": "LXn",
+    "kind": "anc_first",
+    "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_3",
+    "ckpt": "ep_1499",
+    "seed": 3,
+    "group": "lex_noise_k10"
+   },
+   "config": null,
+   "config_sha256": null,
+   "matches_preregistration": true
+  },
+  "4": {
+   "checkpoint": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_4/snapshots/ep_1999.pt",
+   "sha256": "d66cf24ffa794fbcf9fd08ec1addd5e4b9ae0e628d054d51a0d454e17fdcab66",
+   "spec": {
+    "arm": "LXn",
+    "kind": "anc_first",
+    "run": "results/studies/lexmarl_k10/runs/lex_noise_k10/seed_4",
+    "ckpt": "ep_1999",
+    "seed": 4,
+    "group": "lex_noise_k10"
+   },
+   "config": null,
+   "config_sha256": null,
+   "matches_preregistration": true
+  }
+ },
+ "verification": {
+  "sources": [
+   "results/studies/bayes_lex/eval/LXn/validation_clean/seed_0",
+   "results/studies/bayes_lex/eval/LXn/validation_medium/seed_0"
+  ],
+  "episodes": 24,
+  "outcome_values": 192,
+  "visit_values": 2744
+ },
+ "validation": {
+  "episodes": 480,
+  "errors": 0,
+  "checks": "_validate (outcome re-derivation, doses, holds, spacing, labs, scans, finite trace) + severe-interval sums + identical baselines across strategies"
+ },
+ "shards": {
+  "friberg_2002|clean": {
+   "file": "episodes/lxn/friberg_2002__clean.json.gz",
+   "sha256": "b22b133a7524da3955083e8a85d65ede5addcad39746a5c4db624535d7299dce",
+   "bytes": 235345,
+   "raw_bytes": 719042,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "friberg_2002|medium": {
+   "file": "episodes/lxn/friberg_2002__medium.json.gz",
+   "sha256": "c9969a58af6f26e3be80ecd457cdde55400ac719425db3b5f1e34b454278c46c",
+   "bytes": 237762,
+   "raw_bytes": 718477,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|clean": {
+   "file": "episodes/lxn/hansson_2010__clean.json.gz",
+   "sha256": "eb65d0e4c552d69ba43db2914a8eba6a2efc8ade20601885c1d542dda4cea0f2",
+   "bytes": 245320,
+   "raw_bytes": 720447,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|medium": {
+   "file": "episodes/lxn/hansson_2010__medium.json.gz",
+   "sha256": "17fc39dd844f3487b9f6250fa94c069eb61c9363d463561d2ac50b708944fbf7",
+   "bytes": 247251,
+   "raw_bytes": 722912,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|clean": {
+   "file": "episodes/lxn/kloft_2006__clean.json.gz",
+   "sha256": "016c87176b02fd5cb936d6fadda07ff2330be0770ab17393b2d707de9b333c7e",
+   "bytes": 245066,
+   "raw_bytes": 721943,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|medium": {
+   "file": "episodes/lxn/kloft_2006__medium.json.gz",
+   "sha256": "3896cd4777c39fd5cef5336631db57b17dc97020e62547bb9f33641014ba8dad",
+   "bytes": 244547,
+   "raw_bytes": 722478,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|clean": {
+   "file": "episodes/lxn/ozawa_2007__clean.json.gz",
+   "sha256": "e6ebf5067714be0d71e540e6a905ceebcf40baa473bba6439c6ff1df2f77ce93",
+   "bytes": 248897,
+   "raw_bytes": 717803,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|medium": {
+   "file": "episodes/lxn/ozawa_2007__medium.json.gz",
+   "sha256": "6dd301378dfcfad89a417f636c13019c0ec4df7b578923a37f7791662f6475d0",
+   "bytes": 248733,
+   "raw_bytes": 722253,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  }
+ }
+}
