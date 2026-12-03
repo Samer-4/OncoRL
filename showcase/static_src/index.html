@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OncoRL: Learning to personalize chemotherapy dosing</title>
+<meta name="description" content="Interactive research demo: watch learned and rule-based chemotherapy dosing strategies treat the same simulated patient. Simulation only; not for treatment decisions.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C8102E'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/AtkinsonHyperlegibleNext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="wordmark" aria-label="OncoRL">Onco<span>RL</span></span>
+      <span class="tagline">Learning to personalize chemotherapy dosing.</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="tab-explorer" aria-controls="view-explorer" aria-selected="true" tabindex="0">Patient Explorer</button>
+      <button class="tab" role="tab" id="tab-results" aria-controls="view-results" aria-selected="false" tabindex="-1">Population Results</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================================================ PATIENT EXPLORER -->
+  <section class="view" id="view-explorer" role="tabpanel" aria-labelledby="tab-explorer" tabindex="-1">
+    <div class="wrap">
+      <div class="intro">
+        <h1>One patient. Different treatment strategies.</h1>
+        <p class="lead">Choose a virtual patient and watch 189 days of chemotherapy unfold under different dosing strategies.</p>
+        <p class="note">Simulated patients with HER2-negative metastatic breast cancer. Research only, not for treatment decisions.</p>
+      </div>
+
+      <div class="status" id="explorer-status" role="status" aria-live="polite">Loading the simulated patients…</div>
+
+      <div id="explorer-body" hidden>
+        <section class="patients" aria-labelledby="patients-h">
+          <div class="row-head">
+            <h2 id="patients-h" class="h-small">Choose a virtual patient</h2>
+            <div class="chip-key" aria-hidden="true">
+              <span><i class="k-sens"></i>Susceptible to neutropenia</span>
+              <span><i class="k-tol"></i>Tolerates treatment better</span>
+            </div>
+          </div>
+          <div class="chips" id="patient-chips" role="radiogroup" aria-label="Virtual patient"></div>
+          <p class="patient-desc" id="patient-desc"></p>
+        </section>
+
+        <section class="player" id="player" aria-label="Playback">
+          <button class="btn-play" id="btn-play" type="button" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-play"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-pause"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg>
+            <span class="btn-play-label">Play</span>
+          </button>
+          <button class="btn-ghost" id="btn-restart" type="button" aria-label="Restart"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.2 4.5v5.2h5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Restart</span></button>
+          <div class="speed" role="radiogroup" aria-label="Playback speed">
+            <button type="button" role="radio" aria-checked="true" data-speed="1">1×</button>
+            <button type="button" role="radio" aria-checked="false" data-speed="2">2×</button>
+            <button type="button" role="radio" aria-checked="false" data-speed="4">4×</button>
+          </div>
+          <div class="scrub">
+            <label for="scrubber" class="sr-only">Treatment day</label>
+            <input type="range" id="scrubber" min="0" max="756" step="1" value="0" aria-valuetext="Day 0 of 189">
+          </div>
+          <div class="daybox" aria-hidden="true"><span class="day-label">Day</span> <span class="day-num" id="day-num">0</span><span class="day-of"> of 189</span></div>
+          <button class="btn-ghost" id="btn-end" type="button" aria-label="Skip to day 189"><span class="lbl">Skip to day 189</span><span class="lbl-short" aria-hidden="true">End</span></button>
+        </section>
+
+        <div class="panels" id="panels" aria-live="off"></div>
+        <div class="panels-foot">
+          <button class="btn-ghost" id="btn-add" type="button">+ Compare another strategy</button>
+          <p class="hidden-state-note">The curves show the simulator's hidden true state. The dosing strategies only receive available measurements: blood counts on clinic and lab days, and periodic scans.</p>
+        </div>
+        <div class="legend" id="panel-legend" aria-label="Chart legend"></div>
+
+        <section class="standings" aria-labelledby="standings-h">
+          <h2 id="standings-h">Where each strategy stands</h2>
+          <div class="table-wrap"><table class="data-table" id="standings"></table></div>
+          <p class="note">One simulated patient illustrates how a strategy behaves. The population results show how it performed across the held-out test cohort.</p>
+        </section>
+
+        <details class="disclosure" id="belief-panel">
+          <summary><span>What has OncoRL learned about this patient?</span><span class="sum-hint">Bayesian patient inference, visit by visit</span></summary>
+          <div class="disclosure-body" id="belief-body"></div>
+        </details>
+
+        <details class="disclosure" id="settings">
+          <summary><span>Advanced research settings</span><span class="sum-hint" id="settings-hint"></span></summary>
+          <div class="disclosure-body settings-grid">
+            <fieldset>
+              <legend>Neutrophil model</legend>
+              <div class="seg" id="set-anc"></div>
+              <p class="help">Four published models of how chemotherapy lowers neutrophil counts.</p>
+            </fieldset>
+            <fieldset>
+              <legend>Measurements</legend>
+              <div class="seg" id="set-noise"></div>
+              <p class="help" id="noise-help"></p>
+            </fieldset>
+            <fieldset>
+              <legend>Training seed</legend>
+              <div class="seg" id="set-seed"></div>
+              <p class="help">Each learned strategy was trained five times from different random starts. Seed 0 is simply the first. The dosing rules are not trained, so they have no seed.</p>
+            </fieldset>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ POPULATION RESULTS -->
+  <section class="view" id="view-results" role="tabpanel" aria-labelledby="tab-results" tabindex="-1" hidden>
+    <div class="wrap">
+      <div class="intro">
+        <h1>What happened across hundreds of simulated test cases?</h1>
+        <p class="lead">These results come from held-out simulated patients that were never used to train or tune any strategy.</p>
+      </div>
+      <div class="status" id="results-status" role="status" aria-live="polite">Loading the research results…</div>
+      <div id="results-body" hidden>
+        <div class="study-switch" role="radiogroup" aria-label="Study">
+          <button type="button" role="radio" aria-checked="true" data-study="s22"><strong>Our methods vs. baselines</strong><span>Final Bayesian LexTD3 study (S22)</span></button>
+          <button type="button" role="radio" aria-checked="false" data-study="s21"><strong>Against literature-inspired methods</strong><span>External benchmarking study (S21)</span></button>
+        </div>
+        <p class="study-context" id="study-context"></p>
+        <div id="study-body"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="why" aria-labelledby="why-h">
+      <h2 id="why-h" class="h-small">Why this research matters</h2>
+      <p>Neutropenia leaves cancer patients vulnerable to serious infections and can interrupt chemotherapy. Our research explores whether adaptive dosing can reduce this toxicity while preserving tumor control. The next step is improving that balance and validating the approach for real patients.</p>
+      <p class="note">For context, a historical US study of 41,779 hospitalized adult cancer patients with febrile neutropenia (neutropenia with fever) reported 9.5% inpatient mortality (<a href="https://pubmed.ncbi.nlm.nih.gov/16575919/" rel="noopener" target="_blank">Kuderer et al., 2006</a>). Our simulator measures severe neutropenia only. It does not model fever, infection, hospitalization or mortality, and this work does not show any reduction in them.</p>
+    </section>
+    <details class="disclosure refs" id="references">
+      <summary><span>References and research documents</span></summary>
+      <div class="disclosure-body" id="refs-body"></div>
+    </details>
+    <div class="credits">
+      <p><strong>Samer Ahmed and Akashdeep Madhusudhan</strong><br>Khoury College of Computer Sciences, Northeastern University<br>Faculty advisor: Prof. Yifan Hu</p>
+      <p class="links">
+        <a href="https://github.com/Samer-4/OncoRL/tree/research/bayesian-lexicographic-td3" rel="noopener" target="_blank">Research code (GitHub)</a>
+        <a href="https://github.com/Samer-4/OncoRL/blob/research/bayesian-lexicographic-td3/docs/research/bayes_lex_architecture.md" rel="noopener" target="_blank">Architecture</a>
+        <a href="https://github.com/Samer-4/OncoRL/blob/research/bayesian-lexicographic-td3/docs/research/bayes_lex_report.md" rel="noopener" target="_blank">Final research report</a>
+        <a href="https://github.com/Samer-4/OncoRL/blob/research/bayesian-lexicographic-td3/docs/research/external_benchmark_report.md" rel="noopener" target="_blank">External benchmarking report</a>
+      </p>
+      <p class="disclaimer">Simulation only. Not clinically validated or intended for treatment decisions.</p>
+    </div>
+  </div>
+</footer>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<noscript><p class="wrap">This demo needs JavaScript to replay the cached simulations.</p></noscript>
+</body>
+</html>
