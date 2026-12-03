@@ -86,7 +86,7 @@ python3 showcase/export_population.py
 python3 showcase/build_static_space.py
 python3 -m pytest -q showcase/tests
 python3 -m http.server 8766 --bind 127.0.0.1 --directory showcase/static_space               # preview
-showcase/.venv/bin/python showcase/dev/static_ui_check.py --url http://127.0.0.1:8766/ --out showcase/dev/screenshots_static
+showcase/.venv/bin/python showcase/dev/static_ui_check.py --url http://127.0.0.1:8766/ --out showcase/dev/screenshots_v2
 ```
 
 Exports are byte-reproducible (gzip mtime 0); `--tier` can be run separately, and `--manifest-only` rebuilds the

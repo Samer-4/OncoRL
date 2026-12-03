@@ -2,7 +2,7 @@
 """Browser check of the static OncoRL showcase (Playwright driving the installed Google Chrome).
 
     python3 -m http.server 8766 --bind 127.0.0.1 --directory showcase/static_space
-    showcase/.venv/bin/python showcase/dev/static_ui_check.py --url http://127.0.0.1:8766/ --out showcase/dev/screenshots_static
+    showcase/.venv/bin/python showcase/dev/static_ui_check.py --url http://127.0.0.1:8766/ --out showcase/dev/screenshots_v2
 
 Each check is printed as PASS/FAIL; the script exits non-zero on any failure. Expected day-189 numbers are computed
 here, in Python, from the same data files the page loads (manifest + shards), with the page's display rules.
@@ -311,6 +311,6 @@ def run(url: str, out: Path) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8766/")
-    ap.add_argument("--out", default="showcase/dev/screenshots_static")
+    ap.add_argument("--out", default="showcase/dev/screenshots_v2")
     a = ap.parse_args()
     run(a.url if a.url.endswith("/") else a.url + "/", Path(a.out))
