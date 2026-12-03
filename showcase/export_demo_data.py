@@ -87,6 +87,8 @@ V1_CACHE = "showcase/huggingface_space/data/demo_data.json.gz"  # the v1 export 
 SEEDS = (0, 1, 2, 3, 4)
 NOISE = ("clean", "medium")
 DEMO_COHORT, DEMO_INDEX, POOL, PER_STRATUM = "showcase_demo", 10, 60, 4
+USED_INDICES = set(range(10))  # research cohorts when the showcase cohort was registered (0-2 population, 3 audit, 4-6
+#                               offline, 7 dev, 8 confirmation, 9 posttrain); later research cohorts are 11 and 12
 RESEARCH_TEST_INDICES = {2: "ledger test (never built)", 11: "external_benchmark_test", 12: "bayes_lex_test"}
 STRATA = ("low", "intermediate", "high")
 REASON = {None: "given", "anc_below_threshold": "mandatory_hold", "below_min_dose": "requested_hold"}
@@ -976,7 +978,7 @@ def main() -> None:
     if not pids or any(p not in POLICIES for p in pids):
         raise SystemExit(f"choose policies from {list(POLICIES)} or a --tier")
     t0 = time.time()
-    if DEMO_INDEX in RESEARCH_TEST_INDICES or DEMO_INDEX in range(10):
+    if DEMO_INDEX in RESEARCH_TEST_INDICES or DEMO_INDEX in USED_INDICES:
         raise SystemExit("demo cohort index collides with a research cohort")
     exp = load_experiment(ROOT / CFG)
     ckpts = {pid: checkpoints(pid) for pid in pids}  # verified before any rollout

@@ -1,269 +1,316 @@
 #!/usr/bin/env python
-"""Browser check of the static showcase page (developer tool; not deployed).
+"""Browser check of the static OncoRL showcase (Playwright driving the installed Google Chrome).
 
-    showcase/.venv/bin/python showcase/dev/static_ui_check.py --url http://127.0.0.1:8766/ --out <dir>
+    python3 -m http.server 8766 --bind 127.0.0.1 --directory showcase/static_space
+    showcase/.venv/bin/python showcase/dev/static_ui_check.py --url http://127.0.0.1:8766/ --out showcase/dev/screenshots_static
 
-Drives the locally installed Google Chrome through Playwright. Checks:
-- **Load:** the page loads the cached data, and the disclaimer is visible.
-- **Overview:** it is the default tab. Its four charts carry the pre-rendered figure data. The summary text equals the
-  reference app's. The hover shows a "Day N" title. "Show variability" adds and removes the per-patient lines, and the
-  breakdown regroups.
-- **Race:** playback keeps all three panels on one clock, pause holds it, the day box scrubs, and restart works. The
-  patient and Advanced Research Settings selectors re-render every card, and day 189 shows the summaries. Leaving the
-  tab pauses playback.
-- **Phone:** at 390 px the page lays out at the phone's own width, and everything stacks.
-- **Console:** there are no errors.
-
-Exits non-zero on failure.
+Each check is printed as PASS/FAIL; the script exits non-zero on any failure. Expected day-189 numbers are computed
+here, in Python, from the same data files the page loads (manifest + shards), with the page's display rules.
 """
 
 from __future__ import annotations
 
 import argparse
-import html
+import gzip
 import json
-import re
+import math
 import sys
 import time
-from html.parser import HTMLParser
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-SHOWCASE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(SHOWCASE / "huggingface_space"))
-import app  # noqa: E402  (reference app: the expected texts)
-
-TRACES_OFF = [9, 11, 9, 9]
-TRACES_ON = [45, 47, 9, 45]
+RESULTS: list[tuple[str, bool, str]] = []
 
 
-class _Text(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.parts = []
-
-    def handle_data(self, d):
-        self.parts.append(d)
+def check(name: str, ok: bool, detail: str = "") -> None:
+    RESULTS.append((name, bool(ok), detail))
+    print(f"{'PASS' if ok else 'FAIL'}  {name}{('  ' + detail) if detail else ''}", flush=True)
 
 
-def text_of(markup: str) -> str:
-    p = _Text()
-    p.feed(markup)
-    return re.sub(r"\s+", " ", html.unescape("".join(p.parts))).strip()
+def trim(x: float, d: int = 2) -> str:
+    s = f"{x:.{d}f}"
+    return s.rstrip("0").rstrip(".") if "." in s else s
 
 
-def norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s).strip()
+def fetch(url: str, gz: bool = False):
+    raw = urllib.request.urlopen(url).read()
+    return json.loads(gzip.decompress(raw) if gz else raw)
 
 
-def days(page) -> list[int]:
-    out = []
-    for t in page.locator(".oc-day").all_inner_texts():
-        m = re.match(r"Day (\d+) / 189", t.strip())
-        out.append(int(m.group(1)) if m else -1)
-    return out
+def expected_row(ep: dict) -> list[str]:
+    o = ep["outcome"]
+    r = (1 + o["pct_change_d189"] / 100) * 100
+    rel = "<1%" if r < 0.5 else f"{math.floor(r + 0.5)}%"  # JavaScript Math.round
+    return [rel, trim(o["dsn_days"]), trim(o["longest_severe_run_days"]), str(o["n_doses"]),
+            str(o["forced_holds"] + o["requested_holds"]), str(math.floor(o["cum_dose"] + 0.5))]
 
 
-def wait_for(fn, pred, timeout=10.0):
+def js_state(pg) -> dict:
+    return pg.evaluate("""() => { const e = window.__oncorl && window.__oncorl.explorer; if (!e) return {panels: []};
+        return {day: e.day, j: e.j, playing: e.playing,
+        patient: e.patient, anc: e.anc, noise: e.noise, seed: e.seed,
+        panels: e.panels.map(p => ({pid: p.pid, state: p.state, j: p.m ? p.m.j : null}))}; }""")
+
+
+def wait_ready(pg, timeout=20.0) -> bool:
     t0 = time.time()
-    v = fn()
-    while time.time() - t0 < timeout and not pred(v):
-        time.sleep(0.2)
-        v = fn()
-    return v
+    while time.time() - t0 < timeout:
+        s = js_state(pg)
+        if s["panels"] and all(p["state"] in ("ready", "error", "unavailable") for p in s["panels"]) and \
+                pg.locator(".panel .tumour-svg, .panel .panel-unavail").count() >= len(s["panels"]):
+            return True
+        time.sleep(0.1)
+    return False
 
 
-def wait_days(page, pred, timeout=10.0):
-    return wait_for(lambda: days(page), lambda d: len(d) == 3 and pred(d), timeout)
+def table_rows(pg) -> list[list[str]]:
+    return pg.evaluate("""() => [...document.querySelectorAll('#standings tbody tr')].map(tr =>
+        [...tr.querySelectorAll('td')].slice(1).map(td => (td.childNodes[0] ? td.childNodes[0].textContent : '').trim()))""")
 
 
-def traces(page) -> list[int]:
-    return page.evaluate("[...document.querySelectorAll('.oc-pop-plot')].map(e => (e.data || []).length)")
-
-
-def set_day(page, value: int) -> None:
-    box = page.locator("#oc-day-num")
-    box.fill(str(value))
-    box.press("Enter")
-
-
-def phone_width(page) -> list[int]:
-    return page.evaluate("[window.innerWidth, document.documentElement.scrollWidth]")
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://127.0.0.1:8766/")
-    ap.add_argument("--out", default="showcase/dev/screenshots_static")
-    ap.add_argument("--timeout", type=float, default=90.0)
-    a = ap.parse_args()
-    out = Path(a.out)
+def run(url: str, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    fails, notes = [], []
-
-    def check(ok: bool, msg: str) -> None:
-        if not ok:
-            fails.append(msg)
-
+    man = fetch(url + "data/manifest.json")
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", headless=True)
-        page = browser.new_page(viewport={"width": 1440, "height": 900})
-        errors = []
-        page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        t0 = time.time()
-        page.goto(a.url, wait_until="domcontentloaded")
-        check(app.DISCLAIMER in norm(page.locator(".oc-disclaimer").inner_text()), "disclaimer missing at load")
-        page.wait_for_selector("body[data-ready=true]", timeout=a.timeout * 1000)
-        notes.append(f"page ready after {time.time() - t0:.1f}s")
-        # ---------------------------------------------------------------- overview
-        check(page.locator("#tab-overview").get_attribute("aria-selected") == "true", "overview is not the default tab")
-        t = wait_for(lambda: traces(page), lambda v: v == TRACES_OFF, 20)
-        notes.append(f"overview traces {t}")
-        check(t == TRACES_OFF, f"overview charts: {t}")
-        spec = json.loads((SHOWCASE / "static_space" / "data" / "overview.json").read_text())
-        for i, panel in enumerate(spec["panels"]):  # the drawn data is the pre-rendered reference figure
-            ys = page.evaluate(f"[...document.querySelectorAll('.oc-pop-plot')][{i}].data.map(d => d.y)")
-            check(ys == [d.get("y") for d in panel["figures"]["off"]["data"]], f"{panel['key']} figure data differ")
-        for sel, ref in ((".oc-pop-caption", app.pop_caption_html()), (".oc-pop-takeaway", app.takeaway_html()),
-                         (".oc-pop-summary", app.summary_html())):
-            got = norm(page.locator(sel).first.text_content())
-            check(got == text_of(ref), f"{sel} text differs from the reference app")
-        cap = page.locator(".oc-pop-caption").inner_text()
-        check("deliberately selected synthetic showcase cohort" in cap and "not the held-out test population" in cap,
-              "overview caption wording")
-        page.screenshot(path=str(out / "static_desktop_overview.png"), full_page=True)
-        plot = page.locator(".oc-pop-plot").first
-        plot.scroll_into_view_if_needed()
-        box = plot.bounding_box()
-        page.mouse.move(box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.5)
-        hover = wait_for(lambda: page.evaluate("(document.querySelector('.oc-pop-plot .hoverlayer') || {}).textContent || ''"),
-                         lambda s: "Day" in s, 5)
-        notes.append(f"hover: {hover[:110]}")
-        check("Day" in hover and all(s in hover for s in ("ANC rule", "TD3", "MATD3")), f"hover: {hover!r}")
-        page.locator(".oc-pop-col").first.screenshot(path=str(out / "static_desktop_overview_hover.png"))
-        page.mouse.move(5, 5)
-        page.locator("#oc-showvar").check()
-        t = wait_for(lambda: traces(page), lambda v: v == TRACES_ON, 10)
-        notes.append(f"variability on: traces {t}")
-        check(t == TRACES_ON, f"variability toggle: {t}")
-        page.locator(".oc-pop-grid").screenshot(path=str(out / "static_desktop_overview_variability.png"))
-        page.locator("#oc-showvar").uncheck()
-        check(wait_for(lambda: traces(page), lambda v: v == TRACES_OFF, 10) == TRACES_OFF, "variability toggle off")
-        page.locator("details.oc-acc > summary", has_text="Break the averages down").click()
-        page.locator('#oc-groupby input[value="patient"]').check()
-        n = wait_for(lambda: page.locator("#oc-breakdown tbody tr").count(), lambda v: v == 13, 5)
-        notes.append(f"breakdown by patient: {n} rows")
-        check(n == 13, f"breakdown rows {n}")
-        page.select_option("#oc-measure", "dsn_days")
-        got = norm(page.locator("#oc-breakdown").text_content())
-        check(got == text_of(app.breakdown_html("patient", "dsn_days")), "breakdown text differs from the reference app")
-        page.locator("#oc-breakdown").screenshot(path=str(out / "static_desktop_overview_breakdown.png"))
-        # ---------------------------------------------------------------- explore one patient
-        page.locator("#tab-patient").click()
-        d0 = wait_days(page, lambda d: d == [0, 0, 0])
-        notes.append(f"patient tab initial days {d0}")
-        check(d0 == [0, 0, 0], f"patient tab initial render {d0}")
-        widths = page.evaluate("[...document.querySelectorAll('.oc-col .oc-plot')].map(e => Math.round(e.getBoundingClientRect().width))")
-        notes.append(f"race chart widths {widths}")
-        check(len(widths) == 3 and min(widths) > 300, f"race charts not sized: {widths}")
-        page.screenshot(path=str(out / "static_desktop_patient_day0.png"), full_page=True)
-        page.locator("#oc-play").click()
-        d1 = wait_days(page, lambda d: d[0] >= 20 and len(set(d)) == 1, 20)
-        notes.append(f"after play {d1}")
-        check(d1[0] >= 20 and len(set(d1)) == 1, f"playback {d1}")
-        page.locator("#oc-pause").click()
-        time.sleep(1.2)
-        a1 = days(page)
+        b = p.chromium.launch(channel="chrome", headless=True)
+        # ================================================================== desktop
+        ctx = b.new_context(viewport={"width": 1440, "height": 900})
+        pg = ctx.new_page()
+        errors: list[str] = []
+        pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        pg.on("pageerror", lambda e: errors.append(str(e)))
+        pg.goto(url)
+        check("default view is the Patient Explorer", pg.get_attribute("#tab-explorer", "aria-selected") == "true")
+        check("panels load", wait_ready(pg))
+        s = js_state(pg)
+        check("Bayesian LexTD3 is displayed first", s["panels"][0]["pid"] == "blx" and s["panels"][0]["state"] == "ready"
+              and pg.locator(".panel.p-blx").count() == 1 and "Bayesian LexTD3" in pg.locator(".panel").first.inner_text())
+        check("default comparison is BLX, LexTD3, optimized rule", [q["pid"] for q in s["panels"]] == ["blx", "lxn", "rule_opt"])
+        check("default patient follows the manifest rule", s["patient"] == man["default_patient"]["id"],
+              f"{s['patient']} ({man['default_patient']['rule'][:60]}...)")
+        check("default settings: Hansson 2010, medium noise, seed 0", (s["anc"], s["noise"], s["seed"]) == ("hansson_2010", "medium", "0"))
+        pg.screenshot(path=str(out / "1_desktop_initial.png"), full_page=True)
+        # ---- playback
+        pg.click("#btn-play")
         time.sleep(1.5)
-        a2 = days(page)
-        notes.append(f"paused {a1} -> {a2}")
-        check(a1 == a2 and len(set(a2)) == 1, f"pause {a1} -> {a2}")
-        set_day(page, 100)
-        check(wait_days(page, lambda d: d == [100, 100, 100]) == [100, 100, 100], "scrub to 100")
-        set_day(page, 189)
-        wait_days(page, lambda d: d == [189, 189, 189])
-        finals, banner = page.locator(".oc-final").count(), page.locator(".oc-banner-final").count()
-        notes.append(f"final summaries {finals}, banner {banner}")
-        check(finals == 3 and banner == 1, f"final summary {finals}/{banner}")
-        page.screenshot(path=str(out / "static_desktop_patient_day189.png"), full_page=True)
-        before = page.locator(".oc-final").all_inner_texts()
-        page.select_option("#oc-patient", "P09")
-        after = wait_for(lambda: page.locator(".oc-final").all_inner_texts(), lambda v: v != before, 5)
-        changed = sum(x != y for x, y in zip(before, after))
-        notes.append(f"patient change re-rendered {changed}/3 cards")
-        check(changed == 3, f"patient selector {changed}/3")
-        page.locator("details.oc-advanced > summary").click()
-        page.select_option("#oc-patient", "P07")
-        before = page.locator(".oc-final").all_inner_texts()
-        page.select_option("#oc-anc", "ozawa_2007")
-        strip = wait_for(lambda: page.locator(".oc-patient").inner_text(), lambda s: "Ozawa 2007" in s, 5)
-        after = wait_for(lambda: page.locator(".oc-final").all_inner_texts(), lambda v: v != before, 5)
-        changed = sum(x != y for x, y in zip(before, after))
-        notes.append(f"advanced settings: ANC model change re-rendered {changed}/3 cards")
-        check("Ozawa 2007" in strip and changed == 3, f"ANC selector {changed}/3")
-        page.select_option("#oc-noise", "medium")
-        check("noisy labs" in wait_for(lambda: page.locator(".oc-patient").inner_text(), lambda s: "noisy" in s, 5),
-              "lab selector")
-        page.select_option("#oc-noise", "clean")
-        page.select_option("#oc-seed", "3")
-        kind = wait_for(lambda: page.locator(".oc-card-kind").all_inner_texts(), lambda v: "seed 3" in " ".join(v), 5)
-        check(sum("seed 3" in k for k in kind) == 2, f"seed selector: {kind}")
-        page.select_option("#oc-seed", "0")
-        set_day(page, 86)
-        wait_days(page, lambda d: d == [86, 86, 86])
-        time.sleep(0.4)
-        page.screenshot(path=str(out / "static_desktop_patient_P07_ozawa_day86.png"), full_page=True)
-        page.locator("#oc-restart").click()
-        d3 = wait_days(page, lambda d: 0 < d[0] < 60 and len(set(d)) == 1, 10)
-        notes.append(f"restart {d3}")
-        check(0 < d3[0] < 60 and len(set(d3)) == 1, f"restart {d3}")
-        page.locator("#tab-overview").click()
-        time.sleep(2.0)
-        page.locator("#tab-patient").click()
-        b1 = wait_days(page, lambda d: d[0] > 0)
-        time.sleep(1.5)
-        b2 = days(page)
-        notes.append(f"after leaving the tab {b1} -> {b2}")
-        check(b1 == b2, f"playback continued after leaving the tab {b1} -> {b2}")
-        # ---------------------------------------------------------------- phone
-        m = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True)
-        m.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
-        m.goto(a.url, wait_until="domcontentloaded")
-        m.wait_for_selector("body[data-ready=true]", timeout=a.timeout * 1000)
-        wait_for(lambda: traces(m), lambda v: v == TRACES_OFF, 20)
+        s = js_state(pg)
+        check("playback advances", s["playing"] and s["day"] > 8, f"day {s['day']:.1f} after 1.5 s")
+        check("all panels on the same simulated day", len({q["j"] for q in s["panels"]}) == 1 and s["panels"][0]["j"] == s["j"])
+        pg.click("#btn-play")
+        d0 = js_state(pg)["day"]
+        time.sleep(0.6)
+        s = js_state(pg)
+        check("pause holds the day", not s["playing"] and abs(s["day"] - d0) < 1e-9)
+        check("button offers Resume when paused mid-course", "Resume" in pg.inner_text("#btn-play"))
+        for _ in range(9):
+            pg.click("#btn-play")
+        assert js_state(pg)["playing"]
+        d1 = js_state(pg)["day"]
+        time.sleep(1.0)
+        rate = js_state(pg)["day"] - d1
+        check("rapid play/pause leaves one animation loop", 6.0 < rate < 14.0, f"{rate:.1f} days/s at 1x (expected about 10.5)")
+        pg.click('.speed button[data-speed="4"]')
+        d1 = js_state(pg)["day"]
         time.sleep(0.8)
-        w = phone_width(m)
-        notes.append(f"mobile overview layout/scroll width {w}")
-        check(w == [390, 390], f"mobile overview width {w}")
-        for sel in (".oc-sum-tile", ".oc-pop-col"):
-            lefts = m.evaluate(f"[...document.querySelectorAll('{sel}')].map(e => Math.round(e.getBoundingClientRect().left))")
-            check(len(lefts) == 4 and len(set(lefts)) == 1, f"{sel} not stacked: {lefts}")
-        m.screenshot(path=str(out / "static_mobile_overview.png"), full_page=True)
-        m.screenshot(path=str(out / "static_mobile_overview_top.png"))
-        m.locator(".oc-pop-grid").scroll_into_view_if_needed()
-        m.screenshot(path=str(out / "static_mobile_overview_charts.png"))
-        m.locator("#tab-patient").click()
-        wait_days(m, lambda d: d == [0, 0, 0])
-        set_day(m, 120)
-        wait_days(m, lambda d: d == [120, 120, 120])
-        time.sleep(0.5)
-        w = phone_width(m)
-        notes.append(f"mobile patient tab layout/scroll width {w}")
-        check(w == [390, 390], f"mobile patient width {w}")
-        cols = m.evaluate("[...document.querySelectorAll('.oc-col')].map(e => Math.round(e.getBoundingClientRect().left))")
-        check(len(set(cols)) == 1, f"cards not stacked: {cols}")
-        m.screenshot(path=str(out / "static_mobile_patient_day120.png"), full_page=True)
-        notes.append(f"console errors: {len(errors)}")
-        check(not errors, f"console errors: {errors[:3]}")
-        browser.close()
-    print("\n".join(notes))
-    if fails:
-        print("FAIL:\n  " + "\n  ".join(fails))
+        rate4 = (js_state(pg)["day"] - d1) / 0.8
+        check("4x speed", 30 < rate4 < 50 or js_state(pg)["day"] >= 189, f"{rate4:.1f} days/s")
+        pg.click('.speed button[data-speed="1"]')
+        pg.click("#btn-play") if js_state(pg)["playing"] else None
+        pg.click("#btn-restart")
+        s = js_state(pg)
+        check("restart returns to day 0", s["day"] == 0 and not s["playing"] and pg.inner_text("#day-num") == "0")
+        pg.fill("#scrubber", "100")
+        pg.dispatch_event("#scrubber", "input")
+        s = js_state(pg)
+        check("scrubber moves every panel", s["j"] == 400 and all(q["j"] == 400 for q in s["panels"]), f"j={s['j']}")
+        pg.click("#btn-play")
+        time.sleep(0.9)
+        pg.click("#btn-play")
+        pg.screenshot(path=str(out / "2_desktop_midway.png"), full_page=True)
+        # ---- day 189 equals the outcome records
+        pg.click("#btn-end")
+        time.sleep(0.2)
+        s = js_state(pg)
+        rows = table_rows(pg)
+        ok, det = s["j"] == 756, []
+        for i, q in enumerate(s["panels"]):
+            seed = s["seed"] if man["policies"][q["pid"]]["seeded"] else "-"
+            sh = fetch(url + "data/" + man["policies"][q["pid"]]["shards"][f"{s['anc']}|{s['noise']}"]["file"], gz=True)
+            ep = sh["episodes"][f"{s['patient']}|{s['anc']}|{s['noise']}|{q['pid']}|{seed}"]
+            exp = expected_row(ep)
+            if rows[i] != exp:
+                ok = False
+                det.append(f"{q['pid']}: table {rows[i]} != outcome {exp}")
+            panel = pg.locator(".panel").nth(i)
+            meter = panel.locator(".meter-val").inner_text()
+            stats = panel.locator(".stats b").all_inner_texts()
+            if trim(ep["outcome"]["dsn_days"]) not in meter or stats != [exp[3], exp[4], exp[5]] or \
+                    panel.locator(".tumour-read .big").inner_text().split()[0] != exp[0]:
+                ok = False
+                det.append(f"{q['pid']}: panel {meter} {stats} disagrees with the table")
+        check("day 189: table and panels equal the environment outcome records", ok, "; ".join(det))
+        pg.screenshot(path=str(out / "3_desktop_final.png"), full_page=True)
+        # ---- patient switch
+        pg.click('.chip[data-id="P05"]')
+        wait_ready(pg)
+        s = js_state(pg)
+        check("patient switch resets the timeline", s["patient"] == "P05" and s["day"] == 0 and "P05." in pg.inner_text("#patient-desc"))
+        # ---- strategy switch keeps the day
+        pg.fill("#scrubber", "60")
+        pg.dispatch_event("#scrubber", "input")
+        pg.locator(".panel").nth(1).locator("select").select_option("td3n")
+        wait_ready(pg)
+        s = js_state(pg)
+        check("strategy switch keeps a synchronized day", s["panels"][1]["pid"] == "td3n" and s["j"] == 240 and
+              all(q["j"] == 240 for q in s["panels"]) and "Noise-trained TD3" in pg.locator(".panel").nth(1).inner_text())
+        groups = pg.evaluate("[...document.querySelector('.panel select').querySelectorAll('optgroup')].map(g => g.label)")
+        check("strategy menu groups", groups == [g for g in ["Our methods", "Baselines", "Literature-inspired adaptations",
+                                                             "Earlier research agents"] if g in groups] and len(groups) >= 2, str(groups))
+        # ---- add a strategy, then advanced settings
+        pg.click("#btn-add")
+        wait_ready(pg)
+        check("a fourth strategy can be added", len(js_state(pg)["panels"]) == 4)
+        pg.click("#settings > summary")
+        pg.click('#set-anc button[data-v="friberg_2002"]')
+        pg.click('#set-noise button[data-v="clean"]')
+        pg.click('#set-seed button[data-v="3"]')
+        wait_ready(pg)
+        s = js_state(pg)
+        subs = pg.evaluate("[...document.querySelectorAll('#standings tbody td:first-child .sub')].map(e => e.textContent)")
+        check("advanced settings reload every panel", (s["anc"], s["noise"], s["seed"]) == ("friberg_2002", "clean", "3")
+              and s["day"] == 0 and all(q["state"] == "ready" for q in s["panels"]), str(subs))
+        check("deterministic rule shows no seed; learned show seed 3", "deterministic" in subs and "seed 3" in subs)
+        # ---- Bayesian insight panel
+        pg.click("#belief-panel > summary")
+        time.sleep(0.4)
+        txt = pg.inner_text("#belief-body")
+        check("Bayesian insight panel at the first visit", "Visit on day 0" in txt and "Predicted severe days" in txt)
+        pg.fill("#scrubber", "100")
+        pg.dispatch_event("#scrubber", "input")
+        time.sleep(0.3)
+        txt = pg.inner_text("#belief-body")
+        vday = float(txt.split("Visit on day ")[1].split(".")[0])
+        check("belief shows the latest visit on or before the current day (no future data)", vday <= 100, f"visit day {vday}")
+        # ---- keyboard: Space toggles playback when focus is not on a control
+        pg.evaluate("document.activeElement && document.activeElement.blur()")
+        pg.keyboard.press("Space")
+        time.sleep(0.3)
+        st1 = js_state(pg)["playing"]
+        pg.keyboard.press("Space")
+        check("Space toggles playback", st1 and not js_state(pg)["playing"])
+        # ---- leaving the tab pauses
+        pg.click("#btn-play")
+        pg.click("#tab-results")
+        time.sleep(0.2)
+        check("leaving the Patient Explorer pauses playback", not js_state(pg)["playing"])
+        # ================================================================== population
+        pg.wait_for_selector("#study-body svg .pt", timeout=10000)
+        time.sleep(0.6)
+        npts = pg.locator(".pop-card").first.locator("svg g.pt[data-id]").count()
+        check("S22 scatter shows the six arms", npts == 6, str(npts))
+        nci = pg.locator(".pop-card").first.locator("svg line").count()
+        pg.locator(".pop-card").first.locator("label.toggle").nth(0).click()
+        time.sleep(0.3)
+        check("95% interval toggle draws intervals", pg.locator(".pop-card").first.locator("svg line").count() > nci + 30)
+        pg.locator(".pop-card").first.locator("label.toggle").nth(1).click()
+        time.sleep(0.3)
+        check("rule frontier toggle draws the frontier points", pg.locator(".pop-card").first.locator("svg circle[r='2.6']").count() == 23)
+        pg.evaluate("document.querySelector('g.pt[data-id=\"BLX\"]').scrollIntoView({block: 'center'})")
+        bb = pg.locator('g.pt[data-id="BLX"] circle[r="15"]').first.bounding_box()
+        pg.mouse.move(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2)
+        time.sleep(0.15)
+        tip = pg.inner_text("#tooltip") if pg.is_visible("#tooltip") else ""
+        check("hover tooltip", "Bayesian LexTD3" in tip and "0.251" in tip and "7.55%" in tip, tip.replace("\n", " | ")[:120])
+        pg.mouse.move(5, 5)
+        pg.evaluate("document.querySelector('g.pt[data-id=\"RULE\"]').focus()")
+        time.sleep(0.15)
+        tip = pg.inner_text("#tooltip") if pg.is_visible("#tooltip") else ""
+        check("keyboard-focus tooltip", "Optimized dosing rule" in tip and "Deterministic" in tip)
+        pg.screenshot(path=str(out / "4_desktop_s22.png"), full_page=True)
+        pg.click('.study-switch [data-study="s21"]')
+        time.sleep(0.6)
+        card = pg.locator(".pop-card").first
+        check("S21 view shows eight arms", card.locator("svg g.pt[data-id]").count() == 8)
+        check("S21 frontier toggle is disabled", card.locator("label.toggle input").nth(1).is_disabled())
+        y0 = pg.evaluate("""() => { const s = document.querySelector('.pop-card svg'); const t = [...s.querySelectorAll('text')].find(t => t.textContent.startsWith('No net change'));
+             const g = s.querySelector('g.pt[data-id="MCTS_G"] circle:last-of-type'); return [ +t.getAttribute('y') + 6, +g.getAttribute('cy') ]; }""")
+        check("negative tumor control is plotted below zero (not clamped)", y0[1] > y0[0], str(y0))
+        check("S21 headline is exploratory and limited", "exploratory" in pg.inner_text("#study-body") and
+              "not established" in pg.inner_text("#study-body"))
+        pg.screenshot(path=str(out / "5_desktop_s21.png"), full_page=True)
+        check("no console errors (desktop)", not errors, "; ".join(errors[:3]))
+        ctx.close()
+        # ================================================================== failure modes
+        ctx = b.new_context(viewport={"width": 1280, "height": 900})
+        pg = ctx.new_page()
+        pg.route("**/data/episodes/lxn/**", lambda r: r.fulfill(status=404, body="missing"))
+        pg.route("**/data/episodes/rule_opt/**", lambda r: r.fulfill(status=200, body=b"\x1f\x8b corrupted"))
+        pg.goto(url)
+        wait_ready(pg)
+        s = js_state(pg)
+        texts = pg.locator(".panel").all_inner_texts()
+        check("a missing shard shows an explicit message, other panels still render",
+              s["panels"][0]["state"] == "ready" and s["panels"][1]["state"] == "error" and "could not be loaded" in texts[1])
+        check("a corrupted shard fails the integrity check and is not drawn",
+              s["panels"][2]["state"] == "error" and "integrity check" in texts[2] and pg.locator(".panel").nth(2).locator("svg.chart").count() == 0)
+        ctx.close()
+        ctx = b.new_context(viewport={"width": 1280, "height": 900})
+        pg = ctx.new_page()
+        perr: list[str] = []
+        pg.on("pageerror", lambda e: perr.append(str(e)))
+        pg.route("**/data/manifest.json", lambda r: r.fulfill(status=404, body="missing"))
+        pg.goto(url)
+        time.sleep(1.5)
+        st = pg.inner_text("#explorer-status")
+        check("without patient data: clear message and no fabricated curves",
+              "could not be loaded" in st and pg.locator(".panel svg").count() == 0)
+        check("population results work without the patient data", pg.get_attribute("#tab-results", "aria-selected") == "true"
+              and pg.locator(".pop-card svg g.pt").count() > 0 and not perr)
+        ctx.close()
+        # ================================================================== phone
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        pg = ctx.new_page()
+        errors = []
+        pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        pg.goto(url)
+        wait_ready(pg)
+        dims = pg.evaluate("[innerWidth, document.documentElement.scrollWidth]")
+        check("phone: no horizontal page overflow (explorer)", dims[0] == 390 and dims[1] <= 390, str(dims))
+        widths = pg.evaluate("[...document.querySelectorAll('.panel')].map(p => Math.round(p.getBoundingClientRect().width))")
+        check("phone: panels stack at full width", all(w > 330 for w in widths), str(widths))
+        tgt = pg.evaluate("""() => [...document.querySelectorAll('#btn-play, #btn-restart, #btn-end, .speed button, .chip')]
+            .map(e => e.getBoundingClientRect()).filter(r => r.width > 0).map(r => Math.min(r.width, r.height))""")
+        check("phone: touch targets at least 40 px", min(tgt) >= 40, f"min {min(tgt):.0f}px")
+        pg.tap("#btn-play")
+        time.sleep(1.2)
+        pg.tap("#btn-play")
+        pg.screenshot(path=str(out / "6_mobile_explorer.png"), full_page=True)
+        pg.tap("#tab-results")
+        pg.wait_for_selector("#study-body svg .pt")
+        time.sleep(0.6)
+        dims = pg.evaluate("[innerWidth, document.documentElement.scrollWidth]")
+        check("phone: no horizontal page overflow (results)", dims[1] <= 390, str(dims))
+        pg.evaluate("document.querySelector('g.pt[data-id=\"BLX\"]').scrollIntoView({block: 'center'})")
+        bb = pg.locator('g.pt[data-id="BLX"] circle[r="15"]').first.bounding_box()
+        pg.touchscreen.tap(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2)
+        time.sleep(0.15)
+        check("phone: tap shows a tooltip", pg.is_visible("#tooltip") and "Bayesian LexTD3" in pg.inner_text("#tooltip"))
+        pg.screenshot(path=str(out / "7_mobile_results.png"), full_page=True)
+        check("no console errors (phone)", not errors, "; ".join(errors[:3]))
+        ctx.close()
+        b.close()
+    n_fail = sum(not ok for _, ok, _ in RESULTS)
+    print(f"\n{len(RESULTS) - n_fail}/{len(RESULTS)} checks passed; screenshots in {out}")
+    (out / "ui_check_results.json").write_text(json.dumps([{"check": n, "pass": ok, "detail": d} for n, ok, d in RESULTS], indent=1))
+    if n_fail:
         sys.exit(1)
-    print("STATIC UI CHECK PASSED")
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--url", default="http://127.0.0.1:8766/")
+    ap.add_argument("--out", default="showcase/dev/screenshots_static")
+    a = ap.parse_args()
+    run(a.url if a.url.endswith("/") else a.url + "/", Path(a.out))

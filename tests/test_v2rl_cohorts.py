@@ -195,11 +195,17 @@ def test_research_cohorts_equal_the_defining_scripts():
 def test_showcase_pool_equals_the_first_60_valid_draws():
     """export_demo_data pools the first 60 draws valid under every ANC model (ozawa circ0 5.0): none was excluded,
     so the pool is patients 0-59, and the exported demo patients are among them."""
-    prov = json.loads((ROOT / "showcase/static_space/data/provenance.json").read_text())["provenance"]["patients"]
+    v1 = json.loads((ROOT / "showcase/huggingface_space/data/provenance.json").read_text())["provenance"]["patients"]
+    sh = json.loads((ROOT / "showcase/data/patients.json").read_text())  # the 2026-12-03 export's patient record
+    v2 = {"excluded_draws": sh["label_meta"]["pool"]["excluded_draws"], "cohort": sh["cohort"]["name"],
+          "cohort_index": sh["cohort"]["index"], "master_seed": sh["cohort"]["master_seed"],
+          "indices": [p["index"] for p in sh["patients"]]}
     c = C.draw_validated(10, "showcase_demo", 60)
-    assert c.excluded == () and len(c.patients) == 60 and prov["excluded_draws"] == []
-    assert (prov["cohort"], prov["cohort_index"], prov["master_seed"]) == ("showcase_demo", 10, C.LEDGER_MASTER_SEED)
-    assert set(prov["indices"]) <= {i for i, _ in c.draws}
+    for prov in (v1, v2):
+        assert c.excluded == () and len(c.patients) == 60 and prov["excluded_draws"] == []
+        assert (prov["cohort"], prov["cohort_index"], prov["master_seed"]) == ("showcase_demo", 10, C.LEDGER_MASTER_SEED)
+        assert set(prov["indices"]) <= {i for i, _ in c.draws}
+    assert v1["indices"] == v2["indices"]
     assert ANC_SETS == tuple(pop.ANC_PARAMETER_SETS)
     assert load_experiment(ROOT / "configs/v2rl/pilot.yaml").env.ozawa_circ0 == C.VALIDATION_CIRC0
 
