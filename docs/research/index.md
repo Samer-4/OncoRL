@@ -252,6 +252,10 @@ The canonical TD3 arm used by every later study (A1, `results/v2rl/pilot/td3_cle
 - **What it is:** an educational "dosing race" between the tuned titration rule, TD3 with the structured critic and
   coordinated MATD3, on 12 synthetic patients deliberately selected from cohort 10. Its averages are **not** a
   performance estimate (`showcase/huggingface_space/README.md`, Limitations).
+- **2026-12-03 rebuild** (branch `showcase/bayesian-lextd3-demo`): the same 12 patients replayed under the frozen S22
+  checkpoints (Bayesian LexTD3, LexTD3, Bayesian/noise-trained/clean-trained TD3, the optimized rule), the S21
+  adaptations and the v1 agents, with the population view taken from the frozen S22 and S21 tables. Still a
+  demonstration, not evidence ([`showcase/README.md`](../../showcase/README.md)).
 
 ### S16 · ANC-first formulations
 

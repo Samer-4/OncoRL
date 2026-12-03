@@ -25,7 +25,7 @@ partially observable sequential decision problem, which is the setting reinforce
 | **RL methods** | TD3; multi-agent MATD3 with oncology and toxicity actors (hard-min, sequential and bounded coordination); structured dose-effect critics; Lagrangian constraint handling |
 | **Comparators** | fixed doses, label-inspired rules, and ANC-guided titration rules tuned on training patients |
 | **Evidence standard** | five seeds per arm; identical synthetic patients for every policy; pre-registered gates; from the engineering audit onward, a difference is called only when both a bootstrap and a seed-level interval exclude zero |
-| **Showcase** | [**interactive dosing race on Hugging Face**](https://huggingface.co/spaces/Samer17/OncoRL-Chemotherapy-Dosing): three strategies treat the same synthetic patients |
+| **Showcase** | [**interactive demo on Hugging Face**](https://huggingface.co/spaces/Samer17/OncoRL-Chemotherapy-Dosing): replay Bayesian LexTD3 and other frozen strategies on the same synthetic patient, plus the held-out S22 and S21 results (rebuild on branch `showcase/bayesian-lextd3-demo`; see [showcase/README.md](showcase/README.md)) |
 
 ## What the experiments showed
 
@@ -181,7 +181,7 @@ scripts/      training, evaluation, gates, diagnostics and report scripts for ev
 results/      summaries, figures and gate records (large artifacts listed in ARTIFACTS.sha256)
 artifacts/    bundles.json: versioned artifact-bundle registry (no bundles published yet)
 docs/         guides, research index, errata, integrity records and the historical study reports
-showcase/     Hugging Face showcase: data export, reference app, static site
+showcase/     Hugging Face showcase: data export, static front end and build, tests
 tests/        unit, golden-regression, integrity and end-to-end tests
 ```
 
@@ -294,4 +294,4 @@ yet published, and the repository has no licence yet (see below).
 Northeastern University CS5180 research project. A teammate contributed research on the multi-agent architecture.
 
 **No licence has been chosen for this repository yet**, so default copyright applies. The showcase app code in
-`showcase/huggingface_space/` has its own MIT licence file.
+`showcase/huggingface_space/` and `showcase/static_src/` has its own MIT licence file.
