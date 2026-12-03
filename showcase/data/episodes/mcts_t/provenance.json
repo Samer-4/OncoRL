@@ -1,0 +1,294 @@
+{
+ "policy": "mcts_t",
+ "meta": {
+  "tier": "external",
+  "category": "literature",
+  "study": "S21",
+  "arm": "MCTS_T",
+  "seeded": false,
+  "bayes": false,
+  "label": "Bayesian tree search (common objective)",
+  "tagline": "Adapted from Maier et al. 2021, reduced planning budget.",
+  "kind": "Bayesian data assimilation + MCTS, common objective (adapted; reduced budget)"
+ },
+ "exported_at": "2026-12-03T19:10:45+00:00",
+ "git_head": "030d0a58a4c64063b8e5f1b009c60d654e869f82",
+ "git_branch": "showcase/bayesian-lextd3-demo",
+ "git_dirty": false,
+ "export_script_sha256": "408590c792871787491141a347c53c183832cccec1253b30a02eed8bd0f4ce4a",
+ "patients_sha256": "cbecb850697d55b3df1efe86eae096c4508707cd56b60c4c384977354cab4529",
+ "cohort": {
+  "generator": "oncorl.pmx.population.draw_patient",
+  "master_seed": 20261112,
+  "name": "showcase_demo",
+  "index": 10
+ },
+ "simulator": {
+  "environment": "oncorl.v2rl.env.DosingEnv (unchanged)",
+  "config": "configs/v2rl/pilot.yaml",
+  "config_sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859",
+  "interval_days": 0.25,
+  "evaluation_day": 189.0,
+  "horizon_days": 168.0,
+  "cycle_days": 21.0,
+  "hold_days": 7.0,
+  "max_dose_mg_m2": 100.0,
+  "min_administered_dose_mg_m2": 5.0,
+  "mandatory_hold_anc": 1.5,
+  "severe_anc": 0.5,
+  "kappa_days": 10.0,
+  "lab_days_after_visit": [
+   7.0,
+   14.0
+  ],
+  "ozawa_circ0": 5.0,
+  "anc_models": [
+   "hansson_2010",
+   "friberg_2002",
+   "kloft_2006",
+   "ozawa_2007"
+  ],
+  "noise": {
+   "levels": [
+    "clean",
+    "medium"
+   ],
+   "master_seed": 7000001,
+   "replicate": 0
+  }
+ },
+ "checkpoints": {
+  "-": {
+   "spec": {
+    "arm": "MCTS_T",
+    "kind": "mcts",
+    "params": {
+     "n_sim": 400,
+     "offline_episodes": 100000,
+     "c_mult": 30.0,
+     "eps": 0.1,
+     "budget": 10.0,
+     "objective": "tc",
+     "mu": 0.05
+    },
+    "seed": 0,
+    "group": "MCTS_T"
+   },
+   "artifacts": {
+    "results/studies/external_benchmark/mcts/offline_tc_mu0.05_100000.pkl": "9fee42a3f6a8d43d00ba8f32a331129c97c0969590a80717369469f2cd012d1a"
+   }
+  },
+  "_choices": {
+   "path": "results/studies/external_benchmark/stage2/choices.json",
+   "sha256": "a55bd438f249dba3a4cdb8032070e73909bd35f9da51762b6e78f03ccd3b9c54"
+  }
+ },
+ "verification": {
+  "sources": [
+   "results/studies/external_benchmark/eval/MCTS_T/heldout_medium/seed_0"
+  ],
+  "episodes": 2,
+  "outcome_values": 16,
+  "visit_values": 210,
+  "note": "S21 held-out cohort 11 episodes re-run as a loader reproduction check only; showcase patients are never selected from any research cohort"
+ },
+ "validation": {
+  "episodes": 96,
+  "errors": 0,
+  "checks": "_validate (outcome re-derivation, doses, holds, spacing, labs, scans, finite trace) + severe-interval sums + identical baselines across strategies"
+ },
+ "shards": {
+  "friberg_2002|clean": {
+   "file": "episodes/mcts_t/friberg_2002__clean.json.gz",
+   "sha256": "cd056dde345360c33de42e11b14398fc2b807597ddd73e63ae2825eb1d073661",
+   "bytes": 50491,
+   "raw_bytes": 145582,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "friberg_2002|medium": {
+   "file": "episodes/mcts_t/friberg_2002__medium.json.gz",
+   "sha256": "635e4fe4703194a348a7efe936ff9ac4a784a5b9e7eee384c4ec745b72c23d3f",
+   "bytes": 50889,
+   "raw_bytes": 144488,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|clean": {
+   "file": "episodes/mcts_t/hansson_2010__clean.json.gz",
+   "sha256": "f624aeebe332583bb6c8681102e31d70ab3b87b41ebb2572aa88564d4c62d8e5",
+   "bytes": 51974,
+   "raw_bytes": 145196,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|medium": {
+   "file": "episodes/mcts_t/hansson_2010__medium.json.gz",
+   "sha256": "bc0008deddbee47e7e7f3b86c72b8b4e6c93af203cc4fbfc0c822b4bb214081e",
+   "bytes": 51937,
+   "raw_bytes": 144531,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|clean": {
+   "file": "episodes/mcts_t/kloft_2006__clean.json.gz",
+   "sha256": "b9e52260bc592f4a7f570a9c1fd8c66d0f16901bacaa07fbe442f1f20c6ac00a",
+   "bytes": 51072,
+   "raw_bytes": 145614,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|medium": {
+   "file": "episodes/mcts_t/kloft_2006__medium.json.gz",
+   "sha256": "70dc4a6f0071ad96602621f2f5a597ee2e828c8138a11f6d9a8160df05467bf0",
+   "bytes": 51413,
+   "raw_bytes": 145660,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|clean": {
+   "file": "episodes/mcts_t/ozawa_2007__clean.json.gz",
+   "sha256": "1ec942b0e8dcfb5790c5cc5d08dcf0ca3b67521d9a79dc7df5e8eb15766774a4",
+   "bytes": 51759,
+   "raw_bytes": 144512,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|medium": {
+   "file": "episodes/mcts_t/ozawa_2007__medium.json.gz",
+   "sha256": "427e9e348ce47564892035b5a5db430eccb83ab60a93adbb19c41519afe0713b",
+   "bytes": 52850,
+   "raw_bytes": 145372,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  }
+ }
+}

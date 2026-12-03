@@ -1,0 +1,292 @@
+{
+ "policy": "oc_nn",
+ "meta": {
+  "tier": "external",
+  "category": "literature",
+  "study": "S21",
+  "arm": "OC_NN",
+  "seeded": false,
+  "bayes": false,
+  "label": "Nearest-neighbor optimal control",
+  "tagline": "Adapted from Eastman et al. 2021.",
+  "kind": "nearest-neighbour trajectory optimal control (adapted)"
+ },
+ "exported_at": "2026-12-03T19:10:44+00:00",
+ "git_head": "030d0a58a4c64063b8e5f1b009c60d654e869f82",
+ "git_branch": "showcase/bayesian-lextd3-demo",
+ "git_dirty": false,
+ "export_script_sha256": "408590c792871787491141a347c53c183832cccec1253b30a02eed8bd0f4ce4a",
+ "patients_sha256": "cbecb850697d55b3df1efe86eae096c4508707cd56b60c4c384977354cab4529",
+ "cohort": {
+  "generator": "oncorl.pmx.population.draw_patient",
+  "master_seed": 20261112,
+  "name": "showcase_demo",
+  "index": 10
+ },
+ "simulator": {
+  "environment": "oncorl.v2rl.env.DosingEnv (unchanged)",
+  "config": "configs/v2rl/pilot.yaml",
+  "config_sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859",
+  "interval_days": 0.25,
+  "evaluation_day": 189.0,
+  "horizon_days": 168.0,
+  "cycle_days": 21.0,
+  "hold_days": 7.0,
+  "max_dose_mg_m2": 100.0,
+  "min_administered_dose_mg_m2": 5.0,
+  "mandatory_hold_anc": 1.5,
+  "severe_anc": 0.5,
+  "kappa_days": 10.0,
+  "lab_days_after_visit": [
+   7.0,
+   14.0
+  ],
+  "ozawa_circ0": 5.0,
+  "anc_models": [
+   "hansson_2010",
+   "friberg_2002",
+   "kloft_2006",
+   "ozawa_2007"
+  ],
+  "noise": {
+   "levels": [
+    "clean",
+    "medium"
+   ],
+   "master_seed": 7000001,
+   "replicate": 0
+  }
+ },
+ "checkpoints": {
+  "-": {
+   "spec": {
+    "arm": "OC_NN",
+    "kind": "ocmpc",
+    "params": {
+     "variant": "ntnoc",
+     "start": 200,
+     "n_patients": 250,
+     "budget": 10.0,
+     "k": 1
+    },
+    "seed": -1,
+    "group": "OC_NN"
+   },
+   "artifacts": {
+    "results/studies/external_benchmark/optctrl/ntnoc_library_train200_250_B10.csv": "6e085740427433ddb9b4ab396ea447d1c35759a632b3be345dabeddbef31d199"
+   }
+  },
+  "_choices": {
+   "path": "results/studies/external_benchmark/stage2/choices.json",
+   "sha256": "a55bd438f249dba3a4cdb8032070e73909bd35f9da51762b6e78f03ccd3b9c54"
+  }
+ },
+ "verification": {
+  "sources": [
+   "results/studies/external_benchmark/eval/OC_NN/validation_clean/seed_-1",
+   "results/studies/external_benchmark/eval/OC_NN/validation_medium/seed_-1"
+  ],
+  "episodes": 24,
+  "outcome_values": 192,
+  "visit_values": 1152
+ },
+ "validation": {
+  "episodes": 96,
+  "errors": 0,
+  "checks": "_validate (outcome re-derivation, doses, holds, spacing, labs, scans, finite trace) + severe-interval sums + identical baselines across strategies"
+ },
+ "shards": {
+  "friberg_2002|clean": {
+   "file": "episodes/oc_nn/friberg_2002__clean.json.gz",
+   "sha256": "9a4b51dbd027175035c1a803ca5e4fe811cb8ae077e43ed9b93ef6fd5680f359",
+   "bytes": 43385,
+   "raw_bytes": 142690,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "friberg_2002|medium": {
+   "file": "episodes/oc_nn/friberg_2002__medium.json.gz",
+   "sha256": "411906e0241b46fa7aa053dc7f010ef19001c57b0163b3f405225109d99d9234",
+   "bytes": 45410,
+   "raw_bytes": 143251,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|clean": {
+   "file": "episodes/oc_nn/hansson_2010__clean.json.gz",
+   "sha256": "5e28b3e94bb46c8e30f28b5ed6bf1627c2a82edfc0fd57790950dae74b778ac3",
+   "bytes": 51907,
+   "raw_bytes": 144353,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|medium": {
+   "file": "episodes/oc_nn/hansson_2010__medium.json.gz",
+   "sha256": "94425d211523cfd4a5e07e3421bf2bf3e43d3b2b649964fd9a91ddfa6589ad88",
+   "bytes": 52490,
+   "raw_bytes": 145007,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|clean": {
+   "file": "episodes/oc_nn/kloft_2006__clean.json.gz",
+   "sha256": "b90c14308e0e34e9a60199b4e32526c22e8de7f62c4da5ab96b18f27b722064e",
+   "bytes": 47952,
+   "raw_bytes": 145070,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|medium": {
+   "file": "episodes/oc_nn/kloft_2006__medium.json.gz",
+   "sha256": "ebec0fc7ff795d7afcf78e8bf6eea02bd283feb0b76fc6e494a36544320bf1c9",
+   "bytes": 49649,
+   "raw_bytes": 144853,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|clean": {
+   "file": "episodes/oc_nn/ozawa_2007__clean.json.gz",
+   "sha256": "bcd7a54ee647f2828ed128ffac28b7cda0136f40ec638c1a6dc16a6345374f7a",
+   "bytes": 47824,
+   "raw_bytes": 144595,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|medium": {
+   "file": "episodes/oc_nn/ozawa_2007__medium.json.gz",
+   "sha256": "d9d14e5f8286ed4526c32916b3375f301cc29a8b11db8c0f1f9d6987bdd0d7a9",
+   "bytes": 49098,
+   "raw_bytes": 144359,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  }
+ }
+}

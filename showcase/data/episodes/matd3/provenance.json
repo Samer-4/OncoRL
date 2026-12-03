@@ -1,0 +1,331 @@
+{
+ "policy": "matd3",
+ "meta": {
+  "tier": "earlier",
+  "category": "earlier",
+  "study": "S11",
+  "arm": "matd3_seq-adj20_clean_k10",
+  "seeded": true,
+  "bayes": false,
+  "label": "Coordinated MATD3",
+  "tagline": "An earlier two-agent design.",
+  "kind": "multi-agent TD3: a toxicity actor proposes, an oncology actor adjusts"
+ },
+ "exported_at": "2026-12-03T19:10:46+00:00",
+ "git_head": "030d0a58a4c64063b8e5f1b009c60d654e869f82",
+ "git_branch": "showcase/bayesian-lextd3-demo",
+ "git_dirty": false,
+ "export_script_sha256": "408590c792871787491141a347c53c183832cccec1253b30a02eed8bd0f4ce4a",
+ "patients_sha256": "cbecb850697d55b3df1efe86eae096c4508707cd56b60c4c384977354cab4529",
+ "cohort": {
+  "generator": "oncorl.pmx.population.draw_patient",
+  "master_seed": 20261112,
+  "name": "showcase_demo",
+  "index": 10
+ },
+ "simulator": {
+  "environment": "oncorl.v2rl.env.DosingEnv (unchanged)",
+  "config": "configs/v2rl/pilot.yaml",
+  "config_sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859",
+  "interval_days": 0.25,
+  "evaluation_day": 189.0,
+  "horizon_days": 168.0,
+  "cycle_days": 21.0,
+  "hold_days": 7.0,
+  "max_dose_mg_m2": 100.0,
+  "min_administered_dose_mg_m2": 5.0,
+  "mandatory_hold_anc": 1.5,
+  "severe_anc": 0.5,
+  "kappa_days": 10.0,
+  "lab_days_after_visit": [
+   7.0,
+   14.0
+  ],
+  "ozawa_circ0": 5.0,
+  "anc_models": [
+   "hansson_2010",
+   "friberg_2002",
+   "kloft_2006",
+   "ozawa_2007"
+  ],
+  "noise": {
+   "levels": [
+    "clean",
+    "medium"
+   ],
+   "master_seed": 7000001,
+   "replicate": 0
+  }
+ },
+ "checkpoints": {
+  "0": {
+   "checkpoint": "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_0/best.pt",
+   "sha256": "9e6620097b78ed9e72ce0d55b00e224883224a7239b5e43ac83f6fe8fc22a687",
+   "config_sha256": "a3027be32ba3f96e88dc0c92e265fc48869b06223fab4f3161b34d61bc81b9c4"
+  },
+  "1": {
+   "checkpoint": "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_1/best.pt",
+   "sha256": "47d1c2e0372b29b37b5bf2bbf48afb6ae63584fe7af7aefed0d13a22fb6deefc",
+   "config_sha256": "a3027be32ba3f96e88dc0c92e265fc48869b06223fab4f3161b34d61bc81b9c4"
+  },
+  "2": {
+   "checkpoint": "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_2/best.pt",
+   "sha256": "50bf7bbc8d39fbd2f24501d0a5c23a2945ab5a26abcd51244e93da38aa8c22fe",
+   "config_sha256": "a3027be32ba3f96e88dc0c92e265fc48869b06223fab4f3161b34d61bc81b9c4"
+  },
+  "3": {
+   "checkpoint": "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_3/best.pt",
+   "sha256": "9eff2d47413a425c9208b7bf368fd25df2a9d8feb60fdf9cd06faa2316a723ea",
+   "config_sha256": "a3027be32ba3f96e88dc0c92e265fc48869b06223fab4f3161b34d61bc81b9c4"
+  },
+  "4": {
+   "checkpoint": "results/v2rl/coordinated_k10/matd3_seq-adj20_clean_k10/seed_4/best.pt",
+   "sha256": "1e1806140943fe7233bdaf532d413647485a860c19727bdfba32d0cbd0415650",
+   "config_sha256": "a3027be32ba3f96e88dc0c92e265fc48869b06223fab4f3161b34d61bc81b9c4"
+  }
+ },
+ "verification": {
+  "sources": [
+   "results/v2rl/structured_critic/online/eval/episodes.csv"
+  ],
+  "episodes": 40,
+  "outcome_values": 320,
+  "visit_values": 0,
+  "v1": {
+   "v1_cache": "showcase/huggingface_space/data/demo_data.json.gz",
+   "v1_cache_sha256": "9dbe08a38c4a76ce7c85727316e584c645e1a7b4a5721ff82c840baf7e06903d",
+   "episodes_identical": 1056
+  }
+ },
+ "validation": {
+  "episodes": 480,
+  "errors": 0,
+  "checks": "_validate (outcome re-derivation, doses, holds, spacing, labs, scans, finite trace) + severe-interval sums + identical baselines across strategies"
+ },
+ "shards": {
+  "friberg_2002|clean": {
+   "file": "episodes/matd3/friberg_2002__clean.json.gz",
+   "sha256": "a95f935e886aaa8da89fea0773469da71dbd3f0f36a8aa2e576756eacc262956",
+   "bytes": 231704,
+   "raw_bytes": 736319,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "friberg_2002|medium": {
+   "file": "episodes/matd3/friberg_2002__medium.json.gz",
+   "sha256": "7e80e7c5f0adca214f4a29e4f75431c49d2f392f5de96d592223abc677fa2b0b",
+   "bytes": 230387,
+   "raw_bytes": 737328,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|clean": {
+   "file": "episodes/matd3/hansson_2010__clean.json.gz",
+   "sha256": "13914b6d63d50891c6e4fb1850a7441400b5195b789bc2e25b40169c93be7f3b",
+   "bytes": 244568,
+   "raw_bytes": 738418,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|medium": {
+   "file": "episodes/matd3/hansson_2010__medium.json.gz",
+   "sha256": "4ef18b82a8d663a32eeb26be7580665ee3634f6771b63036442279cec52aedd3",
+   "bytes": 245304,
+   "raw_bytes": 742677,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|clean": {
+   "file": "episodes/matd3/kloft_2006__clean.json.gz",
+   "sha256": "29e6f1c604e60ff25cfd8984410edde4607aa4d615433fd13045565b4d2ff097",
+   "bytes": 244846,
+   "raw_bytes": 744058,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|medium": {
+   "file": "episodes/matd3/kloft_2006__medium.json.gz",
+   "sha256": "196279a8f08740150efa9096796823c4ae129b69b090f514cabf30219427190f",
+   "bytes": 244217,
+   "raw_bytes": 746716,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|clean": {
+   "file": "episodes/matd3/ozawa_2007__clean.json.gz",
+   "sha256": "384611e138b4937129ae52243eabcaa192f1d6726d3cf9d7d9e023df2242c9e9",
+   "bytes": 244043,
+   "raw_bytes": 740017,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|medium": {
+   "file": "episodes/matd3/ozawa_2007__medium.json.gz",
+   "sha256": "5449b36e056c07e4452d6dd007bc347d25cf48eb319b024703f758ea599705c0",
+   "bytes": 248855,
+   "raw_bytes": 743638,
+   "episodes": 60,
+   "seeds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  }
+ }
+}

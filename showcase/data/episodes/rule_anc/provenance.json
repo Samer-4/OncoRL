@@ -1,0 +1,292 @@
+{
+ "policy": "rule_anc",
+ "meta": {
+  "tier": "earlier",
+  "category": "earlier",
+  "study": "S14",
+  "arm": "tuned_titrate_k10",
+  "seeded": false,
+  "bayes": false,
+  "label": "Earlier ANC-guided rule",
+  "tagline": "Published-style titration rule from earlier studies.",
+  "kind": "ANC-guided titration rule (tuned_titrate_k10; not the S22 optimized rule)"
+ },
+ "exported_at": "2026-12-03T19:10:45+00:00",
+ "git_head": "030d0a58a4c64063b8e5f1b009c60d654e869f82",
+ "git_branch": "showcase/bayesian-lextd3-demo",
+ "git_dirty": false,
+ "export_script_sha256": "408590c792871787491141a347c53c183832cccec1253b30a02eed8bd0f4ce4a",
+ "patients_sha256": "cbecb850697d55b3df1efe86eae096c4508707cd56b60c4c384977354cab4529",
+ "cohort": {
+  "generator": "oncorl.pmx.population.draw_patient",
+  "master_seed": 20261112,
+  "name": "showcase_demo",
+  "index": 10
+ },
+ "simulator": {
+  "environment": "oncorl.v2rl.env.DosingEnv (unchanged)",
+  "config": "configs/v2rl/pilot.yaml",
+  "config_sha256": "c1bdd73e4044ddfd1923865221c2a8d33687d67a6801f19b9452ff4f530fb859",
+  "interval_days": 0.25,
+  "evaluation_day": 189.0,
+  "horizon_days": 168.0,
+  "cycle_days": 21.0,
+  "hold_days": 7.0,
+  "max_dose_mg_m2": 100.0,
+  "min_administered_dose_mg_m2": 5.0,
+  "mandatory_hold_anc": 1.5,
+  "severe_anc": 0.5,
+  "kappa_days": 10.0,
+  "lab_days_after_visit": [
+   7.0,
+   14.0
+  ],
+  "ozawa_circ0": 5.0,
+  "anc_models": [
+   "hansson_2010",
+   "friberg_2002",
+   "kloft_2006",
+   "ozawa_2007"
+  ],
+  "noise": {
+   "levels": [
+    "clean",
+    "medium"
+   ],
+   "master_seed": 7000001,
+   "replicate": 0
+  }
+ },
+ "checkpoints": {
+  "-": {
+   "source": "results/v2rl/study_k10/tuned_baselines.json",
+   "key": "tuned_titrate_k10",
+   "sha256": "7e841696d91061f42bb1503a636cb537750a761e8f32d31c65c65eacfabd7119",
+   "spec": {
+    "kind": "titrate",
+    "start": 80.0,
+    "down": 20.0,
+    "up": 0.0,
+    "name": "titrate_80_d20_u0",
+    "group": "tuned_titrate_k10",
+    "tuned_kappa": 10.0,
+    "tune_dsn": 9.09,
+    "tune_tumour_control": 0.16107556246946816,
+    "selection_dsn": 7.5275,
+    "selection_tumour_control": -0.5462349353553
+   }
+  }
+ },
+ "verification": {
+  "sources": [
+   "results/v2rl/structured_critic/online/eval/episodes.csv"
+  ],
+  "episodes": 40,
+  "outcome_values": 320,
+  "visit_values": 0,
+  "v1": {
+   "v1_cache": "showcase/huggingface_space/data/demo_data.json.gz",
+   "v1_cache_sha256": "9dbe08a38c4a76ce7c85727316e584c645e1a7b4a5721ff82c840baf7e06903d",
+   "episodes_identical": 1056
+  }
+ },
+ "validation": {
+  "episodes": 96,
+  "errors": 0,
+  "checks": "_validate (outcome re-derivation, doses, holds, spacing, labs, scans, finite trace) + severe-interval sums + identical baselines across strategies"
+ },
+ "shards": {
+  "friberg_2002|clean": {
+   "file": "episodes/rule_anc/friberg_2002__clean.json.gz",
+   "sha256": "84a64a00da007699e57a6ed2a0c2a4065659bad892aba3dbcb2b24e698770d13",
+   "bytes": 41019,
+   "raw_bytes": 144608,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "friberg_2002|medium": {
+   "file": "episodes/rule_anc/friberg_2002__medium.json.gz",
+   "sha256": "b2f4da3489afdd639e8c450315e370a97b812bae4f89276ab57cc9ca1dd46539",
+   "bytes": 42504,
+   "raw_bytes": 144490,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|clean": {
+   "file": "episodes/rule_anc/hansson_2010__clean.json.gz",
+   "sha256": "132a82873cb6010d54f0037fe33ed96717dd175eac5e734058fa52765d48b0d3",
+   "bytes": 51290,
+   "raw_bytes": 144681,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "hansson_2010|medium": {
+   "file": "episodes/rule_anc/hansson_2010__medium.json.gz",
+   "sha256": "2a8bee8d748ea3f54844e7b7ead2b1f99093d79c5502f245c699a8638df0836c",
+   "bytes": 51701,
+   "raw_bytes": 145093,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|clean": {
+   "file": "episodes/rule_anc/kloft_2006__clean.json.gz",
+   "sha256": "7623199421333c525973e80a005dbd759cc84c21dbb071f0f8840dd261dce421",
+   "bytes": 42703,
+   "raw_bytes": 145574,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "kloft_2006|medium": {
+   "file": "episodes/rule_anc/kloft_2006__medium.json.gz",
+   "sha256": "6bedb63d6f1e0d603d068e9e4607e9dc3df3007b30ab30b9fc95ba95ba84df8f",
+   "bytes": 44693,
+   "raw_bytes": 145221,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|clean": {
+   "file": "episodes/rule_anc/ozawa_2007__clean.json.gz",
+   "sha256": "6d0fe2e9f2035b9651266201911497e904c932d05fbc7b329f379d49a62d60ff",
+   "bytes": 45106,
+   "raw_bytes": 144981,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  },
+  "ozawa_2007|medium": {
+   "file": "episodes/rule_anc/ozawa_2007__medium.json.gz",
+   "sha256": "fb52759eeffcf105808cfa66676b7bc40795f1e16c08524a579b58df0529ed9e",
+   "bytes": 46257,
+   "raw_bytes": 145126,
+   "episodes": 12,
+   "seeds": [
+    "-"
+   ],
+   "patients": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+   ]
+  }
+ }
+}
