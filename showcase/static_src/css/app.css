@@ -72,6 +72,11 @@ main { padding-bottom: 48px; }
 .intro { padding: clamp(24px, 4vw, 44px) 0 18px; max-width: 980px; }
 .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--text); margin-top: 12px; }
 .note { font-size: 14.5px; color: var(--text2); margin-top: 8px; }
+.lead-2 { font-size: clamp(16px, 1.3vw, 18px); color: var(--text); margin-top: 8px; max-width: 900px; }
+.patients-help { font-size: 14.5px; color: var(--text2); margin-top: 6px; max-width: 1000px; }
+.callout { border-left: 4px solid var(--red); padding: 6px 0 6px 16px; font-size: clamp(17px, 1.5vw, 20px); margin: 14px 0 0; max-width: 1000px; }
+.callout strong { color: var(--red-dark); }
+.takeaway { font-size: clamp(16px, 1.3vw, 18px); margin: 22px 0 0; max-width: 1000px; }
 .status { padding: 14px 16px; border-radius: var(--radius); background: var(--bg2); color: var(--text2); font-size: 15px; margin: 8px 0 16px; }
 .status.error { background: var(--red-light); color: var(--red-dark); }
 .status:empty { display: none; }
@@ -90,6 +95,7 @@ main { padding-bottom: 48px; }
 .k-sens { background: var(--red); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .k-tol { border: 2px solid var(--gray); border-radius: 50%; }
 .chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; }
+@media (min-width: 761px) { .chips { flex-wrap: wrap; overflow-x: visible; } }
 .chip { flex: 0 0 auto; display: grid; justify-items: center; gap: 2px; min-width: 76px; padding: 8px 10px 7px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); cursor: pointer; }
 .chip:hover { border-color: var(--gray); }
 .chip .cid { font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }

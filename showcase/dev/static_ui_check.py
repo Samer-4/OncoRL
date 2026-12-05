@@ -91,6 +91,13 @@ def run(url: str, out: Path) -> None:
         check("default patient follows the manifest rule", s["patient"] == man["default_patient"]["id"],
               f"{s['patient']} ({man['default_patient']['rule'][:60]}...)")
         check("default settings: Hansson 2010, medium noise, seed 0", (s["anc"], s["noise"], s["seed"]) == ("hansson_2010", "medium", "0"))
+        chips = pg.locator(".chip .ctum").all_inner_texts()
+        check("tumor-response chip labels", set(chips) == {"High tumor response", "Moderate tumor response", "Low tumor response"},
+              str(sorted(set(chips))))
+        intro = pg.inner_text("#view-explorer .intro") + " " + pg.inner_text(".patients-help")
+        check("explorer explanations present", "particularly those susceptible to severe neutropenia" in intro and
+              "how well their tumor responds" in intro and "not by starting tumor size" in intro)
+        check("neutropenia indicators kept (red and gray)", pg.locator(".chip .ctox.sens").count() + pg.locator(".chip .ctox.tol").count() == 12)
         pg.screenshot(path=str(out / "1_desktop_initial.png"), full_page=True)
         # ---- playback
         pg.click("#btn-play")
@@ -210,6 +217,11 @@ def run(url: str, out: Path) -> None:
         time.sleep(0.6)
         npts = pg.locator(".pop-card").first.locator("svg g.pt[data-id]").count()
         check("S22 scatter shows the six arms", npts == 6, str(npts))
+        body = pg.inner_text("#study-body")
+        check("sensitive-subgroup finding emphasized", pg.locator(".callout").count() == 1 and
+              "susceptible to neutropenia, 14% exceeded the toxicity budget with Bayesian LexTD3, compared with 57%" in pg.inner_text(".callout"))
+        check("research takeaway and statistical qualification present", "Our next goal is improving tumor control" in body and
+              "superiority at matched toxicity remains unproven" in body)
         nci = pg.locator(".pop-card").first.locator("svg line").count()
         pg.locator(".pop-card").first.locator("label.toggle").nth(0).click()
         time.sleep(0.3)

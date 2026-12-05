@@ -13,6 +13,7 @@ const DEFAULT_PANELS = ["blx", "lxn", "rule_opt"];
 const MAX_PANELS = 5;
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const RESPONSE = { high: "High", intermediate: "Moderate", low: "Low" }; // reference-schedule tumour-response stratum
 const fmtAnc = (x) => (x >= 10 ? x.toFixed(0) : x >= 1 ? x.toFixed(1) : x >= 0.1 ? x.toFixed(2) : x.toFixed(3));
 
 // ------------------------------------------------------------------------------------------ episode metrics
@@ -173,10 +174,10 @@ export class Explorer {
       const sc = p.scenarios[this.scenarioKey()];
       const sens = sc && sc.toxicity === "sensitive";
       b.querySelector(".ctox").className = `ctox ${sens ? "sens" : "tol"}`;
-      b.querySelector(".ctum").textContent = `Tumor: ${p.tumour_response === "intermediate" ? "mid" : p.tumour_response}`;
+      b.querySelector(".ctum").textContent = `${RESPONSE[p.tumour_response]} tumor response`;
       b.setAttribute("aria-checked", String(p.id === this.patient));
       b.tabIndex = p.id === this.patient ? 0 : -1;
-      b.setAttribute("aria-label", `${p.id}: ${sens ? "susceptible to neutropenia" : "tolerates treatment better"}, ${p.tumour_response} tumor response`);
+      b.setAttribute("aria-label", `${p.id}: ${sens ? "susceptible to neutropenia" : "tolerates treatment better"}, ${RESPONSE[p.tumour_response].toLowerCase()} tumor response`);
     }
     const p = this.m.patients.find((q) => q.id === this.patient);
     const sc = p.scenarios[this.scenarioKey()];

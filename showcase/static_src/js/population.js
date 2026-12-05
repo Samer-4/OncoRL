@@ -83,10 +83,13 @@ export class Population {
       `Noisy measurements, the primary setting. The optimized rule is deterministic, so it was evaluated once per configuration, not trained five times.`;
     const B = this.body;
     B.append(h("p", { class: "headline", text: "Bayesian inference showed promising gains, but superiority at matched toxicity remains unproven." }));
+    const d = s.derived;
+    B.append(h("p", { class: "callout", html: `Among simulated cases susceptible to neutropenia, <strong>${Math.round(100 * d.viol_sensitive_blx)}%</strong> exceeded the toxicity budget with Bayesian LexTD3, compared with <strong>${Math.round(100 * d.viol_sensitive_rule)}%</strong> under the optimized dosing rule.` }));
     const grid = h("div", { class: "pop-grid" });
     grid.append(this.scatterCard("s22"), this.barCard("s22"));
     B.append(grid);
     B.append(this.findings(s));
+    B.append(h("p", { class: "takeaway", html: "<strong>Research takeaway.</strong> Our approach substantially reduced simulated toxicity, but at the cost of some tumor control. Our next goal is improving tumor control while preserving these toxicity benefits." }));
     B.append(this.subgroupSection(s));
     B.append(this.statsSection(s));
   }
