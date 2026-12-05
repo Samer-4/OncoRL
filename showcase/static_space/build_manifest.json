@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-03T19:16:48+00:00",
- "git_head": "62386004df4afce7d70007d184098c8e65a9df0b",
+ "built_at": "2026-12-05T02:28:34+00:00",
+ "git_head": "037f8a9bba149ba96c2591b3422367a797e8ebb7",
  "git_branch": "showcase/bayesian-lextd3-demo",
  "data_manifest_sha256": "62e3814c6d1eac95ad28f73a684f07550e8659f66a1ce9446433566500d92749",
  "population_sha256": "03ec913e6b41fcfb7b353e847e63bd65c72eb90731bbeaa85f685ef53e48fa25",
@@ -21,7 +21,7 @@
   "td3s"
  ],
  "episodes": 4416,
- "bytes": 18770116,
+ "bytes": 18771862,
  "files": {
   "LICENSE": {
    "sha256": "02926e0f3ae7677bdcb40b370709cbd79796f282a08f8bf45c378c2bdaec88d3",
@@ -32,8 +32,8 @@
    "bytes": 2990
   },
   "css/app.css": {
-   "sha256": "855e4f22f3a3704e60ad930d5c4e6b6e9c89801c6477fb07f87526f5e74a6732",
-   "bytes": 22432
+   "sha256": "e82f339a1fc216bffa797f16a4d62738720035df086ccbddb03ea91d1bdd9042",
+   "bytes": 22989
   },
   "data/episodes/blx/friberg_2002__clean.json.gz": {
    "sha256": "99a4ed857d237afa13e452a4b140f7f67ddf42988a166da41889e27dfdd4c8b4",
@@ -560,8 +560,8 @@
    "bytes": 4431
   },
   "index.html": {
-   "sha256": "923ff4b1f18775c83e7e6238560a6a531d880ee3bee31ba30eba3f7d0115cc14",
-   "bytes": 10764
+   "sha256": "99afee4c14bde1cff4f4fe413ff24bbe1e9630657df207264aceec49bb02e281",
+   "bytes": 11225
   },
   "js/app.js": {
    "sha256": "c0a6bb3481ae0503637a375a574296d78b4723f19b80981575050e624242092a",
@@ -572,12 +572,12 @@
    "bytes": 5917
   },
   "js/explorer.js": {
-   "sha256": "2c391a92af576aed0c1fbc1898f6cd5e031ff957d5803ab83fb92e1263a5b9c0",
-   "bytes": 43680
+   "sha256": "dc2cf296cf2ff72eaa355a1fd00394d090784cda71a75ce07c0f9781ad20c858",
+   "bytes": 43794
   },
   "js/population.js": {
-   "sha256": "5a9c9f186a40dbf2d37a484c24480af95e420a84133daae3d2d0e86f85840178",
-   "bytes": 46126
+   "sha256": "b9c053571cc7a4ec8a62105344166efa2792fd99ff98d4ab035ae41e68fcfddf",
+   "bytes": 46740
   },
   "js/util.js": {
    "sha256": "5423e5ab8eec0d02fe76288cd0b2fdbd63e8a745ce1d4a23e197b2a03ac7d640",
