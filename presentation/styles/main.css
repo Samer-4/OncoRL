@@ -1,0 +1,64 @@
+/* Global theme: white, poster-like, large type, recessive chrome. Tokens mirror theme/tokens.ts. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('./fonts/AtkinsonHyperlegibleNext-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --red: #C9112E;
+  --red-dark: #A30C25;
+  --red-light: #FBE7EA;
+  --gold: #A4804A;
+  --gold-light: #F3ECE1;
+  --ink: #1D1D1F;
+  --ink2: #5F5F66;
+  --gray: #8C9196;
+  --gray-light: #EAEAEC;
+  --grid: #F0F0F2;
+  --blue: #3B74AE;
+  --blue-light: #E4EEF8;
+  --bg: #FFFFFF;
+  --sans: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.slidev-layout,
+#slide-content,
+.slidev-page {
+  background: var(--bg) !important;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.slidev-layout {
+  padding: 0 !important;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.slidev-layout h1, .slidev-layout h2, .slidev-layout h3, .slidev-layout p { margin: 0; }
+.slidev-layout h1, .slidev-layout h2, .slidev-layout h3 {
+  font-weight: 700;
+  font-family: var(--sans);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+svg text { font-family: var(--sans); }
+svg text:not([fill]) { fill: var(--ink2); }
+svg .t-ink:not([fill]) { fill: var(--ink); }
+svg .t-red:not([fill]) { fill: var(--red); }
+svg .halo { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.num, svg text.num { font-variant-numeric: tabular-nums; }
+
+.red { color: var(--red); }
+.ink2 { color: var(--ink2); }
+.gray { color: var(--gray); }
+.b { font-weight: 700; }
+
+a.cta { text-decoration: none; }
+
+/* Slidev chrome on a white deck */
+.slidev-icon-btn { color: var(--ink2); }

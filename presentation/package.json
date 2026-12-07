@@ -1,0 +1,27 @@
+{
+  "name": "oncorl-presentation",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open --port 3031",
+    "build": "slidev build",
+    "serve": "node scripts/serve-dist.mjs",
+    "data": "node scripts/build-data.mjs",
+    "qr": "node scripts/make-qr.mjs",
+    "capture-demo": "node scripts/capture-demo.mjs",
+    "verify:data": "node scripts/verify-data.mjs",
+    "check": "node scripts/check-deck.mjs"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.2.1",
+    "@slidev/theme-default": "^0.25.0",
+    "gsap": "^3.15.1",
+    "vue": "^3.5.33"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.65.2",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
+  }
+}
