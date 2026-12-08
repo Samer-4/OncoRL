@@ -78,6 +78,7 @@ const total = (await nav(page)).slides
 check('deck has 11 main + 7 backup slides', total === 18, `total ${total}`)
 const clicksPerSlide = {}
 const direct = {} // 1280x720 reference screenshots for the reversibility check
+const visible = {} // visible text of every state, written to check-output/visible-text.json for the number audit
 const ref = await newPage({ width: 1280, height: 720 })
 for (let n = 1; n <= total; n++) {
   await go(page, `/${n}?clicks=0`)
@@ -90,8 +91,10 @@ for (let n = 1; n <= total; n++) {
     const file = join(OUT, 'slides', `s${String(n).padStart(2, '0')}-c${c}.png`)
     await page.screenshot({ path: file })
     const probe = await page.evaluate(() => {
-      const root = document.querySelector('#slide-content .slidev-page') || document.querySelector('#slide-content')
+      // the active page only: Slidev keeps the neighbouring slides mounted with display: none
+      const root = document.querySelector('#slide-content .slidev-page-active')
       const R = root.getBoundingClientRect()
+      let seen = 0
       const alpha = (el) => { let a = 1; for (let e = el; e && e !== document.body; e = e.parentElement) a *= Number(getComputedStyle(e).opacity); return a }
       const out = []
       root.querySelectorAll('text, div, span, b, img, rect, path, circle').forEach((el) => {
@@ -100,15 +103,17 @@ for (let n = 1; n <= total; n++) {
         if (s.visibility === 'hidden' || s.display === 'none') return
         const r = el.getBoundingClientRect()
         if (r.width < 1 || r.height < 1) return
+        seen++
         const tol = 2 * (R.width / 1280)
         if (r.right > R.right + tol || r.bottom > R.bottom + tol || r.left < R.left - tol || r.top < R.top - tol)
           out.push(`${el.tagName.toLowerCase()}.${(el.getAttribute('class') || '').split(' ')[0]} "${(el.textContent || '').trim().slice(0, 30)}"`)
       })
       const visibleText = [...root.querySelectorAll('*')].filter(e => alpha(e) > 0.05 && e.childNodes.length && [...e.childNodes].some(t => t.nodeType === 3)).map(e => [...e.childNodes].filter(t => t.nodeType === 3).map(t => t.textContent).join('')).join(' ')
-      const head = document.querySelector('.heading')
-      return { overflow: out.slice(0, 6), emdash: visibleText.includes('—'), font: head ? getComputedStyle(head).fontFamily : '', fontReady: document.fonts.check('16px "Atkinson Hyperlegible Next"') }
+      const head = root.querySelector('.heading, .title')
+      return { seen, text: visibleText, overflow: out.slice(0, 6), emdash: visibleText.includes('—'), font: head ? getComputedStyle(head).fontFamily : '', fontReady: document.fonts.check('16px "Atkinson Hyperlegible Next"') }
     })
-    check(`slide ${n} click ${c}: nothing outside the canvas`, probe.overflow.length === 0, probe.overflow.join('; '))
+    check(`slide ${n} click ${c}: nothing outside the canvas (${probe.seen} visible elements probed)`, probe.seen > 20 && probe.overflow.length === 0, probe.overflow.join('; '))
+    visible[`${n}-${c}`] = probe.text.replace(/\s+/g, ' ').trim()
     if (probe.emdash) check(`slide ${n} click ${c}: no em dash`, false, 'em dash in visible text')
     if (n === 1 && c === 0) check('bundled Atkinson Hyperlegible Next is loaded and used', probe.fontReady && probe.font.includes('Atkinson Hyperlegible Next'), probe.font)
     await go(ref, `/${n}?clicks=${c}`)
@@ -116,6 +121,7 @@ for (let n = 1; n <= total; n++) {
   }
 }
 check('no em dash in any visible slide text', !results.some(r => r.name.includes('no em dash') && !r.ok))
+writeFileSync(join(OUT, 'visible-text.json'), `${JSON.stringify(visible, null, 1)}\n`)
 
 // ------------------------------------------------------------------------------- 2. reversibility by keyboard
 const kb = await newPage({ width: 1280, height: 720 })

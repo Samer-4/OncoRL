@@ -223,7 +223,7 @@ Transition: "So how well did our approach perform across different patients?"
 >
 > Our next objective is to improve tumor control while preserving the toxicity benefits we've achieved.
 
-Numbers if asked: 3.95 vs 8.35 severe days per patient; tumor control 0.25 vs 0.36; 425 susceptible cases; 200 virtual
+Numbers if asked: 3.95 vs 8.35 severe days on average; tumor control 0.25 vs 0.36; 425 susceptible cases; 200 virtual
 patients × 4 neutrophil models. The subgroup analysis is descriptive. The 10-day budget is a research choice, not a
 clinical limit. The earlier-version comparison (S21) used a separate cohort and is kept visually separate.
 
@@ -314,8 +314,8 @@ Its predictions of the next course's lowest neutrophil count improve sharply aft
 P02: 45% before treatment, 15% after the first course, under 1% after three.
 
 **Is your model better than conventional dosing rules?**
-It had 53% fewer severe-neutropenia days than our optimized rule (3.95 vs 8.35 per patient) and fewer patients over
-budget (7.6% vs 30.3%), but lower tumor control (0.25 vs 0.36). The pre-registered test of superiority at matched
+It had 53% fewer severe-neutropenia days than our optimized rule (3.95 vs 8.35 on average) and fewer simulated cases
+over budget (7.6% vs 30.3%), but lower tumor control (0.25 vs 0.36). The pre-registered test of superiority at matched
 toxicity was not established. Also, the optimized rule is a strong simulated benchmark, not a measurement of how
 oncologists actually dose.
 
@@ -332,7 +332,9 @@ supportive-medication use, infections or hospitalizations.
 **Why docetaxel?**
 It is a widely used chemotherapy in metastatic breast cancer whose main dose-limiting toxicity is neutropenia, and
 published models exist for its pharmacokinetics, its effect on neutrophils (several independent parameter sets) and
-lesion-level tumor response. That let us build the simulator from published components.
+lesion-level tumor response. That let us build the simulator from published components. HER2-negative metastatic breast cancer is
+the setting the simulator targets; for one of the four neutrophil parameter sets (Hansson 2010) the HER2 status of the
+source trial is not reported, which the validation report records.
 
 **Why does a tumor sometimes grow in the demo?**
 Some virtual patients have low tumor sensitivity, and the tumor model includes resistance that makes later courses

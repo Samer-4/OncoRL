@@ -67,6 +67,72 @@ const archDoc = readFileSync(join(ROOT, 'docs/research/bayes_lex_architecture.md
 check('prior = 250 training patients x 4 models = 1000 particles (architecture document)', archDoc.includes(`M = ${D.training.prior_particles} particles: training patients ${D.training.prior_patient_range[0]}–${D.training.prior_patient_range[1]} × the four ANC models`) && D.training.prior_patients * D.training.anc_models === D.training.prior_particles)
 check('S22 test cohort: 200 new patients x 4 models', D.s22.cohort.patients === 200 && D.s22.cohort.configurations === 800)
 
+// 2d. final audit (2026-12-07): every value the deck shows, checked against the frozen artifacts named as the source
+// of truth. Raw CSV fields are compared as exact strings, so nothing is lost to rounding.
+const raw = (rel) => rows(rel)
+const A = Object.fromEntries(raw(`${R22}/arms_test_medium.csv`).map(r => [r.arm, r]))
+const EXPECT_ARMS = {
+  BLX: ['0.25062130199675003', '3.9485', '0.0755'],
+  LXn: ['0.22040154466499995', '3.7108125', '0.08575'],
+  BTD3: ['0.32054815591075003', '8.3373125', '0.32875'],
+  TD3n: ['0.26565508633175', '8.92925', '0.3365'],
+  TD3c: ['0.30628037402275005', '9.9373125', '0.3665'],
+  RULE: ['0.3638173801425', '8.34625', '0.3025'],
+}
+for (const [id, [tc, dsn, viol]] of Object.entries(EXPECT_ARMS)) {
+  check(`audit S22 ${id}: tc ${tc}, severe days ${dsn}, over budget ${viol} (raw CSV)`, A[id].tc === tc && A[id].dsn === dsn && A[id].viol_share === viol)
+  check(`audit S22 ${id}: research.json equals the raw CSV`, eq(D.s22.arms[id].tc, tc) && eq(D.s22.arms[id].dsn, dsn) && eq(D.s22.arms[id].viol, viol))
+}
+check('audit "53% fewer": 1 - 3.9485/8.34625 rounds to 53%, shown as 3.95 vs 8.35', Math.round(100 * (1 - 3.9485 / 8.34625)) === 53 && (3.9485).toFixed(2) === '3.95' && (8.34625).toFixed(2) === '8.35')
+const S = Object.fromEntries(raw(`${R22}/subgroups_test_medium.csv`).filter(r => r.subgroup === 'sensitive').map(r => [r.arm, r]))
+check('audit sensitive subgroup: BLX 7.1043529411764705 days, 0.14211764705882354 over budget, n 425', S.BLX.dsn === '7.1043529411764705' && S.BLX.viol_share === '0.14211764705882354' && S.BLX.n_rows === '425')
+check('audit sensitive subgroup: rule 15.41235294117647 days, 0.5694117647058824 over budget, n 425', S.RULE.dsn === '15.41235294117647' && S.RULE.viol_share === '0.5694117647058824' && S.RULE.n_rows === '425')
+check('audit "57% vs 14%" rounds from the sensitive-subgroup shares', Math.round(100 * Number(S.RULE.viol_share)) === 57 && Math.round(100 * Number(S.BLX.viol_share)) === 14)
+const CONF = raw(`${R22}/contrasts_test_medium.csv`).filter(r => r.metric === 'adj' && r.family === 'confirmatory')
+check('audit "0 of 4 confirmatory comparisons established": four confirmatory rows, none superior', CONF.length === 4 && CONF.every(r => r.decision !== 'superior' && r.decision !== 'established'))
+const C2 = Object.fromEntries(raw(`${R22}/contrasts_test_medium.csv`).filter(r => r.metric === 'adj').map(r => [r.contrast, r.decision]))
+check('audit "superiority at matched toxicity remains unproven": BLX-RULE and BLX-LXn inconclusive', C2['BLX-RULE'] === 'inconclusive' && C2['BLX-LXn'] === 'inconclusive')
+const repS22 = readFileSync(join(ROOT, 'docs/research/bayes_lex_report.md'), 'utf8')
+check('audit S22 report agrees: none of the four confirmatory contrasts is called', repS22.includes('None of the four confirmatory contrasts is called'))
+const FR = raw(`${R22}/frontier_points_test_medium.csv`)
+check('audit frontier (backup 3) equals frontier_points_test_medium.csv', FR.length === D.s22.frontier.length && FR.every((r, i) => eq(r.tc, D.s22.frontier[i].tc) && eq(r.dsn, D.s22.frontier[i].dsn)))
+const PE = raw(`${R22}/prediction_error_test_medium.csv`).filter(r => r.arm === 'BLX')
+const pe = c => Number(PE.find(r => r.subset === c).rmse_ln_nadir)
+check('audit prediction error: BLX RMSE 1.38 (course 1) and 0.45 (course 2)', pe('course 1').toFixed(2) === '1.38' && pe('course 2').toFixed(2) === '0.45')
+// scale
+const pilot = readFileSync(join(ROOT, 'configs/v2rl/pilot.yaml'), 'utf8')
+check('audit 4 neutrophil models in training (anc_sets), so 1,000 x 4 = 4,000 combinations', /anc_sets: \[hansson_2010, friberg_2002, kloft_2006, ozawa_2007\]/.test(pilot) && D.training.training_configurations === 4000)
+const TS = raw(`${R22}/training_summary.csv`)
+for (const arm of ['BLX', 'LXn', 'BTD3', 'TD3n'])
+  check(`audit ${arm}: 5 finished runs x 3,000 episodes (training_summary.csv)`, TS.filter(r => r.arm === arm && r.finished === 'True' && r.episodes === '3000').length === 5)
+const td3c = [0, 1, 2, 3, 4].map(k => JSON.parse(readFileSync(join(ROOT, `results/v2rl/pilot/td3_clean_k10/seed_${k}/train_summary.json`), 'utf8')).episode)
+check('audit TD3c (reused clean-trained TD3): 5 runs x 3,000 episodes', td3c.every(e => e === 3000))
+const mcts = readFileSync(join(ROOT, 'src/oncorl/v2rl/contrib/extbench/mcts.py'), 'utf8')
+check('audit prior in code: PRIOR_RANGE = (500, 750), 250 patients x 4 models = 1,000', mcts.includes('PRIOR_RANGE = (500, 750)') && D.training.prior_patients === 250 && D.training.prior_particles === 1000)
+const spec = readFileSync(join(ROOT, 'docs/research/bayes_lex_specification.md'), 'utf8')
+check('audit test cohort: 200 patients x 4 ANC models = 800 (specification §7)', spec.includes('200 patients × 4 ANC models = 800 episodes per seed and noise level'))
+// S21, against the external benchmark report
+const repS21 = readFileSync(join(ROOT, 'docs/research/external_benchmark_report.md'), 'utf8')
+for (const id of ['LXn', 'RTD3', 'OC_N', 'OC_NN', 'MCTS_T', 'MCTS_G']) {
+  const a = D.s21.arms[id]
+  // the report prints 3 and 2 decimals (RTD3's 9.6548125 days appears as 9.66 there, a double rounding); the deck uses
+  // the CSV value, so compare within the report's printing precision
+  const cells = (repS21.split('\n').find(l => l.startsWith(`| ${id} |`)) || '').split('|').map(c => c.trim())
+  const num = c => Number((c || '').split(' ')[0].replace('−', '-'))
+  check(`audit S21 ${id}: tc ${a.tc.toFixed(3)}, ${a.dsn.toFixed(3)} days agree with the report table`, Math.abs(num(cells[4]) - a.tc) <= 0.0006 && Math.abs(num(cells[5]) - a.dsn) <= 0.006, `report ${cells[4]} / ${cells[5]}`)
+}
+check('audit S21 tree search on 100 patients, LexTD3 0.077 at 3.61 days on that subset (report)', repS21.includes('LXn has TC 0.077 at DSN 3.61') && D.s21.lxn_on_tree_subset.tc.toFixed(3) === '0.077' && D.s21.lxn_on_tree_subset.dsn.toFixed(2) === '3.61')
+check('audit S21 superior at matched toxicity vs RTD3, OC_N, OC_NN (report: post hoc, extended frontier)', ['LXn − RTD3', 'LXn − OC_N', 'LXn − OC_NN'].every(c => (repS21.split('\n').find(l => l.startsWith(`| ${c} |`)) || '').trim().endsWith('| superior |')))
+check('audit S21 tree search: common objective inconclusive, published objective withheld (not comparable)', /\| LXn − MCTS_T \(100 patients\) \|.*\| inconclusive \|/.test(repS21) && /\| LXn − MCTS_G \(100 patients\) \|.*withheld \(MCTS-G outside extended support\)/.test(repS21))
+// showcase files
+const popu = JSON.parse(readFileSync(join(ROOT, 'showcase/data/population.json'), 'utf8'))
+check('audit population.json S22 arms equal research.json', popu.s22.arms.every(a => eq(a.tc, D.s22.arms[a.id].tc) && eq(a.dsn, D.s22.arms[a.id].dsn) && eq(a.viol_share, D.s22.arms[a.id].viol)))
+check('audit population.json derived headline shares equal research.json', eq(popu.s22.derived.dsn_reduction_blx_vs_rule, D.s22.derived.dsn_reduction_blx_vs_rule) && eq(popu.s22.derived.viol_sensitive_blx, D.s22.subgroups.sensitive.arms.BLX.viol) && eq(popu.s22.derived.viol_sensitive_rule, D.s22.subgroups.sensitive.arms.RULE.viol))
+check('audit manifest.json default patient is P02', man.default_patient.id === 'P02' && D.demo.defaults.patient === 'P02')
+const tb = D.demo.trajectories
+check('audit P02 doses 93 -> 44 -> 77 -> 5 (first four visits, rounded)', tb.blx.visits.slice(0, 4).map(v => Math.round(v.dose)).join(',') === '93,44,77,5')
+check('audit P02: 7.75 severe days, 63% shrinkage; rule 12 days, 72%', tb.blx.dsn_days === 7.75 && 100 - Math.round(100 + tb.blx.pct_change_d189) === 63 && tb.rule_opt.dsn_days === 12 && 100 - Math.round(100 + tb.rule_opt.pct_change_d189) === 72)
+
 // 3. spoken numbers
 const pct0 = x => `${Math.round(100 * x)}%`
 const ex = D.demo.belief_example

@@ -175,7 +175,7 @@ useSteps(root, (tl, q) => {
     <div class="col callout">
       <div class="big red">{{ HEAD.dsnReduction }}</div>
       <div class="big-sub">fewer severe-neutropenia days than the optimized rule</div>
-      <div class="vs"><b class="num">{{ HEAD.blxDsn }}</b> vs <b class="num">{{ HEAD.ruleDsn }}</b> days per patient</div>
+      <div class="vs"><b class="num">{{ HEAD.blxDsn }}</b> vs <b class="num">{{ HEAD.ruleDsn }}</b> days on average</div>
     </div>
     <div class="col sens">
       <div class="big2"><span class="num">{{ HEAD.sensRule }}</span> <span class="vs-w">vs</span> <span class="red num">{{ HEAD.sensBlx }}</span></div>
@@ -185,8 +185,8 @@ useSteps(root, (tl, q) => {
     <div class="col col21">
       <div class="f21 h21">Our earlier version vs adapted published methods</div>
       <div class="f21 lead21">Promising exploratory results at matched toxicity</div>
-      <div v-if="superior3" class="f21">Higher tumor control than recurrent TD3 and both optimal-control methods at the same toxicity. Tree-search comparisons were inconclusive.</div>
-      <div class="f21 small">Separate test cohort · adapted implementations, not exact reproductions · *tree search on {{ S21.cohort.tree_search_patients }} of the {{ S21.cohort.patients }} patients</div>
+      <div v-if="superior3" class="f21">Higher tumor control than recurrent TD3 and both optimal-control methods at the same toxicity. Tree-search comparisons were inconclusive or not comparable.</div>
+      <div class="f21 small">Separate test cohort · adapted implementations, not exact reproductions · *tree search ran on {{ S21.cohort.tree_search_patients }} of the {{ S21.cohort.patients }} patients; on those {{ S21.cohort.tree_search_patients }}, our earlier LexTD3 scored {{ score(S21.lxn_on_tree_subset.tc) }} at {{ days(S21.lxn_on_tree_subset.dsn, 1) }} days</div>
     </div>
     <div class="col cavs">
       <div class="cav"><b>Lower tumor control</b> than the optimized rule: <span class="num">{{ HEAD.blxTc }}</span> vs <span class="num">{{ HEAD.ruleTc }}</span></div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// Slide 2: one cancer, one drug (illustration). Click 1: the breast tumor has spread (metastatic); the disease label.
+// Slide 2: one cancer, one drug (illustration). The shared neutral patient silhouette with a primary tumor in the upper
+// chest. Click 1: the cancer has spread to other sites (metastatic); the disease label.
 // Click 2: docetaxel, given by infusion, connected to the patient.
 import { ref } from 'vue'
 import { gsap } from 'gsap'
@@ -46,10 +47,9 @@ useSteps(root, (tl, q) => {
 <template>
   <div ref="root" class="s02">
     <svg class="stage-svg" viewBox="0 0 1280 552" width="1280" height="552">
-      <!-- the patient: breast cancer -->
+      <!-- the patient: the same neutral silhouette as every other slide, primary tumor in the upper chest -->
       <PatientFigure :x="P.x" :y="P.y" :s="P.s" :seed="7" :tumor-r="20" :tumor-x="TUMOR.x" :tumor-y="TUMOR.y" :capsule="false" />
       <g :transform="`translate(${P.x},${P.y}) scale(${P.s})`">
-        <path d="M -94,126 C -92,184 -12,190 -6,134 M 94,126 C 92,184 12,190 6,134" fill="none" :stroke="C.skinLine" stroke-width="2.5" stroke-linecap="round" />
         <path v-for="(m, i) in METS" :key="`s${i}`" class="spread" :d="spread(m)" pathLength="1" fill="none" :stroke="C.red" stroke-width="2" stroke-opacity="0.55" />
         <circle v-for="(m, i) in METS" :key="`m${i}`" class="met" :cx="m.x" :cy="m.y" r="8" :fill="C.red" :stroke="C.redDark" stroke-width="2" />
       </g>

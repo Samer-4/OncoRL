@@ -91,14 +91,15 @@ Other generated assets:
 ## Verification
 
 ```bash
-npm run verify:data  # source hashes unchanged; values re-derived from raw CSVs; spoken numbers match; no em dashes
+npm run verify:data  # source hashes; values re-derived from raw CSVs; final audit of every shown value against the
+                     # frozen reports, code and showcase files; spoken numbers match; no em dashes
 npm run build && npm run check
 ```
 
 `npm run check` (`scripts/check-deck.mjs`) drives the installed Google Chrome through `playwright-core` (no browser
 download) with all external network blocked:
 
-- every slide at every click state: no errors, nothing outside the canvas, frontmatter clicks equal animation steps,
+- every slide at every click state (the active page, never a hidden neighbour): no errors, nothing outside the canvas, frontmatter clicks equal animation steps,
   bundled font in use, 1920x1080 screenshots in `check-output/slides/`;
 - every animation reached by keyboard (forward, back from the next slide, backward) matches a direct load;
 - every plotted point equals its `research.json` value and its pixel position inverts to that value;

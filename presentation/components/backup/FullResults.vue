@@ -48,7 +48,7 @@ const rowY = (i: number) => 52 + i * 34 + (i >= 4 ? 30 : 0)
         <text v-for="t in ticks(0, 12, 2)" :key="`tx${t}`" :x="X(t)" :y="P.y0 + 17" text-anchor="middle" font-size="12.5">{{ t }}</text>
         <line :x1="P.x0" :x2="P.x1" :y1="P.y0" :y2="P.y0" :stroke="C.ink2" stroke-width="1.2" />
         <line :x1="P.x0" :x2="P.x0" :y1="P.y0" :y2="P.y1" :stroke="C.ink2" stroke-width="1.2" />
-        <text :x="(P.x0 + P.x1) / 2" :y="P.y0 + 36" text-anchor="middle" font-size="13.5" class="t-ink">Severe-neutropenia days per patient (95% CI)</text>
+        <text :x="(P.x0 + P.x1) / 2" :y="P.y0 + 36" text-anchor="middle" font-size="13.5" class="t-ink">Mean severe-neutropenia days (95% CI)</text>
         <text x="20" :y="(P.y0 + P.y1) / 2" text-anchor="middle" font-size="13.5" class="t-ink" :transform="`rotate(-90 20 ${(P.y0 + P.y1) / 2})`">Tumor control score (95% CI)</text>
         <path v-for="(d, i) in frontier" :key="`f${i}`" :d="d" fill="none" :stroke="C.gray" stroke-width="2" stroke-dasharray="5 4" />
         <text :x="X(10.6)" :y="Y(0.46)" text-anchor="middle" font-size="12" :fill="C.ink2">rule frontier</text>
