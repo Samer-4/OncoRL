@@ -75,7 +75,7 @@ function diffPNG(a, b) {
 const page = await newPage({ width: 1920, height: 1080 })
 await go(page, '/1')
 const total = (await nav(page)).slides
-check('deck has 7 main + 5 backup slides', total === 12, `total ${total}`)
+check('deck has 11 main + 7 backup slides', total === 18, `total ${total}`)
 const clicksPerSlide = {}
 const direct = {} // 1280x720 reference screenshots for the reversibility check
 const ref = await newPage({ width: 1280, height: 720 })
@@ -163,29 +163,49 @@ async function chartCheck(slide, clicks, plotSel, ptSel, source) {
   })
   check(`slide ${slide}: ${pts.length} plotted points equal research.json and their pixel positions`, pts.length > 0 && bad.length === 0, bad.map(b => b.arm).join(', '))
 }
-await chartCheck(6, 4, '.plot22', '.pt22', DATA.s22.arms)
-await chartCheck(6, 6, '.plot21', '.pt21', DATA.s21.arms)
-await chartCheck(10, 0, '.plot-ci', '.pt-ci', DATA.s22.arms)
+await chartCheck(10, 2, '.plot22', '.pt22', DATA.s22.arms)
+await chartCheck(10, 5, '.plot21', '.pt21', DATA.s21.arms)
+await chartCheck(14, 0, '.plot-ci', '.pt-ci', DATA.s22.arms)
 // headline numbers as rendered
-await go(page, '/6?clicks=4')
-const callout = await page.evaluate(() => document.querySelector('.callout')?.innerText || '')
 const want53 = `${Math.round(100 * DATA.s22.derived.dsn_reduction_blx_vs_rule)}%`
-check('slide 6 headline shows the computed toxicity reduction', callout.includes(`${want53} fewer`) && callout.includes(DATA.s22.arms.BLX.dsn.toFixed(2)) && callout.includes(DATA.s22.arms.RULE.dsn.toFixed(2)), callout.replace(/\s+/g, ' '))
-await go(page, '/6?clicks=5')
-const grid = await page.evaluate(() => ({ rule: document.querySelectorAll('.dot-rule').length, blx: document.querySelectorAll('.dot-blx').length, text: document.querySelector('.sceneSub')?.innerText || '' }))
-const sens = DATA.s22.subgroups.sensitive.arms
-check('slide 6 dot grids show the subgroup over-budget shares', grid.rule === Math.round(100 * sens.RULE.viol) && grid.blx === Math.round(100 * sens.BLX.viol) && grid.text.includes(`${Math.round(100 * sens.RULE.viol)}%`) && grid.text.includes(`${Math.round(100 * sens.BLX.viol)}%`), `rule ${grid.rule}, blx ${grid.blx}`)
-await go(page, '/5?clicks=1')
-const belief1 = await page.evaluate(() => document.querySelector('.right')?.textContent || '')
-check('slide 5 shows the cached belief value of P02 on day 0', belief1.includes(`${Math.round(100 * DATA.demo.belief_example.visits[0].p_tolerant)}%`))
+await go(page, '/10?clicks=3')
+const callout = await page.evaluate(() => document.querySelector('.callout')?.innerText || '')
+check('slide 10 headline shows the computed toxicity reduction', callout.includes(want53) && callout.includes('fewer severe-neutropenia days') && callout.includes(DATA.s22.arms.BLX.dsn.toFixed(2)) && callout.includes(DATA.s22.arms.RULE.dsn.toFixed(2)), callout.replace(/\s+/g, ' '))
+await go(page, '/10?clicks=4')
+const sens = DATA.s22.subgroups.sensitive
+const sensText = await page.evaluate(() => document.querySelector('.sens')?.innerText || '')
+check('slide 10 shows the susceptible-subgroup over-budget shares', sensText.includes(`${Math.round(100 * sens.arms.RULE.viol)}%`) && sensText.includes(`${Math.round(100 * sens.arms.BLX.viol)}%`) && sensText.includes(String(sens.n)), sensText.replace(/\s+/g, ' '))
+await go(page, '/10?clicks=6')
+const cav = await page.evaluate(() => document.querySelector('.cavs')?.innerText || '')
+check('slide 10 states the lower tumor control and the unproven superiority', cav.includes(DATA.s22.arms.BLX.tc.toFixed(2)) && cav.includes(DATA.s22.arms.RULE.tc.toFixed(2)) && cav.includes('unproven'), cav.replace(/\s+/g, ' '))
+// the population counts (slide 6) come from the cohort ledger and the S22 test cohort
+await go(page, '/6?clicks=3')
+const scale = await page.evaluate(() => document.querySelector('.scale')?.innerText || '')
+check('slide 6 shows the verified training and test counts', scale.includes(DATA.training.training_patients.toLocaleString('en-US')) && scale.includes(`${DATA.training.anc_models} published neutrophil models`) && scale.includes(String(DATA.s22.cohort.patients)), scale.replace(/\s+/g, ' '))
+// the treatment course (slide 9) is the cached P02 episode: every bar height is its dose
+await go(page, '/9?clicks=3')
+const course = await page.evaluate(() => ({
+  bars: [...document.querySelectorAll('.bar')].map(g => ({ day: Number(g.dataset.day), dose: Number(g.dataset.dose), h: Number(g.querySelector('rect').getAttribute('height')) })),
+  text: document.querySelector('.cmp-box')?.innerText || '',
+}))
+const T = DATA.demo.trajectories
+const shrink = o => `${100 - Math.round(100 + o.pct_change_d189)}%`
+const barsOk = course.bars.length === T.blx.visits.length && course.bars.every((b, i) => b.day === T.blx.visits[i].day && Math.abs(b.dose - T.blx.visits[i].dose) < 1e-9 && Math.abs(b.h - 78 * b.dose / 100) < 0.01)
+check('slide 9 dose bars equal the cached P02 doses', barsOk, JSON.stringify(course.bars.map(b => Math.round(b.dose))))
+check('slide 9 outcome lines equal the cached P02 outcomes', course.text.includes(`${T.blx.dsn_days} severe days`) && course.text.includes(`${T.rule_opt.dsn_days} severe days`) && course.text.includes(shrink(T.blx)) && course.text.includes(shrink(T.rule_opt)), course.text.replace(/\s+/g, ' '))
+// the moved belief detail (backup 6)
+await go(page, '/17')
+const belief = await page.evaluate(() => document.querySelector('.b6')?.innerText || '')
+const pv = d => DATA.demo.belief_example.visits.find(v => v.day === d).p_tolerant
+check('backup 6 shows the cached belief values of P02 (days 0, 21, 63)', belief.includes(`${Math.round(100 * pv(0))}%`) && belief.includes(`${Math.round(100 * pv(21))}%`) && (pv(63) < 0.005 ? belief.includes('<1%') : belief.includes(`${Math.round(100 * pv(63))}%`)), '')
 
 // ------------------------------------------------------------------------------- 4. presenter, overview, fullscreen
 const pres = await newPage({ width: 1600, height: 900 })
-await go(pres, '/presenter/5?clicks=2')
+await go(pres, '/presenter/8?clicks=1')
 const presInfo = await pres.evaluate(() => ({ text: document.body.innerText, frames: document.querySelectorAll('.slidev-page').length }))
-check('presenter mode shows speaker notes', presInfo.text.includes('The first is Bayesian inference'), '')
+check('presenter mode shows speaker notes', presInfo.text.includes('First, Bayesian inference allows the agent'), '')
 check('presenter mode renders the current slide and the next preview', presInfo.frames >= 2, `${presInfo.frames} slide frames`)
-await pres.screenshot({ path: join(OUT, 'presenter-slide5.png') })
+await pres.screenshot({ path: join(OUT, 'presenter-slide8.png') })
 await go(page, '/3')
 await page.keyboard.press('o'); await page.waitForTimeout(900)
 const overview = await page.evaluate(() => document.querySelectorAll('.slidev-page').length)
@@ -199,7 +219,7 @@ check('fullscreen key (f) enters fullscreen', fs)
 await page.evaluate(() => document.fullscreenElement && document.exitFullscreen())
 
 // ------------------------------------------------------------------------------- 5. demo link and QR code
-await go(page, '/7?clicks=4')
+await go(page, '/11?clicks=1')
 const link = await page.evaluate(() => { const a = document.querySelector('a.cta'); return a && { href: a.href, target: a.target, rel: a.rel } })
 check('demo button opens the existing Space in a new tab', link && link.href === DATA.demo.space_url && link.target === '_blank' && link.rel.includes('noopener'), JSON.stringify(link))
 const qrBox = await page.evaluate(() => { const r = document.querySelector('img.qr').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height } })

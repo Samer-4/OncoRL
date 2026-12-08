@@ -2,7 +2,7 @@
 // Small observation icons shared by the learning slides: blood test, tumour scan, dose record, and the agent glyph.
 import { C } from '../../theme/tokens'
 
-withDefaults(defineProps<{ kind: 'blood' | 'scan' | 'doses' | 'agent' | 'lock' | 'shield'; x?: number; y?: number; s?: number; color?: string }>(),
+withDefaults(defineProps<{ kind: 'blood' | 'scan' | 'doses' | 'history' | 'cycle' | 'agent' | 'lock' | 'shield'; x?: number; y?: number; s?: number; color?: string }>(),
   { x: 0, y: 0, s: 1 })
 </script>
 
@@ -39,6 +39,17 @@ withDefaults(defineProps<{ kind: 'blood' | 'scan' | 'doses' | 'agent' | 'lock' |
       <circle cx="0" cy="0" r="7" fill="#fff" :stroke="C.ink" stroke-width="2.5" />
       <circle cx="0" cy="26" r="7" fill="#fff" :stroke="C.ink" stroke-width="2.5" />
       <circle cx="30" cy="0" r="8" :fill="color ?? C.red" />
+    </template>
+    <template v-else-if="kind === 'history'">
+      <!-- response to previous treatment: a small chart with a falling, then flattening line -->
+      <rect x="-21" y="-21" width="42" height="42" rx="6" fill="#fff" :stroke="C.ink2" stroke-width="2.5" />
+      <path d="M-13,13 V-13 M-13,13 H14" fill="none" :stroke="C.gray" stroke-width="2" />
+      <path d="M-10,-8 L-3,2 L4,5 L12,4" fill="none" :stroke="color ?? C.red" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </template>
+    <template v-else-if="kind === 'cycle'">
+      <!-- a repeating visit: circular arrow -->
+      <path d="M17,-6 A18,18 0 1,0 14,11" fill="none" :stroke="color ?? C.ink2" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M22,-14 L18,1 L6,-8 Z" :fill="color ?? C.ink2" />
     </template>
     <template v-else-if="kind === 'lock'">
       <path d="M-8,-4 v-6 a8,8 0 0 1 16,0 v6" fill="none" :stroke="color ?? C.ink2" stroke-width="3" />

@@ -1,9 +1,12 @@
 # OncoRL showcase presentation
 
-An animated research explainer for **OncoRL: Learning to Personalize Chemotherapy Dosing** (Samer Ahmed and
-Akashdeep Madhusudhan; faculty advisor Prof. Yifan Hu; Khoury College of Computer Sciences, Northeastern University).
-It accompanies the printed poster and the live demo. Core talk: about 4 minutes 45 seconds, 7 slides, plus 5 backup
-slides for technical questions.
+An animated research presentation for **OncoRL: Can reinforcement learning personalize chemotherapy dosing?**
+(Samer Ahmed and Akashdeep Madhusudhan; faculty advisor Prof. Yifan Hu; Khoury College of Computer Sciences,
+Northeastern University). It follows the team's spoken script slide by slide and leads into the live demo. Core talk:
+11 slides, about 6 to 6½ minutes as scripted (see [`PRESENTER_GUIDE.md`](PRESENTER_GUIDE.md) for a five-minute cut),
+plus 7 backup slides for technical questions.
+
+The first version (seven slides) is preserved at the local tag `presentation-v1` (commit `b395e2f`).
 
 Research simulation only. Synthetic patients; not for treatment decisions.
 
@@ -15,7 +18,7 @@ npm install
 npm run dev          # opens http://localhost:3031 (another Slidev deck may already use Slidev's default 3030)
 ```
 
-The deck needs no internet. The only external links are the live demo button and QR code on slide 7.
+The deck needs no internet. The only external links are the live demo button and QR code on slide 11.
 
 ## Presenting
 
@@ -26,13 +29,13 @@ The deck needs no internet. The only external links are the live demo button and
 | fullscreen | `f` |
 | presenter view (notes, timer, next-slide preview) | `/#/presenter/1`, or the presenter icon in the bottom-left toolbar |
 | overview of all slides | `o`, then click a slide or press Escape |
-| jump to a slide | `g`, type the number, Enter (or open `/#/6?clicks=4`) |
+| jump to a slide | `g`, type the number, Enter (or open `/#/10?clicks=3`) |
 
 Run presenter view in one window on your laptop and the deck in another window on the projector: they stay in sync.
 Going backward replays each step in reverse; jumping or reloading lands directly on the exact state.
 
 Speaker notes (with `[click]` cues and timings) are in `slides.md` and in [`PRESENTER_GUIDE.md`](PRESENTER_GUIDE.md).
-The demo walkthrough for after slide 7 is [`DEMO_GUIDE.md`](DEMO_GUIDE.md).
+The demo walkthrough for after slide 11 is [`DEMO_GUIDE.md`](DEMO_GUIDE.md).
 
 ## Production build
 
@@ -47,14 +50,18 @@ npm run serve        # serves dist/ at http://127.0.0.1:4173 (no other dependenc
 
 | # | slide | clicks | evidence |
 |---|---|---|---|
-| 1 | Same chemotherapy. Different patients. | 4 | concept illustration |
-| 2 | Too little. Too much. Somewhere in between. | 4 | concept illustration (conceptual curves) |
-| 3 | How do we simulate a patient? | 4 | concept illustration; model sources in the footer |
-| 4 | How does the agent learn? | 5 | concept illustration |
-| 5 | Understanding the patient. Prioritizing toxicity. | 5 | illustration + the agent's actual cached estimates for demo patient P02 |
-| 6 | Reducing toxicity without losing sight of tumor control | 7 | actual S22 and S21 results |
-| 7 | From simulated patients to more personalized treatment | 4 | actual results, live-demo screenshot and QR |
-| 8 to 12 | Backup: architecture, simulator, full results, subgroups, limitations | 0 | actual documentation and results |
+| 1 | OncoRL: Can reinforcement learning personalize chemotherapy dosing? | 1 | title |
+| 2 | One cancer. One drug. | 2 | concept illustration |
+| 3 | How is a chemotherapy dose decided? | 3 | concept illustration |
+| 4 | Too much or too little? | 3 | concept illustration |
+| 5 | How do we simulate a human response? | 3 | illustration + the published model equations |
+| 6 | From one patient to many | 3 | illustration + actual training and test counts |
+| 7 | Observe. Decide. Learn. | 3 | concept illustration |
+| 8 | What makes our agent different? | 3 | concept illustration (Bayesian inference, lexicographic priority, the name) |
+| 9 | Learning to adapt treatment | 3 | actual cached course of demo patient P02 (Bayesian LexTD3, optimized rule) |
+| 10 | Less toxicity. Better understanding of the trade-off. | 6 | actual S22 and S21 results |
+| 11 | Toward more personalized chemotherapy | 1 | live-demo screenshot, link and QR |
+| 12 to 18 | Backup: architecture, simulator, full results, subgroups, limitations, P02 belief detail, equations | 0 | actual documentation and results |
 
 Every slide carries a badge that says whether it shows a concept illustration or actual research data.
 
@@ -67,8 +74,10 @@ source:
 - S22 (final study, test cohort 12, medium noise): `results/studies/bayes_lex/report/{arms,subgroups,contrasts,frontier_points,prediction_error}_test_medium.csv` and `training_summary.csv`;
 - S21 (literature benchmark, cohort 11): `results/studies/external_benchmark/report/arms_heldout*_medium.csv`, `contrasts_ext_heldout*_medium.csv`;
 - the live demo's data: `showcase/data/{manifest,patients,population}.json` and one cached episode shard
-  (`showcase/data/episodes/blx/hansson_2010__medium.json.gz`, checked against the manifest's SHA-256) for the real
-  belief values on slide 5.
+  per strategy (`showcase/data/episodes/{blx,lxn,rule_opt}/hansson_2010__medium.json.gz`, checked against the
+  manifest's SHA-256) for P02's real treatment course (slide 9) and belief values (backup 6);
+- the patient counts: the cohort ledger (`src/oncorl/v2rl/cohorts.py`, 1,000 unique training patients) and the
+  architecture document (`docs/research/bayes_lex_architecture.md`, the prior of 250 training patients × 4 models).
 
 The build fails if any value disagrees with `showcase/data/population.json`, so the deck, the poster and the live demo
 cannot drift apart. Nothing was retrained and no experiment was re-run.
@@ -105,16 +114,21 @@ presentation/
 ├── slides.md                 slides, frontmatter (clicks, badges) and speaker notes
 ├── layouts/stage.vue         the one layout: kicker, heading, evidence badge, footer, section progress
 ├── components/
-│   ├── PatientComparison.vue      slide 1
-│   ├── DosingTradeoff.vue         slide 2
-│   ├── VirtualPatientSim.vue      slide 3
-│   ├── ReinforcementLearningLoop.vue  slide 4
-│   ├── BayesLex.vue               slide 5 (Bayesian inference, lexicographic priority, architecture)
-│   ├── ResultsStory.vue           slide 6 (S22 trade-off, subgroup dot grids, S21 benchmark, next goal)
-│   ├── DemoTransition.vue         slide 7
-│   ├── shared/                    PatientFigure, IVBag, Arrow, Icons (one visual language for all slides)
-│   └── backup/                    backup slides 8 to 12
-├── composables/useSteps.ts   binds a GSAP timeline to Slidev's click counter (reversible, seekable)
+│   ├── TitleSlide.vue             slide 1
+│   ├── ClinicalFocus.vue          slide 2
+│   ├── ClinicalDecision.vue       slide 3
+│   ├── DosingDilemma.vue          slide 4
+│   ├── VirtualPatientPKPD.vue     slide 5 (KaTeX equations)
+│   ├── PatientPopulation.vue      slide 6
+│   ├── AgentLoop.vue              slide 7
+│   ├── AgentIdeas.vue             slide 8
+│   ├── TreatmentTimeline.vue      slide 9 (cached P02 course)
+│   ├── ResultsStory.vue           slide 10 (S22 trade-off, S21 benchmark, next goal)
+│   ├── DemoTransition.vue         slide 11
+│   ├── shared/                    PatientFigure, MiniPatient, AgentFigure, ClinicianFigure, IVBag, Arrow, Icons
+│   └── backup/                    backup slides 12 to 18
+├── composables/             useSteps.ts binds a GSAP timeline to Slidev's click counter (reversible, seekable);
+│                             motion.ts moves markers along paths from the tween's progress
 ├── data/                     research.json (generated) and index.ts (formatting helpers)
 ├── scripts/                  build-data, verify-data, make-qr, capture-demo, serve-dist, check-deck, shot
 ├── styles/                   global CSS and the bundled Atkinson Hyperlegible Next font (SIL OFL)
@@ -129,8 +143,9 @@ presentation/
 click forward plays to the next label; one click back plays in reverse; any jump (reload, overview, presenter preview,
 coming back from the next slide) seeks to the label without animating. All animated values are a function of the
 timeline position, so every state is reproducible. Two rules keep it correct: use numeric timeline positions (never
-concatenated label strings), and give `gsap.set` and the tween the same transform origin; groups that position a mark
-are never transformed by GSAP (an inner group is animated instead).
+concatenated label strings), and give `gsap.set` and the tween the same transform origin; groups that position an
+element with a `transform` attribute are never animated by GSAP (an inner group is animated instead), because a GSAP
+`x`, `y` or scale tween replaces that attribute.
 
 ## Fonts and licences
 

@@ -20,7 +20,8 @@ export const C = {
   white: '#FFFFFF',
 } as const
 
-export const SECTIONS = ['Patients', 'Dilemma', 'Simulator', 'Learning', 'Method', 'Results', 'Demo'] as const
+// one tick per main-slide topic in the footer (the two agent slides share one)
+export const SECTIONS = ['Project', 'Focus', 'Clinic', 'Dilemma', 'Simulator', 'Population', 'Agent', 'Example', 'Results', 'Demo'] as const
 
 export type Marker = 'circle' | 'square' | 'diamond' | 'triangle' | 'triangleDown'
 

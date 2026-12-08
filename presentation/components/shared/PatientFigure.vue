@@ -17,7 +17,9 @@ const props = withDefaults(defineProps<{
   label?: string
   sub?: string
   capsule?: boolean
-}>(), { x: 0, y: 0, s: 1, rows: 2, cols: 6, tumorR: 24, seed: 7, capsule: true })
+  tumorX?: number
+  tumorY?: number
+}>(), { x: 0, y: 0, s: 1, rows: 2, cols: 6, tumorR: 24, seed: 7, capsule: true, tumorX: -44, tumorY: 126 })
 
 const tumor = computed(() => blobPath(props.tumorR, props.seed))
 const cells = computed(() => {
@@ -39,7 +41,7 @@ const BODY = 'M -112,164 C -112,102 -74,64 -30,60 L 30,60 C 74,64 112,102 112,16
     <path class="pf-body" :d="BODY" :fill="C.skin" :stroke="C.skinLine" stroke-width="2.5" />
     <circle class="pf-head" cx="0" cy="0" r="35" :fill="C.skin" :stroke="C.skinLine" stroke-width="2.5" />
     <ellipse class="pf-haze" cx="0" cy="196" rx="96" ry="122" :fill="C.gold" opacity="0" />
-    <g class="pf-tumor" transform="translate(-44,126)">
+    <g class="pf-tumor" :transform="`translate(${tumorX},${tumorY})`">
       <path class="pf-tumor-shape" :d="tumor" :fill="C.red" :stroke="C.redDark" stroke-width="2.5" />
     </g>
     <g v-if="capsule" class="pf-capsule-g">

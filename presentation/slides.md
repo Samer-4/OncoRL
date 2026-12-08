@@ -1,8 +1,8 @@
 ---
 theme: default
-title: 'OncoRL: Learning to Personalize Chemotherapy Dosing'
+title: 'OncoRL: Can reinforcement learning personalize chemotherapy dosing?'
 info: |
-  Animated research explainer for the OncoRL showcase. Samer Ahmed and Akashdeep Madhusudhan,
+  Animated research presentation for OncoRL. Samer Ahmed and Akashdeep Madhusudhan,
   Khoury College of Computer Sciences, Northeastern University. Faculty advisor: Prof. Yifan Hu.
   Research simulation only. Every research number is read from data/research.json (see README).
 author: Samer Ahmed and Akashdeep Madhusudhan
@@ -23,164 +23,230 @@ fonts:
   provider: none
   sans: Atkinson Hyperlegible Next
   local: Atkinson Hyperlegible Next
-duration: 5min
+duration: 6min
 timer: countdown
 defaults:
   layout: stage
 layout: stage
-clicks: 4
-section: Patients
-kicker: OncoRL | Learning to Personalize Chemotherapy Dosing
-heading: Same chemotherapy. Different patients.
-badge: concept
-footLeft: 'Samer Ahmed and Akashdeep Madhusudhan · Faculty advisor: Prof. Yifan Hu · Khoury College of Computer Sciences, Northeastern University'
+clicks: 1
+full: true
+section: Project
 ---
 
-<PatientComparison />
+<TitleSlide />
 
 <!--
-⏱ 0:30 · total 0:30 · concept illustration, not measured patients
+⏱ 0:30 · total 0:30 · title slide
 
-Our project is called OncoRL, and we're exploring how reinforcement learning can personalize chemotherapy dosing. Specifically, we're looking at a drug called docetaxel and its use in treating metastatic breast cancer.
+Our project is called OncoRL. We've essentially built a reinforcement learning agent that learns how to optimize chemotherapy dosing.
 
-[click] Imagine two patients receiving the exact same chemotherapy dose.
+[click] This is a research project rather than a finished clinical product. We've built upon existing published research to investigate whether we can improve how chemotherapy doses are personalized. Our agent has been evaluated in simulation, but it hasn't been clinically tested on real patients.
 
-[click] One responds well and tolerates the treatment.
-
-[click] The other develops severe side effects: their healthy white blood cells, the neutrophils, drop sharply. Notice that their tumor still responds. How the tumor responds and how much toxicity a patient experiences are two different things.
-
-Oncologists follow established treatment protocols, but they have to adjust them based on each patient's blood tests, medical history and response to previous treatment.
-
-[click] That led us to our research question: could we build a single intelligent agent that learns how to adapt chemotherapy dosing across different patients, rather than developing a separate model for every individual?
-
-→ Transition: But why is finding the right dose so difficult?
+→ Transition: To make this problem more manageable, we focused on a specific cancer and chemotherapy drug.
 -->
 
 ---
-clicks: 4
+clicks: 2
+section: Focus
+kicker: Our clinical focus
+heading: One cancer. One drug.
+badge: concept
+---
+
+<ClinicalFocus />
+
+<!--
+⏱ 0:25 · total 0:55 · illustration
+
+[click] Specifically, we're focusing on HER2-negative metastatic breast cancer [click] and a chemotherapy drug called docetaxel, which is used to treat this type of cancer.
+
+Rather than trying to solve chemotherapy dosing across every cancer and every drug, we narrowed our research to this particular treatment setting.
+
+→ Transition: To understand what we're trying to automate, let's first look at how an oncologist makes a dosing decision.
+-->
+
+---
+clicks: 3
+section: Clinic
+kicker: How treatment is personalized today
+heading: How is a chemotherapy dose decided?
+badge: concept
+---
+
+<ClinicalDecision />
+
+<!--
+⏱ 0:40 · total 1:35 · illustration of the clinical workflow, not of any specific practice
+
+Typically, an oncologist follows an established treatment protocol, but they also have to consider information specific to each patient, [click] such as blood reports, tumor scans and how the patient responded to previous treatment.
+
+[click] Based on that information, they adjust the treatment when necessary.
+
+[click] The difficulty is that there isn't a one-size-fits-all dosing strategy. Different patients respond differently, and those responses can change throughout treatment.
+
+What we're interested in is whether a single intelligent agent could learn to adapt its dosing decisions across a variety of patients, potentially supporting oncologists in making these personalized decisions.
+
+→ Transition: But what exactly makes choosing the right chemotherapy dose so difficult?
+-->
+
+---
+clicks: 3
 section: Dilemma
-kicker: The dosing dilemma
-heading: Too little. Too much. Somewhere in between.
+kicker: The chemotherapy dosing problem
+heading: Too much or too little?
 badge: concept
 ---
 
-<DosingTradeoff />
+<DosingDilemma />
 
 <!--
-⏱ 0:35 · total 1:05 · curves are conceptual, not measured
+⏱ 0:45 · total 2:20 · illustration, not measured data
 
-The difficulty with chemotherapy is that it doesn't exclusively target cancer cells. It also affects healthy cells.
+[click] If we administer too much chemotherapy, we can damage healthy cells, including neutrophils, which are responsible for helping our bodies fight infections.
 
-[click] If we give too little, the tumor barely responds. That's insufficient tumor control.
+When these cells fall to dangerously low levels, a condition called severe neutropenia, patients become vulnerable to potentially life-threatening infections.
 
-[click] If we give too much, the tumor shrinks, but healthy neutrophils collapse too. That's neutropenia: an abnormally low neutrophil count. Neutrophils fight infection, so severe neutropenia leaves patients vulnerable to potentially life-threatening infections.
+[click] On the other hand, if we administer too little chemotherapy, we may not be controlling the cancer effectively.
 
-[click] So the challenge isn't finding the dose that kills the most cancer cells. It's finding a balance between treating the cancer and protecting the patient. And that balance is different for every patient: for a more sensitive patient, neutrophils fall at much lower doses.
+[click] What makes this particularly challenging is that the same dose can produce very different outcomes in two different patients.
 
-[click] What makes this harder is that a dose's consequences can take days or weeks to appear. Every dose depends on how the patient responded to the last one. It is a sequence of decisions, not a single prediction.
+So we're essentially trying to find a personalized balance between tumor control and treatment toxicity.
 
-We wanted to investigate whether an agent could learn that balance, but we cannot train an agent by experimenting on real cancer patients.
-
-→ Transition: So our first step was to build a virtual patient.
+→ Transition: Obviously, we can't train an agent by experimenting with chemotherapy doses on real patients. So we first had to build our own virtual patient.
 -->
 
 ---
-clicks: 4
+clicks: 3
 section: Simulator
-kicker: The virtual patient
-heading: How do we simulate a patient?
-badge: concept
-footLeft: 'Research simulation only.'
-source: 'Ozawa 2007 (PK) · Friberg 2002, Kloft 2006, Hansson 2010, Ozawa 2007 (neutrophils) · Krishnan 2021 (tumor)'
----
-
-<VirtualPatientSim />
-
-<!--
-⏱ 0:40 · total 1:45 · curve shapes are illustrative; the real models are in the footer and backup 2
-
-We built a virtual patient environment using published pharmacokinetic and pharmacodynamic models.
-
-[click] Pharmacokinetics describes what the body does to the drug: how it spreads through the body and how it's eliminated.
-
-[click] Pharmacodynamics describes what the drug does to the body: here, its effect on the tumor, and on healthy neutrophils, which drop after each dose and then recover. The red zone is severe neutropenia.
-
-[click] By varying the biological parameters, we generate many synthetic patients. Same scientific framework, different biology: some process the drug differently, some tumors respond strongly or poorly, and some patients are especially susceptible to neutropenia.
-
-[click] This let our agent experience thousands of simulated treatment episodes without putting a real patient at risk. Each training run is 3,000 episodes, drawn from 1,000 synthetic training patients and four published neutrophil models.
-
-(If asked: thousands of episodes, not thousands of verified unique patients. The combined simulator is numerically verified, not clinically validated.)
-
-→ Transition: Now that we have an environment that simulates how different patients respond to chemotherapy, we need something that can learn how to make dosing decisions within it.
--->
-
----
-clicks: 5
-section: Learning
-kicker: Reinforcement learning
-heading: How does the agent learn?
-badge: concept
----
-
-<ReinforcementLearningLoop />
-
-<!--
-⏱ 0:35 · total 2:20 · same virtual patient as the previous slide
-
-Reinforcement learning is essentially a way of teaching an agent to make a sequence of decisions by learning from their consequences.
-
-[click] Our agent observes what a clinic could actually measure: blood tests, tumor scans and the doses given so far.
-
-[click] It then chooses a dose. Any level on a continuous scale, not just a few preset options.
-
-[click] The virtual patient responds over the following weeks: the tumor changes, and the neutrophil count dips and recovers.
-
-[click] New observations come back to the agent. Separately, during training, the simulator scores the outcome: tumor control and severe-neutropenia days. That feedback is used only to learn. The agent never sees the patient's true hidden parameters.
-
-[click] Through thousands of simulated treatment episodes, it learns which dosing decisions lead to better outcomes. Unlike a traditional prediction model that estimates the response to a single dose, the agent learns a whole sequence of dosing decisions over an entire course of treatment.
-
-Important: learning happens only in simulation. In the demo the trained policy is frozen. It reads new observations and updates its patient estimates, but it does not retrain on each patient.
-
-→ Transition: Standard reinforcement learning gives us a way to learn dosing strategies. But we wanted our agent to do two more things: understand individual patient sensitivity, and prioritize toxicity when necessary.
--->
-
----
-clicks: 5
-section: Method
-kicker: Our research contribution
-heading: Understanding the patient. Prioritizing toxicity.
+kicker: Building the simulation environment
+heading: How do we simulate a human response?
 badge: mixed
-badgeText: Illustration + actual demo data
+badgeText: Illustration + published model equations
+footLeft: 'Research simulation only.'
+source: 'Published models: Ozawa 2007 · Friberg 2002 · Kloft 2006 · Hansson 2010 · Krishnan 2021'
 ---
 
-<BayesLex />
+<VirtualPatientPKPD />
 
 <!--
-⏱ 0:50 · total 3:10 · left plot is an illustration; right panel shows the agent's actual estimates for demo patient P02
+⏱ 0:35 · total 2:55 · curve shapes are illustrative; the equations are the published model structures (full set in backup 7)
 
-We tried several reinforcement learning architectures before arriving at our final model, Bayesian Lexicographic TD3. Despite the name, there are two simple ideas behind it.
+[click] We built our simulation environment using differential equations derived from published pharmacokinetic and pharmacodynamic models.
 
-The first is Bayesian inference. [click] When treatment begins, we don't know exactly how this patient will respond. There are many possibilities. On the right are the agent's real estimates for the demo's patient P02: before treatment, it gives a 45% chance that this patient could take full-dose treatment and stay within our budget.
+[click] Pharmacokinetics essentially describes what the body does to the drug, including how it moves through the body and is eliminated.
 
-[click] After the first course of blood tests, profiles that don't match the measurements become less plausible. The estimate drops to 15%, and the agent lowers the dose from 93 to 44.
+[click] Pharmacodynamics describes what the drug does to the body, which in our case means how it affects the tumor and the patient's neutrophil count.
 
-[click] After more doses, blood tests and the first tumor scan, it is under 1%. The agent has learned this patient is very sensitive, and in the simulation P02 really is: 41 severe days on a fixed full-dose schedule. These are probabilities, not certainty. The true parameters stay hidden.
+By combining these models, we created a virtual environment in which we can simulate the consequences of different chemotherapy doses over time.
 
-The second idea is lexicographic reinforcement learning. [click] Instead of combining tumor control and toxicity into one fixed weighted score, we train the agent to put toxicity first whenever predicted toxicity exceeds a budget, and to improve tumor control otherwise. This priority shapes training. It is not a hard-coded rule at every visit, and it can't guarantee safety. The 10-day budget is a research choice, not a clinical limit.
-
-[click] Together: observations feed the belief tracker, the belief feeds the learned policy, and the policy proposes a dose, with the standard protocol still holding treatment when the measured count is too low. That's Bayesian Lexicographic TD3. This matters most for patients susceptible to severe neutropenia.
-
-(Details for questions: 27 measured features plus 16 belief features, 43 inputs; 1,000-particle prior. See backup 1.)
-
-→ Transition: So how well did this approach work?
+→ Transition: But simulating just one patient wouldn't solve our problem, because every patient is biologically different.
 -->
 
 ---
-clicks: 7
+clicks: 3
+section: Population
+kicker: Creating a virtual patient population
+heading: From one patient to many
+badge: mixed
+badgeText: Illustration + actual training counts
+source: 'Counts: cohort ledger and S22 test cohort, via data/research.json'
+---
+
+<PatientPopulation />
+
+<!--
+⏱ 0:30 · total 3:25 · the figures are illustrative; the counts are real
+
+[click] We then varied the biological parameters within our environment [click] to create a population of simulated patients. Some patients process chemotherapy differently, some have tumors that respond particularly well to the drug, and others are much more susceptible to severe neutropenia.
+
+[click] This allows us to expose our agent to a wide variety of patient responses, rather than training it to optimize treatment for just one individual.
+
+(If asked about scale: 1,000 unique virtual training patients. Each training episode draws one of them and one of the 4 published neutrophil models, so there are 4,000 patient-model combinations. A training run is 3,000 episodes, 5 runs per method. The final test used 200 different patients. Thousands of episodes, not thousands of unique patients.)
+
+→ Transition: Once we had this population of virtual patients, we could finally start teaching our agent how to make dosing decisions.
+-->
+
+---
+clicks: 3
+section: Agent
+kicker: How our agent works
+heading: Observe. Decide. Learn.
+badge: concept
+---
+
+<AgentLoop />
+
+<!--
+⏱ 0:20 · total 3:45 · illustration
+
+Reinforcement learning is essentially a way of teaching an agent to make decisions by learning from their consequences.
+
+Our agent [click] observes information about a patient, [click] selects a chemotherapy dose [click] and receives feedback from the simulated treatment outcomes. By repeating this process across thousands of simulated treatment episodes, it learns a dosing strategy.
+
+(Learning happens only in simulation. In the demo the trained agent is frozen: it reads new observations but does not retrain on each patient.)
+-->
+
+---
+clicks: 3
+section: Agent
+kicker: How our agent works · our contribution
+heading: What makes our agent different?
+badge: concept
+---
+
+<AgentIdeas />
+
+<!--
+⏱ 0:35 · total 4:20 · illustration; the agent's real estimates for P02 are in backup 6
+
+We experimented with several different algorithms before arriving at our final proposed architecture, called Bayesian Lexicographic TD3.
+
+There are two main ideas behind it.
+
+[click] First, Bayesian inference allows the agent to update its understanding of an individual patient's sensitivity as more treatment information becomes available.
+
+[click] Second, we train the agent to prioritize reducing toxicity when predicted toxicity becomes excessive, and to focus on improving tumor control otherwise.
+
+[click] This is particularly important for patients who are susceptible to severe neutropenia.
+
+(On screen, the name appears on the last click, after both ideas. The priority shapes how the agent is trained. It is not a hard safety rule at each visit and cannot guarantee safety.)
+
+→ Transition: So what does this actually look like when our agent treats a patient?
+-->
+
+---
+clicks: 3
+section: Example
+kicker: Watch the agent make decisions
+heading: Learning to adapt treatment
+badge: actual
+badgeText: Actual cached simulation data
+source: 'Demo episode cache: P02 · Hansson 2010 · medium noise · seed 0'
+---
+
+<TreatmentTimeline />
+
+<!--
+⏱ 0:30 · total 4:50 · real cached course of the demo's default patient; one example, not evidence of overall superiority
+
+[click] Here we're looking at one of our virtual patients going through treatment.
+
+[click] As treatment progresses, the agent receives new observations and adjusts its dosing decisions accordingly.
+
+The objective is to respond to what is happening with this particular patient, rather than following the exact same dosing strategy throughout treatment.
+
+[click] This is one example of how our agent behaves, but to understand whether it actually performs well, we need to look at the results across our entire held-out test population.
+
+(On screen for P02: Bayesian LexTD3 had 7.75 severe days and shrank the tumor by 63%; the optimized rule had 12 severe days and shrank it by 72%.)
+
+→ Transition: So how well did our approach perform across different patients?
+-->
+
+---
+clicks: 6
 section: Results
-kicker: What we achieved
-heading: Reducing toxicity without losing sight of tumor control
-headingSize: 38
+kicker: Results and research contribution
+heading: Less toxicity. Better understanding of the trade-off.
 badge: actual
 source: 'Frozen S22 and S21 report tables, via data/research.json'
 ---
@@ -188,48 +254,50 @@ source: 'Frozen S22 and S21 report tables, via data/research.json'
 <ResultsStory />
 
 <!--
-⏱ 1:05 · total 4:15 · every number comes from data/research.json (frozen research tables)
+⏱ 1:00 · total 5:50 · every number comes from data/research.json (frozen research tables)
 
-[click] This chart shows our final, held-out test. The vertical axis is tumor control: higher is better. The horizontal axis is severe-neutropenia days: lower is better. Ideally we want to be in the top left.
+Looking at this graph, the vertical axis represents tumor control, where higher is better, and the horizontal axis represents severe-neutropenia days, where lower is better.
 
-[click] Here's our optimized dosing rule, a strong tuned benchmark, and standard reinforcement learning agents near it.
+[click] Ideally, we want to move toward this top-left region.
 
-[click] And here are our methods, in red, far to the left.
+[click] (Optional bridge: "Here is the optimized dosing rule and other reinforcement learning agents, and here are our methods.")
 
-[click] Across 200 virtual patients under four different neutrophil models, Bayesian LexTD3 reduced severe-neutropenia days by about 53% compared with the optimized rule: 3.95 versus 8.35 days. The arrow is honest: tumor control was also lower, 0.25 versus 0.36.
+[click] Across our held-out evaluation, our final model reduced severe-neutropenia days by approximately 53% compared with an optimized dosing rule.
 
-[click] The results were most striking for patients susceptible to neutropenia. Under the optimized rule, about 57% of these simulated cases went over our toxicity budget. Under our model, 14%. Each dot is about one percent of 425 evaluated cases. This is a descriptive subgroup analysis.
+[click] What's particularly interesting is that among simulated patients susceptible to neutropenia, approximately 57% of cases exceeded our research toxicity budget under the optimized rule, compared with only 14% under our model.
 
-[click] We also compared an earlier version of our approach with adaptations of published methods, on a separate cohort. At matched toxicity, it showed higher tumor control than recurrent TD3 and both optimal-control approaches, in an exploratory analysis. The tree-search comparisons were inconclusive or not comparable, and one tree-search variant had less toxicity but almost no tumor control.
+[click] We also evaluated an earlier version of our approach against adaptations of published methods, with promising exploratory results at matched toxicity.
 
-[click] So, back to our final model. The gray line shows what tuned dosing rules reach at each toxicity level, and Bayesian LexTD3 sits close to it. We haven't shown that it beats the optimized rule, or LexTD3, at matched toxicity. That is our next challenge: move up, improving tumor control while keeping these toxicity benefits.
+[click] However, our final model achieved lower overall tumor control than the optimized rule, and superiority at matched toxicity remains unproven.
+
+Our next objective is to improve tumor control while preserving the toxicity benefits we've achieved.
+
+(Numbers if asked: 3.95 vs 8.35 severe days; tumor control 0.25 vs 0.36; 425 susceptible cases; 200 virtual patients × 4 neutrophil models. The subgroup analysis is descriptive. The 10-day budget is a research choice, not a clinical limit.)
 -->
 
 ---
-clicks: 4
+clicks: 1
 section: Demo
-kicker: Conclusion
-heading: From simulated patients to more personalized treatment
+kicker: Conclusion and live demonstration
+heading: Toward more personalized chemotherapy
 badge: actual
-badgeText: Actual results + live demo
+badgeText: Live demo · real screenshot
 ---
 
 <DemoTransition />
 
 <!--
-⏱ 0:30 · total 4:45 · the demo link opens in a new tab; the deck stays open
+⏱ 0:35 · total 6:25 · the demo link opens in a new tab; the deck stays open
 
-OncoRL is a research contribution, not a clinical product.
+Ultimately, OncoRL is a research contribution rather than a clinical product.
 
-[click] Our agent adapts dosing using each patient's own observations.
+We've demonstrated that reinforcement learning can learn dosing strategies that substantially reduce simulated chemotherapy toxicity, particularly in patients who struggle to tolerate treatment.
 
-[click] It substantially reduced simulated chemotherapy toxicity: 53% fewer severe-neutropenia days than the optimized rule, especially for patients who struggle to tolerate treatment.
+There is still a significant gap between simulating a patient and treating a real human being. But as physiological models become more accurate, research like this could contribute toward intelligent systems that support oncologists in making more personalized treatment decisions.
 
-[click] Our next objective is to keep those toxicity benefits while improving tumor control.
+[click] We've also built an interactive demonstration where you can see how our actual trained agents treat the same virtual patient differently.
 
-There is still a considerable gap between a simulated patient and a real human being. But as physiological models become more accurate, research like this could contribute toward systems that help oncologists make more personalized treatment decisions.
-
-[click] Rather than just showing you numbers, we built an interactive demonstration where you can watch our trained agents treat the exact same virtual patient differently. Let me walk you through it.
+Let me show you how that works.
 
 → Open the demo (button or QR). Walkthrough: DEMO_GUIDE.md.
 -->
@@ -284,6 +352,7 @@ Backup, for statistical questions.
 - Primary endpoint: matched-toxicity tumor control against the pre-registered dense rule frontier. Confirmatory family of four with Bonferroni correction; both the bootstrap and the seed-level adjusted intervals must exclude zero.
 - None of the four is established. H2 (BLX minus Bayesian TD3) is positive before correction only.
 - Secondary: Bayesian LexTD3 and LexTD3 beat noise-trained TD3 at matched toxicity; LexTD3 is equivalent to the rule within ±0.05.
+- The gray line is the rule frontier: what tuned dosing rules reach at each toxicity level. Bayesian LexTD3 sits close to it.
 - If asked about the matched violation-rate analysis (secondary, unadjusted): Bayesian LexTD3 is above the rule there (+0.078). It is not a confirmatory result.
 -->
 
@@ -318,4 +387,37 @@ Backup, the honest summary.
 - Simulation only; lower absolute tumor control than the rule; Bayesian superiority at matched toxicity unproven.
 - The filter's prior is small and has no rejuvenation, so its first-course predictions are at prior level.
 - No G-CSF, no alternative drugs, and no demonstrated reduction in infection, hospitalization or mortality.
+-->
+
+---
+section: Backup
+kicker: Backup 6 · Inside the agent
+heading: What the agent believed about patient P02
+badge: backup
+source: 'Showcase episode cache: P02 belief records (the demo belief panel), via data/research.json'
+---
+
+<BeliefDetail />
+
+<!--
+Backup, for questions about the Bayesian part.
+- Before treatment the agent gives P02 a 45% chance of tolerating full-dose treatment within the budget. After the first course of blood tests: 15%, and it lowers the dose from 93 to 44. After three courses and the first scan: under 1%.
+- In the simulation, P02 really is susceptible: 41 severe days on a fixed full-dose schedule.
+- Day 42 is not shown: there the dose went back up to 77 before the next low blood count.
+-->
+
+---
+section: Backup
+kicker: Backup 7 · Technical detail
+heading: The equations behind the virtual patient
+badge: backup
+source: 'docs/pharmacometric_v2.md §2 · src/oncorl/pmx/pk.py, anc.py, tumor.py'
+---
+
+<EquationsDetail />
+
+<!--
+Backup, for questions about the mathematics.
+- Three published models, coupled through one dose record: PK gives the plasma concentration C, which drives the neutrophil chain; a separate kinetic exposure A drives tumor shrinkage, with a resistance term that weakens later courses.
+- Parameter values vary between patients (published between-patient and between-course variability), which is what makes the population.
 -->

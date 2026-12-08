@@ -14,6 +14,7 @@ const props = defineProps<{
   badgeText?: string
   footLeft?: string
   headingSize?: number
+  full?: boolean
 }>()
 
 const { $page, $nav } = useSlideContext()
@@ -36,7 +37,7 @@ const backup = computed(() => props.section === 'Backup')
       <h1 v-if="heading" class="heading" :style="headingSize ? { fontSize: `${headingSize}px` } : undefined">{{ heading }}</h1>
     </header>
     <div v-if="badgeInfo" class="badge" :class="badgeInfo.cls" data-badge>{{ badgeInfo.text }}</div>
-    <main class="stage-body">
+    <main class="stage-body" :class="{ full }">
       <slot />
     </main>
     <footer class="stage-foot">
@@ -80,6 +81,7 @@ const backup = computed(() => props.section === 'Backup')
 .b-mixed { color: var(--ink2); border-style: dashed; }
 .b-backup { color: var(--ink2); background: var(--gray-light); border-color: var(--gray-light); }
 .stage-body { position: absolute; left: 0; right: 0; top: 128px; bottom: 40px; }
+.stage-body.full { top: 0; }
 .stage-foot {
   position: absolute; left: 56px; right: 56px; bottom: 12px; z-index: 2;
   display: flex; align-items: baseline; gap: 18px;

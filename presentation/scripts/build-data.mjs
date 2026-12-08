@@ -245,6 +245,45 @@ const beliefVisits = blxEp.visits.map((v) => {
 for (const d of SHOWN_DAYS) if (!beliefVisits.some(v => Math.abs(v.day - d) < 1e-9)) fail(`no visit on day ${d}`)
 if (beliefVisits.find(v => v.day === 63).scans < 2) fail('the day-63 scan is missing in this episode')
 
+// The real treatment course of the default patient, for the "watch the agent" slide: Bayesian LexTD3 (seed 0) and the
+// optimized rule, exactly as the demo replays them. Daily samples of the 6-hourly simulator state (every 4th point),
+// the measured labs and scans, and the exact severe-neutropenia intervals.
+function trajectory(policy) {
+  const ep = shards[policy].episodes[key('P02', policy)]
+  if (ep.anc_true.length !== 4 * TRAIN_HORIZON + 1 || ep.sld_true.length !== ep.anc_true.length) fail(`${policy}: unexpected time grid`)
+  const daily = a => Array.from({ length: TRAIN_HORIZON + 1 }, (_, d) => a[4 * d])
+  const sld0 = ep.sld_true[0]
+  const severe = ep.severe_intervals.reduce((s, [a, b]) => s + (b - a), 0)
+  if (Math.abs(severe - ep.outcome.dsn_days) > 1e-9) fail(`${policy}: severe intervals do not add up to dsn_days`)
+  return {
+    visits: ep.visits.map(v => ({ day: v.day, dose: v.dose, status: v.status })),
+    anc: daily(ep.anc_true),
+    tumour_rel: daily(ep.sld_true).map(x => x / sld0),
+    labs: ep.labs.filter(l => l[1] !== null).map(l => [l[0], l[1]]),
+    scans_rel: ep.scans.filter(s => s[2] !== null).map(s => [s[0], s[2] / ep.scans[0][2]]),
+    severe_intervals: ep.severe_intervals,
+    dsn_days: ep.outcome.dsn_days,
+    pct_change_d189: ep.outcome.pct_change_d189,
+    cum_dose: ep.outcome.cum_dose,
+  }
+}
+const TRAIN_HORIZON = 189
+const trajectories = { patient: 'P02', anc: DEFAULT.anc, noise: DEFAULT.noise, seed: DEFAULT.seed, severe_threshold_anc: 0.5, blx: trajectory('blx'), rule_opt: trajectory('rule_opt') }
+
+// --------------------------------------------------------------------------------- training scale (patient counts)
+// Unique training patients come from the cohort ledger; the Bayesian prior from the frozen architecture document.
+const ledger = read('src/oncorl/v2rl/cohorts.py', 'cohort_ledger').toString('utf8')
+const trainEntry = /_e\(0, "train", (\d+), "(\d+)"/.exec(ledger)
+if (!trainEntry || trainEntry[1] !== trainEntry[2]) fail('cohort ledger: training cohort entry not found')
+const trainingPatients = Number(trainEntry[1])
+const arch = read('docs/research/bayes_lex_architecture.md', 'bayes_lex_architecture').toString('utf8')
+const priorM = /M = (\d+) particles: training patients (\d+)–(\d+) × the four ANC models/.exec(arch)
+if (!priorM) fail('architecture document: prior definition not found')
+const prior = { particles: Number(priorM[1]), first: Number(priorM[2]), last: Number(priorM[3]) }
+const priorPatients = prior.last - prior.first + 1
+if (priorPatients * 4 !== prior.particles) fail(`prior: ${priorPatients} patients × 4 models != ${prior.particles} particles`)
+if (prior.last >= trainingPatients) fail('prior patients are not training patients')
+
 let commit = 'unknown'
 try { commit = execSync('git rev-parse HEAD', { cwd: ROOT }).toString().trim() } catch {}
 
@@ -275,8 +314,12 @@ const out = {
     matched_note: pop.s21.matched_note,
   },
   training: {
-    episodes_per_run: 3000, seeds: 5, training_patients: 1000, anc_models: 4,
-    prior_particles: 1000, base_features: 27, belief_features: 16, policy_inputs: 43,
+    // unique synthetic training patients (cohort ledger index 0); each training episode draws one of them and one of
+    // the four neutrophil models uniformly; the Bayesian prior is a subset of them, each under all four models
+    episodes_per_run: 3000, seeds: 5, training_patients: trainingPatients, anc_models: 4,
+    training_configurations: trainingPatients * 4,
+    prior_particles: prior.particles, prior_patients: priorPatients, prior_patient_range: [prior.first, prior.last],
+    base_features: 27, belief_features: 16, policy_inputs: 43,
     reference_doses: [25, 50, 75, 100], hold_threshold_anc: 1.5, min_dose: 5, horizon_days: 189, course_days: 21, recheck_days: 7,
   },
   demo: {
@@ -287,6 +330,7 @@ const out = {
     patients: patientInfo,
     outcomes,
     belief_example: { patient: 'P02', policy: 'blx', anc: DEFAULT.anc, noise: DEFAULT.noise, seed: DEFAULT.seed, shown_days: SHOWN_DAYS, visits: beliefVisits },
+    trajectories,
   },
 }
 writeFileSync(OUT, `${JSON.stringify(out, null, 1)}\n`)

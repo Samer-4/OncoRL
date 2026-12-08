@@ -1,6 +1,6 @@
-# Live demo walkthrough (after slide 7)
+# Live demo walkthrough (after slide 11)
 
-Open the demo from the button or QR code on slide 7. It opens in a new tab, so the deck stays where it is.
+Open the demo from the button or QR code on slide 11. It opens in a new tab, so the deck stays where it is.
 
 - Space (the URL printed on the poster): <https://huggingface.co/spaces/Samer17/OncoRL-Chemotherapy-Dosing>
 - Direct app (faster, full window): <https://samer17-oncorl-chemotherapy-dosing.static.hf.space>
@@ -99,6 +99,6 @@ control, and superiority at matched toxicity is not established."
 
 ## If something goes wrong
 
-- No internet: the deck still works offline; describe the screenshot on slide 7 instead.
+- No internet: the deck still works offline; describe the screenshot on slide 11 instead, and use slide 9 (the same patient's real course).
 - The demo panels show "unavailable": reset the settings to Hansson 2010, noisy measurements, seed 0.
 - The poster QR code and the slide QR code point to the same Space.
