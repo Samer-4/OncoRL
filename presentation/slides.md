@@ -3,7 +3,7 @@ theme: default
 title: 'OncoRL: Learning to Personalize Chemotherapy Dosing'
 info: |
   CS5180 Reinforcement Learning final presentation. Samer Ahmed and Akashdeep Madhusudhan,
-  Khoury College of Computer Sciences, Northeastern University. Faculty advisor: Prof. Yifan Hu.
+  CS5180 Reinforcement Learning (Prof. Yifan Hu), Khoury College of Computer Sciences, Northeastern University.
   Research simulation only. Every research number is read from data/research.json (see README).
 author: Samer Ahmed and Akashdeep Madhusudhan
 favicon: /favicon.svg
@@ -23,7 +23,7 @@ fonts:
   provider: none
   sans: Atkinson Hyperlegible Next
   local: Atkinson Hyperlegible Next
-duration: 13min
+duration: 11min
 timer: countdown
 defaults:
   layout: stage
@@ -36,74 +36,62 @@ section: Project
 <TitleSlide />
 
 <!--
-⏱ 0:20 · total 0:20 · SAMER · title slide
+⏱ 0:25 · total 0:25 · SAMER
 
-Hi everyone, I'm Samer, this is Akash, and this is OncoRL: learning to personalize chemotherapy dosing. Our question: can reinforcement learning learn dosing strategies that balance tumor control against toxicity?
+Hi, I'm Samer, this is Akash, and this is OncoRL. We built a reinforcement learning agent that learns to personalize chemotherapy dosing: deciding how much drug each patient should get, visit by visit.
 
-[click] (status marks) Up front: this is simulation research, built on published pharmacology and never tested clinically.
+[click] Everything here is simulation-based research. It's built on published pharmacology, and it has not been tested on real patients.
 
-→ Transition: To keep the problem well defined, we fixed one cancer and one drug.
+→ So what problem are we solving?
 -->
 
 ---
-clicks: 3
-section: Focus
-kicker: Our clinical focus
-heading: One cancer. One drug.
+clicks: 1
+section: Problem
+kicker: What is the problem?
+heading: Too little or too much
 badge: concept
 ---
 
-<ClinicalFocus />
+<ClinicalProblem part="problem" />
 
 <!--
-⏱ 0:20 · total 0:40 · SAMER · illustration
+⏱ 0:40 · total 1:05 · SAMER
 
-[click] (the cancer spreads) We focus on HER2-negative metastatic breast cancer,
+We focus on HER2-negative metastatic breast cancer, treated with a chemotherapy called docetaxel. Oncologists adjust each dose using blood tests, tumor scans, and how the patient responded to earlier doses.
 
-[click] (the infusion) treated with docetaxel, a standard chemotherapy whose main dose-limiting toxicity is neutropenia.
+[click] The difficulty is that there are two competing risks. Give too little and the tumor isn't controlled. Give too much and the drug wipes out neutrophils, the white blood cells that fight infection. That's severe neutropenia, and it raises the risk of serious infection.
 
-[click] (why so narrow) Why so narrow? Published models exist for docetaxel's pharmacokinetics, its effect on neutrophils and tumor response, so every part of our simulator rests on published work.
-
-(If asked: the tumor model was fitted on the docetaxel arm of the AVADO trial at 100 mg/m² every three weeks; for one of the four neutrophil parameter sets the HER2 status of the source trial is not reported.)
-
-→ Transition: So what makes dosing hard?
+→ And the right balance is different for every patient.
 -->
 
 ---
-clicks: 3
-section: Problem
-kicker: The clinical dosing problem
+clicks: 2
+section: Objective
+kicker: What are we trying to solve?
 heading: Same dose, different patients
-badge: mixed
-badgeText: Illustration + published statistic
-source: 'Statistic: Pathak R et al., Support Care Cancer 2015;23:615-7'
+badge: concept
 ---
 
-<ClinicalProblem />
+<ClinicalProblem part="objective" />
 
 <!--
-⏱ 0:35 · total 1:15 · SAMER · illustration + one published statistic
+⏱ 0:30 · total 1:35 · SAMER
 
-Oncologists already personalize: a protocol, adjusted by blood counts, scans, earlier responses and judgment.
+Here are two patients receiving exactly the same dose.
 
-[click] (dose dial) Too little drug and the tumor isn't controlled; too much and neutrophils, the cells that fight infection, are suppressed.
+[click] Patient A tolerates it well. Patient B loses most of their neutrophils: severe toxicity.
 
-[click] (two patients) And the same dose can be fine for one patient and cause severe neutropenia in another.
+[click] So our objective is to learn a personalized dosing policy: one agent that balances tumor control and toxicity across different patients, instead of one fixed schedule for everyone.
 
-[click] (definitions) Severe neutropenia, a count below 0.5 × 10⁹ per liter, is what we measure. Febrile neutropenia adds fever and is an emergency we don't model. A US study of breast-cancer hospitalizations for febrile neutropenia reported about 2.6% in-hospital mortality.
-
-(Skip if behind: supportive drugs such as G-CSF lower febrile-neutropenia risk in high-risk regimens, but have side effects, most often bone pain, and costs. We don't model them and make no claim about them.)
-
-Source: Pathak et al., Support Care Cancer 2015 (US Nationwide Inpatient Sample, 2009 to 2011). Kuderer 2006 also has a 2.6% figure, but for patients without major comorbidities across all cancers; don't mix them.
-
-→ Transition: Why is this a reinforcement learning problem, not just prediction?
+→ Why use reinforcement learning for that?
 -->
 
 ---
 clicks: 3
 section: Why RL
 kicker: Why reinforcement learning?
-heading: The best dose now may not be the best course
+heading: Each dose shapes the next decision
 badge: concept
 badgeText: Conceptual illustration, not simulated data
 ---
@@ -111,28 +99,24 @@ badgeText: Conceptual illustration, not simulated data
 <WhyRL />
 
 <!--
-⏱ 0:30 · total 1:45 · SAMER · conceptual illustration, not data
+⏱ 0:45 · total 2:20 · SAMER
 
-A conceptual picture, not data.
+Chemotherapy is given over many cycles, and each decision changes the next one. This is a conceptual picture, not data.
 
-[click] (course A) Course A starts aggressively: fast shrinkage, but a deep neutrophil dip, a hold at the next visit, and lower doses afterwards.
+[click] Course A starts aggressively: the tumor shrinks fast, but neutrophils crash, the next dose has to be held, and later doses are lower.
 
-[click] (course B) Course B starts moderately and ends ahead on day 189.
+[click] Course B starts moderately and ends up ahead by day 189.
 
-[click] (message) The best immediate decision isn't always the best long-term one. Each dose changes the next state, consequences are delayed, and there are no labels of the optimal dose. So we learn a policy from simulated interaction that maximizes the whole course.
+[click] So the best immediate decision isn't always the best long-term one. That's exactly what RL is for: sequential decisions, delayed consequences, no labels telling us the optimal dose sequence, and the ability to explore strategies safely in simulation while optimizing the whole course. Supervised learning would need those missing labels, and fixed or rule-based dosing follows preset adjustments. RL isn't automatically better; it just fits the structure of the problem.
 
-(Skip if behind: we're not saying supervised or model-based methods can't personalize; RL matches the sequential structure, and we compared against optimal control in S21.)
-
-Likely question, why not supervised learning: no labels of optimal doses exist, and a one-step predictor ignores what a dose does to later decisions.
-
-→ Transition: To learn from interaction, we need a patient to interact with.
+→ To explore safely, we need a simulated patient.
 -->
 
 ---
 clicks: 4
-section: Simulator
-kicker: Building the virtual patient
-heading: Three published models, one simulator
+section: Environment
+kicker: How did we build the environment?
+heading: A virtual patient from published models
 badge: mixed
 badgeText: Illustration + published model equations
 footLeft: 'Research simulation only.'
@@ -142,234 +126,108 @@ source: 'Published models: Ozawa 2007 · Friberg 2002 · Kloft 2006 · Hansson 2
 <VirtualPatientPKPD />
 
 <!--
-⏱ 0:25 · total 2:10 · SAMER · curve shapes illustrative; equations are the implemented model structures
+⏱ 0:40 · total 3:00 · SAMER
 
-Our virtual patient couples three published models.
+Our environment simulates three biological processes using published differential equations.
 
-[click] (equations) The equations at the bottom are the implemented model structures.
+[click] These are the model equations; the full set is in our backup slides.
 
-[click] (PK) Pharmacokinetics, Ozawa 2007: how docetaxel distributes and is eliminated.
+[click] Pharmacokinetics: how docetaxel moves through the body and is eliminated, from Ozawa 2007.
 
-[click] (PD) Two pharmacodynamic processes: a Friberg-type neutrophil chain with four published parameter sets, and Krishnan's tumor model, with resistance that weakens later courses.
+[click] Then what the drug does: neutrophils are suppressed and recover, using a Friberg-type model with four published parameter sets; and the tumor shrinks, with resistance building up, using Krishnan's model.
 
-[click] (coupling) Coupling them is our assumption: the simulator is numerically verified, not clinically validated.
+[click] Combining these published models is our own modeling choice, so the integrated simulator has not been clinically validated.
 
-(Full equations: backup 2. The four neutrophil parameter sets disagree with each other, so we train across all four.)
-
-→ Transition: One patient is not enough.
+→ One virtual patient isn't enough.
 -->
 
 ---
 clicks: 3
-section: Population
-kicker: Creating the virtual patient population
+section: Patients
+kicker: Creating virtual patients
 heading: From one patient to many
 badge: mixed
 badgeText: Illustration + actual cohort sizes
-source: 'Counts: cohort ledger, configs/v2rl/pilot.yaml, S22 specification §7, via data/research.json'
+source: 'Counts: cohort ledger and S22 test cohort, via data/research.json'
 ---
 
 <PatientPopulation />
 
 <!--
-⏱ 0:25 · total 2:35 · SAMER · figures illustrative; counts are real
+⏱ 0:35 · total 3:35 · SAMER
 
-[click] (dials) We vary drug processing, tumor response and neutropenia susceptibility,
+[click] We vary the biology between patients: how fast they process the drug, how strongly the tumor responds, and how susceptible they are to neutropenia and how quickly they recover.
 
-[click] (crowd) giving a population with genuinely different responses.
+[click] That gives a population of patients who respond very differently to the same treatment.
 
-[click] (split) We train on 1,000 unique virtual training patients, each with one of four neutrophil models: 4,000 patient-model combinations, 3,000 episodes per run, five seeds per method. 25 other patients select checkpoints. The final test uses 200 virtual patients never seen in training: 800 configurations, evaluated once.
+[click] We train on 1,000 virtual training patients, each simulated under four published neutrophil models. We test on 200 different patients the agent never saw, which gives 800 patient-model configurations.
 
-(Seeds, episodes and neutrophil models are not extra patients: 800 configurations are 200 patients.)
+(If asked: that is 1,000 unique virtual training patients and 4,000 patient-model combinations; 3,000 episodes per training run, five seeds per method; 25 other patients used only to pick checkpoints. The 800 test configurations are 200 virtual patients, not 800.)
 
-→ Transition: Now we can state the RL problem precisely.
--->
-
----
-clicks: 4
-section: POMDP
-kicker: Formulating the RL problem
-heading: A partially observable decision problem
-badge: actual
-badgeText: As implemented in the environment
-source: 'src/oncorl/v2rl/env.py · configs/v2rl/pilot.yaml'
----
-
-<POMDPFormulation />
-
-<!--
-⏱ 0:50 · total 3:25 · SAMER · as implemented (env.py, pilot.yaml)
-
-[click] (state vs observation) The simulator's state, drug amounts, neutrophil chain, tumor and patient parameters, is hidden. The agent sees noisy, partly missing blood counts, scans on fixed days and its own dosing record. So it's a POMDP.
-
-[click] (action, protocol) The actor requests a continuous dose from 0 to 100 mg/m². The protocol holds it if the measured count is below 1.5 or the request is under 5, so requested and administered doses differ.
-
-[click] (transition) A dose advances 21 days, a hold 7. Everyone is scored on day 189. Training signals come from the true state: tumor shrinkage and severe days, undiscounted.
-
-[click] (thresholds) Keep three numbers apart: 0.5 defines severe neutropenia, 1.5 is the protocol hold, and 10 days is our research budget, not a clinical standard.
-
-(Skip if behind: decisions run until day 168; the final transition runs untreated to day 189 so every episode is scored on the same day.)
-
-Likely question, is it really Markov: the simulator's full state is; the observation is not, which is why we add a belief (slide 10).
-
-→ Transition: We didn't start here; it took a series of studies.
+→ Now the RL problem itself.
 -->
 
 ---
 clicks: 3
-section: Journey
-kicker: Our research journey
-heading: How we arrived at the final architecture
-badge: actual
-badgeText: Documented study verdicts
-source: 'docs/research/index.md (23 studies, S0 to S22) and each study report'
----
-
-<ResearchJourney />
-
-<!--
-⏱ 0:30 · total 3:55 · SAMER · documented verdicts (docs/research/index.md)
-
-[click] (stages 1, 2) Standard TD3 with a Lagrangian constraint didn't beat a tuned dosing rule, and multi-agent TD3 scored below single-agent TD3.
-
-[click] (stages 3, 4) An audit found critics ranking dose changes at chance. Then lexicographic TD3 put each patient's toxicity budget first, and with noise-aware training became our foundation.
-
-[click] (stages 5, 6) Other algorithms didn't do better; a root-cause study pointed to patient-level toxicity information; and a particle filter halved prediction error. Hence the final design: give LexTD3 the filter's posterior.
-
-(Skip if behind: 23 documented studies, S0 to S22; the later ones pre-registered their analysis. Backup 13. A structured critic helped TD3 by +0.067, but not against the rule.)
-
-→ Transition: Everything is built on TD3, so a quick recap.
--->
-
----
-clicks: 4
-section: TD3
-kicker: Our reinforcement learning foundation
-heading: Twin Delayed DDPG (TD3)
-badge: mixed
-badgeText: Diagram + actual hyperparameters
-source: 'Fujimoto, van Hoof & Meger 2018 · configs/v2rl/pilot.yaml · src/oncorl/v2rl/contrib/anc_first/learner.py'
----
-
-<TD3Architecture />
-
-<!--
-⏱ 0:40 · total 4:35 · SAMER · diagram + actual hyperparameters
-
-Why TD3: the dose is continuous, the policy is deterministic for evaluation, and replay reuses expensive simulations.
-
-[click] (acting) The actor proposes a dose plus exploration noise; transitions go into a replay buffer.
-
-[click] (critics) Twin critics regress to a target that takes the minimum of two target critics, against overestimation, with smoothing noise on the target action.
-
-[click] (actor) The actor updates every second step along the gradient of Q1, and targets track slowly.
-
-[click] (our change) Our change: two critic pairs. Tumor critics use the min; toxicity critics use the max, pessimistic about future severe days. The actor follows one of them per state.
-
-(Numbers: networks 256-256, Adam 3e-4, batch 256, buffer 200,000, policy delay 2, exploration 0.15, target noise 0.2 clipped at 0.5, tau 0.005, gamma 1. Backup 8.)
-
-Likely question, why not SAC or PPO: we screened both plus multi-agent variants; at full scale SAC and MASAC were below lexicographic TD3 (S19).
-
-→ Transition: TD3 alone sees only measured features; the patient's sensitivity is hidden.
--->
-
----
-clicks: 4
-section: Bayes
-kicker: Bayesian inference under partial observability
-heading: Who is this patient?
+section: RL loop
+kicker: How did we formulate the RL problem?
+heading: Observation, action, feedback
 badge: concept
-badgeText: Illustration of the actual filter mechanism
-source: 'docs/research/bayes_lex_architecture.md · src/oncorl/v2rl/contrib/bayeslex/belief.py'
 ---
 
-<ParticleFilter />
+<AgentLoop />
 
 <!--
-⏱ 0:45 · total 5:20 · SAMER · illustration of the real filter mechanism (toy particles, real arithmetic)
+⏱ 0:40 · total 4:15 · SAMER
 
-How can the agent understand a patient whose parameters are hidden? With a particle filter.
+The environment is the simulated patient.
 
-[click] (prior) The prior: 1,000 candidate profiles, 250 training patients under four neutrophil models.
+[click] At each visit the agent observes blood counts, tumor scans, and its own dose history and timing.
 
-[click] (predict) After a dose, each candidate simulates its own neutrophil course under the executed dose.
+[click] Its action is a continuous chemotherapy dose.
 
-[click] (compare) Measured counts arrive; candidates far from them lose likelihood.
+[click] The simulator plays out the biology until the next visit, and the agent gets feedback on tumor control and toxicity. One important point: the problem is partially observable. The agent never sees the patient's true biological parameters, only noisy measurements. Treatment runs over a 189-day course.
 
-[click] (posterior) Reweighting gives the posterior, proportional to likelihood times prior, with resampling when the effective sample size falls below half. Nothing is trained here, and the exact parameters stay unknown.
+(Details if asked, backups: a dose is held if the measured count is below 1.5 or the request is under 5 mg/m²; a dose advances 21 days, a hold 7; severe neutropenia means a count below 0.5; our toxicity budget is 10 severe days.)
 
-HANDOFF: So the filter turns noisy blood counts into a belief about who this patient is. Akash will show what that gives the agent, and the full architecture.
-
-(Toy particles; the arithmetic is the filter's own. Log-normal likelihood sd 0.20 on ANC, 0.205 on scans; no rejuvenation. Backup 6.)
+HANDOFF: "So that's the problem and the environment. Akash will walk you through the agent we built to solve it."
 
 → Hand over to Akash.
 -->
 
 ---
 clicks: 4
-section: Features
-kicker: What the Bayesian filter gives the agent
-heading: 27 measured + 16 belief features
-badge: mixed
-badgeText: Actual feature layout + cached belief of P02
-source: 'src/oncorl/v2rl/env.py · bayeslex/belief.py · demo episode cache P02 (Hansson 2010, medium noise, seed 0)'
----
-
-<BeliefFeatures />
-
-<!--
-⏱ 0:35 · total 5:55 · AKASH · actual feature layout + real cached belief of P02
-
-Thanks, Samer. The actor sees 43 inputs.
-
-[click] (measured) 27 measured features: treatment record, scans and neutrophil counts.
-
-[click] (belief) 16 belief features: predicted nadir and severe days at four reference doses, uncertainty, sensitivity, the probability of tolerating full dose, expected tumor response, and the estimated budget used.
-
-[click] (P02) This is P02's real cached belief. Before treatment: a 45% chance of tolerating full dose; after one course, 15%; by day 63, under 1%. The reference doses only probe the posterior; any dose can be requested.
-
-[click] (concatenate) Together: 43 inputs, computed before each action.
-
-(Normalization: ln nadir ÷ 3, severe days ÷ 7, accrued days ÷ 10. Full list: backup 5.)
-
-→ Transition: How is the actor trained to use this?
--->
-
----
-clicks: 4
-section: Lex
-kicker: Lexicographic optimization
-heading: Toxicity first, then tumor control
-badge: mixed
-badgeText: Illustration + the implemented update rule
-source: 'src/oncorl/v2rl/contrib/anc_first/learner.py (_actor_step) · docs/anc_first_k10_specification.md'
----
-
-<LexGate />
-
-<!--
-⏱ 0:45 · total 6:40 · AKASH · example states illustrative; the rule is the implemented one
-
-During training we estimate the patient's total severe days: P-hat, the learned days so far, plus the larger toxicity critic, the predicted future.
-
-[click] (below) Below the budget B of 10 days, the actor ascends the tumor critic.
-
-[click] (above) Above it, as for this susceptible patient, it descends the toxicity critic instead. Never both.
-
-[click] (rule) The gate uses the max of the twin toxicity critics, and each gradient is normalized by a running scale.
-
-[click] (comparison) A scalar Lagrangian, as in our TD3 baselines, prices toxicity the same for every patient; the gate is per patient and per state. It only shapes training, there's no gate at evaluation, and no guarantee.
-
-Likely question, why 10 days: the threshold from our reward-design sweep (5, 10, 15, 20), moved from a population average to each patient. A research value judgement, not a clinical limit.
-
-→ Transition: Here is how the pieces fit together.
--->
-
----
-clicks: 4
-section: Architecture
-kicker: The complete architecture
+section: Agent
+kicker: What agent did we build, and why?
 heading: Bayesian Lexicographic TD3
+badge: concept
+---
+
+<AgentIdeas />
+
+<!--
+⏱ 0:45 · total 5:00 · AKASH
+
+Thanks, Samer.
+
+[click] We start from TD3. The dose is continuous, and TD3 is an off-policy actor-critic method designed for continuous control, so it can learn the long-term value of dosing decisions.
+
+[click] But plain TD3 runs into two problems. First, the patient's biology is hidden. So we add Bayesian filtering: the agent keeps a set of candidate patients and reweights them as blood tests come in, so it gets a better estimate of how sensitive this patient is.
+
+[click] Second, tumor control and toxicity compete. So during training we use a lexicographic priority: when predicted toxicity is too high, the agent learns to reduce it first; otherwise it focuses on tumor control.
+
+[click] Put together, that's Bayesian Lexicographic TD3.
+
+(If asked: we also tried multi-agent, SAC and other designs over 23 studies; see the research-journey backup.)
+
+→ Here's how the pieces fit.
+-->
+
+---
+clicks: 4
+section: How it works
+kicker: How does our agent work?
+heading: One architecture, four steps
 badge: actual
 badgeText: As implemented
 source: 'docs/research/bayes_lex_architecture.md · bayeslex/train.py · bayeslex/policy.py'
@@ -378,25 +236,25 @@ source: 'docs/research/bayes_lex_architecture.md · bayeslex/train.py · bayesle
 <FullArchitecture />
 
 <!--
-⏱ 0:35 · total 7:15 · AKASH · as implemented
+⏱ 1:20 · total 6:20 · AKASH
 
-[click] (decision path) At each visit, measured history feeds the filter's 16 belief features and the 27 measured features; together they drive the actor's requested dose.
+[click] First, Bayesian filtering. The filter takes the blood tests, tumor scans, and doses actually given, updates its belief about the patient's sensitivity, and predicts how the patient would respond to different doses. Those 16 belief features join the 27 measured features: 43 inputs.
 
-[click] (environment) The protocol may hold it; the patient advances; new measurements return.
+[click] Second, lexicographic optimization, and this happens only during training. We estimate the toxicity so far plus the predicted future toxicity. If that exceeds our 10-day research budget, the training signal says: reduce toxicity. Otherwise: improve tumor control.
 
-[click] (training) Training only: replay, tumor and toxicity critic pairs and P-hat feed the lexicographic gate, which picks the actor's gradient.
+[click] Third, TD3. The actor learns the continuous dosing policy, guided by whichever critic the gate selected; the critics evaluate the consequences of each dose.
 
-[click] (evaluation) At evaluation the actor is frozen; only the belief keeps updating. The filter gives context, the gate sets priorities, TD3 learns and executes the policy.
+[click] Finally, evaluation. All the training machinery is gone and the actor is frozen. At each visit, new measurements update the belief, the actor recommends the next dose, and the simulator applies the protocol checks before treatment. So the lexicographic part shapes what the agent learned; it is not an approval step at evaluation.
 
-Likely question, hidden-state leakage: the belief uses measured data and executed doses only, refuses future measurements, never calls the patient-specific constructors (tested), and excludes training patients that are in its prior.
+(If asked: the filter's prior is 1,000 candidate profiles, 250 training patients under four neutrophil models; it learns no network weights and never identifies the true parameters. Equations: backups 2, 3, 11 and 12.)
 
-→ Transition: Let's watch it on one patient.
+→ Let's see it on a real simulated patient.
 -->
 
 ---
 clicks: 3
 section: Example
-kicker: A real simulated patient trajectory
+kicker: Watching the agent adapt
 heading: One virtual patient, one course of treatment
 badge: actual
 badgeText: Actual cached simulation data
@@ -406,80 +264,25 @@ source: 'Demo episode cache: P02 · Hansson 2010 · medium noise · seed 0'
 <TreatmentTimeline />
 
 <!--
-⏱ 0:30 · total 7:45 · AKASH · real cached course; one example, not evidence
+⏱ 0:40 · total 7:00 · AKASH
 
-Real cached data for P02, a susceptible patient.
+This is a real simulated patient, P02, who turns out to be sensitive to the drug.
 
-[click] (first courses) Dots are measured counts the agent sees; the line is the hidden true count. After one course the dose drops from 93 to 44, and after a very low count it is cut sharply on day 63.
+[click] The dots are the blood counts the agent actually sees. Before treatment it gives P02 a 45% chance of tolerating full dose; after the first course that drops to 15%, and the dose drops from 93 to 44. After a very low count, it cuts the dose sharply on day 63.
 
-[click] (full course) P02 had 7.75 severe days, shaded, and the tumor shrank by 63%.
+[click] Over the full course: 7.75 severe days, the shaded periods, and the tumor shrank by 63%.
 
-[click] (rule) The rule: 12 severe days, 72% shrinkage. One example, not evidence.
+[click] The optimized dosing rule on the same patient: 12 severe days and 72% shrinkage. This shows adaptive dosing, not proof of superiority. One patient is an example; the evidence is the population.
 
-(Skip if behind: on a fixed full dose every visit, the simulation gives P02 41 severe days. Every dose here was administered as requested: no holds.)
+(If asked: on a fixed full dose every visit, P02 would have 41 severe days. All doses here were given as requested.)
 
-→ Transition: How do we turn behavior into evidence?
+→ So what happened across all test patients?
 -->
 
 ---
-clicks: 4
-section: Method
-kicker: Experimental methodology
-heading: Train, select, freeze, test once, compare
-badge: actual
-badgeText: Pre-registered protocol (S22)
-source: 'docs/research/bayes_lex_specification.md §5-10 (pre-registered at a10a823; freeze manifest f119145)'
----
-
-<Methodology />
-
-<!--
-⏱ 0:35 · total 8:20 · AKASH · the pre-registered S22 protocol
-
-[click] (stages) Train with a noise mixture and five seeds; select checkpoints on separate patients by fixed rules; freeze everything before drawing the test cohort; test once on 200 new patients; compare with paired, corrected contrasts.
-
-[click] (benchmarks) Benchmarks: an optimized rule and a frontier of 675 tuned rules for matched toxicity.
-
-[click] (metrics) Tumor control is minus log of final over initial lesion size, not a percentage; toxicity is days with true ANC below 0.5.
-
-[click] (fairness) Same patients and noise for all; the Bayesian methods also use the simulator's structure and a prior.
-
-(Statistics: hierarchical bootstrap over patients and seeds plus a seed-level t interval; a call needs both. Backup 9.)
-
-→ Transition: First, the ablation.
--->
-
----
-clicks: 4
-section: Ablation
-kicker: Ablation study
-heading: Separating the Bayesian and lexicographic parts
-badge: actual
-source: 'S22 test cohort 12, medium noise: arms_test_medium.csv, contrasts_test_medium.csv, via data/research.json'
----
-
-<Ablation2x2 />
-
-<!--
-⏱ 0:25 · total 8:45 · AKASH · actual S22 results, held-out test, medium noise
-
-[click] (top row) Standard TD3: 0.266 tumor control, 8.93 severe days; with beliefs, 0.321.
-
-[click] (bottom row) LexTD3: 3.71 days; Bayesian LexTD3: 0.251 and 3.95 days. The rule: 0.364 and 8.35.
-
-[click] (effects) The lexicographic objective more than halved severe days; beliefs raised raw tumor control.
-
-[click] (statistics) But at matched toxicity, Bayesian minus plain LexTD3 is +0.014, inconclusive. We can't claim the Bayesian part causes a gain.
-
-(Over budget: 33.65%, 32.88%, 8.58%, 7.55%; rule 30.25%. Toxicity comparable by the pre-registered criterion, +0.24 days. Beliefs helped standard TD3 more, +0.088, also not established.)
-
-→ Transition: Now the main comparison.
--->
-
----
-clicks: 7
+clicks: 6
 section: Results
-kicker: Main results and statistical interpretation
+kicker: What were our results?
 heading: Much less toxicity, lower tumor control
 badge: actual
 source: 'S22 test cohort 12, medium noise: frozen report tables, via data/research.json'
@@ -488,104 +291,64 @@ source: 'S22 test cohort 12, medium noise: frozen report tables, via data/resear
 <ResultsStory />
 
 <!--
-⏱ 0:45 · total 9:30 · AKASH · actual S22 results, held-out test, medium noise
+⏱ 1:30 · total 8:30 · AKASH
 
-[click] Top-left is better.
+Tumor control goes up, and severe-neutropenia days go to the left, where lower is better.
 
-[click] The rule and the standard TD3 variants.
+[click] So the top left is where we want to be.
 
-[click] Our lexicographic methods, far left.
+[click] Here's the optimized dosing rule and the standard TD3 agents.
 
-[click] The dense rule frontier: the best tuned rule at each toxicity.
+[click] And our lexicographic agents, far to the left.
 
-[click] (toxicity) Bayesian LexTD3 had 53% fewer severe-neutropenia days than the rule, 3.95 versus 8.35, and 7.55% versus 30.25% over budget, a 75% relative reduction.
+[click] Finding one: Bayesian LexTD3 had about 53% fewer severe-neutropenia days than the optimized rule, 3.95 versus 8.35 on average.
 
-[click] (susceptible) For susceptible cases, defined without any learned policy: 57% over budget under the rule, 14% under ours.
+[click] Finding two: among patients who are susceptible to toxicity, 57% went over our toxicity budget under the rule, versus 14% under our model.
 
-[click] (statistics) But tumor control is lower, 0.251 versus 0.364, and at matched toxicity none of four confirmatory comparisons was established. We found a safer operating point, not a better frontier, and severe days aren't infections or deaths.
+[click] Finding three, the trade-off: our tumor control is lower, 0.251 versus 0.364. The ablation tells us where the gains come from: the lexicographic objective drove the toxicity reduction, and the Bayesian features improved tumor control over plain LexTD3, but that gain is statistically inconclusive once you match toxicity. We compared several baselines with matched-toxicity tests, and superiority over the optimized rule remains unproven.
 
-(Details: susceptible = more than 10 severe days under a fixed full dose, 425 of 800 cases, exploratory. Matched-toxicity difference vs the frontier +0.016, interval spans zero. Secondary: both lexicographic methods beat noise-trained TD3 at matched toxicity. Both 75% figures coincide because every over-budget case is susceptible.)
+(If asked: 425 of the 800 test cases are susceptible; cases over budget overall 7.55% vs 30.25%; the full ablation, confidence intervals, rule frontier and the separate benchmark against published methods are in the backups.)
 
-→ Transition: What about published methods?
+→ What did we learn?
 -->
 
 ---
-clicks: 4
-section: External
-kicker: Comparison against published approaches
-heading: A separate benchmark with an earlier model
-badge: actual
-badgeText: Actual results, separate study (S21)
-source: 'S21 held-out cohort 11, medium noise: external_benchmark report tables, via data/research.json'
----
-
-<ExternalBenchmark />
-
-<!--
-⏱ 0:30 · total 10:00 · AKASH · actual results, separate study S21
-
-A separate study, S21: different cohort, our earlier LexTD3, not the Bayesian model.
-
-[click] (methods) Adapted recurrent TD3, optimal control and Bayesian tree search.
-
-[click] (matched toxicity) We compare tumor control at matched toxicity, against tuned rules.
-
-[click] (contrasts) Post hoc, LexTD3 beat recurrent TD3, standard TD3 and both optimal-control methods; versus the rule and tree search, inconclusive; one tree search, withheld.
-
-[click] (caveats) Adaptations, a reduced tree-search budget, and a post hoc analysis.
-
-(Tree search ran on 100 patients with about a tenth of the published planning budget; the published-objective tree search sat outside common support. Do not merge S21 with S22.)
-
-→ Transition: Which brings us to what we haven't solved.
--->
-
----
-clicks: 4
-section: Limits
-kicker: Limitations and future work
-heading: What we have not solved
+clicks: 1
+section: Conclusion
+kicker: What did we learn?
+heading: Conclusion and future work
 badge: concept
-badgeText: Summary of documented limitations
-source: 'docs/research/bayes_lex_report.md §10-11 · docs/limitations.md'
 ---
 
-<LimitationsFuture />
+<DemoTransition mode="conclusion" />
 
 <!--
-⏱ 0:25 · total 10:25 · AKASH · summary of documented limitations
+⏱ 0:40 · total 9:10 · AKASH
 
-[click] (clinical) No clinical validation, no real patients, no G-CSF or infection modeling.
+To sum up: we built a pharmacologically grounded simulator, framed personalized dosing as a partially observable sequential decision problem, developed Bayesian Lexicographic TD3, and saw large reductions in simulated toxicity.
 
-[click] (algorithmic) Lower tumor control, unproven Bayesian gain, particle collapse, no formal guarantee.
+[click] Two open problems remain: tumor control is lower than the optimized rule, and the simulator hasn't been clinically validated. Next, we want to improve tumor control while keeping toxicity low, and eventually calibrate and validate the simulator with clinical data.
 
-[click] (future) Next: improve the frontier, the belief, constrained RL comparisons and clinical validation.
-
-[click] (conclusion) Bottom line: severe neutropenia roughly halved against a strong rule, at lower tumor control; beating tuned rules at matched toxicity remains open.
-
-(Particle collapse: about 11 distinct particles by the end of an episode, no rejuvenation.)
-
-→ Transition: To wrap up, and the demo.
+→ Let me show you the demo.
 -->
 
 ---
 clicks: 1
 section: Demo
-kicker: Conclusion and demonstration
-heading: What we built, observed and established
+kicker: Live demonstration
+heading: See the trained agents treat one patient
 badge: actual
 badgeText: Live demo · real screenshot
 ---
 
-<DemoTransition />
+<DemoTransition mode="demo" />
 
 <!--
-⏱ 0:15 + demo 1:15 · total 10:40 · AKASH · the demo opens in a new tab; the deck stays open
+⏱ 0:15 + demo 1:15 · total 10:40 · AKASH
 
-We built a grounded simulator, framed dosing as a POMDP, developed Bayesian Lexicographic TD3, and saw much lower simulated toxicity, with the tumor trade-off unresolved.
+[click] Our demo shows one virtual patient treated by three strategies. It replays cached trajectories from our trained policies; nothing runs or retrains in the browser.
 
-[click] (demo card) The demo replays cached outputs of our trained agents; nothing runs live in the browser.
-
-→ Open the demo (button or QR) for 60 to 90 seconds: DEMO_GUIDE.md. Then: "Thank you; we're happy to take questions." Backups start at slide 21.
+→ Open the demo (button or QR) for 60 to 90 seconds: DEMO_GUIDE.md. Then: "Thank you, we're happy to take questions." Backups start at slide 14.
 -->
 
 ---
@@ -607,41 +370,83 @@ Backup, for technical questions.
 -->
 
 ---
+clicks: 4
 section: Backup
-kicker: Backup 2 · Pharmacology
-heading: The complete differential equations
+kicker: Backup 2 · Detail
+heading: 'Lexicographic optimization: the update rule'
 badge: backup
-source: 'docs/pharmacometric_v2.md §2 · src/oncorl/pmx/pk.py, anc.py, tumor.py'
+source: 'src/oncorl/v2rl/contrib/anc_first/learner.py (_actor_step) · docs/anc_first_k10_specification.md'
 ---
 
-<EquationsDetail />
+<LexGate />
 
 <!--
-Backup, for questions about the mathematics.
-- Three published models, coupled through one dose record: PK gives the plasma concentration C, which drives the neutrophil chain; a separate kinetic exposure A drives tumor shrinkage, with a resistance term that weakens later courses.
-- Parameter values vary between patients (published between-patient and between-course variability), which is what makes the population.
+Backup with its original animation (4 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
+-->
+
+---
+clicks: 4
+section: Backup
+kicker: Backup 3 · Detail
+heading: 'Bayesian filtering: the particle filter'
+badge: backup
+source: 'docs/research/bayes_lex_architecture.md · src/oncorl/v2rl/contrib/bayeslex/belief.py'
+---
+
+<ParticleFilter />
+
+<!--
+Backup with its original animation (4 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
+-->
+
+---
+clicks: 4
+section: Backup
+kicker: Backup 4 · Detail
+heading: '27 measured + 16 belief features'
+badge: backup
+source: 'src/oncorl/v2rl/env.py · bayeslex/belief.py · demo episode cache P02 (Hansson 2010, medium noise, seed 0)'
+---
+
+<BeliefFeatures />
+
+<!--
+Backup with its original animation (4 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
+-->
+
+---
+clicks: 4
+section: Backup
+kicker: Backup 5 · Detail
+heading: 'TD3 internals'
+badge: backup
+source: 'Fujimoto, van Hoof & Meger 2018 · configs/v2rl/pilot.yaml · src/oncorl/v2rl/contrib/anc_first/learner.py'
+---
+
+<TD3Architecture />
+
+<!--
+Backup with its original animation (4 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
+-->
+
+---
+clicks: 4
+section: Backup
+kicker: Backup 6 · Detail
+heading: 'The decision problem and its three thresholds'
+badge: backup
+source: 'src/oncorl/v2rl/env.py · configs/v2rl/pilot.yaml'
+---
+
+<POMDPFormulation />
+
+<!--
+Backup with its original animation (4 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
 -->
 
 ---
 section: Backup
-kicker: Backup 3 · Simulator and protocol
-heading: The pharmacological simulator
-badge: backup
-source: 'docs/guides/architecture.md §3-4 · configs/v2rl/pilot.yaml · README simulator sources'
----
-
-<SimulatorDetail />
-
-<!--
-Backup, for questions about the simulator.
-- PK: Ozawa 2007, three compartments, exact solution. Neutrophils: Friberg-type chain with four published parameter sets. Tumor: Krishnan 2021 lesion model with its own exposure state and a resistance term.
-- Using one dose record for both published models is a research assumption. Numerical verification is not clinical validation.
-- Not modeled: G-CSF, febrile neutropenia, infection, hospitalization, survival.
--->
-
----
-section: Backup
-kicker: Backup 4 · Formulation
+kicker: Backup 7 · Formulation
 heading: The exact POMDP
 badge: backup
 source: 'src/oncorl/v2rl/env.py · src/oncorl/v2rl/config.py · configs/v2rl/pilot.yaml · src/oncorl/v2rl/noise.py'
@@ -658,7 +463,40 @@ Backup, the exact decision problem.
 
 ---
 section: Backup
-kicker: Backup 5 · Observation
+kicker: Backup 8 · Pharmacology
+heading: The complete differential equations
+badge: backup
+source: 'docs/pharmacometric_v2.md §2 · src/oncorl/pmx/pk.py, anc.py, tumor.py'
+---
+
+<EquationsDetail />
+
+<!--
+Backup, for questions about the mathematics.
+- Three published models, coupled through one dose record: PK gives the plasma concentration C, which drives the neutrophil chain; a separate kinetic exposure A drives tumor shrinkage, with a resistance term that weakens later courses.
+- Parameter values vary between patients (published between-patient and between-course variability), which is what makes the population.
+-->
+
+---
+section: Backup
+kicker: Backup 9 · Simulator and protocol
+heading: The pharmacological simulator
+badge: backup
+source: 'docs/guides/architecture.md §3-4 · configs/v2rl/pilot.yaml · README simulator sources'
+---
+
+<SimulatorDetail />
+
+<!--
+Backup, for questions about the simulator.
+- PK: Ozawa 2007, three compartments, exact solution. Neutrophils: Friberg-type chain with four published parameter sets. Tumor: Krishnan 2021 lesion model with its own exposure state and a resistance term.
+- Using one dose record for both published models is a research assumption. Numerical verification is not clinical validation.
+- Not modeled: G-CSF, febrile neutropenia, infection, hospitalization, survival.
+-->
+
+---
+section: Backup
+kicker: Backup 10 · Observation
 heading: All 43 policy inputs
 badge: backup
 source: 'src/oncorl/v2rl/env.py (features) · src/oncorl/v2rl/contrib/bayeslex/belief.py (FEATURES)'
@@ -674,7 +512,7 @@ Backup, all 43 inputs.
 
 ---
 section: Backup
-kicker: Backup 6 · Particle filter
+kicker: Backup 11 · Particle filter
 heading: Propagation, likelihood, ESS and resampling
 badge: backup
 source: 'src/oncorl/v2rl/contrib/extbench/mcts.py (ParticleBelief) · bayeslex/belief.py (DedupBelief, BeliefTracker)'
@@ -692,7 +530,7 @@ Backup, the particle filter.
 
 ---
 section: Backup
-kicker: Backup 7 · Learning rules
+kicker: Backup 12 · Learning rules
 heading: TD3 targets, objective critics and the lexicographic step
 badge: backup
 source: 'src/oncorl/v2rl/learners.py (TD3Learner.update) · src/oncorl/v2rl/contrib/anc_first/learner.py (update, _actor_step)'
@@ -709,7 +547,7 @@ Backup, the update rules.
 
 ---
 section: Backup
-kicker: Backup 8 · Configuration
+kicker: Backup 13 · Configuration
 heading: Networks, hyperparameters and compute
 badge: backup
 source: 'configs/v2rl/pilot.yaml · anc_first/config.py · lexmarl/selection.py · bayes_lex_report.md §3, §9'
@@ -725,8 +563,38 @@ Backup, configuration and compute.
 -->
 
 ---
+clicks: 4
 section: Backup
-kicker: Backup 9 · Full results
+kicker: Backup 14 · Detail
+heading: 'Experimental methodology'
+badge: backup
+source: 'docs/research/bayes_lex_specification.md §5-10 (pre-registered at a10a823; freeze manifest f119145)'
+---
+
+<Methodology />
+
+<!--
+Backup with its original animation (4 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
+-->
+
+---
+clicks: 4
+section: Backup
+kicker: Backup 15 · Detail
+heading: 'Ablation: Bayesian and lexicographic parts'
+badge: backup
+source: 'S22 test cohort 12, medium noise: arms_test_medium.csv, contrasts_test_medium.csv, via data/research.json'
+---
+
+<Ablation2x2 />
+
+<!--
+Backup with its original animation (4 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
+-->
+
+---
+section: Backup
+kicker: Backup 16 · Full results
 heading: S22 results with 95% intervals
 badge: backup
 source: 'results/studies/bayes_lex/report: arms, contrasts, frontier_points (test, medium) · docs/research/bayes_lex_report.md §5'
@@ -745,7 +613,7 @@ Backup, for statistical questions.
 
 ---
 section: Backup
-kicker: Backup 10 · Subgroups
+kicker: Backup 17 · Subgroups
 heading: Susceptible vs tolerant cases
 badge: backup
 source: 'results/studies/bayes_lex/report/subgroups_test_medium.csv · docs/research/bayes_lex_report.md §6'
@@ -762,25 +630,23 @@ Backup, for questions about personalization.
 -->
 
 ---
+clicks: 4
 section: Backup
-kicker: Backup 11 · Inside the agent
-heading: What the agent believed about patient P02
+kicker: Backup 18 · Detail
+heading: 'Separate benchmark against published approaches (S21)'
 badge: backup
-source: 'Showcase episode cache: P02 belief records (the demo belief panel), via data/research.json'
+source: 'S21 held-out cohort 11, medium noise: external_benchmark report tables, via data/research.json'
 ---
 
-<BeliefDetail />
+<ExternalBenchmark />
 
 <!--
-Backup, for questions about the Bayesian part.
-- Before treatment the agent gives P02 a 45% chance of tolerating full-dose treatment within the budget. After the first course of blood tests: 15%, and it lowers the dose from 93 to 44. After three courses and the first scan: under 1%.
-- In the simulation, P02 really is susceptible: 41 severe days on a fixed full-dose schedule.
-- Day 42 is not shown: there the dose went back up to 77 before the next low blood count.
+Backup with its original animation (4 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
 -->
 
 ---
 section: Backup
-kicker: Backup 12 · External benchmark
+kicker: Backup 19 · External benchmark
 heading: S21 in detail
 badge: backup
 source: 'docs/research/external_benchmark_report.md §0-3 · results/studies/external_benchmark/report'
@@ -797,7 +663,39 @@ Backup, S21 in detail.
 
 ---
 section: Backup
-kicker: Backup 13 · Research process
+kicker: Backup 20 · Inside the agent
+heading: What the agent believed about patient P02
+badge: backup
+source: 'Showcase episode cache: P02 belief records (the demo belief panel), via data/research.json'
+---
+
+<BeliefDetail />
+
+<!--
+Backup, for questions about the Bayesian part.
+- Before treatment the agent gives P02 a 45% chance of tolerating full-dose treatment within the budget. After the first course of blood tests: 15%, and it lowers the dose from 93 to 44. After three courses and the first scan: under 1%.
+- In the simulation, P02 really is susceptible: 41 severe days on a fixed full-dose schedule.
+- Day 42 is not shown: there the dose went back up to 77 before the next low blood count.
+-->
+
+---
+clicks: 3
+section: Backup
+kicker: Backup 21 · Detail
+heading: 'How we arrived at the final architecture'
+badge: backup
+source: 'docs/research/index.md (23 studies, S0 to S22) and each study report'
+---
+
+<ResearchJourney />
+
+<!--
+Backup with its original animation (3 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
+-->
+
+---
+section: Backup
+kicker: Backup 22 · Research process
 heading: All 23 studies, S0 to S22
 badge: backup
 source: 'docs/research/index.md (verdicts condensed from each report; the report is the authority)'
@@ -811,8 +709,23 @@ Backup, the research process.
 -->
 
 ---
+clicks: 4
 section: Backup
-kicker: Backup 14 · Limitations
+kicker: Backup 23 · Detail
+heading: 'Limitations and future work in full'
+badge: backup
+source: 'docs/research/bayes_lex_report.md §10-11 · docs/limitations.md'
+---
+
+<LimitationsFuture />
+
+<!--
+Backup with its original animation (4 clicks): use it for questions only. Notes from the previous version of the deck: PRESENTER_GUIDE.md and CLASS_QA_GUIDE.md.
+-->
+
+---
+section: Backup
+kicker: Backup 24 · Limitations
 heading: Limitations in detail
 badge: backup
 ---
@@ -828,7 +741,7 @@ Backup, the honest summary.
 
 ---
 section: Backup
-kicker: Backup 15 · References
+kicker: Backup 25 · References
 heading: Clinical, modeling and method references
 badge: backup
 ---

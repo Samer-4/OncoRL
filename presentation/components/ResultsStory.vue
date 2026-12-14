@@ -1,9 +1,8 @@
 <script setup lang="ts">
-// Slide 17: the S22 evidence, all from data/research.json (frozen S22 tables; test cohort 12, medium noise).
+// Slide 11: the S22 evidence, all from data/research.json (frozen S22 tables; test cohort 12, medium noise).
 // Start: axes. Click 1: the better direction. Click 2: the rule and the standard TD3 variants. Click 3: our two
-// lexicographic methods. Click 4: the dense rule frontier. Click 5: toxicity findings (mean severe days, over budget).
-// Click 6: the susceptible subgroup (defined from a fixed full-dose schedule, independent of any learned policy).
-// Click 7: tumor control and the statistical interpretation (0 of 4 confirmatory comparisons established).
+// lexicographic methods. Click 4: finding 1 (53% fewer severe days). Click 5: finding 2 (susceptible cases over budget).
+// Click 6: finding 3 (lower tumor control) and the ablation takeaway. Frontier and statistics: backup slides.
 import { ref } from 'vue'
 import { gsap } from 'gsap'
 import { useSteps } from '../composables/useSteps'
@@ -51,31 +50,27 @@ useSteps(root, (tl, q) => {
   q('.pt22[data-group="ours"] .pt22-in').forEach((el, i) => tl.to(el, { opacity: 1, scale: 1, svgOrigin: '0 0', duration: 0.5, ease: 'back.out(2)' }, T(tl, 's2', i * 0.3)))
   tl.to(q('.ring'), { opacity: 1, scale: 1, svgOrigin: '0 0', duration: 0.5 }, T(tl, 's2', 0.8))
   tl.addLabel('s3')
-  // click 4: the dense rule frontier
+  // click 4: finding 1, toxicity
   tl.to(q('.better'), { opacity: 0.35, duration: 0.3 }, 's3')
-  tl.to(q('.front path'), { strokeDashoffset: 0, duration: 1.0, ease: 'power1.inOut' }, T(tl, 's3', 0.1))
-  tl.to(q('.front-lab'), { opacity: 1, duration: 0.4 }, T(tl, 's3', 0.8))
+  tl.to(q('.leg'), { opacity: 1, duration: 0.4 }, 's3')
+  tl.to(q('.mv .ar-line'), { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, T(tl, 's3', 0.2))
+  tl.to(q('.mv .ar-head'), { opacity: 1, duration: 0.15 }, T(tl, 's3', 0.85))
+  tl.to(q('.callout'), { opacity: 1, y: 0, duration: 0.5 }, T(tl, 's3', 0.6))
   tl.addLabel('s4')
-  // click 5: toxicity findings
-  tl.to(q('.leg'), { opacity: 1, duration: 0.4 }, 's4')
-  tl.to(q('.mv .ar-line'), { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, T(tl, 's4', 0.2))
-  tl.to(q('.mv .ar-head'), { opacity: 1, duration: 0.15 }, T(tl, 's4', 0.85))
-  tl.to(q('.callout'), { opacity: 1, y: 0, duration: 0.5 }, T(tl, 's4', 0.6))
+  // click 5: finding 2, susceptible cases
+  tl.to(q('.sens'), { opacity: 1, y: 0, duration: 0.5 }, 's4')
   tl.addLabel('s5')
-  // click 6: susceptible cases
-  tl.to(q('.sens'), { opacity: 1, y: 0, duration: 0.5 }, 's5')
+  // click 6: finding 3, lower tumor control; the ablation takeaway
+  tl.to(q('.callout, .sens'), { opacity: 0, duration: 0.35 }, 's5')
+  tl.to(q('.stats > div'), { opacity: 1, y: 0, duration: 0.45, stagger: 0.25 }, T(tl, 's5', 0.35))
   tl.addLabel('s6')
-  // click 7: tumor control and the statistics
-  tl.to(q('.callout, .sens'), { opacity: 0, duration: 0.35 }, 's6')
-  tl.to(q('.stats > div'), { opacity: 1, y: 0, duration: 0.45, stagger: 0.25 }, T(tl, 's6', 0.35))
-  tl.addLabel('s7')
 }, {
   init: (q) => {
-    gsap.set(q('.better, .leg, .front-lab, .ar-head'), { opacity: 0 })
+    gsap.set(q('.better, .leg, .ar-head'), { opacity: 0 })
     gsap.set(q('.callout, .sens, .stats > div'), { opacity: 0, y: 10 })
     gsap.set(q('.pt22-in'), { opacity: 0, scale: 0.4, svgOrigin: '0 0' })
     gsap.set(q('.ring'), { opacity: 0, scale: 0.5, svgOrigin: '0 0' })
-    gsap.set(q('.better .ar-line, .mv .ar-line, .front path'), { strokeDasharray: '1 2', strokeDashoffset: 1.01 })
+    gsap.set(q('.better .ar-line, .mv .ar-line'), { strokeDasharray: '1 2', strokeDashoffset: 1.01 })
   },
 })
 </script>
@@ -100,12 +95,6 @@ useSteps(root, (tl, q) => {
         <text :x="(P.x0 + P.x1) / 2" :y="P.y0 + 58" text-anchor="middle" font-size="21" class="t-ink" font-weight="700">Mean severe-neutropenia days (lower is better)</text>
         <text x="56" :y="(P.y0 + P.y1) / 2" text-anchor="middle" font-size="21" class="t-ink" font-weight="700" :transform="`rotate(-90 56 ${(P.y0 + P.y1) / 2})`">Tumor control (higher is better)</text>
 
-        <!-- the dense rule frontier (click 4) -->
-        <g class="front"><path v-for="(d, i) in frontier" :key="`f${i}`" :d="d" pathLength="1" fill="none" :stroke="C.gray" stroke-width="3" /></g>
-        <g class="front-lab">
-          <text :x="X(10.2)" :y="Y(0.445)" text-anchor="middle" font-size="15" font-weight="700" :fill="C.ink2" class="halo">dense rule frontier</text>
-          <text :x="X(10.2)" :y="Y(0.445) + 18" text-anchor="middle" font-size="13.5" :fill="C.ink2" class="halo">best tuned rule at each toxicity</text>
-        </g>
 
         <!-- the move from the rule to Bayesian LexTD3 (click 5) -->
         <g class="leg">
@@ -130,22 +119,22 @@ useSteps(root, (tl, q) => {
     <!-- right column -->
     <div class="col callout">
       <div class="big red">{{ HEAD.dsnReduction }}</div>
-      <div class="big-sub">fewer mean severe-neutropenia days than the optimized rule</div>
+      <div class="big-sub">1 · fewer mean severe-neutropenia days than the optimized rule</div>
       <div class="vs"><b class="num">{{ HEAD.blxDsn }}</b> vs <b class="num">{{ HEAD.ruleDsn }}</b> days</div>
-      <div class="vs2"><b class="num">{{ HEAD.violBlx }}</b> vs <b class="num">{{ HEAD.violRule }}</b> of cases over the {{ METHOD.lex.budget_days }}-day research budget: {{ HEAD.violRel }} fewer, relatively</div>
     </div>
     <div class="col sens">
       <div class="big2"><span class="num">{{ HEAD.sensRule }}</span> <span class="vs-w">vs</span> <span class="red num">{{ HEAD.sensBlx }}</span></div>
-      <div class="big-sub">of susceptible cases over budget: rule vs Bayesian LexTD3</div>
-      <div class="who">Exploratory. Susceptible = more than {{ METHOD.lex.budget_days }} severe days under a fixed full dose every visit, for the same patient, model and noise ({{ HEAD.sensN }} of {{ S22.cohort.configurations }} cases): defined without any learned policy.</div>
+      <div class="big-sub">2 · of toxicity-susceptible cases went over the 10-day budget: optimized rule vs ours</div>
+      <div class="who">Susceptible cases are defined without any learned policy ({{ HEAD.sensN }} of {{ S22.cohort.configurations }}).</div>
     </div>
     <div class="col stats">
-      <div class="st-k">Tumor control</div>
-      <div class="st-l"><b>Lower:</b> <span class="num">{{ HEAD.blxTc3 }}</span> vs <span class="num">{{ HEAD.ruleTc3 }}</span> for the optimized rule</div>
-      <div class="st-k">At matched toxicity (dense frontier)</div>
-      <div class="st-l">Bayesian LexTD3 − rule <span class="num">{{ signed(H4.point, 3) }}</span>, adjusted interval [<span class="num">{{ signed(H4.lo_adj, 3) }}, {{ signed(H4.hi_adj, 3) }}</span>]: <b>{{ H4.decision }}</b>. <b>{{ S22.confirmatory_established }} of {{ conf }}</b> confirmatory superiority comparisons established.</div>
-      <div class="st-l">Secondary: both lexicographic methods beat noise-trained TD3 at matched toxicity (<span class="num">{{ signed(S1.point, 3) }}</span>, <span class="num">{{ signed(S2.point, 3) }}</span>).</div>
-      <div class="st-n">Fewer simulated severe days are not fewer infections, hospitalizations or deaths.</div>
+      <div class="st-k">3 · The trade-off</div>
+      <div class="st-l big-l"><b>Lower tumor control</b> than the optimized rule: <span class="num">{{ HEAD.blxTc3 }}</span> vs <span class="num">{{ HEAD.ruleTc3 }}</span></div>
+      <div class="st-k">What the ablation shows</div>
+      <div class="st-l"><b>Lexicographic</b> training drove the toxicity cut. <b>Bayesian</b> features raised tumor control over LexTD3 (<span class="num">{{ score(S22.arms.BLX.tc, 3) }}</span> vs <span class="num">{{ score(S22.arms.LXn.tc, 3) }}</span>); at matched toxicity, inconclusive.</div>
+      <div class="st-k">Versus the optimized rule</div>
+      <div class="st-l">Superiority at matched toxicity: <b>unproven</b>.</div>
+      <div class="st-n">Fewer simulated severe days are not fewer infections or deaths.</div>
     </div>
   </div>
 </template>
@@ -165,8 +154,9 @@ useSteps(root, (tl, q) => {
 .sens { top: 300px; }
 .who { font-size: 14.5px; line-height: 1.32; color: var(--ink2); margin-top: 8px; }
 .stats { top: 30px; gap: 4px; }
-.st-k { font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin-top: 12px; }
+.st-k { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin-top: 12px; }
 .st-k:first-child { margin-top: 0; }
-.st-l { font-size: 18px; line-height: 1.35; color: var(--ink); }
+.st-l { font-size: 21px; line-height: 1.35; color: var(--ink); }
+.st-l.big-l { font-size: 26px; }
 .st-n { font-size: 15px; line-height: 1.32; color: var(--ink2); margin-top: 18px; border-left: 4px solid var(--gray-light); padding-left: 10px; }
 </style>

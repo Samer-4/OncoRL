@@ -18,7 +18,7 @@ const k = reactive({ drug: 0.5, tumor: 0.5, neut: 0.5 })
 const TRAITS = [
   { key: 'drug', color: C.gold, text: ['How the body', 'processes the drug'], x: 96, y: 150 },
   { key: 'tumor', color: C.red, text: ['How strongly the', 'tumor responds'], x: 884, y: 110 },
-  { key: 'neut', color: C.blue, text: ['How susceptible to', 'neutropenia'], x: 884, y: 290 },
+  { key: 'neut', color: C.blue, text: ['Neutropenia risk', 'and recovery'], x: 884, y: 290 },
 ] as const
 const KW = 240 // knob track width
 
@@ -60,7 +60,6 @@ useSteps(root, (tl, q) => {
   // click 3: who the agent learns from, who selects checkpoints, who it is tested on
   tl.to(q('.msg, .tag, .hl'), { opacity: 0, duration: 0.35 }, 's2')
   tl.to(q('.split > div'), { opacity: 1, y: 0, duration: 0.45, stagger: 0.3 }, T(tl, 's2', 0.3))
-  tl.to(q('.not'), { opacity: 1, duration: 0.4 }, T(tl, 's2', 1.4))
   tl.addLabel('s3')
 }, {
   init: (q) => {
@@ -68,7 +67,6 @@ useSteps(root, (tl, q) => {
     gsap.set(q('.mini'), { opacity: 0, scale: 0.3, svgOrigin: '0 40' })
     gsap.set(q('.hl'), { opacity: 0 })
     gsap.set(q('.msg, .split > div'), { opacity: 0, y: 14 })
-    gsap.set(q('.not'), { opacity: 0 })
     gsap.set(q('.pf-tumor-shape'), { scale: 1, transformOrigin: '50% 50%' })
     gsap.set(q('.pf-live'), { scale: 1, transformOrigin: '50% 50%' })
   },
@@ -104,21 +102,15 @@ useSteps(root, (tl, q) => {
     <div class="split">
       <div class="sp-train">
         <div class="sp-n num">{{ int(TRAIN.training_patients) }}</div>
-        <div class="sp-t">unique training patients</div>
-        <div class="sp-s">× {{ TRAIN.anc_models }} neutrophil models = {{ int(TRAIN.training_configurations) }} combinations · {{ int(TRAIN.episodes_per_run) }} episodes per run · {{ TRAIN.seeds }} seeds per method</div>
-      </div>
-      <div class="sp-val">
-        <div class="sp-n num">{{ METHOD.selection.patients }}</div>
-        <div class="sp-t">validation patients</div>
-        <div class="sp-s">× 4 = {{ METHOD.selection.configurations }} configurations, used only to select checkpoints</div>
+        <div class="sp-t">virtual training patients</div>
+        <div class="sp-s">each simulated under {{ TRAIN.anc_models }} published neutrophil models</div>
       </div>
       <div class="sp-test">
         <div class="sp-n num">{{ S22.cohort.patients }}</div>
         <div class="sp-t">held-out test patients</div>
-        <div class="sp-s">× {{ S22.cohort.anc_models }} = {{ S22.cohort.configurations }} configurations, never seen in training, evaluated once</div>
+        <div class="sp-s">never seen in training: × {{ S22.cohort.anc_models }} models = {{ S22.cohort.configurations }} patient-model configurations</div>
       </div>
     </div>
-    <div class="not">Episodes, seeds and neutrophil models are not additional patients.</div>
   </div>
 </template>
 
@@ -126,13 +118,13 @@ useSteps(root, (tl, q) => {
 .s06 { position: absolute; inset: 0; }
 .stage-svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .msg { position: absolute; left: 0; right: 0; top: 452px; text-align: center; font-size: 32px; line-height: 1.12; font-weight: 700; color: var(--ink); }
-.split { position: absolute; left: 56px; right: 56px; top: 372px; display: grid; grid-template-columns: 1.35fr 1fr 1.1fr; gap: 30px; }
+.split { position: absolute; left: 56px; right: 56px; top: 382px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
 .split > div { border-top: 5px solid var(--gray); padding-top: 6px; }
 .split .sp-val { border-color: var(--gold); }
 .split .sp-test { border-color: var(--red); }
-.sp-n { font-size: 40px; line-height: 1; font-weight: 700; color: var(--ink); }
+.sp-n { font-size: 48px; line-height: 1; font-weight: 700; color: var(--ink); }
 .sp-test .sp-n { color: var(--red); }
-.sp-t { font-size: 19px; font-weight: 700; color: var(--ink); margin-top: 2px; }
-.sp-s { font-size: 15px; line-height: 1.3; color: var(--ink2); margin-top: 3px; }
+.sp-t { font-size: 24px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.sp-s { font-size: 19px; line-height: 1.3; color: var(--ink2); margin-top: 3px; }
 .not { position: absolute; left: 56px; right: 56px; top: 522px; font-size: 14.5px; color: var(--ink); font-weight: 700; }
 </style>

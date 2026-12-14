@@ -1,8 +1,8 @@
-# Live demo walkthrough (after slide 20)
+# Live demo walkthrough (after slide 13)
 
-Akash opens the demo from the button or QR code on slide 20. It opens in a new tab, so the deck stays where it is.
+Akash opens the demo from the button or QR code on slide 13. It opens in a new tab, so the deck stays where it is.
 
-- Space (the URL printed on the poster and on slide 20): <https://huggingface.co/spaces/Samer17/OncoRL-Chemotherapy-Dosing>
+- Space (the URL printed on the poster and on slide 13): <https://huggingface.co/spaces/Samer17/OncoRL-Chemotherapy-Dosing>
 - Direct app (faster, full window): <https://samer17-oncorl-chemotherapy-dosing.static.hf.space>
 
 **What the demo is.** A static page that replays cached outputs of our trained agents on held-out virtual patients.
@@ -19,7 +19,7 @@ number below was read from the deployed demo's own data (`showcase/data/`) and i
    days and 63% shrinkage; the rule has 12 severe days and 72% shrinkage. "The same trade-off as the population."
 3. **Belief panel** (20 s, optional). Open "What has OncoRL learned about this patient?": 45% before treatment, 15%
    after the first course, near zero after the third. "Estimates from measurements only."
-4. **Close** (10 s). "One patient shows behavior; the held-out population on slide 17 is the evidence. Thank you."
+4. **Close** (10 s). "One patient shows behavior; the held-out population on slide 11 is the evidence. Thank you."
 
 If time is short, stop after step 2. The sections below are the full walkthrough for longer demos or questions.
 
@@ -114,6 +114,6 @@ control, and superiority at matched toxicity is not established."
 
 ## If something goes wrong
 
-- No internet: the deck still works offline; describe the screenshot on slide 20 instead, and go back to slide 14 (the same patient's real course).
+- No internet: the deck still works offline; describe the screenshot on slide 13 instead, and go back to slide 10 (the same patient's real course).
 - The demo panels show "unavailable": reset the settings to Hansson 2010, noisy measurements, seed 0.
 - The poster QR code and the slide QR code point to the same Space.

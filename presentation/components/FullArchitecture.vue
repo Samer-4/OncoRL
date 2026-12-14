@@ -1,9 +1,7 @@
 <script setup lang="ts">
-// Slide 13: Bayesian Lexicographic TD3 as implemented (docs/research/bayes_lex_architecture.md; bayeslex/train.py,
-// policy.py, learners.py; anc_first/learner.py). Start: faint skeleton. Click 1: the decision path at every visit
-// (measured history -> filter -> 16 belief features, + 27 measured features -> 43 -> actor -> requested dose).
-// Click 2: protocol check, administered dose, simulator, new measurements. Click 3: the training-only path (replay,
-// objective critics, P-hat, gate, selected gradient, targets). Click 4: evaluation mode and the three roles.
+// Slide 9: Bayesian Lexicographic TD3 as implemented. Click 1: Bayesian filtering (27 + 16 = 43 inputs). Click 2: the
+// training-only lexicographic mechanism. Click 3: the TD3 actor learning from the selected critic. Click 4: evaluation.
+// Sources: docs/research/bayes_lex_architecture.md; bayeslex/train.py, policy.py, learners.py; anc_first/learner.py.
 import { ref } from 'vue'
 import { gsap } from 'gsap'
 import { useSteps } from '../composables/useSteps'
@@ -22,36 +20,35 @@ const LANE = { y: 228, h: 270 }
 
 useSteps(root, (tl, q) => {
   const on = (sel: string, at: number) => tl.to(q(sel), { opacity: 1, duration: 0.4, stagger: 0.08 }, at)
-  // click 1: decision path
+  // click 1: Bayesian filtering -> 16 belief features, + 27 measured features = 43 inputs
   on('.k-hist', T(tl, 's0'))
   on('.k-hb', T(tl, 's0', 0.3))
   on('.k-bel', T(tl, 's0', 0.5))
-  on('.k-base', T(tl, 's0', 0.7))
-  on('.k-cat', T(tl, 's0', 1.0))
-  on('.k-act', T(tl, 's0', 1.3))
-  on('.k-req', T(tl, 's0', 1.6))
+  on('.k-base', T(tl, 's0', 0.8))
+  on('.k-cat', T(tl, 's0', 1.1))
   tl.addLabel('s1')
-  // click 2: protocol, environment, loop
-  on('.k-prot', T(tl, 's1'))
-  on('.k-adm', T(tl, 's1', 0.3))
-  on('.k-env', T(tl, 's1', 0.5))
-  on('.k-loop', T(tl, 's1', 0.8))
+  // click 2: lexicographic optimization (training only)
+  on('.k-lane', T(tl, 's1'))
+  on('.k-buf', T(tl, 's1', 0.2))
+  on('.k-crit', T(tl, 's1', 0.5))
+  on('.k-gate', T(tl, 's1', 1.0))
   tl.addLabel('s2')
-  // click 3: training-only path
-  on('.k-lane', T(tl, 's2'))
-  on('.k-store', T(tl, 's2', 0.2))
-  on('.k-buf', T(tl, 's2', 0.4))
-  on('.k-crit', T(tl, 's2', 0.7))
-  on('.k-gate', T(tl, 's2', 1.1))
-  on('.k-grad', T(tl, 's2', 1.4))
-  on('.k-up', T(tl, 's2', 1.7))
+  // click 3: TD3: the actor learns the dosing policy from the selected critic
+  on('.k-act', T(tl, 's2'))
+  on('.k-grad', T(tl, 's2', 0.3))
+  on('.k-up', T(tl, 's2', 0.6))
+  on('.k-req', T(tl, 's2', 1.0))
   tl.addLabel('s3')
-  // click 4: evaluation mode
-  tl.to(q('.train'), { opacity: 0.12, duration: 0.5 }, 's3')
-  tl.to(q('.lock'), { opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: 0.4, ease: 'back.out(2)' }, T(tl, 's3', 0.3))
-  tl.to(q('.eval-note'), { opacity: 1, duration: 0.4 }, T(tl, 's3', 0.4))
-  tl.to(q('.k-bel .nb-rect'), { attr: { 'stroke-width': 5 }, duration: 0.25, yoyo: true, repeat: 3 }, T(tl, 's3', 0.5))
-  tl.to(q('.roles > div'), { opacity: 1, y: 0, duration: 0.4, stagger: 0.25 }, T(tl, 's3', 0.8))
+  // click 4: evaluation: belief updates, frozen actor recommends, protocol checks, treatment
+  on('.k-prot', T(tl, 's3'))
+  on('.k-adm', T(tl, 's3', 0.2))
+  on('.k-env', T(tl, 's3', 0.4))
+  on('.k-loop, .k-store', T(tl, 's3', 0.6))
+  tl.to(q('.train'), { opacity: 0.12, duration: 0.5 }, T(tl, 's3', 0.9))
+  tl.to(q('.lock'), { opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: 0.4, ease: 'back.out(2)' }, T(tl, 's3', 1.1))
+  tl.to(q('.eval-note'), { opacity: 1, duration: 0.4 }, T(tl, 's3', 1.2))
+  tl.to(q('.k-bel .nb-rect'), { attr: { 'stroke-width': 5 }, duration: 0.25, yoyo: true, repeat: 3 }, T(tl, 's3', 1.3))
+  tl.to(q('.roles > div'), { opacity: 1, y: 0, duration: 0.4, stagger: 0.2 }, T(tl, 's3', 1.5))
   tl.addLabel('s4')
 }, {
   init: (q) => {
@@ -66,7 +63,7 @@ useSteps(root, (tl, q) => {
 <template>
   <div ref="root" class="s-arch">
     <svg class="stage-svg" viewBox="0 0 1280 552" width="1280" height="552">
-      <text x="56" y="16" font-size="13" font-weight="700" letter-spacing="1.3" :fill="C.red">EVERY VISIT · TRAINING AND EVALUATION</text>
+      <text x="56" y="16" font-size="14" font-weight="700" letter-spacing="1.3" :fill="C.red">EVERY VISIT</text>
 
       <!-- decision path -->
       <g class="k k-hist"><NodeBox :x="56" :y="R.y" :w="150" :h="R.h" tone="gray" title="Measured" :lines="['history: labs,', 'scans, doses']" :title-size="18" :line-size="14" /></g>
@@ -105,43 +102,42 @@ useSteps(root, (tl, q) => {
       <g class="train">
         <g class="k k-lane">
           <rect x="40" :y="LANE.y" width="1200" :height="LANE.h" rx="18" fill="#FAFAFB" :stroke="C.gray" stroke-width="2" stroke-dasharray="8 7" />
-          <text x="60" :y="LANE.y + 24" font-size="13" font-weight="700" letter-spacing="1.3" class="t-ink">TRAINING ONLY</text>
+          <text x="60" :y="LANE.y + 24" font-size="15" font-weight="700" letter-spacing="1.3" class="t-ink">TRAINING ONLY: LEXICOGRAPHIC OPTIMIZATION</text>
         </g>
         <g class="k k-store">
           <path :d="`M300,${R.y + R.h + 40} V${LANE.y + 44}`" fill="none" :stroke="C.ink2" stroke-width="2.5" stroke-dasharray="6 5" />
           <path :d="`M300,${LANE.y + 50} l-6,-11 h12 Z`" :fill="C.ink2" />
           <text x="310" :y="LANE.y - 14" font-size="13">store transition</text>
         </g>
-        <g class="k k-buf"><NodeBox :x="70" :y="LANE.y + 52" :w="240" :h="92" tone="gray" title="Replay buffer" :lines="['(o, a, r_T, c, past days, o′)', `${H.buffer_size.toLocaleString('en-US')} transitions`]" :title-size="17" :line-size="13.5" /></g>
+        <g class="k k-buf"><NodeBox :x="70" :y="LANE.y + 52" :w="240" :h="92" tone="gray" title="Replay buffer" :lines="['simulated experience']" :title-size="18" :line-size="15" /></g>
         <g class="k k-crit">
           <Arrow :x1="314" :y1="LANE.y + 98" :x2="360" :y2="LANE.y + 70" :color="C.ink2" :width="2.5" />
           <Arrow :x1="314" :y1="LANE.y + 98" :x2="360" :y2="LANE.y + 150" :color="C.ink2" :width="2.5" />
           <Arrow :x1="190" :y1="LANE.y + 148" :x2="360" :y2="LANE.y + 226" :bend="16" :color="C.ink2" :width="2.5" />
-          <NodeBox :x="364" :y="LANE.y + 38" :w="250" :h="66" tone="ink" title="Twin tumor critics" :lines="['Q_T1, Q_T2 · min target']" :title-size="16" :line-size="13.5" />
-          <NodeBox :x="364" :y="LANE.y + 116" :w="250" :h="66" tone="red" title="Twin toxicity critics" :lines="['Q_C1, Q_C2 · max target']" :title-size="16" :line-size="13.5" />
-          <NodeBox :x="364" :y="LANE.y + 194" :w="250" :h="62" tone="gray" title="Past-toxicity estimator P̂" :lines="['fit to true days so far']" :title-size="16" :line-size="13.5" />
-          <NodeBox :x="1080" :y="LANE.y + 38" :w="140" :h="66" tone="gray" title="Target nets" :lines="[`τ = ${H.tau}`]" :title-size="15" :line-size="13.5" />
+          <NodeBox :x="364" :y="LANE.y + 38" :w="250" :h="66" tone="ink" title="Twin tumor critics" :lines="['value of tumor control']" :title-size="17" :line-size="14.5" />
+          <NodeBox :x="364" :y="LANE.y + 116" :w="250" :h="66" tone="red" title="Twin toxicity critics" :lines="['predicted future toxicity']" :title-size="17" :line-size="14.5" />
+          <NodeBox :x="364" :y="LANE.y + 194" :w="250" :h="62" tone="gray" title="Toxicity so far (P̂)" :lines="['estimated severe days']" :title-size="17" :line-size="14.5" />
         </g>
         <g class="k k-gate">
           <Arrow :x1="618" :y1="LANE.y + 150" :x2="668" :y2="LANE.y + 150" :color="C.red" :width="2.5" />
           <Arrow :x1="618" :y1="LANE.y + 225" :x2="668" :y2="LANE.y + 168" :color="C.ink2" :width="2.5" />
           <Arrow :x1="618" :y1="LANE.y + 71" :x2="668" :y2="LANE.y + 132" :color="C.ink" :width="2.5" />
-          <NodeBox :x="672" :y="LANE.y + 110" :w="190" :h="80" tone="red" title="Lexicographic gate" :lines="['P̂ + max Q_C > B ?']" :title-size="16" :line-size="14" />
+          <NodeBox :x="672" :y="LANE.y + 110" :w="190" :h="80" tone="red" title="Lexicographic gate" :lines="['past + future > 10 days?', 'then toxicity first']" :title-size="17" :line-size="14.5" />
         </g>
         <g class="k k-grad">
           <Arrow :x1="866" :y1="LANE.y + 150" :x2="910" :y2="LANE.y + 150" :color="C.red" :width="2.5" />
-          <NodeBox :x="914" :y="LANE.y + 110" :w="190" :h="80" tone="ink" title="Selected gradient" :lines="['descend Q_C1 or', 'ascend Q_T1']" :title-size="16" :line-size="14" />
+          <NodeBox :x="914" :y="LANE.y + 110" :w="190" :h="80" tone="ink" title="Selected gradient" :lines="['reduce toxicity, or', 'improve tumor control']" :title-size="17" :line-size="14.5" />
         </g>
         <g class="k k-up">
           <path :d="`M1009,${LANE.y + 106} C1009,${R.y + R.h + 70} 700,${R.y + R.h + 70} 680,${R.y + R.h + 8}`" fill="none" :stroke="C.red" stroke-width="3" />
           <path :d="`M680,${R.y + R.h + 2} l-6,13 l12,-1 Z`" :fill="C.red" />
-          <text x="1018" :y="LANE.y + 80" font-size="13" font-weight="700" :fill="C.redDark">actor update,</text>
-          <text x="1018" :y="LANE.y + 96" font-size="13" font-weight="700" :fill="C.redDark">every {{ H.policy_delay }}nd step</text>
+          <text x="1018" :y="LANE.y + 80" font-size="15" font-weight="700" :fill="C.redDark">TD3 actor</text>
+          <text x="1018" :y="LANE.y + 98" font-size="15" font-weight="700" :fill="C.redDark">update</text>
         </g>
       </g>
       <g class="eval-note">
-        <text x="640" :y="LANE.y + 132" text-anchor="middle" font-size="22" font-weight="700" class="t-ink">At evaluation: actor weights frozen, no critics, no gate</text>
-        <text x="640" :y="LANE.y + 160" text-anchor="middle" font-size="18" :fill="C.red" font-weight="700">The Bayesian belief still updates at every visit</text>
+        <text x="640" :y="LANE.y + 132" text-anchor="middle" font-size="24" font-weight="700" class="t-ink">At evaluation: the trained actor is frozen; no critics, no gate</text>
+        <text x="640" :y="LANE.y + 164" text-anchor="middle" font-size="20" :fill="C.red" font-weight="700">New measurements still update the Bayesian belief at every visit</text>
       </g>
     </svg>
 
@@ -157,5 +153,5 @@ useSteps(root, (tl, q) => {
 .s-arch { position: absolute; inset: 0; }
 .stage-svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .roles { position: absolute; left: 56px; right: 56px; top: 508px; display: grid; grid-template-columns: 1fr 1.2fr 1.1fr; gap: 18px; }
-.roles > div { font-size: 16px; color: var(--ink); }
+.roles > div { font-size: 17px; color: var(--ink); }
 </style>

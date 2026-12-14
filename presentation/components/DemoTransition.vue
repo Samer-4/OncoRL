@@ -12,11 +12,17 @@ import AgentFigure from './shared/AgentFigure.vue'
 import Icons from './shared/Icons.vue'
 import PatientFigure from './shared/PatientFigure.vue'
 
+const props = withDefaults(defineProps<{ mode?: 'conclusion' | 'demo' }>(), { mode: 'conclusion' })
 const root = ref<HTMLElement>()
 const shortUrl = DEMO.space_url.replace(/^https:\/\//, '')
 
 useSteps(root, (tl, q) => {
   tl.to(q('.pair'), { opacity: 0, duration: 0.4 }, 's0')
+  if (props.mode === 'conclusion') {
+    tl.to(q('.limits > div'), { opacity: 1, y: 0, duration: 0.5, stagger: 0.35 }, 's0+=0.3')
+    tl.addLabel('s1')
+    return
+  }
   tl.to(q('.invite'), { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 's0+=0.3')
   tl.to(q('.shot'), { opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: 0.6, ease: 'power2.out' }, 's0+=0.45')
   tl.to(q('.qr-box, .cta-row'), { opacity: 1, duration: 0.4 }, 's0+=0.8')
@@ -26,13 +32,15 @@ useSteps(root, (tl, q) => {
     gsap.set(q('.invite'), { opacity: 0, y: 14 })
     gsap.set(q('.shot'), { opacity: 0, scale: 0.96 })
     gsap.set(q('.qr-box, .cta-row'), { opacity: 0 })
+    gsap.set(q('.limits > div'), { opacity: 0, y: 12 })
   },
 })
 </script>
 
 <template>
   <div ref="root" class="s11">
-    <!-- four statements: built, formulated, developed, observed -->
+    <!-- conclusion: four statements: built, formulated, developed, observed -->
+    <template v-if="mode === 'conclusion'">
     <div class="tk" style="top: 0px;">
       <svg width="96" height="84" viewBox="0 0 96 84">
         <PatientFigure :x="30" :y="8" :s="0.2" :capsule="false" :seed="7" />
@@ -65,7 +73,21 @@ useSteps(root, (tl, q) => {
       </svg>
       <div class="tk-t">We observed much lower simulated toxicity; the tumor-control trade-off is unresolved.</div>
     </div>
-    <div class="closing">Simulation research, not a clinical product. The demo replays cached outputs of our trained agents: no live inference or retraining in the browser.</div>
+    <div class="closing">Simulation research, not a clinical product.</div>
+    <div class="limits">
+      <div class="lim"><div class="lk">Two open problems</div><div class="lt">Tumor control is lower than the optimized rule.</div><div class="lt">The simulator has not been clinically validated.</div></div>
+      <div class="fut"><div class="lk red">Next</div><div class="lt">Improve tumor control while keeping toxicity low; then calibrate and validate the simulator with clinical data.</div></div>
+    </div>
+    </template>
+    <!-- demo: what the audience will see -->
+    <template v-else>
+      <div class="see">
+        <div class="see-k">In the demo</div>
+        <div class="see-l"><b>One virtual patient</b>, P02, susceptible to neutropenia</div>
+        <div class="see-l"><b>Three strategies</b> side by side: Bayesian LexTD3, LexTD3 and the optimized rule</div>
+        <div class="see-l"><b>Cached trajectories</b> of the trained policies, replayed in the browser: nothing is retrained</div>
+      </div>
+    </template>
 
     <!-- the familiar pair (before the click) -->
     <svg class="pair" viewBox="0 0 640 552" width="640" height="552">
@@ -103,6 +125,14 @@ useSteps(root, (tl, q) => {
 .tk svg { display: block; overflow: visible; flex: none; }
 .tk-t { font-size: 23px; line-height: 1.2; font-weight: 700; color: var(--ink); }
 .closing { position: absolute; left: 56px; top: 410px; width: 540px; font-size: 17px; line-height: 1.35; color: var(--ink2); border-left: 5px solid var(--red); padding-left: 16px; }
+.limits { position: absolute; left: 660px; top: 30px; width: 564px; display: flex; flex-direction: column; gap: 40px; }
+.lim, .fut { border-left: 6px solid var(--ink2); padding-left: 18px; }
+.fut { border-color: var(--red); }
+.lk { font-size: 17px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink2); margin-bottom: 8px; }
+.lt { font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--ink); margin-top: 6px; }
+.see { position: absolute; left: 56px; top: 20px; width: 540px; display: flex; flex-direction: column; gap: 26px; }
+.see-k { font-size: 17px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+.see-l { font-size: 25px; line-height: 1.25; color: var(--ink); border-left: 5px solid var(--gray-light); padding-left: 16px; }
 .pair { position: absolute; left: 620px; top: 0; overflow: visible; }
 .invite { position: absolute; left: 640px; top: 4px; width: 584px; }
 .inv-k { font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 // Slide 8: the two ideas behind our final agent, then its name (illustration; the actual belief values for the demo
 // patient and the training objective are in backup slides).
-// Click 1: Bayesian inference. Candidate patients become more or less plausible as blood tests arrive.
-// Click 2: lexicographic learning. When predicted toxicity is excessive, the training priority moves to toxicity.
-// Click 3: the name, built from the two ideas.
+// Click 1: TD3 as the foundation. Click 2: Bayesian filtering for the hidden biology (candidate patients reweighted).
+// Click 3: lexicographic training for the competing goals. When predicted toxicity is excessive, priority moves to toxicity.
+// Click 4: the name, built from the two ideas.
 import { reactive, ref } from 'vue'
 import { gsap } from 'gsap'
 import { useSteps } from '../composables/useSteps'
@@ -28,33 +28,37 @@ const BAR = { y: 352, h: 46 }
 const G = { x0: 700, x1: 1188, y: 352, budget: 0.62 }
 
 useSteps(root, (tl, q) => {
-  // click 1: understand the individual patient
-  tl.to(q('.ph-1'), { opacity: 0, duration: 0.3 }, 's0')
-  tl.to(q('.pn-1'), { opacity: 1, duration: 0.4 }, 's0')
-  tl.to(q('.cand'), { opacity: 1, y: 0, duration: 0.35, stagger: 0.06 }, T(tl, 's0', 0.3))
+  // click 1: TD3 as the foundation
+  tl.to(q('.td3'), { opacity: 1, x: 0, duration: 0.5 }, 's0')
+  tl.to(q('.ag-glow'), { opacity: 1, duration: 0.3, yoyo: true, repeat: 1 }, T(tl, 's0', 0.3))
+  tl.addLabel('s1')
+  // click 2: hidden patient biology -> Bayesian filtering
+  tl.to(q('.ph-1'), { opacity: 0, duration: 0.3 }, 's1')
+  tl.to(q('.pn-1'), { opacity: 1, duration: 0.4 }, 's1')
+  tl.to(q('.cand'), { opacity: 1, y: 0, duration: 0.35, stagger: 0.06 }, T(tl, 's1', 0.3))
   UPDATES.forEach((u, k) => {
-    const at = T(tl, 's0', 1.1 + k * 0.85)
+    const at = T(tl, 's1', 1.1 + k * 0.85)
     tl.to(q(`.bt-${k}`), { opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: 0.3, ease: 'back.out(2)' }, at)
     tl.to(W, { ...Object.fromEntries(u.map((v, j) => [`w${j}`, v])), duration: 0.55, ease: 'power2.inOut' }, at + 0.25)
   })
-  tl.to(q('.est'), { opacity: 1, duration: 0.4 }, T(tl, 's0', 3.6))
-  tl.to(W, { done: 1, duration: 0.3 }, T(tl, 's0', 3.6))
-  tl.addLabel('s1')
-  // click 2: prioritize toxicity when necessary
-  tl.to(q('.ph-2'), { opacity: 0, duration: 0.3 }, 's1')
-  tl.to(q('.pn-2'), { opacity: 1, duration: 0.4 }, 's1')
-  tl.to(W, { lvl: 0.86, duration: 1.4, ease: 'power1.inOut' }, T(tl, 's1', 0.7))
-  const flip = T(tl, 's1', 0.7 + 1.4 * 0.55)
+  tl.to(q('.est'), { opacity: 1, duration: 0.4 }, T(tl, 's1', 3.6))
+  tl.to(W, { done: 1, duration: 0.3 }, T(tl, 's1', 3.6))
+  tl.addLabel('s2')
+  // click 3: competing objectives -> lexicographic training
+  tl.to(q('.ph-2'), { opacity: 0, duration: 0.3 }, 's2')
+  tl.to(q('.pn-2'), { opacity: 1, duration: 0.4 }, 's2')
+  tl.to(W, { lvl: 0.86, duration: 1.4, ease: 'power1.inOut' }, T(tl, 's2', 0.7))
+  const flip = T(tl, 's2', 0.7 + 1.4 * 0.55)
   tl.to(q('.ob-t rect'), { attr: { stroke: C.grayLight, 'stroke-width': 2.5 }, duration: 0.3 }, flip)
   tl.to(q('.ob-t .ob-txt'), { opacity: 0.45, duration: 0.3 }, flip)
   tl.to(q('.ob-x rect'), { attr: { stroke: C.red, 'stroke-width': 4, fill: C.redLight }, duration: 0.3 }, flip)
   tl.to(q('.pill'), { x: 270, duration: 0.45, ease: 'power2.inOut' }, flip)
-  tl.to(q('.cap-2'), { opacity: 1, duration: 0.4 }, T(tl, 's1', 2.3))
-  tl.addLabel('s2')
-  // click 3: the name
-  tl.to(q('.word'), { opacity: 1, y: 0, duration: 0.5, stagger: 0.3, ease: 'power3.out' }, 's2')
-  tl.to(q('.ag-glow'), { opacity: 1, duration: 0.3, yoyo: true, repeat: 1 }, T(tl, 's2', 1.0))
+  tl.to(q('.cap-2'), { opacity: 1, duration: 0.4 }, T(tl, 's2', 2.3))
   tl.addLabel('s3')
+  // click 4: the name
+  tl.to(q('.word'), { opacity: 1, y: 0, duration: 0.5, stagger: 0.3, ease: 'power3.out' }, 's3')
+  tl.to(q('.ag-glow'), { opacity: 1, duration: 0.3, yoyo: true, repeat: 1 }, T(tl, 's3', 1.0))
+  tl.addLabel('s4')
 }, {
   init: (q) => {
     gsap.set(q('.pn-1, .pn-2, .est, .cap-2'), { opacity: 0 })
@@ -62,6 +66,7 @@ useSteps(root, (tl, q) => {
     gsap.set(q('.bt'), { opacity: 0, scale: 0.3, transformOrigin: '50% 50%' })
     gsap.set(q('.pill'), { x: 0 })
     gsap.set(q('.word'), { opacity: 0, y: 12 })
+    gsap.set(q('.td3'), { opacity: 0, x: -12 })
   },
 })
 </script>
@@ -81,7 +86,7 @@ useSteps(root, (tl, q) => {
       <!-- ============ idea 1: Bayesian inference ============ -->
       <g class="pn-1">
         <rect x="56" y="160" width="560" height="280" rx="20" fill="#fff" :stroke="C.red" stroke-width="2.5" />
-        <text x="84" y="200" font-size="25" font-weight="700" :fill="C.red">1 · Understand the individual patient</text>
+        <text x="84" y="200" font-size="24" font-weight="700" :fill="C.red">Hidden biology → Bayesian filtering</text>
         <line x1="96" x2="576" :y1="BAR.y + 4" :y2="BAR.y + 4" :stroke="C.ink2" stroke-width="2" />
         <text x="96" :y="BAR.y + 28" font-size="16">less sensitive</text>
         <text x="576" :y="BAR.y + 28" font-size="16" text-anchor="end">more sensitive</text>
@@ -99,7 +104,7 @@ useSteps(root, (tl, q) => {
       <!-- ============ idea 2: lexicographic priority ============ -->
       <g class="pn-2">
         <rect x="664" y="160" width="560" height="280" rx="20" fill="#fff" :stroke="C.red" stroke-width="2.5" />
-        <text x="692" y="200" font-size="25" font-weight="700" :fill="C.red">2 · Prioritize toxicity when necessary</text>
+        <text x="692" y="200" font-size="24" font-weight="700" :fill="C.red">Competing goals → Lexicographic training</text>
         <g class="ob-t">
           <rect x="684" y="226" width="254" height="68" rx="16" fill="#fff" :stroke="C.ink" stroke-width="3" />
           <g class="ob-txt">
@@ -122,10 +127,14 @@ useSteps(root, (tl, q) => {
         <rect :x="G.x0 + (G.x1 - G.x0) * G.budget" :y="G.y" :width="(G.x1 - G.x0) * (1 - G.budget)" height="18" rx="0" :fill="C.redLight" />
         <rect :x="G.x0" :y="G.y + 3" :width="(G.x1 - G.x0) * W.lvl" height="12" rx="6" :fill="W.lvl > G.budget ? C.red : C.ink2" />
         <line :x1="G.x0 + (G.x1 - G.x0) * G.budget" :x2="G.x0 + (G.x1 - G.x0) * G.budget" :y1="G.y - 6" :y2="G.y + 24" :stroke="C.red" stroke-width="3" />
-        <g class="cap-2"><text x="692" y="420" font-size="17">A priority learned during training, not a hard safety rule</text></g>
+        <g class="cap-2"><text x="692" y="420" font-size="18">Shapes training only; not a safety rule at evaluation</text></g>
       </g>
     </svg>
 
+    <div class="td3">
+      <div class="td3-t">Foundation: TD3</div>
+      <div class="td3-s">continuous dose · off-policy actor-critic for continuous control · learns long-term value</div>
+    </div>
     <div class="name">
       <div class="word"><b>Bayesian</b><span>understands the patient</span></div>
       <div class="word"><b>Lexicographic</b><span>prioritizes toxicity</span></div>
@@ -137,6 +146,9 @@ useSteps(root, (tl, q) => {
 <style scoped>
 .s08 { position: absolute; inset: 0; }
 .stage-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.td3 { position: absolute; left: 720px; top: 30px; width: 504px; }
+.td3-t { font-size: 26px; font-weight: 700; color: var(--ink); }
+.td3-s { font-size: 17px; line-height: 1.3; color: var(--ink2); margin-top: 2px; }
 .name { position: absolute; left: 0; right: 0; top: 456px; display: flex; justify-content: center; gap: 26px; }
 .word { display: flex; flex-direction: column; align-items: center; }
 .word b { font-size: 46px; line-height: 1.05; font-weight: 700; color: var(--red); }

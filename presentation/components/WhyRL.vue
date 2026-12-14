@@ -121,19 +121,19 @@ useSteps(root, (tl, q) => {
       <li><b>Sequential:</b> each dose changes the state the next decision faces</li>
       <li><b>Delayed:</b> neutrophils fall days later; the tumor responds over months</li>
       <li><b>No labels:</b> nobody observes the optimal dose to imitate</li>
-      <li><b>So:</b> learn a policy by simulated interaction that maximizes the outcome of the whole course</li>
+      <li><b>So:</b> explore strategies in simulation and optimize the long-term outcome of the whole course</li>
     </ul>
-    <div class="cav">Supervised and model-based methods can also personalize dosing; RL matches the sequential structure.</div>
+    <div class="cav">Supervised learning would need labels of the optimal dose sequence. Fixed or rule-based dosing follows preset adjustments. RL is not inherently better; it fits the sequential structure.</div>
   </div>
 </template>
 
 <style scoped>
 .s-why { position: absolute; inset: 0; }
 .stage-svg { position: absolute; left: 0; top: 0; overflow: visible; }
-.msg { position: absolute; left: 790px; top: 6px; width: 434px; font-size: 27px; line-height: 1.18; font-weight: 700; color: var(--red); }
+.msg { position: absolute; left: 790px; top: 6px; width: 434px; font-size: 28px; line-height: 1.18; font-weight: 700; color: var(--red); }
 .why { position: absolute; left: 790px; top: 150px; width: 434px; margin: 0; padding: 0; list-style: none; }
-.why li { font-size: 18px; line-height: 1.3; color: var(--ink); border-left: 4px solid var(--gray-light); padding: 2px 0 2px 12px; margin-bottom: 14px; }
+.why li { font-size: 19px; line-height: 1.3; color: var(--ink); border-left: 4px solid var(--gray-light); padding: 2px 0 2px 12px; margin-bottom: 14px; }
 .why li:last-child { border-color: var(--red); }
 .why b { color: var(--ink); }
-.cav { position: absolute; left: 790px; top: 432px; width: 434px; font-size: 14.5px; line-height: 1.35; color: var(--ink2); }
+.cav { position: absolute; left: 790px; top: 448px; width: 434px; font-size: 15.5px; line-height: 1.35; color: var(--ink2); }
 </style>

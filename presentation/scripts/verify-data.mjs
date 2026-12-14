@@ -167,14 +167,8 @@ const spoken = {
   // added for the class presentation
   'over budget, BLX (2 decimals)': `${p2(D.s22.arms.BLX.viol)}%`,
   'over budget, rule (2 decimals)': `${p2(D.s22.arms.RULE.viol)}%`,
-  'relative reduction in budget exceedance': pct0(D.s22.derived.viol_reduction_all_rel),
   'BLX tumor control (3 decimals)': D.s22.arms.BLX.tc.toFixed(3),
   'rule tumor control (3 decimals)': D.s22.arms.RULE.tc.toFixed(3),
-  'H1 Bayesian LexTD3 - LexTD3': `+${H1c.point.toFixed(3)}`,
-  'ablation: noise-trained TD3 tumor control': D.s22.arms.TD3n.tc.toFixed(3),
-  'ablation: Bayesian TD3 tumor control': D.s22.arms.BTD3.tc.toFixed(3),
-  'ablation: LexTD3 severe days': D.s22.arms.LXn.dsn.toFixed(2),
-  'clinical statistic (Pathak et al. 2015)': '2.6%',
   'validation patients': `${D.method.selection.patients} other patients`,
 }
 const docs = {

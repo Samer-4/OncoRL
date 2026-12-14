@@ -19,9 +19,9 @@ const P = { x: 1030, y: 82, s: 0.88 }
 const DECIDE = 'M352,196 Q640,30 924,196'
 const OBSERVE = 'M924,326 Q640,486 352,306'
 const OBS = [
-  { kind: 'blood', text: 'blood tests' },
+  { kind: 'blood', text: 'blood counts' },
   { kind: 'scan', text: 'tumor scans' },
-  { kind: 'doses', text: 'previous doses' },
+  { kind: 'doses', text: 'dose history, timing' },
 ] as const
 
 useSteps(root, (tl, q) => {
@@ -71,7 +71,7 @@ useSteps(root, (tl, q) => {
   <div ref="root" class="s07">
     <svg class="stage-svg" viewBox="0 0 1280 552" width="1280" height="552">
       <AgentFigure :x="A.x" :y="A.y" :s="1.1" label="Dosing agent" />
-      <PatientFigure :x="P.x" :y="P.y" :s="P.s" :seed="7" label="Virtual patient" />
+      <PatientFigure :x="P.x" :y="P.y" :s="P.s" :seed="7" label="Environment" sub="simulated patient" />
 
       <!-- 1 observe: bottom arc, patient to agent -->
       <g class="a-obs">
@@ -79,7 +79,7 @@ useSteps(root, (tl, q) => {
         <path d="M342,300 l17,1 l-8,14 Z" :fill="C.ink2" />
       </g>
       <g class="obs-lab">
-        <text x="640" y="444" text-anchor="middle" font-size="27" font-weight="700" class="t-ink">1 · Observe</text>
+        <text x="640" y="444" text-anchor="middle" font-size="27" font-weight="700" class="t-ink">1 · Observation</text>
       </g>
       <g v-for="(o, i) in OBS" :key="o.kind" :transform="`translate(${500 + i * 140},492)`"><g class="obs-ic">
         <Icons :kind="o.kind" :s="0.72" />
@@ -93,27 +93,28 @@ useSteps(root, (tl, q) => {
         <path d="M934,204 l-18,-2 l9,-15 Z" :fill="C.gold" />
       </g>
       <g class="dec-lab">
-        <text x="640" y="40" text-anchor="middle" font-size="27" font-weight="700" class="t-ink">2 · Decide</text>
-        <text x="640" y="70" text-anchor="middle" font-size="19">chooses a chemotherapy dose</text>
+        <text x="640" y="40" text-anchor="middle" font-size="27" font-weight="700" class="t-ink">2 · Action</text>
+        <text x="640" y="70" text-anchor="middle" font-size="20">a continuous chemotherapy dose</text>
       </g>
       <circle v-for="i in 3" :key="`d${i}`" class="pk-dose" r="9" :fill="C.gold" />
 
       <!-- 3 learn: feedback through the middle -->
       <g class="a-learn"><Arrow :x1="880" :y1="262" :x2="372" :y2="262" :color="C.red" :width="4" :head="17" :drawable="true" /></g>
       <g class="learn-lab">
-        <text x="626" y="222" text-anchor="middle" font-size="27" font-weight="700" :fill="C.red">3 · Learn</text>
-        <text x="626" y="300" text-anchor="middle" font-size="18" class="t-ink">feedback from the simulated outcome,</text>
-        <text x="626" y="324" text-anchor="middle" font-size="18" class="t-ink">used to improve during training</text>
+        <text x="626" y="222" text-anchor="middle" font-size="27" font-weight="700" :fill="C.red">3 · Feedback</text>
+        <text x="626" y="300" text-anchor="middle" font-size="20" class="t-ink">tumor control and toxicity</text>
+        <text x="626" y="326" text-anchor="middle" font-size="20" class="t-ink">from the simulated response</text>
       </g>
       <circle class="loop-d" r="8" :fill="C.gold" />
       <g class="loop-o"><circle r="9" fill="#fff" :stroke="C.ink" stroke-width="2.5" /></g>
     </svg>
-    <div class="repeat">Repeated over thousands of simulated treatment episodes</div>
+    <div class="repeat"><b>Partially observable:</b> the agent never sees the patient's true biology. One decision per visit over a 189-day course.</div>
   </div>
 </template>
 
 <style scoped>
 .s07 { position: absolute; inset: 0; }
 .stage-svg { position: absolute; left: 0; top: 0; overflow: visible; }
-.repeat { position: absolute; left: 56px; top: 410px; width: 380px; text-align: center; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--red); }
+.repeat { position: absolute; left: 40px; top: 404px; width: 400px; text-align: center; font-size: 19px; line-height: 1.3; color: var(--ink); }
+.repeat b { color: var(--red); }
 </style>

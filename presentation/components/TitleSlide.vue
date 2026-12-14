@@ -42,11 +42,11 @@ useSteps(root, (tl, q) => {
     <div class="tag"><span>Research project</span><i /><span>Simulation-based</span></div>
     <h1 class="title">Onco<span class="red">RL</span></h1>
     <div class="subtitle">Learning to personalize chemotherapy dosing</div>
-    <div class="question">Can reinforcement learning learn personalized dosing strategies that balance tumor control and treatment toxicity?</div>
+    <div class="question">A reinforcement learning agent that learns to personalize chemotherapy dosing, balancing tumor control against toxicity. Simulation-based research.</div>
     <div class="people">
       <div class="names">Samer Ahmed · Akashdeep Madhusudhan</div>
-      <div class="adv">Faculty advisor: Prof. Yifan Hu</div>
-      <div class="uni">CS5180 Reinforcement Learning · Khoury College · <b>Northeastern University</b></div>
+      <div class="adv">CS5180 Reinforcement Learning · Prof. Yifan Hu</div>
+      <div class="uni">Khoury College of Computer Sciences · <b>Northeastern University</b></div>
     </div>
 
     <svg class="stage-svg" viewBox="0 0 1280 680" width="1280" height="680">

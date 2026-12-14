@@ -1,7 +1,7 @@
 # OncoRL: final class presentation (CS5180)
 
 An animated research presentation for **OncoRL: Learning to Personalize Chemotherapy Dosing** (Samer Ahmed and
-Akashdeep Madhusudhan; faculty advisor Prof. Yifan Hu; CS5180 Reinforcement Learning, Khoury College of Computer
+Akashdeep Madhusudhan; CS5180 Reinforcement Learning, taught by Prof. Yifan Hu; Khoury College of Computer
 Sciences, Northeastern University). Core talk: 20 slides, about 10:40 of speaking plus a 60 to 90 second live demo,
 for a 15-minute slot; 15 backup slides for technical questions.
 
