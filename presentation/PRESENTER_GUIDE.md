@@ -7,7 +7,7 @@ including the demo, leaving time for questions.
 Every number comes from `data/research.json` (frozen research tables, code and configuration, and the demo's cache)
 and is checked by `npm run verify:data`. The script below is generated from the speaker notes in `slides.md`
 (`npm run guide`). Answers to likely questions: [`CLASS_QA_GUIDE.md`](CLASS_QA_GUIDE.md) (its slide numbers refer to
-the earlier 20-slide draft; the same material is now in the backups). Demo: [`DEMO_GUIDE.md`](DEMO_GUIDE.md).
+an earlier draft; the deck itself has no backup slides). Demo: [`DEMO_GUIDE.md`](DEMO_GUIDE.md).
 
 **The story in nine steps:** the problem (2), what we solve (3), why RL (4), the environment (5, 6), the RL
 formulation (7), the agent and why (8), how it works (9), results (10, 11), what we learned (12), then the demo (13).
@@ -59,7 +59,7 @@ slide 11 skip the ablation sentence and keep the three findings; shorten the dem
 | next / previous slide, skipping steps | Down / Up arrow |
 | presenter view (notes, timer, next-slide preview) | `/#/presenter/1`, or the presenter icon in the bottom-left toolbar |
 | fullscreen | `f` |
-| overview, jump to a backup | `o`, or `g` then the number (backups start at 21) |
+| overview, jump to a slide | `o`, or `g` then the slide number (1 to 13) |
 
 Run presenter view on the laptop and the deck on the projector: they stay in sync. Going back replays a step in
 reverse; jumping lands on the exact state. Every slide carries a badge saying whether it shows a concept
@@ -124,7 +124,7 @@ questions.
 
 > Our environment simulates three biological processes using published differential equations.
 
-> [click] These are the model equations; the full set is in our backup slides.
+> [click] These are the model equations; we won't go through each one.
 
 > [click] Pharmacokinetics: how docetaxel moves through the body and is eliminated, from Ozawa 2007.
 
@@ -160,7 +160,7 @@ questions.
 
 > [click] The simulator plays out the biology until the next visit, and the agent gets feedback on tumor control and toxicity. One important point: the problem is partially observable. The agent never sees the patient's true biological parameters, only noisy measurements. Treatment runs over a 189-day course.
 
-(Details if asked, backups: a dose is held if the measured count is below 1.5 or the request is under 5 mg/m²; a dose advances 21 days, a hold 7; severe neutropenia means a count below 0.5; our toxicity budget is 10 severe days.)
+(Details if asked: a dose is held if the measured count is below 1.5 or the request is under 5 mg/m²; a dose advances 21 days, a hold 7; severe neutropenia means a count below 0.5; our toxicity budget is 10 severe days.)
 
 > HANDOFF: "So that's the problem and the environment. Akash will walk you through the agent we built to solve it."
 
@@ -180,7 +180,7 @@ questions.
 
 > [click] Put together, that's Bayesian Lexicographic TD3.
 
-(If asked: we also tried multi-agent, SAC and other designs over 23 studies; see the research-journey backup.)
+(If asked: we also tried multi-agent, SAC and other designs over 23 documented studies; see CLASS_QA_GUIDE.md.)
 
 → Here's how the pieces fit.
 
@@ -196,7 +196,7 @@ questions.
 
 > [click] Finally, evaluation. All the training machinery is gone and the actor is frozen. At each visit, new measurements update the belief, the actor recommends the next dose, and the simulator applies the protocol checks before treatment. So the lexicographic part shapes what the agent learned; it is not an approval step at evaluation.
 
-(If asked: the filter's prior is 1,000 candidate profiles, 250 training patients under four neutrophil models; it learns no network weights and never identifies the true parameters. Equations: backups 2, 3, 11 and 12.)
+(If asked: the filter's prior is 1,000 candidate profiles, 250 training patients under four neutrophil models; it learns no network weights and never identifies the true parameters. Technical answers: CLASS_QA_GUIDE.md.)
 
 → Let's see it on a real simulated patient.
 
@@ -234,7 +234,7 @@ questions.
 
 > [click] Finding three, the trade-off: our tumor control is lower, 0.251 versus 0.364. The ablation tells us where the gains come from: the lexicographic objective drove the toxicity reduction, and the Bayesian features improved tumor control over plain LexTD3, but that gain is statistically inconclusive once you match toxicity. We compared several baselines with matched-toxicity tests, and superiority over the optimized rule remains unproven.
 
-(If asked: 425 of the 800 test cases are susceptible; cases over budget overall 7.55% vs 30.25%; the full ablation, confidence intervals, rule frontier and the separate benchmark against published methods are in the backups.)
+(If asked: 425 of the 800 test cases are susceptible; cases over budget overall 7.55% vs 30.25%; the full ablation, confidence intervals, rule frontier and the separate benchmark against published methods are in CLASS_QA_GUIDE.md and docs/research/.)
 
 → What did we learn?
 
@@ -254,39 +254,14 @@ questions.
 
 > [click] Our demo shows one virtual patient treated by three strategies. It replays cached trajectories from our trained policies; nothing runs or retrains in the browser.
 
-→ Open the demo (button or QR) for 60 to 90 seconds: DEMO_GUIDE.md. Then: "Thank you, we're happy to take questions." Backups start at slide 14.
+→ Open the demo (button or QR) for 60 to 90 seconds: DEMO_GUIDE.md. Then: "Thank you, we're happy to take questions."
 
 <!-- SCRIPT:END -->
 
-## Backup slides (questions only, from slide 14)
+## Technical questions
 
-| slide | content |
-|---|---|
-| 14 · B1 | the components of Bayesian LexTD3 at a glance |
-| 15 · B2 | lexicographic update rule (animated, with the equations) |
-| 16 · B3 | particle filter mechanism (animated) |
-| 17 · B4 | 27 + 16 features with P02's real belief |
-| 18 · B5 | TD3 internals (replay, twin critics, targets, delayed actor) |
-| 19 · B6 | the decision loop with the three thresholds (0.5, 1.5, 10 days) |
-| 20 · B7 | the exact POMDP |
-| 21 · B8 | complete differential equations |
-| 22 · B9 | simulator and protocol |
-| 23 · B10 | all 43 inputs |
-| 24 · B11 | particle filter mathematics |
-| 25 · B12 | TD3 targets and lexicographic equations |
-| 26 · B13 | networks, hyperparameters, checkpoint selection |
-| 27 · B14 | experimental methodology |
-| 28 · B15 | 2 × 2 ablation |
-| 29 · B16 | full S22 results, confidence intervals, rule frontier, contrasts |
-| 30 · B17 | susceptible vs tolerant cases |
-| 31 · B18 | separate benchmark against published approaches (S21) |
-| 32 · B19 | S21 in detail |
-| 33 · B20 | what the agent believed about P02 |
-| 34 · B21 | research journey |
-| 35 · B22 | all 23 studies |
-| 36 · B23 | limitations and future work in full |
-| 37 · B24 | limitations in detail |
-| 38 · B25 | references, including the 2.6% febrile-neutropenia statistic |
+The deck has exactly 13 slides and no backups. For technical questions use [`CLASS_QA_GUIDE.md`](CLASS_QA_GUIDE.md)
+(its slide numbers refer to an earlier draft) and the research reports in `docs/research/`.
 
 ## Numbers to remember
 
