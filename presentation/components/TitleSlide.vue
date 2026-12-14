@@ -41,11 +41,12 @@ useSteps(root, (tl, q) => {
     <div class="band" />
     <div class="tag"><span>Research project</span><i /><span>Simulation-based</span></div>
     <h1 class="title">Onco<span class="red">RL</span></h1>
-    <div class="subtitle">Can reinforcement learning personalize chemotherapy dosing?</div>
+    <div class="subtitle">Learning to personalize chemotherapy dosing</div>
+    <div class="question">Can reinforcement learning learn personalized dosing strategies that balance tumor control and treatment toxicity?</div>
     <div class="people">
       <div class="names">Samer Ahmed · Akashdeep Madhusudhan</div>
       <div class="adv">Faculty advisor: Prof. Yifan Hu</div>
-      <div class="uni">Khoury College of Computer Sciences · <b>Northeastern University</b></div>
+      <div class="uni">CS5180 Reinforcement Learning · Khoury College · <b>Northeastern University</b></div>
     </div>
 
     <svg class="stage-svg" viewBox="0 0 1280 680" width="1280" height="680">
@@ -87,10 +88,11 @@ useSteps(root, (tl, q) => {
 }
 .tag i { display: inline-block; width: 2px; height: 16px; background: var(--red); }
 .title { position: absolute; left: 66px; top: 188px; font-size: 136px !important; line-height: 1 !important; letter-spacing: -0.02em; }
-.subtitle { position: absolute; left: 72px; top: 342px; width: 560px; font-size: 36px; line-height: 1.2; font-weight: 700; color: var(--ink2); }
-.people { position: absolute; left: 72px; top: 492px; width: 600px; }
+.subtitle { position: absolute; left: 72px; top: 336px; width: 580px; font-size: 34px; line-height: 1.15; font-weight: 700; color: var(--ink2); }
+.question { position: absolute; left: 72px; top: 428px; width: 560px; font-size: 19px; line-height: 1.35; color: var(--ink); border-left: 4px solid var(--red); padding-left: 12px; }
+.people { position: absolute; left: 72px; top: 520px; width: 640px; }
 .names { font-size: 24px; font-weight: 700; color: var(--ink); }
-.adv { font-size: 20px; color: var(--ink); margin-top: 8px; }
-.uni { font-size: 20px; color: var(--ink2); margin-top: 4px; }
+.adv { font-size: 19px; color: var(--ink); margin-top: 6px; }
+.uni { font-size: 18px; color: var(--ink2); margin-top: 4px; }
 .uni b { color: var(--red); }
 </style>

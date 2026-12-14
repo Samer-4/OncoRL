@@ -1,14 +1,14 @@
 <script setup lang="ts">
 // Slide 6: from one virtual patient to a population (illustration; the counts come from data/research.json).
 // Click 1: three biological characteristics vary. Click 2: one patient becomes many, with different response profiles.
-// Click 3: different biology, different treatment responses; the scale of the training population.
+// Click 3: the actual cohorts: training (unique patients x models, episodes, seeds), validation, held-out test.
 import { reactive, ref } from 'vue'
 import { gsap } from 'gsap'
 import { useSteps } from '../composables/useSteps'
 import { T } from '../composables/motion'
 import { C } from '../theme/tokens'
 import { range, rng } from '../utils/geom'
-import { S22, TRAIN, int } from '../data'
+import { METHOD, S22, TRAIN, int } from '../data'
 import MiniPatient from './shared/MiniPatient.vue'
 import PatientFigure from './shared/PatientFigure.vue'
 
@@ -55,17 +55,20 @@ useSteps(root, (tl, q) => {
   tl.to(q('.mini'), { opacity: 1, scale: 1, svgOrigin: '0 40', duration: 0.45, ease: 'back.out(1.6)', stagger: { grid: [ROWS, COLS], from: 'center', amount: 0.9 } }, T(tl, 's1', 0.35))
   tl.to(q('.hl'), { opacity: 1, duration: 0.4, stagger: 0.25 }, T(tl, 's1', 1.5))
   tl.to(q('.tag'), { opacity: 1, y: 0, duration: 0.4, stagger: 0.25 }, T(tl, 's1', 1.6))
+  tl.to(q('.msg'), { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, T(tl, 's1', 2.4))
   tl.addLabel('s2')
-  // click 3: the message and the scale
-  tl.to(q('.msg'), { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 's2')
-  tl.to(q('.scale'), { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, T(tl, 's2', 0.5))
+  // click 3: who the agent learns from, who selects checkpoints, who it is tested on
+  tl.to(q('.msg, .tag, .hl'), { opacity: 0, duration: 0.35 }, 's2')
+  tl.to(q('.split > div'), { opacity: 1, y: 0, duration: 0.45, stagger: 0.3 }, T(tl, 's2', 0.3))
+  tl.to(q('.not'), { opacity: 1, duration: 0.4 }, T(tl, 's2', 1.4))
   tl.addLabel('s3')
 }, {
   init: (q) => {
     gsap.set(q('.trait, .tag'), { opacity: 0, y: 10 })
     gsap.set(q('.mini'), { opacity: 0, scale: 0.3, svgOrigin: '0 40' })
     gsap.set(q('.hl'), { opacity: 0 })
-    gsap.set(q('.msg, .scale'), { opacity: 0, y: 14 })
+    gsap.set(q('.msg, .split > div'), { opacity: 0, y: 14 })
+    gsap.set(q('.not'), { opacity: 0 })
     gsap.set(q('.pf-tumor-shape'), { scale: 1, transformOrigin: '50% 50%' })
     gsap.set(q('.pf-live'), { scale: 1, transformOrigin: '50% 50%' })
   },
@@ -97,20 +100,39 @@ useSteps(root, (tl, q) => {
       </g>
     </svg>
 
-    <div class="msg">Different biology.<br>Different treatment responses.</div>
-    <div class="scale">
-      <div class="sc-n"><b class="num">{{ int(TRAIN.training_patients) }}</b> virtual patients for training</div>
-      <div class="sc-s">Each simulated under {{ TRAIN.anc_models }} published neutrophil models. A further {{ S22.cohort.patients }} patients, never seen in training, for the final test.</div>
+    <div class="msg">Different biology. Different treatment responses.</div>
+    <div class="split">
+      <div class="sp-train">
+        <div class="sp-n num">{{ int(TRAIN.training_patients) }}</div>
+        <div class="sp-t">unique training patients</div>
+        <div class="sp-s">× {{ TRAIN.anc_models }} neutrophil models = {{ int(TRAIN.training_configurations) }} combinations · {{ int(TRAIN.episodes_per_run) }} episodes per run · {{ TRAIN.seeds }} seeds per method</div>
+      </div>
+      <div class="sp-val">
+        <div class="sp-n num">{{ METHOD.selection.patients }}</div>
+        <div class="sp-t">validation patients</div>
+        <div class="sp-s">× 4 = {{ METHOD.selection.configurations }} configurations, used only to select checkpoints</div>
+      </div>
+      <div class="sp-test">
+        <div class="sp-n num">{{ S22.cohort.patients }}</div>
+        <div class="sp-t">held-out test patients</div>
+        <div class="sp-s">× {{ S22.cohort.anc_models }} = {{ S22.cohort.configurations }} configurations, never seen in training, evaluated once</div>
+      </div>
     </div>
+    <div class="not">Episodes, seeds and neutrophil models are not additional patients.</div>
   </div>
 </template>
 
 <style scoped>
 .s06 { position: absolute; inset: 0; }
 .stage-svg { position: absolute; left: 0; top: 0; overflow: visible; }
-.msg { position: absolute; left: 56px; top: 440px; width: 600px; font-size: 34px; line-height: 1.12; font-weight: 700; color: var(--ink); }
-.scale { position: absolute; left: 700px; top: 432px; width: 524px; }
-.sc-n { font-size: 24px; font-weight: 700; color: var(--ink); }
-.sc-n b { font-size: 44px; color: var(--red); margin-right: 8px; }
-.sc-s { font-size: 17px; line-height: 1.3; color: var(--ink2); margin-top: 2px; }
+.msg { position: absolute; left: 0; right: 0; top: 452px; text-align: center; font-size: 32px; line-height: 1.12; font-weight: 700; color: var(--ink); }
+.split { position: absolute; left: 56px; right: 56px; top: 372px; display: grid; grid-template-columns: 1.35fr 1fr 1.1fr; gap: 30px; }
+.split > div { border-top: 5px solid var(--gray); padding-top: 6px; }
+.split .sp-val { border-color: var(--gold); }
+.split .sp-test { border-color: var(--red); }
+.sp-n { font-size: 40px; line-height: 1; font-weight: 700; color: var(--ink); }
+.sp-test .sp-n { color: var(--red); }
+.sp-t { font-size: 19px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.sp-s { font-size: 15px; line-height: 1.3; color: var(--ink2); margin-top: 3px; }
+.not { position: absolute; left: 56px; right: 56px; top: 522px; font-size: 14.5px; color: var(--ink); font-weight: 700; }
 </style>

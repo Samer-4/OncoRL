@@ -3,7 +3,7 @@
 // quiet footer (wordmark, research disclaimer, optional source, section progress and page number).
 import { computed, onMounted } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import { SECTIONS } from '../theme/tokens'
+import { HANDOFF_AT, SECTIONS } from '../theme/tokens'
 
 const props = defineProps<{
   kicker?: string
@@ -49,7 +49,7 @@ const backup = computed(() => props.section === 'Backup')
       <span v-if="source" class="src">{{ source }}</span>
       <span class="sections">
         <template v-if="!backup">
-          <i v-for="s in SECTIONS" :key="s" :class="{ on: s === section }" :title="s" />
+          <i v-for="(s, i) in SECTIONS" :key="s" :class="{ on: s === section, gap: i === HANDOFF_AT }" :title="s" />
         </template>
         <span v-else class="bk">Backup</span>
         <span class="pg num">{{ $page }}</span>
@@ -91,8 +91,9 @@ const backup = computed(() => props.section === 'Backup')
 .wordmark { font-weight: 700; color: var(--ink); }
 .sep { margin: 0 6px; color: var(--gray); }
 .src { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; color: var(--gray); }
-.sections { margin-left: auto; display: flex; align-items: center; gap: 5px; }
-.sections i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: var(--gray-light); }
+.sections { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.sections i { display: inline-block; width: 11px; height: 4px; border-radius: 2px; background: var(--gray-light); }
+.sections i.gap { margin-left: 8px; }
 .sections i.on { background: var(--red); }
 .sections .bk { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; color: var(--ink2); }
 .sections .pg { margin-left: 12px; min-width: 18px; text-align: right; color: var(--ink2); }

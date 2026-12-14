@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 11: three takeaways, then the invitation to the live demo (the existing public Space; real screenshot
+// Slide 20: four summary statements (built, formulated, developed, observed), then the invitation to the live demo (the existing public Space; real screenshot
 // captured by scripts/capture-demo.mjs; QR code generated and decoded by scripts/make-qr.mjs).
 // Click 1: the demo card replaces the agent and patient illustration.
 import { ref } from 'vue'
@@ -32,34 +32,40 @@ useSteps(root, (tl, q) => {
 
 <template>
   <div ref="root" class="s11">
-    <!-- three takeaways -->
-    <div class="tk" style="top: 8px;">
-      <svg width="120" height="96" viewBox="0 0 120 96">
-        <PatientFigure :x="36" :y="14" :s="0.22" :capsule="false" :seed="7" />
-        <Icons kind="blood" :x="94" :y="32" :s="0.6" /><Icons kind="scan" :x="94" :y="74" :s="0.55" />
+    <!-- four statements: built, formulated, developed, observed -->
+    <div class="tk" style="top: 0px;">
+      <svg width="96" height="84" viewBox="0 0 96 84">
+        <PatientFigure :x="30" :y="8" :s="0.2" :capsule="false" :seed="7" />
+        <Icons kind="blood" :x="78" :y="28" :s="0.55" /><Icons kind="scan" :x="78" :y="64" :s="0.5" />
       </svg>
-      <div class="tk-t">Understand individual patients.</div>
+      <div class="tk-t">We built a pharmacologically grounded research simulator.</div>
     </div>
-    <div class="tk" style="top: 136px;">
-      <svg width="120" height="96" viewBox="0 0 120 96">
-        <g v-for="i in range(6)" :key="i" :transform="`translate(${18 + (i % 3) * 26},${34 + Math.floor(i / 3) * 26})`">
-          <circle r="10.5" :fill="C.blue" /><circle cx="-4" cy="1.5" r="2.6" fill="#fff" /><circle cx="0" cy="-3" r="2.6" fill="#fff" /><circle cx="4" cy="1.5" r="2.6" fill="#fff" />
+    <div class="tk" style="top: 100px;">
+      <svg width="96" height="84" viewBox="0 0 96 84">
+        <g transform="translate(48,42) scale(0.62)"><AgentFigure :s="0.5" /></g>
+        <Icons kind="lock" :x="82" :y="20" :s="0.7" />
+      </svg>
+      <div class="tk-t">We formulated dosing as a partially observable sequential decision problem.</div>
+    </div>
+    <div class="tk" style="top: 200px;">
+      <svg width="96" height="84" viewBox="0 0 96 84">
+        <g v-for="i in range(6)" :key="i" :transform="`translate(${14 + (i % 3) * 22},${30 + Math.floor(i / 3) * 22})`">
+          <circle r="9" :fill="C.blue" /><circle cx="-3.4" cy="1.3" r="2.2" fill="#fff" /><circle cx="0" cy="-2.6" r="2.2" fill="#fff" /><circle cx="3.4" cy="1.3" r="2.2" fill="#fff" />
         </g>
-        <Icons kind="shield" :x="100" :y="48" :s="1" />
+        <Icons kind="shield" :x="82" :y="42" :s="0.85" />
       </svg>
-      <div class="tk-t">Reduce treatment toxicity.</div>
+      <div class="tk-t">We developed and evaluated Bayesian Lexicographic TD3.</div>
     </div>
-    <div class="tk" style="top: 264px;">
-      <svg width="120" height="96" viewBox="0 0 120 96">
-        <!-- a tumor shrinking inside its former outline -->
-        <g transform="translate(60,50)">
-          <path :d="blobPath(38, 5)" fill="none" :stroke="C.gray" stroke-width="2.5" stroke-dasharray="6 5" />
+    <div class="tk" style="top: 300px;">
+      <svg width="96" height="84" viewBox="0 0 96 84">
+        <g transform="translate(48,42)">
+          <path :d="blobPath(34, 5)" fill="none" :stroke="C.gray" stroke-width="2.5" stroke-dasharray="6 5" />
           <path :d="blobPath(19, 5)" :fill="C.red" :stroke="C.redDark" stroke-width="2" />
         </g>
       </svg>
-      <div class="tk-t">Improve tumor control. <span class="nx">Next goal</span></div>
+      <div class="tk-t">We observed much lower simulated toxicity; the tumor-control trade-off is unresolved.</div>
     </div>
-    <div class="closing">A research contribution in simulation, not a clinical product.</div>
+    <div class="closing">Simulation research, not a clinical product. The demo replays cached outputs of our trained agents: no live inference or retraining in the browser.</div>
 
     <!-- the familiar pair (before the click) -->
     <svg class="pair" viewBox="0 0 640 552" width="640" height="552">
@@ -93,11 +99,10 @@ useSteps(root, (tl, q) => {
 
 <style scoped>
 .s11 { position: absolute; inset: 0; }
-.tk { position: absolute; left: 56px; width: 560px; display: flex; align-items: center; gap: 22px; }
+.tk { position: absolute; left: 56px; width: 560px; display: flex; align-items: center; gap: 18px; }
 .tk svg { display: block; overflow: visible; flex: none; }
-.tk-t { font-size: 30px; line-height: 1.15; font-weight: 700; color: var(--ink); }
-.nx { display: inline-block; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); border: 2px solid var(--red); border-radius: 6px; padding: 3px 8px 2px; vertical-align: 5px; margin-left: 6px; }
-.closing { position: absolute; left: 56px; top: 420px; width: 520px; font-size: 21px; line-height: 1.3; color: var(--ink2); border-left: 5px solid var(--red); padding-left: 16px; }
+.tk-t { font-size: 23px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.closing { position: absolute; left: 56px; top: 410px; width: 540px; font-size: 17px; line-height: 1.35; color: var(--ink2); border-left: 5px solid var(--red); padding-left: 16px; }
 .pair { position: absolute; left: 620px; top: 0; overflow: visible; }
 .invite { position: absolute; left: 640px; top: 4px; width: 584px; }
 .inv-k { font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }

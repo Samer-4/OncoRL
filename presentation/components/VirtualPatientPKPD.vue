@@ -2,7 +2,7 @@
 // Slide 5: how the simulator works. Curves are illustrative shapes; the three equations are the published model
 // structures the simulator implements (docs/pharmacometric_v2.md §2: Ozawa 2007 PK, Friberg 2002 ANC, Krishnan 2021).
 // Click 1: the differential equations. Click 2: PK, docetaxel enters and its concentration changes over time.
-// Click 3: PD, the drug acts on the tumor and on the neutrophils.
+// Click 3: PD, the drug acts on the tumor and on the neutrophils. Click 4: coupling the models is our assumption.
 import { ref } from 'vue'
 import { gsap } from 'gsap'
 import katex from 'katex'
@@ -74,11 +74,17 @@ useSteps(root, (tl, q) => {
   })
   tl.to(q('.eq-pd'), { color: C.ink, duration: 0.4, stagger: 0.15 }, T(tl, 's2', 0.8))
   tl.to(q('.pf-haze'), { opacity: 0, duration: 0.8 }, T(tl, 's2', 1.6))
+  tl.to(q('.res-note'), { opacity: 1, duration: 0.4 }, T(tl, 's2', 2.0))
   tl.addLabel('s3')
+  // click 4: coupling the published models is our assumption
+  tl.to(q('.pf-label'), { opacity: 0, duration: 0.3 }, 's3')
+  tl.to(q('.coupling'), { opacity: 1, y: 0, duration: 0.5 }, T(tl, 's3', 0.2))
+  tl.addLabel('s4')
 }, {
   init: (q) => {
     gsap.set(q('.eq'), { opacity: 0, y: 8, color: C.gray })
-    gsap.set(q('.drug-p, .pk-axes, .pk-note, .pd-axes, .a-pk, .a-pd .ar-head'), { opacity: 0 })
+    gsap.set(q('.drug-p, .pk-axes, .pk-note, .pd-axes, .a-pk, .a-pd .ar-head, .res-note'), { opacity: 0 })
+    gsap.set(q('.coupling'), { opacity: 0, y: 8 })
     gsap.set(q('.pk-head, .pd-head'), { opacity: 0, y: 10 })
     gsap.set(q('.pk-line, .pd-line, .a-pd .ar-line'), { strokeDasharray: '1 2', strokeDashoffset: 1.01 })
     gsap.set(q('.pf-tumor-shape'), { scale: 1, transformOrigin: '50% 50%' })
@@ -112,27 +118,29 @@ useSteps(root, (tl, q) => {
         <Arrow :x1="P.x + 96" :y1="P.y + 250" :x2="NE.x0 - 14" :y2="NE.y1 + 40" :bend="10" :color="C.blue" :width="3.5" :drawable="true" />
       </g>
       <g class="pd-axes">
-        <text :x="TU.x0" :y="TU.y1 - 14" font-size="20" font-weight="700" :fill="C.red">Tumor size</text>
+        <text :x="TU.x0" :y="TU.y1 - 14" font-size="19" font-weight="700" :fill="C.red">Tumor response · Krishnan 2021</text>
         <line :x1="TU.x0" :x2="TU.x1" :y1="tuY(1)" :y2="tuY(1)" :stroke="C.grayLight" stroke-width="2" stroke-dasharray="5 5" />
         <line :x1="TU.x0" :x2="TU.x1" :y1="TU.y0" :y2="TU.y0" :stroke="C.ink2" stroke-width="2" />
-        <text :x="NE.x0" :y="NE.y1 - 14" font-size="20" font-weight="700" :fill="C.blue">Neutrophils</text>
+        <text :x="NE.x0" :y="NE.y1 - 14" font-size="19" font-weight="700" :fill="C.blue">Neutrophils · Friberg-type, 4 sets</text>
         <rect :x="NE.x0" :y="neY(SEVERE)" :width="NE.x1 - NE.x0" :height="NE.y0 - neY(SEVERE)" :fill="C.redLight" />
         <text :x="NE.x0" :y="NE.y0 + 24" font-size="16" font-weight="700" :fill="C.redDark">severe neutropenia</text>
         <line :x1="NE.x0" :x2="NE.x1" :y1="NE.y0" :y2="NE.y0" :stroke="C.ink2" stroke-width="2" />
         <text :x="NE.x1" :y="NE.y0 + 24" text-anchor="end" font-size="17">time</text>
       </g>
       <path class="pd-line" :d="tuPath" pathLength="1" fill="none" :stroke="C.red" stroke-width="5" />
+      <text class="res-note t-ink" :x="TU.x1" :y="tuY(0.52) + 22" text-anchor="end" font-size="14">resistance: later courses act less</text>
       <path class="pd-line" :d="nePath" pathLength="1" fill="none" :stroke="C.blue" stroke-width="5" />
     </svg>
 
     <div class="head pk-head" style="left: 70px;">
-      <div class="h-k gold">PK</div>
-      <div class="h-t">What the body does to the drug</div>
+      <div class="h-k gold">PK <span>Ozawa 2007</span></div>
+      <div class="h-t">Distribution and elimination of the drug</div>
     </div>
     <div class="head pd-head" style="left: 880px;">
-      <div class="h-k red">PD</div>
-      <div class="h-t">What the drug does to the body</div>
+      <div class="h-k red">PD <span>two processes</span></div>
+      <div class="h-t">Neutrophil depletion and recovery; tumor response</div>
     </div>
+    <div class="coupling">One dose record drives all three models. <b>Coupling them is our modeling assumption:</b> numerically verified, not clinically validated.</div>
 
     <div class="eqs">
       <div v-for="(e, i) in EQ" :key="i" class="eq" :class="e.cls" role="img" :aria-label="e.alt">
@@ -148,6 +156,9 @@ useSteps(root, (tl, q) => {
 .stage-svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .head { position: absolute; top: 4px; width: 360px; }
 .h-k { font-size: 44px; line-height: 1; font-weight: 700; }
+.h-k span { font-size: 17px; font-weight: 700; color: var(--ink2); letter-spacing: 0.02em; margin-left: 6px; }
+.coupling { position: absolute; left: 426px; top: 402px; width: 428px; text-align: center; font-size: 15.5px; line-height: 1.32; color: var(--ink2); }
+.coupling b { color: var(--red-dark); }
 .h-k.gold { color: #7A5E33; }
 .h-t { font-size: 23px; line-height: 1.2; font-weight: 700; color: var(--ink); margin-top: 6px; }
 .eqs { position: absolute; left: 56px; right: 56px; top: 470px; display: flex; justify-content: space-between; gap: 18px; border-top: 2px solid var(--gray-light); padding-top: 10px; }

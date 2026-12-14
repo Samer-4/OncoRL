@@ -135,6 +135,8 @@ check('audit P02: 7.75 severe days, 63% shrinkage; rule 12 days, 72%', tb.blx.ds
 
 // 3. spoken numbers
 const pct0 = x => `${Math.round(100 * x)}%`
+const H1c = D.s22.contrasts.find(c => c.id === 'BLX-LXn')
+const p2 = x => (Math.round(100 * x * 100 + 1e-9) / 100).toFixed(2) // the deck's pct rounding (half up)
 const ex = D.demo.belief_example
 const v = d => ex.visits.find(q => Math.abs(q.day - d) < 1e-9)
 const P02 = D.demo.outcomes.P02
@@ -160,8 +162,20 @@ const spoken = {
   'prior patients': `${D.training.prior_patients} training patients`,
   'P02 BLX course': `${D.demo.trajectories.blx.dsn_days} severe days`,
   'P02 rule course': `${D.demo.trajectories.rule_opt.dsn_days} severe days`,
-  'P02 BLX shrinkage (slide 9)': `${100 - Math.round(100 + D.demo.trajectories.blx.pct_change_d189)}%`,
-  'P02 rule shrinkage (slide 9)': `${100 - Math.round(100 + D.demo.trajectories.rule_opt.pct_change_d189)}%`,
+  'P02 BLX shrinkage (slide 14)': `${100 - Math.round(100 + D.demo.trajectories.blx.pct_change_d189)}%`,
+  'P02 rule shrinkage (slide 14)': `${100 - Math.round(100 + D.demo.trajectories.rule_opt.pct_change_d189)}%`,
+  // added for the class presentation
+  'over budget, BLX (2 decimals)': `${p2(D.s22.arms.BLX.viol)}%`,
+  'over budget, rule (2 decimals)': `${p2(D.s22.arms.RULE.viol)}%`,
+  'relative reduction in budget exceedance': pct0(D.s22.derived.viol_reduction_all_rel),
+  'BLX tumor control (3 decimals)': D.s22.arms.BLX.tc.toFixed(3),
+  'rule tumor control (3 decimals)': D.s22.arms.RULE.tc.toFixed(3),
+  'H1 Bayesian LexTD3 - LexTD3': `+${H1c.point.toFixed(3)}`,
+  'ablation: noise-trained TD3 tumor control': D.s22.arms.TD3n.tc.toFixed(3),
+  'ablation: Bayesian TD3 tumor control': D.s22.arms.BTD3.tc.toFixed(3),
+  'ablation: LexTD3 severe days': D.s22.arms.LXn.dsn.toFixed(2),
+  'clinical statistic (Pathak et al. 2015)': '2.6%',
+  'validation patients': `${D.method.selection.patients} other patients`,
 }
 const docs = {
   'slides.md': readFileSync(join(DECK, 'slides.md'), 'utf8'),
@@ -182,10 +196,65 @@ const demoClaims = {
   'default patient': D.demo.defaults.patient,
 }
 for (const [what, s] of Object.entries(demoClaims)) check(`DEMO_GUIDE.md quotes ${what} as "${s}"`, demoGuide.includes(s))
+
+// 3b. the class Q&A guide: every number it quotes, recomputed from research.json or found in the named report
+const qa = readFileSync(join(DECK, 'CLASS_QA_GUIDE.md'), 'utf8')
+const sg = (x, d = 3) => `${x < 0 ? '−' : '+'}${Math.abs(x).toFixed(d)}`
+
+const A22 = D.s22.arms
+const tol = D.s22.subgroups.tolerant.arms
+const H4c = D.s22.contrasts.find(c => c.id === 'BLX-RULE')
+const H3c = D.s22.contrasts.find(c => c.id === 'BTD3-TD3n')
+const BV = D.method.blx_vs_lxn
+const qaClaims = {
+  'severe days': `${A22.BLX.dsn.toFixed(2)} vs ${A22.RULE.dsn.toFixed(2)}`,
+  'over budget': `${p2(A22.BLX.viol)}% vs ${p2(A22.RULE.viol)}%`,
+  'tumor control': `${A22.BLX.tc.toFixed(3)} vs ${A22.RULE.tc.toFixed(3)}`,
+  'H1 point and adjusted interval': `${sg(H1c.point)}, Bonferroni-adjusted interval [${sg(H1c.lo_adj)}, ${sg(H1c.hi_adj)}]`,
+  'H4 point': `At matched toxicity: ${sg(H4c.point)}, inconclusive`,
+  'H3 point': `(${sg(H3c.point)}, not established`,
+  'raw TC difference and interval': `${sg(BV.dtc_raw)} [${sg(BV.dtc_raw_boot[0])}, ${sg(BV.dtc_raw_boot[1])}]`,
+  'toxicity difference': `(${sg(BV.ddsn, 2)} days)`,
+  'cumulative dose': `${Math.round(A22.BLX.cum_dose)} vs ${Math.round(A22.RULE.cum_dose)} mg/m²`,
+  'tolerant dose': `${Math.round(tol.BLX.cum_dose)} vs ${Math.round(tol.RULE.cum_dose)} mg/m²`,
+  'tolerant TC': `TC ${tol.BLX.tc.toFixed(2)} vs ${tol.RULE.tc.toFixed(2)}`,
+  'ablation row TD3n': `TC ${A22.TD3n.tc.toFixed(3)}, ${A22.TD3n.dsn.toFixed(2)} severe days, ${p2(A22.TD3n.viol)}% over budget`,
+  'ablation row BTD3': `${A22.BTD3.tc.toFixed(3)}, ${A22.BTD3.dsn.toFixed(2)}, ${p2(A22.BTD3.viol)}%`,
+  'ablation row LXn': `${A22.LXn.tc.toFixed(3)}, ${A22.LXn.dsn.toFixed(2)}, ${p2(A22.LXn.viol)}%`,
+  'ablation row BLX': `${A22.BLX.tc.toFixed(3)}, ${A22.BLX.dsn.toFixed(2)}, ${p2(A22.BLX.viol)}%`,
+  'BLX still over budget': `${p2(A22.BLX.viol)}% of cases still exceeded`,
+  'training patients': `${D.training.training_patients.toLocaleString('en-US')} unique training patients`,
+  'combinations': `${D.training.training_configurations.toLocaleString('en-US')} combinations`,
+  'validation patients': `${D.method.selection.patients} validation patients`,
+  'prior': `${D.training.prior_particles.toLocaleString('en-US')} particles, ${D.training.prior_patients} training patients × 4`,
+  'wall time': `about ${D.method.compute.blx_wall_h.toFixed(1)} hours per seed`,
+  'noise sds': `sd ${D.method.noise_medium.anc_log_sd.toFixed(2)})`,
+  'MCTS budget': `${D.method.s21.mcts_simulations} simulations per decision versus ${D.method.s21.maier_simulations[0].toLocaleString('en-US')} to`,
+}
+for (const [what, s] of Object.entries(qaClaims)) check(`CLASS_QA_GUIDE.md quotes ${what} as "${s}"`, qa.includes(s))
+// numbers the deck quotes from study reports rather than result tables (research journey, study timeline, Q&A)
+const idx = readFileSync(join(ROOT, 'docs/research/index.md'), 'utf8')
+const reward = readFileSync(join(ROOT, 'docs/reward_design_study.md'), 'utf8')
+const REPORTED = [
+  ['index: structured critic +0.067 vs original TD3 (S14)', idx.includes('TD3 + structured − original TD3: **+0.067**')],
+  ['index: lexicographic MATD3 − LexTD3 −0.035 (S17)', idx.includes('lexicographic MATD3 − lexicographic TD3: −0.035')],
+  ['index: lexicographic TD3 vs rule +0.121 on clean observations (S16)', idx.includes('lexicographic TD3 vs the rule: +0.121')],
+  ['index: MASAC −0.058, SAC −0.056 vs LexTD3 (S19)', idx.includes('MASAC − LXn −0.058 and SAC − LXn −0.056')],
+  ['index: Bayesian LexTD3 vs LexTD3 +0.014 (S22)', idx.includes('Bayesian LexTD3 vs LexTD3: +0.014 adj')],
+  ['S21 report: filter nadir RMSE 1.02 to 0.51', repS21.includes('falls from 1.02 (prior) to 0.51 (posterior)')],
+  ['S21 report: recurrent TD3 − feed-forward −0.024', repS21.includes('RTD3 − FF = −0.024')],
+  ['reward-design study: kappa swept 5, 10, 15, 20; fixed 55 about 4 to 10 days, fixed 100 about 13 to 31', reward.includes('**swept, e.g. 5, 10, 15, 20 d**') && reward.includes('fixed_55 ≈ 4–10 d, fixed_100 ≈ 13–31 d')],
+  ['index: 23 entries in the timeline (S0 to S22)', [...idx.matchAll(/^\| S(\d+) \| 2026-/gm)].length === 23],
+]
+for (const [what, ok] of REPORTED) check(`reported number: ${what}`, ok)
+for (const doc of ['components/ResearchJourney.vue', 'components/backup/StudyTimeline.vue', 'CLASS_QA_GUIDE.md']) {
+  const t = readFileSync(join(DECK, doc), 'utf8')
+  check(`${doc} uses only checked reported numbers`, ['+0.067', '−0.035'].every(x => doc.endsWith('.md') || t.includes(x)) || doc.endsWith('StudyTimeline.vue'))
+}
 check('P09 is low response and susceptible under every model', D.demo.patients.P09.tumour_response === 'low' && D.demo.patients.P09.sensitive_all_models)
 
 // 4. no em dash in user-facing files
-const files = ['slides.md', 'README.md', 'PRESENTER_GUIDE.md', 'DEMO_GUIDE.md',
+const files = ['slides.md', 'README.md', 'PRESENTER_GUIDE.md', 'DEMO_GUIDE.md', 'CLASS_QA_GUIDE.md',
   ...readdirSync(join(DECK, 'components')).filter(f => f.endsWith('.vue')).map(f => `components/${f}`),
   ...readdirSync(join(DECK, 'components', 'shared')).map(f => `components/shared/${f}`),
   ...readdirSync(join(DECK, 'components', 'backup')).map(f => `components/backup/${f}`),

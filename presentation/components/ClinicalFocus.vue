@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Slide 2: one cancer, one drug (illustration). The shared neutral patient silhouette with a primary tumor in the upper
 // chest. Click 1: the cancer has spread to other sites (metastatic); the disease label.
-// Click 2: docetaxel, given by infusion, connected to the patient.
+// Click 2: docetaxel, given by infusion, connected to the patient. Click 3: why one drug and one setting.
 import { ref } from 'vue'
 import { gsap } from 'gsap'
 import { useSteps } from '../composables/useSteps'
@@ -34,11 +34,14 @@ useSteps(root, (tl, q) => {
   tl.to(q('.pf-haze'), { opacity: 0.07, duration: 0.6 }, T(tl, 's1', 1.6))
   tl.to(q('.lab-drug'), { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, T(tl, 's1', 0.5))
   tl.addLabel('s2')
+  // click 3: why one drug and one setting
+  tl.to(q('.why'), { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 's2')
+  tl.addLabel('s3')
 }, {
   init: (q) => {
     gsap.set(q('.spread, .tube'), { strokeDasharray: '1 2', strokeDashoffset: 1.01 })
     gsap.set(q('.met'), { opacity: 0, scale: 0.2, transformOrigin: '50% 50%' })
-    gsap.set(q('.lab-cancer, .lab-drug'), { opacity: 0, y: 12 })
+    gsap.set(q('.lab-cancer, .lab-drug, .why'), { opacity: 0, y: 12 })
     gsap.set(q('.drug, .drug-p'), { opacity: 0 })
   },
 })
@@ -78,6 +81,10 @@ useSteps(root, (tl, q) => {
       <div class="lab-t gold">Docetaxel</div>
       <div class="lab-s">A chemotherapy drug, given as an intravenous infusion</div>
     </div>
+    <div class="why">
+      <b>Why so narrow?</b> Published models describe docetaxel's pharmacokinetics, its effect on neutrophils and
+      lesion-level tumor response, so every part of our simulator rests on the literature.
+    </div>
   </div>
 </template>
 
@@ -89,4 +96,6 @@ useSteps(root, (tl, q) => {
 .lab-t { font-size: 32px; line-height: 1.12; font-weight: 700; color: var(--ink); }
 .lab-t.gold { font-size: 44px; color: #7A5E33; }
 .lab-s { font-size: 19px; color: var(--ink2); margin-top: 8px; }
+.why { position: absolute; left: 700px; top: 470px; width: 524px; font-size: 16.5px; line-height: 1.35; color: var(--ink); border-left: 4px solid var(--gold); padding-left: 12px; }
+.why b { color: #7A5E33; }
 </style>

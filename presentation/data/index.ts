@@ -9,6 +9,7 @@ export const S22 = R.s22
 export const S21 = R.s21
 export const TRAIN = R.training
 export const DEMO = R.demo
+export const METHOD = R.method
 
 /** 3.9485 -> "3.95" */
 export const days = (x: number, d = 2) => x.toFixed(d)
@@ -33,6 +34,14 @@ export const HEAD = {
   sensRule: pct(S22.subgroups.sensitive.arms.RULE.viol), // "57%"
   sensN: S22.subgroups.sensitive.n, // 425
   sensRel: pct(S22.derived.viol_reduction_sensitive_rel), // "75%"
+  violBlx: pct(S22.arms.BLX.viol, 2), // "7.55%"
+  violRule: pct(S22.arms.RULE.viol, 2), // "30.25%"
+  violRel: pct(S22.derived.viol_reduction_all_rel), // "75%" (every over-budget case is susceptible, so it equals sensRel)
+  blxTc3: score(S22.arms.BLX.tc, 3), // "0.251"
+  ruleTc3: score(S22.arms.RULE.tc, 3), // "0.364"
 }
+
+/** a contrast row of the S22 table by id, e.g. 'BLX-RULE' */
+export const contrast = (id: string) => S22.contrasts.find((c: any) => c.id === id)
 
 export const ARM_ORDER_22 = ['RULE', 'TD3c', 'TD3n', 'BTD3', 'LXn', 'BLX'] as const

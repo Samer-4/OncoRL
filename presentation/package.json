@@ -10,6 +10,7 @@
     "qr": "node scripts/make-qr.mjs",
     "capture-demo": "node scripts/capture-demo.mjs",
     "verify:data": "node scripts/verify-data.mjs",
+    "guide": "node scripts/build-guide.mjs",
     "check": "node scripts/check-deck.mjs"
   },
   "dependencies": {

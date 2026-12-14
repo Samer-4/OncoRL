@@ -284,6 +284,168 @@ const priorPatients = prior.last - prior.first + 1
 if (priorPatients * 4 !== prior.particles) fail(`prior: ${priorPatients} patients × 4 models != ${prior.particles} particles`)
 if (prior.last >= trainingPatients) fail('prior patients are not training patients')
 
+// ------------------------------------------------------------------- method constants (frozen code and configs)
+// Added for the class presentation: every hyper-parameter, threshold and feature name the technical slides show is
+// parsed from the frozen source files below (hashed like the result tables), never typed into a component.
+const txt = (rel, key) => read(rel, key).toString('utf8')
+const pilotYaml = txt('configs/v2rl/pilot.yaml', 'pilot_config')
+const yamlNum = (k) => {
+  const m = new RegExp(`^\\s+${k}: ([-\\d.e+]+)`, 'm').exec(pilotYaml)
+  if (!m) fail(`pilot.yaml: ${k} not found`)
+  return Number(m[1])
+}
+const yamlList = (k) => {
+  const m = new RegExp(`^\\s+${k}: \\[([^\\]]+)\\]`, 'm').exec(pilotYaml)
+  if (!m) fail(`pilot.yaml: ${k} not found`)
+  return m[1].split(',').map(s => s.trim())
+}
+const armPy = txt('src/oncorl/v2rl/contrib/anc_first/config.py', 'anc_first_config')
+const pyDefault = (src, k, what) => {
+  const m = new RegExp(`^\\s+${k}: [^=]+= ([^\\n#]+)`, 'm').exec(src)
+  if (!m) fail(`${what}: default ${k} not found`)
+  return m[1].trim()
+}
+const tuple = s => s.replace(/[()]/g, '').split(',').map(x => x.trim()).filter(Boolean).map(Number)
+const envPy = txt('src/oncorl/v2rl/env.py', 'env_source')
+const pyTuple = (name) => {
+  const m = new RegExp(`^${name} = \\(([^)]*)\\)`, 'ms').exec(envPy)
+  if (!m) fail(`env.py: ${name} not found`)
+  return [...m[1].matchAll(/"([a-z0-9_A-Z]+)"/g)].map(x => x[1])
+}
+const featShared = pyTuple('SHARED_FEATURES')
+const featOnc = pyTuple('ONCOLOGY_FEATURES')
+const featTox = pyTuple('TOXICITY_FEATURES')
+if (featShared.length + featOnc.length + featTox.length !== 27) fail('base layout is not 27 features')
+
+const beliefPy = txt('src/oncorl/v2rl/contrib/bayeslex/belief.py', 'belief_source')
+const refDosesM = /^REF_DOSES = \(([^)]*)\)/m.exec(beliefPy)
+if (!refDosesM) fail('belief.py: REF_DOSES not found')
+const refDoses = tuple(refDosesM[1])
+if (refDoses.join(',') !== '25,50,75,100') fail(`belief.py: reference doses ${refDoses}`)
+if (!/^BUDGET_DAYS = 10\.0/m.test(beliefPy)) fail('belief.py: BUDGET_DAYS is not 10')
+// the FEATURES tuple, expanded exactly as belief.py builds it (f-strings over REF_DOSES, then the eight named features)
+const featBelief = [...refDoses.map(d => `bel_lognadir_d${d}`), ...refDoses.map(d => `bel_sev_d${d}`)]
+const namedBelief = /\+ \["(bel_sd_lognadir_d100)",[\s\S]*?"(bel_ess_frac)"\]\)/.exec(beliefPy)
+if (!namedBelief) fail('belief.py: named belief features not found')
+featBelief.push(...[...namedBelief[0].matchAll(/"(bel_[a-z0-9_]+)"/g)].map(x => x[1]))
+if (featBelief.length !== 16) fail(`belief features: ${featBelief.length}, expected 16`)
+if (!beliefPy.includes('[f"bel_lognadir_d{int(d)}" for d in REF_DOSES]') || !beliefPy.includes('[f"bel_sev_d{int(d)}" for d in REF_DOSES]'))
+  fail('belief.py: the action-conditioned feature definitions changed')
+
+const mctsPy = txt('src/oncorl/v2rl/contrib/extbench/mcts.py', 'filter_source')
+const sigM = /^SIG_ANC, SIG_SCAN = ([\d.]+), ([\d.]+)/m.exec(mctsPy)
+const priorRangeM = /^PRIOR_RANGE = \((\d+), (\d+)\)/m.exec(mctsPy)
+if (!sigM || !priorRangeM) fail('mcts.py: filter constants not found')
+if (!mctsPy.includes('if e < self.M / 2.0:')) fail('mcts.py: resampling threshold changed')
+
+const noisePy = txt('src/oncorl/v2rl/noise.py', 'noise_source')
+const mediumM = /"medium", ([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+),/.exec(noisePy)
+if (!mediumM) fail('noise.py: medium level not found')
+
+const selPy = txt('src/oncorl/v2rl/contrib/lexmarl/selection.py', 'selection_source')
+const selConst = k => { const m = new RegExp(`^${k} = ([\\d.]+)`, 'm').exec(selPy); if (!m) fail(`selection.py: ${k}`); return Number(m[1]) }
+const armsPy = txt('src/oncorl/v2rl/contrib/bayeslex/arms.py', 'bayeslex_arms')
+const ruleCumM = /^RULE_CUM_DOSE_SELECTION = ([\d.]+)/m.exec(armsPy)
+if (!ruleCumM) fail('arms.py: RULE_CUM_DOSE_SELECTION not found')
+
+// the learner's update rule, checked line by line (the slides render these equations)
+const learnerPy = txt('src/oncorl/v2rl/contrib/anc_first/learner.py', 'learner_source')
+const LEARNER_LINES = {
+  tumour_target_min: 'y_t = T["tumour"] + cont * torch.min(self.qt1_t(xn), self.qt2_t(xn))',
+  cost_target_max: 'y_x = sig + cont * torch.max(self.qx1_t(xn), self.qx2_t(xn))',
+  gate_max_of_twins: 'd_hat = self.phat_weeks(obs) + torch.max(self.qx1(xa), self.qx2(xa)).squeeze(-1)',
+  gate_threshold: 'gate = (d_hat > self.budget_w).float().unsqueeze(-1)',
+  gated_loss: 'loss = (gate * qx / (self.scale_x + 1e-8) - (1.0 - gate) * qt / (self.scale_t + 1e-8)).mean()',
+  smoothing: 'noise = (torch.randn(nu.shape, generator=self.torch_gen) * c.policy_noise).clamp(-c.noise_clip,',
+  delayed_actor: 'if self.updates % c.policy_delay == 0:',
+  phat_softplus: 'return F.softplus(self.phat(o)).squeeze(-1)',
+  budget_weeks: 'self.budget_w = cfg.budget_days / DAYS_PER_WEEK',
+}
+for (const [k, line] of Object.entries(LEARNER_LINES)) if (!learnerPy.includes(line)) fail(`learner.py: ${k} line changed`)
+const choices = csv('results/studies/bayes_lex/selection/checkpoint_choices.csv', 'checkpoint_choices')
+const blxChoices = choices.filter(r => r.arm === 'BLX')
+if (blxChoices.length !== 5 || blxChoices.some(r => !r.pls_reason.startsWith('feasible'))) fail('BLX checkpoints are not 5 feasible patient-level choices')
+
+const repS22 = txt('docs/research/bayes_lex_report.md', 's22_report')
+const wall = id => { const m = new RegExp(`^\\| ${id} \\| ([\\d.]+) h \\|`, 'm').exec(repS22); if (!m) fail(`S22 report: wall time ${id}`); return Number(m[1]) }
+const specS22 = txt('docs/research/bayes_lex_specification.md', 's22_specification')
+if (!specS22.includes('675 rules in all')) fail('specification: dense grid size changed')
+const repS21 = txt('docs/research/external_benchmark_report.md', 's21_report')
+const lowest21 = /rule on the pre-registered frontier \(lowest point ([\d.]+) days\)/.exec(repS21)
+const plan21 = /MCTS: M = (\d+) particles, (\d+) simulations per decision/.exec(repS21)
+const maier21 = /against Maier's\s+(\d+)–(\d+)/.exec(repS21)
+if (!lowest21 || !plan21 || !maier21) fail('S21 report: frontier or planning-budget sentence not found')
+
+// the optimized rule (the S22 comparator) as the live demo records it, and its titration semantics from the code
+const ruleGroup = manifest.policies.rule_opt.checkpoints['-'].rule
+const ruleM = /^T_s(\d+)_d(\d+)_u(\d+)_th([\d.]+)$/.exec(ruleGroup)
+if (!ruleM || manifest.policies.rule_opt.arm !== 'RULE') fail(`unexpected optimized rule ${ruleGroup}`)
+const rulesPy = txt('src/oncorl/v2rl/contrib/extbench/rules.py', 'rules_source')
+if (!rulesPy.includes('if any(v < 0.5 for v in meas):') || !rulesPy.includes('elif meas and all(v >= self.theta for v in meas):'))
+  fail('rules.py: titration semantics changed')
+const distinctM = /about (\d+) distinct particles\s+remain \(effective fraction ([\d.]+)\)/.exec(repS22)
+if (!distinctM) fail('S22 report: final distinct-particle sentence not found')
+
+const dsnDiffM = /^- ΔDSN \+([\d.]+) days, bootstrap \[([−\d.+-]+), ([−\d.+-]+)\], seed-level \[([−\d.+-]+), ([−\d.+-]+)\];$/m.exec(repS22)
+const rawTcM = /^\*\*Raw TC, BLX − LXn:\*\* \+([\d.]+), bootstrap \[([−\d.+-]+), ([−\d.+-]+)\], seed-level \[([−\d.+-]+), ([−\d.+-]+)\]\.$/m.exec(repS22)
+if (!dsnDiffM || !rawTcM || !repS22.includes('- **comparable toxicity: met.**')) fail('S22 report: BLX - LXn toxicity / raw TC sentences not found')
+const sgn = v => Number(v.replace('−', '-'))
+const blxVsLxn = {
+  comparable_toxicity_met: true,
+  ddsn: Number(dsnDiffM[1]), ddsn_boot: [sgn(dsnDiffM[2]), sgn(dsnDiffM[3])], ddsn_seed: [sgn(dsnDiffM[4]), sgn(dsnDiffM[5])],
+  dtc_raw: Number(rawTcM[1]), dtc_raw_boot: [sgn(rawTcM[2]), sgn(rawTcM[3])], dtc_raw_seed: [sgn(rawTcM[4]), sgn(rawTcM[5])],
+}
+same(blxVsLxn.ddsn, Number((arms22.BLX.dsn - arms22.LXn.dsn).toFixed(2)), 'report ΔDSN vs arms table', 1e-9)
+same(blxVsLxn.dtc_raw, Number((arms22.BLX.tc - arms22.LXn.tc).toFixed(3)), 'report raw ΔTC vs arms table', 1e-9)
+
+const method = {
+  blx_vs_lxn: blxVsLxn,
+  rule: { group: ruleGroup, start: Number(ruleM[1]), down: Number(ruleM[2]), up: Number(ruleM[3]), theta: Number(ruleM[4]), floor: 25 },
+  env: {
+    max_dose: yamlNum('max_dose'), min_administered_dose: yamlNum('min_administered_dose'),
+    anc_hold_threshold: yamlNum('anc_hold_threshold'), cycle_days: yamlNum('cycle_days'), hold_days: yamlNum('hold_days'),
+    horizon_days: yamlNum('horizon_days'), evaluation_day: yamlNum('evaluation_day'),
+    lab_days_after_visit: yamlList('lab_days_after_visit').map(Number),
+    severe_anc: yamlNum('severe_anc'), cost_unit_days: yamlNum('cost_unit_days'), kappa_days: yamlNum('kappa_days'),
+    gamma_per_cycle: yamlNum('gamma_per_cycle'), anc_sets: yamlList('anc_sets'),
+  },
+  td3: {
+    hidden_sizes: yamlList('hidden_sizes').map(Number), actor_lr: yamlNum('actor_lr'), critic_lr: yamlNum('critic_lr'),
+    tau: yamlNum('tau'), policy_noise: yamlNum('policy_noise'), noise_clip: yamlNum('noise_clip'),
+    policy_delay: yamlNum('policy_delay'), exploration_noise: yamlNum('exploration_noise'),
+    batch_size: yamlNum('batch_size'), buffer_size: yamlNum('buffer_size'), grad_clip: yamlNum('grad_clip'),
+    episodes: yamlNum('episodes'), warmup_episodes: yamlNum('warmup_episodes'), updates_per_step: yamlNum('updates_per_step'),
+    eval_every_episodes: yamlNum('eval_every_episodes'), lagrangian_lam0: yamlNum('lam'), dual_lr: yamlNum('dual_lr'),
+    dual_every_episodes: yamlNum('dual_every_episodes'),
+  },
+  lex: {
+    budget_days: Number(pyDefault(armPy, 'budget_days', 'anc_first config')),
+    phat_hidden: tuple(pyDefault(armPy, 'phat_hidden', 'anc_first config')),
+    phat_lr: Number(pyDefault(armPy, 'phat_lr', 'anc_first config')),
+    lex_scale_rate: Number(pyDefault(armPy, 'lex_scale_rate', 'anc_first config')),
+    phat_pretrain_steps: 1000,
+    learner_lines_verified: Object.keys(LEARNER_LINES),
+  },
+  features: { shared: featShared, oncology: featOnc, toxicity: featTox, belief: featBelief },
+  filter: {
+    particles: prior.particles, prior_patients: priorPatients, prior_range: [Number(priorRangeM[1]), Number(priorRangeM[2]) - 1],
+    sig_anc: Number(sigM[1]), sig_scan: Number(sigM[2]), resample_ess_frac: 0.5, ref_doses: refDoses,
+    distinct_final: Number(distinctM[1]), ess_frac_final: Number(distinctM[2]),
+  },
+  noise_medium: { scan_log_sd: Number(mediumM[1]), anc_log_sd: Number(mediumM[2]), p_lab_missing: Number(mediumM[3]), p_scan_missing: Number(mediumM[4]) },
+  selection: {
+    patients: yamlNum('selection_patients'), configurations: yamlNum('selection_patients') * 4,
+    pls_alpha: selConst('ALPHA'), pls_hold_share_max: selConst('HOLD_SHARE_MAX'), pls_min_dose_ratio: selConst('MIN_DOSE_RATIO'),
+    rule_cum_dose_selection: Number(ruleCumM[1]),
+    blx_episodes: blxChoices.map(r => Number(r.pls_episode)),
+  },
+  frontier: { grid_rules: 675, tune_patients: 200, points_medium: frontier.length },
+  compute: { blx_wall_h: wall('BLX'), btd3_wall_h: wall('BTD3'), td3n_wall_h: wall('TD3n') },
+  s21: { prereg_frontier_lowest_dsn: Number(lowest21[1]), mcts_particles: Number(plan21[1]), mcts_simulations: Number(plan21[2]), maier_simulations: [Number(maier21[1]), Number(maier21[2])] },
+}
+if (method.env.max_dose !== 100 || method.env.anc_hold_threshold !== 1.5 || method.env.severe_anc !== 0.5 || method.lex.budget_days !== 10) fail('unexpected protocol constants')
+if (method.filter.prior_range[0] !== prior.first || method.filter.prior_range[1] !== prior.last) fail('filter prior range disagrees with the architecture document')
+
 let commit = 'unknown'
 try { commit = execSync('git rev-parse HEAD', { cwd: ROOT }).toString().trim() } catch {}
 
@@ -305,8 +467,10 @@ const out = {
     derived: {
       dsn_reduction_blx_vs_rule: dsnReduction,
       viol_reduction_sensitive_rel: 1 - subgroups.sensitive.arms.BLX.viol / subgroups.sensitive.arms.RULE.viol,
+      viol_reduction_all_rel: 1 - arms22.BLX.viol / arms22.RULE.viol,
     },
   },
+  method,
   s21: {
     study: 'S21', cohort: { ledger_index: 11, patients: 200, anc_models: 4, tree_search_patients: 100, noise: 'medium' },
     arms: arms21, lxn_on_tree_subset: lxn100, rule_on_tree_subset: rule100,

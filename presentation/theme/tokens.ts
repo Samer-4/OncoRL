@@ -20,8 +20,10 @@ export const C = {
   white: '#FFFFFF',
 } as const
 
-// one tick per main-slide topic in the footer (the two agent slides share one)
-export const SECTIONS = ['Project', 'Focus', 'Clinic', 'Dilemma', 'Simulator', 'Population', 'Agent', 'Example', 'Results', 'Demo'] as const
+// one tick per main slide in the footer; the gap after tick 10 marks the hand-off between the two presenters
+export const SECTIONS = ['Project', 'Focus', 'Problem', 'Why RL', 'Simulator', 'Population', 'POMDP', 'Journey', 'TD3', 'Bayes',
+  'Features', 'Lex', 'Architecture', 'Example', 'Method', 'Ablation', 'Results', 'External', 'Limits', 'Demo'] as const
+export const HANDOFF_AT = 10 // slides 1-10: Samer; 11-20: Akash
 
 export type Marker = 'circle' | 'square' | 'diamond' | 'triangle' | 'triangleDown'
 
