@@ -6,8 +6,8 @@ including the demo, leaving time for questions.
 
 Every number comes from `data/research.json` (frozen research tables, code and configuration, and the demo's cache)
 and is checked by `npm run verify:data`. The script below is generated from the speaker notes in `slides.md`
-(`npm run guide`). Answers to likely questions: [`CLASS_QA_GUIDE.md`](CLASS_QA_GUIDE.md) (its slide numbers refer to
-an earlier draft; the deck itself has no backup slides). Demo: [`DEMO_GUIDE.md`](DEMO_GUIDE.md).
+(`npm run guide`). Answers to likely questions: [`CLASS_QA_GUIDE.md`](CLASS_QA_GUIDE.md); the deck itself has no
+backup slides. Demo: [`DEMO_GUIDE.md`](DEMO_GUIDE.md).
 
 **The story in nine steps:** the problem (2), what we solve (3), why RL (4), the environment (5, 6), the RL
 formulation (7), the agent and why (8), how it works (9), results (10, 11), what we learned (12), then the demo (13).
@@ -261,7 +261,7 @@ questions.
 ## Technical questions
 
 The deck has exactly 13 slides and no backups. For technical questions use [`CLASS_QA_GUIDE.md`](CLASS_QA_GUIDE.md)
-(its slide numbers refer to an earlier draft) and the research reports in `docs/research/`.
+and the research reports in `docs/research/`.
 
 ## Numbers to remember
 

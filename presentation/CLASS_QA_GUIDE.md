@@ -2,8 +2,8 @@
 
 Concise, technically accurate answers to the questions a reinforcement learning faculty audience is most likely to
 ask. Every number comes from `data/research.json` (frozen S22 and S21 tables, the frozen code and configuration) or
-from the named report; `npm run verify:data` checks the key ones. Point to a backup slide when one exists (backups
-start at slide 21).
+from the named report; `npm run verify:data` checks the key ones. The deck has 13 slides and no backups: point to
+the related slide where one exists, and to the reports in `docs/research/` for detail.
 
 Ground rules: say what we built, what we observed, what we can statistically establish, and what is future work,
 and keep them apart. Simulation only; no clinical claims.
@@ -31,7 +31,7 @@ The simulator has a Markov state, but the agent cannot see it: it sees noisy, so
 on fixed days, and its own dosing record. The patient's parameters (drug sensitivity, neutrophil model, tumor
 growth) are never observed, so the same observation can come from patients who need different doses.
 
-**4. What exactly are the hidden states and observations?** (backup 4)
+**4. What exactly are the hidden states and observations?** (slide 7; `src/oncorl/v2rl/env.py`)
 Hidden: three PK compartment amounts and the tumor's drug exposure; the neutrophil chain (proliferating cells, three
 transit compartments, circulating cells); lesion diameters; the resistance clock; accrued severe time; and the
 patient's parameter vector, including which of four neutrophil models applies. Observed: measured ANC at every visit
@@ -44,7 +44,7 @@ variability in the PK, neutrophil and tumor parameters. Each training episode pa
 patients with one of four published neutrophil parameter sets (4,000 combinations), and draws an observation-noise
 level from clean, low, medium and high. The test cohort is 200 different patients under the four models.
 
-**6. What makes the simulation pharmacologically grounded?** (backups 2 and 3)
+**6. What makes the simulation pharmacologically grounded?** (slide 5; `docs/pharmacometric_v2.md`)
 Every component is a published model with provenance-labelled parameters: Ozawa 2007 three-compartment docetaxel PK,
 a Friberg-type neutrophil model with four published parameter sets (Hansson 2010, Friberg 2002, Kloft 2006, Ozawa
 2007), and Krishnan 2021's lesion-level tumor model with resistance. The mandatory hold below 1.5 × 10⁹/L follows the
@@ -54,7 +54,7 @@ single dose level, so its linear dose effect is an assumption too.
 
 ## The Bayesian filter and the features
 
-**7. How does the particle filter work?** (slide 10, backup 6)
+**7. How does the particle filter work?** (slides 8 and 9; `docs/research/bayes_lex_architecture.md`)
 Prior: 1,000 particles, 250 training patients × 4 neutrophil models, each with its full simulator state. Between
 visits each particle is propagated by an exact simulator replica under the dose actually administered. Each measured
 ANC and scan multiplies the weights by a log-normal likelihood (sd 0.20 and 0.205). When the effective sample size
@@ -73,7 +73,7 @@ Twice. The 27 measured features already summarize the history (course minima, tr
 counts of low draws, missing-data flags). The 16 belief features add a posterior over who the patient is, including
 predicted toxicity at reference doses and its uncertainty.
 
-**10. What are all 43 features?** (backup 5)
+**10. What are all 43 features?** (slide 9; `src/oncorl/v2rl/env.py`, `bayeslex/belief.py`)
 27 measured: 7 treatment-record (time, doses given, cumulative and last dose, days since dose, has dosed, last visit
 was a hold), 8 tumor (relative scan size, trend, nadir, timing, scan count, missing scan, baseline size), 12 neutrophil
 (visit count, relative count, below-hold flag, course minimum, low-draw counts, missing share, previous-course minimum,
@@ -91,7 +91,7 @@ days in the interval ÷ 7 (weeks); γ = 1 (finite horizon, fixed outcome day 189
 one pooled Lagrange multiplier updated to keep mean severe days at or below 10. Lexicographic TD3 keeps the two
 signals in separate critics.
 
-**12. How does the lexicographic gate work?** (slide 12, backup 7)
+**12. How does the lexicographic gate work?** (slide 9; `anc_first/learner.py`)
 P̂(s) estimates the severe days already accrued (trained on the true past days; training only). The predicted total
 is P̂(s) + max(Q_C1, Q_C2)(s, μφ(s)). If it exceeds B = 10 days, the actor's loss descends Q_C1; otherwise it ascends
 Q_T1; each gradient is normalized by a running mean of |∂Q/∂a| (rate 0.01). The max is used for the toxicity target
@@ -130,7 +130,7 @@ replace the patient-individualization functions with functions that raise, and t
 a patient who is in the prior has its particles excluded. The true state appears only in the rewards and in P̂'s
 training target. The test cohort was drawn after a freeze manifest hashed every checkpoint.
 
-**19. How did you select checkpoints?** (backup 8)
+**19. How did you select checkpoints?** (`docs/research/bayes_lex_specification.md` §6)
 A snapshot every 250 episodes, evaluated on 25 validation patients × 4 models. Lexicographic arms use the
 patient-level rule fixed in advance: exclude trivially safe checkpoints, then take the highest tumor control with at
 most 10% of cases over budget (all five Bayesian LexTD3 picks were feasible). Standard TD3 arms keep their historical
@@ -138,7 +138,7 @@ rule (highest tumor control with mean severe days at most 10). The other rule is
 
 ## Results and statistics
 
-**20. What are the ablation results?** (slide 16)
+**20. What are the ablation results?** (slide 11 summarizes them)
 Test cohort, medium noise. Standard TD3: TC 0.266, 8.93 severe days, 33.65% over budget.
 Bayesian TD3: 0.321, 8.34, 32.88%. LexTD3: 0.220, 3.71, 8.58%. Bayesian LexTD3: 0.251, 3.95, 7.55%.
 Optimized rule: 0.364, 8.35, 30.25%.
